@@ -1,0 +1,77 @@
+name: Feature request
+description: Suggest a new component, input, or improvement for dasar-ui
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement. Please check the [docs](https://github.com/pis2co/dasar-ui) and existing issues first to make sure it isn't already covered. Be respectful and constructive, as described in the [Code of Conduct](https://github.com/pis2co/dasar-ui/blob/main/CODE_OF_CONDUCT.md).
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of request is this?
+      options:
+        - New component
+        - New input or option on an existing component
+        - Theming / styling
+        - Accessibility
+        - Documentation / examples
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what is hard or impossible today? Focus on the problem before the solution.
+      placeholder: 'I need to ... but dasar-input only lets me ...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How would you like it to work? A short API sketch (inputs, outputs, template usage) helps a lot.
+      placeholder: |
+        <dasar-example [someOption]="true" (changed)="onChange($event)"></dasar-example>
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you tried, or other libraries that do this well.
+    validations:
+      required: false
+
+  - type: input
+    id: dasar-ui-version
+    attributes:
+      label: dasar-ui version
+      description: Run `npm ls dasar-ui` and paste the resolved version.
+      placeholder: '3.0.1'
+    validations:
+      required: false
+
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to work on this?
+      options:
+        - 'Yes, I can open a pull request'
+        - 'Maybe, with some guidance'
+        - 'No, I am only suggesting it'
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Mockups, screenshots, links, or anything else that helps.
+    validations:
+      required: false
