@@ -46,8 +46,9 @@
           }
           @if (closable) {
             <dasar-button
+              class="dasar-card-close"
               variant="ghost"
-              tabindex="-1"
+              aria-label="Close"
               icon-only
               [size]="size"
               (click)="closeCard()"
@@ -71,6 +72,7 @@
     <div
       class="dasar-card-actions"
       [class.fluid]="actionFluid"
+      [attr.data-align]="actionAlign || null"
       [ngClass]="actionClass"
       [ngStyle]="actionStyle"
     >

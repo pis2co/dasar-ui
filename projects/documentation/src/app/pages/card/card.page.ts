@@ -111,6 +111,13 @@ export class CardDocPage {
         'Applies overflow hidden. Great for embedding edge-to-edge images. Open dropdowns (menu, select, datepicker, pagination) are not clipped.',
     },
     {
+      name: 'action-align',
+      type: "'start' | 'center' | 'end' | 'between'",
+      defaultValue: 'undefined',
+      description:
+        'Aligns the footer actions, which then keep their natural width. When unset, direct actions stretch to fill the row.',
+    },
+    {
       name: 'full-width',
       type: 'boolean',
       defaultValue: 'false',
@@ -158,7 +165,7 @@ export class CardDocPage {
       name: '[action-slot]',
       type: 'Content Slot',
       defaultValue: '-',
-      description: 'Injects footer action elements (like buttons) into a flex container.',
+      description: 'Injects footer action elements (like buttons) into a flex container. A wrapping div is also laid out as a flex row with the same gap (--dasar-card-actions-gap).',
     },
   ];
 }

@@ -68,3 +68,30 @@ p {
     display: flex;
   }
 }
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dasar-theme-border-strong-color);
+  border-radius: var(--dasar-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dasar-theme-text-secondary-color);
+}
+
+// Chromium ignores the rules above when the standard properties are set, so only other engines get them
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--dasar-theme-border-strong-color) transparent;
+  }
+}

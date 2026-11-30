@@ -1,9 +1,9 @@
 <div style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap">
-  @if (!isClosed) {
+  @if (!isHidden('notification')) {
     <dasar-card
       label="Dismissible Notification"
       [closable]="true"
-      (onClose)="handleClose()"
+      (onClose)="hide('notification')"
       style="width: 320px"
       appearance="outline"
     >
@@ -26,5 +26,60 @@
       >
     </div>
     <p>We provide an extra header slot for badges, toggles, or secondary action menus.</p>
+  </dasar-card>
+
+  @if (!isHidden('title')) {
+    <dasar-card
+      label="Title Only"
+      closable
+      (onClose)="hide('title')"
+      style="width: 320px"
+    >
+      <p>A title and a close button, without a caption.</p>
+    </dasar-card>
+  }
+
+  @if (!isHidden('badge')) {
+    <dasar-card
+      label="Deployment"
+      closable
+      (onClose)="hide('badge')"
+      style="width: 320px"
+    >
+      <div extra-header-slot>
+        <dasar-chip variant="success" size="xs">Live</dasar-chip>
+      </div>
+      <p>The extra header sits next to the close button.</p>
+    </dasar-card>
+  }
+
+  <dasar-card label="Invoice" style="width: 320px">
+    <span caption-slot>Due in 3 days</span>
+    <div extra-header-slot>
+      <dasar-chip variant="warning" size="xs">Pending</dasar-chip>
+    </div>
+    <p>A caption and a badge, without a close button.</p>
+  </dasar-card>
+
+  @if (!isHidden('custom')) {
+    <dasar-card
+      closable
+      (onClose)="hide('custom')"
+      style="width: 320px"
+    >
+      <div header-slot style="display: flex; align-items: center; gap: var(--dasar-space-base)">
+        <dasar-icon name="bell" size="md"></dasar-icon>
+        <strong>Reminders</strong>
+      </div>
+      <p>A custom header slot with a close button.</p>
+    </dasar-card>
+  }
+
+  <dasar-card label="Team Members" style="width: 320px">
+    <span caption-slot>People with access</span>
+    <div extra-header-slot>
+      <dasar-button appearance="outline" variant="secondary" size="sm">Invite</dasar-button>
+    </div>
+    <p>A secondary action in the extra header.</p>
   </dasar-card>
 </div>

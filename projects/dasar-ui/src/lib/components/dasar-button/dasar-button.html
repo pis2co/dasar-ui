@@ -5,6 +5,7 @@
   [ngStyle]="buttonStyle"
   [disabled]="disabled"
   [type]="type"
+  [attr.aria-label]="ariaLabel || null"
 >
   <ng-content></ng-content>
 </button>
