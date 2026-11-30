@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.5.0](///compare/v3.4.1...v3.5.0) (2026-11-30)
+
+
+### Features
+
+* **card:** add action alignment and fix header layout 4b7ff6c, closes #32
+* **docs:** generated docs content, decimal and form examples, win scripts 6370982
+
+
+### Bug Fixes
+
+* **z-index:** new stack for overlapping components 4eca6c4
+
 ### [3.4.2](https://github.com/pis2co/dasar-ui/compare/v3.4.1...v3.4.2) (2026-11-20)
 
 
