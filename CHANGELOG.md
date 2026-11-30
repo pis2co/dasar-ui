@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.5.2](https://github.com/pis2co/dasar-ui/compare/v3.5.1...v3.5.2) (2026-11-30)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **icon (security):** `color`, `stroke` and `size` on `dasar-icon` went into the SVG markup unescaped, and that markup skips the Angular HTML sanitizer. A value holding quotes or angle brackets could add attributes or elements, so an app that binds user controlled data to these inputs was open to script injection. The characters `&`, `<`, `>` and `"` are now escaped. Normal values such as named colors, `currentColor`, `rgb()`, `var()` and numbers render as before. The fix applies to every app and needs no code change. Apps that pass user controlled data to these inputs should upgrade
+* **icon:** a `name` that exists on every JavaScript object, such as `constructor`, threw an error. Only names in the icon registry are looked up now, and any other name renders no icon
+
+#### Removed
+
+* none
+
 ### [3.5.1](///compare/v3.5.0...v3.5.1) (2026-11-30)
 
 ## [3.5.0](///compare/v3.4.1...v3.5.0) (2026-11-30)

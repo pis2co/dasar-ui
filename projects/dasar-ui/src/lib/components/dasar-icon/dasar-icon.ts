@@ -76,7 +76,9 @@ export class DasarIcon implements OnInit {
   }
   get svgContent(): SafeHtml {
     const registry = ICON_REGISTRY;
-    const nodes = registry[this.name];
+    const nodes = Object.prototype.hasOwnProperty.call(registry, this.name)
+      ? registry[this.name]
+      : undefined;
     if (!nodes) return '';
     const inner = nodes
       .map(([tag, attrs]) => {
@@ -87,10 +89,18 @@ export class DasarIcon implements OnInit {
       })
       .join('');
 
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${this.computedSize}" height="${+this.computedSize - 4}" viewBox="0 0 24 24" fill="none" stroke="${this.color}" stroke-width="${this.stroke}" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeSvgAttribute(this.computedSize)}" height="${escapeSvgAttribute(+this.computedSize - 4)}" viewBox="0 0 24 24" fill="none" stroke="${escapeSvgAttribute(this.color)}" stroke-width="${escapeSvgAttribute(this.stroke)}" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
     return this.sanitizer.bypassSecurityTrustHtml(svg);
   }
   ngOnInit(): void {}
 }
 
 export const DasarIconComponent = [DasarIcon] as const;
+
+function escapeSvgAttribute(value: string | number): string {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
