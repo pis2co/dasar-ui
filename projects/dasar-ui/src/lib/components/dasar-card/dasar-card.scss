@@ -54,29 +54,44 @@
   }
 
   &.radius-none {
-    border-radius: var(--dasar-card-radius-none, var(--dasar-radius-none));
+    --dasar-card-current-radius: var(--dasar-card-radius-none, var(--dasar-radius-none));
+    border-radius: var(--dasar-card-current-radius);
   }
   &.radius-xs {
-    border-radius: var(--dasar-card-radius-xs, var(--dasar-radius-xs));
+    --dasar-card-current-radius: var(--dasar-card-radius-xs, var(--dasar-radius-xs));
+    border-radius: var(--dasar-card-current-radius);
   }
   &.radius-sm {
-    border-radius: var(--dasar-card-radius-sm, var(--dasar-radius-sm));
+    --dasar-card-current-radius: var(--dasar-card-radius-sm, var(--dasar-radius-sm));
+    border-radius: var(--dasar-card-current-radius);
   }
   &.radius-md {
-    border-radius: var(--dasar-card-radius-md, var(--dasar-radius-md));
+    --dasar-card-current-radius: var(--dasar-card-radius-md, var(--dasar-radius-md));
+    border-radius: var(--dasar-card-current-radius);
   }
   &.radius-lg {
-    border-radius: var(--dasar-card-radius-lg, var(--dasar-radius-lg));
+    --dasar-card-current-radius: var(--dasar-card-radius-lg, var(--dasar-radius-lg));
+    border-radius: var(--dasar-card-current-radius);
   }
   &.radius-xl {
-    border-radius: var(--dasar-card-radius-xl, var(--dasar-radius-xl));
+    --dasar-card-current-radius: var(--dasar-card-radius-xl, var(--dasar-radius-xl));
+    border-radius: var(--dasar-card-current-radius);
   }
   &.radius-full {
-    border-radius: var(--dasar-card-radius-full, var(--dasar-radius-full));
+    --dasar-card-current-radius: var(--dasar-card-radius-full, var(--dasar-radius-full));
+    border-radius: var(--dasar-card-current-radius);
   }
 
   &.spacing-normal {
     .dasar-card-header {
+      --dasar-card-current-header-padding-y: var(
+        --dasar-card-normal-header-padding-vertical,
+        var(--dasar-space-base)
+      );
+      --dasar-card-current-header-padding-x: var(
+        --dasar-card-normal-header-padding-horizontal,
+        var(--dasar-space-4)
+      );
       padding: var(--dasar-card-normal-header-padding-vertical, var(--dasar-space-base))
         var(--dasar-card-normal-header-padding-horizontal, var(--dasar-space-4));
     }
@@ -91,6 +106,14 @@
 
   &.spacing-compact {
     .dasar-card-header {
+      --dasar-card-current-header-padding-y: var(
+        --dasar-card-compact-header-padding,
+        var(--dasar-space-base)
+      );
+      --dasar-card-current-header-padding-x: var(
+        --dasar-card-compact-header-padding,
+        var(--dasar-space-base)
+      );
       padding: var(--dasar-card-compact-header-padding, var(--dasar-space-base));
     }
     .dasar-card-body {
@@ -109,6 +132,11 @@
       padding: 0 !important;
       margin: 0 !important;
     }
+
+    .dasar-card-header {
+      --dasar-card-current-header-padding-y: 0px !important;
+      --dasar-card-current-header-padding-x: 0px !important;
+    }
   }
 }
 
@@ -117,6 +145,7 @@
   justify-content: space-between;
   align-items: center;
   display: flex;
+  gap: var(--dasar-space-base);
 
   .dasar-card-title {
     color: var(--dasar-card-title-color, var(--dasar-theme-text-primary-color));
@@ -126,8 +155,36 @@
   }
 
   .dasar-card-header-content {
+    line-height: var(--dasar-line-height-normal);
+    overflow-wrap: anywhere;
     flex: 1;
     min-width: 0;
+  }
+
+  .dasar-card-extra-header {
+    align-items: center;
+    display: flex;
+    gap: var(--dasar-space-base);
+  }
+
+  // Top alignment keeps the corner gap equal when a caption makes the header taller
+  .dasar-card-extra-header:has(.dasar-card-close) {
+    align-self: flex-start;
+  }
+
+  // The margins replace the header padding with one equal gap from the card corner
+  .dasar-card-close {
+    margin-block: calc(var(--dasar-space-1) - var(--dasar-card-current-header-padding-y, 0px));
+    margin-inline-end: calc(
+      var(--dasar-space-1) - var(--dasar-card-current-header-padding-x, 0px)
+    );
+
+    // Inner radius equals outer radius minus the gap, so both curves stay parallel
+    .dasar-button-native.icon-only {
+      border-radius: max(0px, calc(var(--dasar-card-current-radius) - var(--dasar-space-1)));
+      width: var(--dasar-space-8);
+      height: var(--dasar-space-8);
+    }
   }
 
   .dasar-card-extra-header,
@@ -140,6 +197,8 @@
   }
 
   &.fluid {
+    --dasar-card-current-header-padding-y: 0px !important;
+    --dasar-card-current-header-padding-x: 0px !important;
     padding: 0 !important;
     margin: 0 !important;
   }
@@ -171,7 +230,7 @@
   align-items: center;
   border-top: none;
   display: flex;
-  gap: var(--dasar-card-actions-gap, 12px);
+  gap: var(--dasar-card-actions-gap, var(--dasar-space-base));
 
   &.fluid {
     padding: 0 !important;
@@ -180,5 +239,32 @@
 
   > * {
     flex: 1;
+  }
+
+  // A wrapper element is the only flex child, so it has to lay out its own children
+  > div[action-slot] {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dasar-card-actions-gap, var(--dasar-space-base));
+    justify-content: inherit;
+  }
+
+  &[data-align='start'] {
+    justify-content: flex-start;
+  }
+  &[data-align='center'] {
+    justify-content: center;
+  }
+  &[data-align='end'] {
+    justify-content: flex-end;
+  }
+  &[data-align='between'] {
+    justify-content: space-between;
+  }
+
+  // Aligned actions keep their natural width, otherwise there is no free space to distribute
+  &[data-align] > :not(div[action-slot]) {
+    flex: 0 1 auto;
   }
 }

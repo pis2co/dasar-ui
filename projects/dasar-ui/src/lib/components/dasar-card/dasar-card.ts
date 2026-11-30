@@ -24,6 +24,7 @@ export type DasarCardSize = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
 export type DasarCardAppearance = 'outline' | 'borderless' | 'elevated';
 export type DasarCardSpacing = 'normal' | 'compact';
 export type DasarCardRadius = ScaleAttributeType;
+export type DasarCardActionAlign = 'start' | 'center' | 'end' | 'between';
 
 export interface DasarCardConfig {
   appearance?: 'outline' | 'borderless' | 'elevated';
@@ -49,6 +50,7 @@ export interface DasarCardConfig {
   hideOverflow?: boolean;
   headerFluid?: boolean;
   actionFluid?: boolean;
+  actionAlign?: DasarCardActionAlign;
   bodyFluid?: boolean;
   fullWidth?: boolean;
   closable?: boolean;
@@ -239,6 +241,8 @@ export class DasarCard {
     this.themeProvider,
     this.themeService,
   );
+  @Input({ alias: 'action-align' }) actionAlign: DasarCardActionAlign | undefined =
+    resolveThemeDefault('card', 'actionAlign', undefined, this.themeProvider, this.themeService);
   @Input({ alias: 'body-fluid', transform: booleanAttribute }) bodyFluid = resolveThemeDefault(
     'card',
     'bodyFluid',

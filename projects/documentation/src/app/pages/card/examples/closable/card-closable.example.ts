@@ -1,19 +1,28 @@
-import { Component } from '@angular/core';
-import { DasarCardComponent } from 'dasar-ui';
+import { Component, signal } from '@angular/core';
+import {
+  DasarButtonComponent,
+  DasarCardComponent,
+  DasarChipComponent,
+  DasarIconComponent,
+} from 'dasar-ui';
 
 @Component({
   templateUrl: './card-closable.example.html',
   selector: 'app-card-closable-example',
-  imports: [DasarCardComponent],
+  imports: [DasarCardComponent, DasarButtonComponent, DasarChipComponent, DasarIconComponent],
   standalone: true,
 })
 export class CardClosableExample {
-  protected isClosed = false;
+  private readonly hidden = signal<ReadonlySet<string>>(new Set());
 
-  handleClose() {
-    this.isClosed = true;
+  protected isHidden(key: string) {
+    return this.hidden().has(key);
+  }
+
+  protected hide(key: string) {
+    this.hidden.update((keys) => new Set(keys).add(key));
     setTimeout(() => {
-      this.isClosed = false;
+      this.hidden.update((keys) => new Set([...keys].filter((k) => k !== key)));
     }, 2000);
   }
 }

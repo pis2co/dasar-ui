@@ -75,6 +75,7 @@ export class DasarButton {
     this.themeProvider,
     this.themeService,
   );
+  @Input({ alias: 'aria-label' }) ariaLabel?: string;
   @Input({ alias: 'button-style' }) buttonStyle = resolveThemeDefault(
     'button',
     'buttonStyle',

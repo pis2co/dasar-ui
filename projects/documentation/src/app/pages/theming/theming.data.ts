@@ -1013,6 +1013,12 @@ export const COMPONENT_CONFIG_DOCS: Record<string, DocApiProperty[]> = {
       description: 'Width and height behavior flags.',
     },
     {
+      name: 'actionAlign',
+      type: "'start' | 'center' | 'end' | 'between'",
+      defaultValue: '-',
+      description: 'Alignment of the card footer actions.',
+    },
+    {
       name: 'captionFluid / hideOverflow / headerFluid / actionFluid / bodyFluid',
       type: 'boolean',
       defaultValue: 'false',
