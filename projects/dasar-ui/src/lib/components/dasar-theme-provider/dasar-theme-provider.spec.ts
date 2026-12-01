@@ -444,6 +444,77 @@ describe('DasarThemeProviderComponent textPrimaryColor', () => {
   });
 });
 
+describe('DasarThemeProviderComponent wrapper inputs', () => {
+  let fixture: ComponentFixture<DasarThemeProviderComponent>;
+  const wrapper = () => fixture.nativeElement.querySelector('.dasar-theme-wrapper') as HTMLElement;
+  const setInput = (name: string, value: unknown) =>
+    (fixture.componentRef as any).setInput(name, value);
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [DasarThemeProviderComponent],
+    }).compileComponents();
+    fixture = TestBed.createComponent(DasarThemeProviderComponent);
+    await fixture.whenStable();
+  });
+
+  it('renders one wrapper element with the dasar-theme-wrapper class', () => {
+    expect(wrapper()).toBeTruthy();
+    expect(wrapper().classList).toContain('dasar-theme-wrapper');
+  });
+
+  it('adds the wrapper-class names to the wrapper element', () => {
+    setInput('wrapper-class', 'app-one app-two');
+    fixture.detectChanges();
+
+    expect(wrapper().classList, 'wrapper-class did not reach the wrapper element').toContain(
+      'app-one',
+    );
+    expect(wrapper().classList).toContain('app-two');
+  });
+
+  it('updates the wrapper classes when wrapper-class changes', () => {
+    setInput('wrapper-class', 'app-one');
+    fixture.detectChanges();
+    expect(wrapper().classList).toContain('app-one');
+
+    setInput('wrapper-class', 'app-two');
+    fixture.detectChanges();
+
+    expect(wrapper().classList).toContain('app-two');
+    expect(wrapper().classList).not.toContain('app-one');
+    expect(wrapper().classList).toContain('dasar-theme-wrapper');
+  });
+
+  it('adds the wrapper-style declarations to the wrapper element', () => {
+    setInput('wrapper-style', { paddingTop: '4px' });
+    fixture.detectChanges();
+
+    expect(wrapper().style.paddingTop, 'wrapper-style did not reach the wrapper element').toBe(
+      '4px',
+    );
+  });
+
+  it('updates the wrapper style when wrapper-style changes', () => {
+    setInput('wrapper-style', { paddingTop: '4px' });
+    fixture.detectChanges();
+
+    setInput('wrapper-style', { paddingTop: '9px' });
+    fixture.detectChanges();
+
+    expect(wrapper().style.paddingTop).toBe('9px');
+  });
+
+  it('takes no wrapper class from the component config', () => {
+    setInput('componentConfig', { themeProvider: { wrapperClass: 'from-config' } });
+    fixture.detectChanges();
+
+    expect(wrapper().classList, 'a config key reached the wrapper element').not.toContain(
+      'from-config',
+    );
+  });
+});
+
 interface StyleRule {
   selector: string;
   media: string;

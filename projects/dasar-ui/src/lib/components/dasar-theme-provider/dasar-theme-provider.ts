@@ -101,7 +101,7 @@ export const defaultDarkCommonTokens: DasarThemeCommon = {
     '[attr.data-theme]': 'activeMode()',
   },
   template: `
-    <div class="dasar-theme-wrapper" #wrapper>
+    <div class="dasar-theme-wrapper" [ngClass]="wrapperClass" [ngStyle]="wrapperStyle" #wrapper>
       <ng-content></ng-content>
     </div>
   `,
@@ -147,6 +147,9 @@ export class DasarThemeProviderComponent implements OnChanges {
   public activeMode = signal<DasarThemeMode>('light');
   private previouslyInjectedVars: string[] = [];
   private previouslyInjectedPaletteVars: string[] = [];
+
+  @Input('wrapper-class') wrapperClass = '';
+  @Input('wrapper-style') wrapperStyle: Record<string, string | number | null> | null = null;
 
   @Input() componentConfig?: DasarComponentConfig;
   @Input() tokenConfig?: DasarThemeConfig['tokens'];

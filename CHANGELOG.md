@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.6.0](https://github.com/pis2co/dasar-ui/compare/v3.5.5...v3.6.0) (2026-12-01)
+
+#### Added
+
+* **theme-provider:** `wrapper-class` and `wrapper-style` inputs apply to the inner `.dasar-theme-wrapper` element. They have no component config keys, because the provider is the source of config
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.5.5](https://github.com/pis2co/dasar-ui/compare/v3.5.4...v3.5.5) (2026-12-01)
 
 #### Added
