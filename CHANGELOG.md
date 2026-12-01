@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.12.1](https://github.com/pis2co/dasar-ui/compare/v3.12.0...v3.12.1) (2026-12-01)
+
+#### Added
+
+* **button-group:** `aria-label` and `aria-describedby` inputs are set on the element with `role="group"`, with the design on or off. An app can now name a group without extra markup
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **button-group:** there was no way to give the element with `role="group"` an accessible name or description
+
+#### Removed
+
+* none
+
 ### [3.12.0](https://github.com/pis2co/dasar-ui/compare/v3.11.1...v3.12.0) (2026-12-01)
 
 #### Added

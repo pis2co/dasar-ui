@@ -41,6 +41,10 @@
   }
 
   &.attached {
+    // DR-03: an attached group draws one border per join, so each button after
+    // the first pulls itself back by one border width. The two borders then sit
+    // on the same line and read as a single line instead of a double one, and
+    // the later button's border is the one that shows
     > .dasar-button .dasar-button-native {
       border-radius: 0;
     }

@@ -128,6 +128,8 @@ export class DasarButtonGroup implements AfterContentInit, OnChanges {
     this.themeProvider,
     this.themeService,
   );
+  @Input({ alias: 'aria-label' }) ariaLabel?: string;
+  @Input({ alias: 'aria-describedby' }) ariaDescribedBy?: string;
 
   @HostBinding('class')
   get hostClasses(): string {
