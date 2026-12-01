@@ -768,3 +768,358 @@ describe('DasarToggle fixes that apply in both modes', () => {
     );
   });
 });
+
+describe('DasarToggle fluid mode', () => {
+  it('removes the inline padding of the fluid native button', async () => {
+    const fixture = await createToggle({ 'toggle-fluid': true });
+    expectCandidate(
+      nativeButton(fixture),
+      'padding',
+      (value) => /^0(?:px)?(?: 0(?:px)?)*$/.test(value),
+      'the fluid native button must have no inline padding',
+    );
+  });
+
+  it('gives the fluid native button a visible focus ring in both modes', async () => {
+    const fixture = await createToggle({ 'toggle-fluid': true });
+    const button = nativeButton(fixture);
+    const markerBefore = document.documentElement.getAttribute(DESIGN_MARKER);
+    try {
+      for (const design of [false, true]) {
+        setDesign(design);
+        expectWinnerContains(
+          button,
+          'outline',
+          'var(--dasar-toggle-focus-ring, var(--dasar-ds-focus-ring-color))',
+          `fluid focus must not be left without a ring, design ${design ? 'on' : 'off'}`,
+          { states: ['focus'] },
+        );
+      }
+    } finally {
+      restoreMarker(markerBefore);
+    }
+  });
+
+  it('keeps the fluid paint removal free of important declarations', async () => {
+    const fixture = await createToggle({ 'toggle-fluid': true });
+    const button = nativeButton(fixture);
+    const fluidRules = allRules().filter((rule) =>
+      rule.selectors.some(
+        (selector) => selector.includes('.fluid') && matchesSelector(button, selector),
+      ),
+    );
+    expect(
+      fluidRules.length,
+      'the stylesheet declares no fluid rule for the toggle',
+    ).toBeGreaterThan(0);
+    const important = fluidRules
+      .filter((rule) =>
+        Object.values(rule.declarations).some((value) => value.includes('!important')),
+      )
+      .map((rule) => rule.selectors.join(', '));
+    expect(
+      important,
+      `a fluid rule uses an important declaration, which blocks ordinary overrides: ${important.join(' ')}`,
+    ).toEqual([]);
+  });
+});
+
+describe('DasarToggle styles with the design on', () => {
+  let markerBefore: string | null;
+
+  beforeEach(() => {
+    markerBefore = document.documentElement.getAttribute(DESIGN_MARKER);
+    setDesign(true);
+  });
+
+  afterEach(() => {
+    restoreMarker(markerBefore);
+  });
+
+  it('turns the native button into the unclipped box that holds the target', async () => {
+    const fixture = await createToggle();
+    const button = nativeButton(fixture);
+    expectWinner(button, 'overflow', 'visible', 'the native button must stop clipping the target');
+    expectWinner(button, 'position', 'relative', 'the native button must position the target');
+  });
+
+  for (const row of SIZE_TABLE) {
+    it(`gives the ${row.size} size the design height, padding, font and line height`, async () => {
+      const fixture = await createToggle({ size: row.size });
+      const button = nativeButton(fixture);
+      expectWinner(button, 'min-height', row.minHeight, `the ${row.size} minimum height`);
+      expectWinner(button, 'height', 'auto', `the ${row.size} height must become a minimum`);
+      expectCandidate(
+        button,
+        'padding',
+        (value) => value === `0 ${row.padding}` || value === row.padding,
+        `the ${row.size} inline padding must use the component variable and the design token`,
+      );
+      expectWinner(button, 'font-size', row.fontSize, `the ${row.size} font size`);
+      expectWinner(button, 'line-height', row.lineHeight, `the ${row.size} line height`);
+    });
+
+    it(`gives the ${row.size} size the design gap`, async () => {
+      const fixture = await createToggle({ size: row.size });
+      const button = nativeButton(fixture);
+      const content = contentElement(fixture);
+      const hasGap = (element: Element): boolean =>
+        candidatesFor(element, 'gap').some((candidate) => candidate.value === row.gap);
+      expect(
+        hasGap(button) || hasGap(content),
+        `the ${row.size} gap must be ${row.gap} on the native button or the content element`,
+      ).toBe(true);
+    });
+  }
+
+  it('lets the label wrap instead of clipping it', async () => {
+    const fixture = await createToggle();
+    expectWinner(
+      nativeButton(fixture),
+      'white-space',
+      'normal',
+      'a long label must wrap with the design on',
+    );
+  });
+
+  for (const row of RADIUS_TABLE) {
+    it(`gives the ${row.radius} radius name the design corner`, async () => {
+      const fixture = await createToggle({ radius: row.radius });
+      expectWinner(
+        nativeButton(fixture),
+        'border-radius',
+        row.chain,
+        `the ${row.radius} corner chain with the design on`,
+      );
+    });
+  }
+
+  it('uses the design elevation for the elevated shadow', async () => {
+    const fixture = await createToggle({ appearance: 'elevated' });
+    expectWinner(
+      nativeButton(fixture),
+      'box-shadow',
+      'var(--dasar-toggle-elevated-shadow, var(--dasar-ds-elevation-2))',
+      'the elevated shadow chain with the design on',
+    );
+  });
+
+  it('keeps the committed inset shadow on the selected state', async () => {
+    const selected = await createToggle({ selected: true });
+    expectWinner(
+      nativeButton(selected),
+      'box-shadow',
+      'inset 0 2px 4px 0 rgba(0, 0, 0, 0.15)',
+      'contracts section 4.3 names a pressed shadow chain for the button only and no inset token, so the selected overlay keeps the committed inset shadow under the design',
+    );
+    expectCandidate(
+      nativeButton(selected),
+      'box-shadow',
+      pressShadow,
+      'the selected state must keep the committed inset shadow with the design on',
+    );
+    const outer = allRules()
+      .filter(
+        (rule) =>
+          rule.selectors.some(
+            (selector) => hasDesignGuard(selector) && /\[data-selected\]|\.selected/.test(selector),
+          ) && rule.declarations['box-shadow'] !== undefined,
+      )
+      .map(
+        (rule) => `${rule.selectors.join(', ')} { box-shadow: ${rule.declarations['box-shadow']} }`,
+      );
+    expect(
+      outer,
+      `no design rule may replace the inset shadow of the selected state with an outer elevation shadow: ${outer.join(
+        ' AND ',
+      )}`,
+    ).toEqual([]);
+  });
+
+  it('keeps the committed inset shadow on the pressed state', async () => {
+    const pressed = await createToggle();
+    expectWinner(
+      nativeButton(pressed),
+      'box-shadow',
+      'inset 0 2px 4px rgba(0, 0, 0, 0.15)',
+      'the transient pressed state keeps the committed inset shadow under the design',
+      { states: ['pressed'] },
+    );
+    expectCandidate(
+      nativeButton(pressed),
+      'box-shadow',
+      pressShadow,
+      'the pressed state must keep the committed inset shadow with the design on',
+      { states: ['pressed'] },
+    );
+    const outer = allRules()
+      .filter(
+        (rule) =>
+          rule.selectors.some(
+            (selector) => hasDesignGuard(selector) && /\[data-press\]/.test(selector),
+          ) && rule.declarations['box-shadow'] !== undefined,
+      )
+      .map(
+        (rule) => `${rule.selectors.join(', ')} { box-shadow: ${rule.declarations['box-shadow']} }`,
+      );
+    expect(
+      outer,
+      `no design rule may replace the inset shadow of the pressed state with an outer elevation shadow: ${outer.join(
+        ' AND ',
+      )}`,
+    ).toEqual([]);
+  });
+
+  it('uses the design duration and easing for every design hover transition', async () => {
+    // the component styles exist only while a toggle is rendered
+    await createToggle();
+    const designTransitions = allRules().filter(
+      (rule) =>
+        rule.selectors.some(
+          (selector) => hasDesignGuard(selector) && selector.includes('toggle'),
+        ) && rule.declarations['transition'] !== undefined,
+    );
+    expect(
+      designTransitions.length,
+      'no design rule declares the shared hover transition',
+    ).toBeGreaterThan(0);
+    const literals: string[] = [];
+    for (const rule of designTransitions) {
+      const value = rule.declarations['transition'];
+      if (
+        !value.includes('var(--dasar-ds-duration-150)') ||
+        !value.includes('var(--dasar-ds-easing)')
+      ) {
+        literals.push(`${rule.selectors.join(', ')} { transition: ${value} }`);
+      }
+    }
+    expect(
+      literals,
+      `a design transition still uses a literal duration or easing: ${literals.join(' ')}`,
+    ).toEqual([]);
+  });
+
+  it('uses the design motion tokens on the hovered native button', async () => {
+    const fixture = await createToggle({ variant: 'primary' });
+    expectWinner(
+      nativeButton(fixture),
+      'transition',
+      'all var(--dasar-ds-duration-150) var(--dasar-ds-easing)',
+      'the design hover transition',
+      { states: ['hover'] },
+    );
+  });
+
+  it('declares no important declaration in any design rule', async () => {
+    // the component styles exist only while a toggle is rendered
+    await createToggle();
+    const rules = allRules();
+    expect(
+      rules.length,
+      'no toggle styles were found, so the check would be empty',
+    ).toBeGreaterThan(0);
+    const important = rules
+      .filter(
+        (rule) =>
+          rule.selectors.some(
+            (selector) => hasDesignGuard(selector) && selector.includes('toggle'),
+          ) && Object.values(rule.declarations).some((value) => value.includes('!important')),
+      )
+      .map((rule) => rule.selectors.join(', '));
+    expect(
+      important,
+      `a design rule uses an important declaration: ${important.join(' ')}`,
+    ).toEqual([]);
+  });
+
+  it('places the design size rule after the current rule it replaces', async () => {
+    const fixture = await createToggle({ size: 'md' });
+    const button = nativeButton(fixture);
+    const base = candidatesFor(button, 'height').find(
+      (candidate) => candidate.value === 'var(--dasar-toggle-height-md, var(--dasar-space-10))',
+    );
+    const design = candidatesFor(button, 'min-height').find(
+      (candidate) =>
+        candidate.value ===
+        'var(--dasar-toggle-height-md, calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8)))',
+    );
+    expect(base, 'the current md height rule is missing').toBeDefined();
+    expect(design, 'the design md height rule is missing').toBeDefined();
+    expect(
+      design!.order,
+      'the design rule must sit after the current rule so it wins the cascade',
+    ).toBeGreaterThan(base!.order);
+    expect(
+      design!.specificity,
+      'the design rule must not be weaker than the current rule it replaces',
+    ).toBeGreaterThanOrEqual(base!.specificity);
+  });
+
+  it('draws the enlarged target on the native button without changing the drawn box', async () => {
+    const fixture = await createToggle();
+    const button = nativeButton(fixture);
+    expectWinner(button, 'content', '""', 'the target pseudo element needs content', {
+      pseudo: 'after',
+    });
+    expectWinner(button, 'position', 'absolute', 'the target must be positioned', {
+      pseudo: 'after',
+    });
+    expectWinner(button, 'left', '50%', 'the target must be centred', { pseudo: 'after' });
+    expectWinner(button, 'top', '50%', 'the target must be centred', { pseudo: 'after' });
+    expectWinnerContains(
+      button,
+      'transform',
+      'translate(-50%, -50%)',
+      'the target must be centred on the button',
+      { pseudo: 'after' },
+    );
+    for (const axis of ['width', 'height']) {
+      expectWinner(
+        button,
+        axis,
+        'max(100%, var(--dasar-toggle-target-min, var(--dasar-ds-target-min)))',
+        `the target ${axis} must be the larger of the drawn box and the minimum target`,
+        { pseudo: 'after' },
+      );
+    }
+  });
+});
+
+describe('DasarToggle content element styles', () => {
+  let markerBefore: string | null;
+
+  beforeEach(() => {
+    markerBefore = document.documentElement.getAttribute(DESIGN_MARKER);
+  });
+
+  afterEach(() => {
+    restoreMarker(markerBefore);
+  });
+
+  it('makes no box for the content element with the design off', async () => {
+    setDesign(false);
+    const fixture = await createToggle();
+    expectWinner(
+      contentElement(fixture),
+      'display',
+      'contents',
+      'with the design off the content element must not change the current flex layout',
+    );
+  });
+
+  it('takes over the centring, the clipping and the wrap with the design on', async () => {
+    setDesign(true);
+    const fixture = await createToggle();
+    const content = contentElement(fixture);
+    expectWinner(content, 'display', 'inline-flex', 'the content element must lay out the label');
+    expectWinner(content, 'overflow', 'hidden', 'the content element must clip the label');
+    expectWinner(
+      content,
+      'white-space',
+      'normal',
+      'a long label must wrap inside the content element',
+    );
+    expectWinner(content, 'justify-content', 'center', 'the label must stay centred');
+    expectWinner(content, 'align-items', 'center', 'the label must stay centred');
+  });
+});

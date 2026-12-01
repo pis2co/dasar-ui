@@ -69,6 +69,75 @@ class ToggleFormsHost {
   @ViewChild('model') model?: NgModel;
 }
 
+describe('DasarToggle host-class and host-style', () => {
+  it('adds the host-class names to the host element and keeps the dasar-toggle class', async () => {
+    const fixture = await createToggle({ 'host-class': 'app-one app-two' });
+    const host = toggleHost(fixture);
+    expect(host.classList.contains('dasar-toggle')).toBe(true);
+    expect(host.classList.contains('app-one')).toBe(true);
+    expect(host.classList.contains('app-two')).toBe(true);
+  });
+
+  it('keeps the full-width and disabled host classes when host-class is set', async () => {
+    const fixture = await createToggle({
+      'host-class': 'app-one',
+      fullWidth: true,
+      disabled: true,
+    });
+    const host = toggleHost(fixture);
+    expect(host.classList.contains('full-width')).toBe(true);
+    expect(host.classList.contains('disabled')).toBe(true);
+    expect(host.classList.contains('dasar-toggle')).toBe(true);
+    expect(host.classList.contains('app-one')).toBe(true);
+  });
+
+  it('applies the host-style declarations to the host element', async () => {
+    const fixture = await createToggle({ 'host-style': { 'outline-offset': '3px' } });
+    expect(toggleHost(fixture).style.getPropertyValue('outline-offset')).toBe('3px');
+  });
+
+  it('keeps a class the application writes on the host', async () => {
+    @Component({
+      standalone: true,
+      imports: [DasarToggle],
+      template: `<dasar-toggle class="app-owned">Toggle Text</dasar-toggle>`,
+    })
+    class AppClassHost {}
+
+    await TestBed.configureTestingModule({ imports: [AppClassHost] }).compileComponents();
+    const fixture = TestBed.createComponent(AppClassHost);
+    fixture.detectChanges();
+    const host = fixture.nativeElement.querySelector('dasar-toggle') as HTMLElement;
+    expect(host.classList.contains('app-owned')).toBe(true);
+    expect(host.classList.contains('dasar-toggle')).toBe(true);
+  });
+});
+
+describe('DasarToggle toggle-fluid', () => {
+  it('adds the fluid class to the native button when toggle-fluid is set', async () => {
+    const fixture = await createToggle({ 'toggle-fluid': true });
+    expect(nativeButton(fixture).classList.contains('fluid')).toBe(true);
+  });
+
+  it('adds no fluid class to the host element', async () => {
+    const fixture = await createToggle({ 'toggle-fluid': true });
+    expect(toggleHost(fixture).classList.contains('fluid')).toBe(false);
+  });
+
+  it('adds no fluid class by default', async () => {
+    const fixture = await createToggle();
+    expect(nativeButton(fixture).classList.contains('fluid')).toBe(false);
+  });
+
+  it('removes the fluid class again when toggle-fluid goes back to false', async () => {
+    const fixture = await createToggle({ 'toggle-fluid': true });
+    setToggleInput(fixture, 'toggle-fluid', false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(nativeButton(fixture).classList.contains('fluid')).toBe(false);
+  });
+});
+
 describe('DasarToggle forwarded accessibility attributes', () => {
   const FORWARDED: { name: string; property: string; value: unknown; rendered: string }[] = [
     { name: 'aria-labelledby', property: 'aria-labelledby', value: 'name-id', rendered: 'name-id' },
@@ -111,6 +180,93 @@ describe('DasarToggle forwarded accessibility attributes', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     expect(nativeButton(fixture).getAttribute('aria-controls')).toBeNull();
+  });
+});
+
+describe('DasarToggle new component config keys', () => {
+  it('reads hostClass from the provider component config', async () => {
+    const fixture = await createToggle({}, [themeProvider({ hostClass: 'from-provider-config' })]);
+    expect(toggleHost(fixture).classList.contains('from-provider-config')).toBe(true);
+  });
+
+  it('reads hostStyle from the provider component config', async () => {
+    const fixture = await createToggle({}, [
+      themeProvider({ hostStyle: { 'outline-offset': '4px' } }),
+    ]);
+    expect(toggleHost(fixture).style.getPropertyValue('outline-offset')).toBe('4px');
+  });
+
+  it('reads toggleFluid from the provider component config', async () => {
+    const fixture = await createToggle({}, [themeProvider({ toggleFluid: true })]);
+    expect(nativeButton(fixture).classList.contains('fluid')).toBe(true);
+  });
+
+  it('gives the host-class input priority over the config key', async () => {
+    const fixture = await createToggle({ 'host-class': 'from-input' }, [
+      themeProvider({ hostClass: 'from-provider-config' }),
+    ]);
+    const host = toggleHost(fixture);
+    expect(host.classList.contains('from-input')).toBe(true);
+    expect(host.classList.contains('from-provider-config')).toBe(false);
+  });
+
+  it('gives the host-style input priority over the config key', async () => {
+    const fixture = await createToggle({ 'host-style': { 'outline-offset': '5px' } }, [
+      themeProvider({ hostStyle: { 'outline-offset': '4px' } }),
+    ]);
+    expect(toggleHost(fixture).style.getPropertyValue('outline-offset')).toBe('5px');
+  });
+
+  it('gives the toggle-fluid input priority over the config key', async () => {
+    const fixture = await createToggle({ 'toggle-fluid': false }, [
+      themeProvider({ toggleFluid: true }),
+    ]);
+    expect(nativeButton(fixture).classList.contains('fluid')).toBe(false);
+  });
+
+  it('keeps the current priority of an explicit input over the config key', async () => {
+    const fixture = await createToggle({ size: 'lg' }, [themeProvider({ size: 'sm' })]);
+    expect(nativeButton(fixture).classList.contains('size-lg')).toBe(true);
+    expect(nativeButton(fixture).classList.contains('size-sm')).toBe(false);
+  });
+});
+
+describe('DasarToggle content element', () => {
+  it('renders the dasar-toggle-content element inside the native button', async () => {
+    const fixture = await createToggle();
+    const content = toggleContent(fixture);
+    expect(content, 'the toggle must render a .dasar-toggle-content element').not.toBeNull();
+    expect(content!.parentElement, 'the content element must sit inside the native button').toBe(
+      nativeButton(fixture),
+    );
+  });
+
+  it('holds the projected content in the content element', async () => {
+    const fixture = await createToggle();
+    const content = toggleContent(fixture);
+    expect(content, 'the toggle must render a .dasar-toggle-content element').not.toBeNull();
+    expect(content!.textContent?.trim()).toBe('');
+    expect(toggleHost(fixture).querySelectorAll('.dasar-toggle-content').length).toBe(1);
+    expect(toggleHost(fixture).querySelectorAll('button.dasar-toggle-native').length).toBe(1);
+  });
+
+  it('keeps the projected content and one native button when content is projected', async () => {
+    @Component({
+      standalone: true,
+      imports: [DasarToggle],
+      template: `<dasar-toggle><span class="app-label">Toggle Text</span></dasar-toggle>`,
+    })
+    class ProjectedHost {}
+
+    await TestBed.configureTestingModule({ imports: [ProjectedHost] }).compileComponents();
+    const fixture = TestBed.createComponent(ProjectedHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const host = fixture.nativeElement as HTMLElement;
+    const content = host.querySelector('.dasar-toggle-content');
+    expect(content, 'the toggle must render a .dasar-toggle-content element').not.toBeNull();
+    expect(content!.querySelectorAll('.app-label').length).toBe(1);
+    expect(host.querySelectorAll('button.dasar-toggle-native').length).toBe(1);
   });
 });
 
@@ -181,6 +337,8 @@ describe('DasarToggle selection, forms and primitive attributes that must keep w
 
 describe('DasarToggle theme map additions', () => {
   const REQUIRED: { key: string; variable: string }[] = [
+    { key: 'focusRing', variable: '--dasar-toggle-focus-ring' },
+    { key: 'targetMin', variable: '--dasar-toggle-target-min' },
     { key: 'successHoverBg', variable: '--dasar-toggle-success-hover-bg' },
     { key: 'successHoverBorder', variable: '--dasar-toggle-success-hover-border' },
     { key: 'warningHoverBg', variable: '--dasar-toggle-warning-hover-bg' },

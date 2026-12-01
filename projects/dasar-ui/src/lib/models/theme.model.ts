@@ -645,6 +645,8 @@ export interface DasarThemeToggle {
   ghostHoverColor?: string;
   ghostFocusRing?: string;
   elevatedShadow?: string;
+  focusRing?: string;
+  targetMin?: string;
   successHoverBg?: string;
   successHoverBorder?: string;
   warningHoverBg?: string;

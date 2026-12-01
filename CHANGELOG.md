@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.14.0](https://github.com/pis2co/dasar-ui/compare/v3.13.1...v3.14.0) (2026-12-01)
+
+#### Added
+
+* **toggle:** `toggle-fluid`, `host-class` and `host-style` inputs, with config keys `toggleFluid`, `hostClass` and `hostStyle`
+* **toggle:** `focusRing` and `targetMin` theme keys. `--dasar-toggle-focus-ring` sets the fluid focus ring
+* **toggle:** with the design on, an invisible 44 by 44px hit area that keeps the drawn size. `--dasar-toggle-target-min` changes it
+* **docs:** the toggle page describes the new inputs, with an example
+
+#### Changed
+
+* **toggle:** with the design on, sizes, spacing, text, corners, motion and elevation use the design values and labels wrap. Component variables still win. Nothing changes with the design off
+* **toggle:** a `dasar-toggle-content` element inside the native button holds the projected content. It makes no box with the design off. A style aimed at direct children of `.dasar-toggle-native` no longer matches projected content
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.13.1](https://github.com/pis2co/dasar-ui/compare/v3.13.0...v3.13.1) (2026-12-01)
 
 #### Added

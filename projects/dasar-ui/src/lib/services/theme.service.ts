@@ -534,6 +534,8 @@ export const toggleMap: Record<keyof DasarThemeToggle, string> = {
   ghostHoverColor: '--dasar-toggle-ghost-hover-color',
   ghostFocusRing: '--dasar-toggle-ghost-focus-ring',
   elevatedShadow: '--dasar-toggle-elevated-shadow',
+  focusRing: '--dasar-toggle-focus-ring',
+  targetMin: '--dasar-toggle-target-min',
   successHoverBg: '--dasar-toggle-success-hover-bg',
   successHoverBorder: '--dasar-toggle-success-hover-border',
   warningHoverBg: '--dasar-toggle-warning-hover-bg',

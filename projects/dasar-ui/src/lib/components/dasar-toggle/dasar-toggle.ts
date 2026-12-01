@@ -39,6 +39,9 @@ export interface DasarToggleConfig {
   toggleClass?: ClassType;
   toggleStyle?: StyleType;
   fullWidth?: boolean;
+  hostClass?: ClassType;
+  hostStyle?: StyleType;
+  toggleFluid?: boolean;
 }
 
 @Component({
@@ -154,6 +157,25 @@ export class DasarToggle implements ControlValueAccessor, AfterViewInit {
     this.themeService,
   );
 
+  @Input({ alias: 'host-class' }) hostClass: ClassType = resolveThemeDefault(
+    'toggle',
+    'hostClass',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+
+  @Input({ alias: 'host-style' }) hostStyle: StyleType = resolveThemeDefault(
+    'toggle',
+    'hostStyle',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+
+  @Input({ alias: 'toggle-fluid', transform: booleanAttribute }) toggleFluid: boolean =
+    resolveThemeDefault('toggle', 'toggleFluid', false, this.themeProvider, this.themeService);
+
   @Input({ alias: 'aria-labelledby' }) ariaLabelledBy?: string;
   @Input({ alias: 'aria-describedby' }) ariaDescribedBy?: string;
   @Input({ alias: 'aria-expanded' }) ariaExpanded?: boolean | string;
@@ -163,16 +185,21 @@ export class DasarToggle implements ControlValueAccessor, AfterViewInit {
 
   @Output() selectedChange = new EventEmitter<boolean>();
 
-  @HostBinding('class.dasar-toggle') readonly hostBaseClass = true;
-
-  @HostBinding('class.full-width')
-  get hasFullWidth(): boolean {
-    return this.fullWidth;
+  @HostBinding('class')
+  get hostClasses(): string {
+    return [
+      'dasar-toggle',
+      this.fullWidth ? 'full-width' : '',
+      this.disabled ? 'disabled' : '',
+      ...parseClassesToArray(this.hostClass),
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
 
-  @HostBinding('class.disabled')
-  get isDisabled(): boolean {
-    return this.disabled;
+  @HostBinding('style')
+  get hostStyles(): StyleType {
+    return this.hostStyle;
   }
 
   onChange: (value: boolean) => void = () => {};
@@ -204,6 +231,7 @@ export class DasarToggle implements ControlValueAccessor, AfterViewInit {
       [`size-${this.size}`]: true,
       [this.variant]: true,
       selected: this._selected,
+      fluid: this.toggleFluid,
     };
     if (overrideClass && overrideClass?.length > 0) {
       return {
