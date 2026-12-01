@@ -239,6 +239,7 @@ export const buttonMap: Record<keyof DasarThemeButton, string> = {
   ghostPressedBg: '--dasar-btn-ghost-pressed-bg',
   pressedShadow: '--dasar-btn-pressed-shadow',
   focusRing: '--dasar-btn-focus-ring',
+  targetMin: '--dasar-btn-target-min',
 };
 export const rippleMap: Record<keyof DasarThemeRipple, string> = {
   color: '--dasar-ripple-color',

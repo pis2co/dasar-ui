@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.12.0](https://github.com/pis2co/dasar-ui/compare/v3.11.1...v3.12.0) (2026-12-01)
+
+#### Added
+
+* **button:** with the design on, an invisible 44 by 44px hit area that keeps the drawn size. `--dasar-btn-target-min`, theme key `targetMin`, changes it, and `0px` removes it. Closely spaced, joined or clipped buttons get less
+* **button:** a `dasar-button-content` element inside the native button holds the projected content. It makes no box with the design off. A style aimed at direct children of `.dasar-button-native` no longer matches projected content
+* **docs:** the button page describes the accessibility inputs, with an example
+
+#### Changed
+
+* **button:** with the design on, heights are `xs` 24, `sm` 32, `md` 40, `lg` 48 and `xl` 56px, with design spacing, text sizes, corners, motion and elevation. Component variables still win. Nothing changes with the design off
+* **button:** with the design on, labels wrap and the height is a minimum. Icon only buttons are square, and a size set by another component, such as the card close button, is kept
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.11.1](https://github.com/pis2co/dasar-ui/compare/v3.11.0...v3.11.1) (2026-12-01)
 
 #### Added

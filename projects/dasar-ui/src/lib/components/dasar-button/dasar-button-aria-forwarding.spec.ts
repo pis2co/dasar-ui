@@ -171,6 +171,18 @@ describe('DasarButton theme keys', () => {
       'contracts section 3.1 adds the button theme key focusRing and the variable --dasar-btn-focus-ring, and the theme service must emit it',
     ).toBe('rgb(1, 2, 3)');
   });
+
+  it('maps the new button targetMin key to --dasar-btn-target-min', () => {
+    (service as any).setGlobalTheme({
+      mode: 'light',
+      tokens: { light: { button: { targetMin: '0px' } } },
+    });
+    const value = document.documentElement.style.getPropertyValue('--dasar-btn-target-min');
+    expect(
+      value,
+      'contracts section 0a adds the button theme key targetMin and the variable --dasar-btn-target-min, and the theme service must emit it',
+    ).toBe('0px');
+  });
 });
 
 describe('DasarButton input priority over component config', () => {

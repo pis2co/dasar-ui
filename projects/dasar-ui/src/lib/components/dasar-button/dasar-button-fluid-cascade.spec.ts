@@ -317,3 +317,103 @@ describe('DasarButton fluid cascade with the design off', () => {
     }
   });
 });
+
+describe('DasarButton fluid cascade with the design on', () => {
+  beforeEach(async () => {
+    await configure();
+    turnDesignOn();
+  });
+
+  afterEach(() => {
+    turnDesignOff();
+  });
+
+  it('wins every property for every variant and every appearance', async () => {
+    const problems: string[] = [];
+    for (const variant of VARIANTS) {
+      for (const appearance of APPEARANCES) {
+        const fixture = await createButton({ fluid: true, variant, appearance });
+        for (const problem of fluidProblems(nativeOf(fixture), false)) {
+          problems.push(`${variant}/${appearance}: ${problem}`);
+        }
+        fixture.destroy();
+      }
+    }
+    expect(problems, problems.join('\n')).toEqual([]);
+  });
+
+  it('wins every property for an icon only button in every size', async () => {
+    const problems: string[] = [];
+    for (const size of SIZES) {
+      for (const variant of VARIANTS) {
+        const fixture = await createButton({ fluid: true, 'icon-only': true, size, variant });
+        for (const problem of fluidProblems(nativeOf(fixture), false)) {
+          problems.push(`icon-only ${size} ${variant}: ${problem}`);
+        }
+        fixture.destroy();
+      }
+    }
+    expect(problems, problems.join('\n')).toEqual([]);
+  });
+
+  it('wins every property of the hover and active block over the design hover rules', async () => {
+    const problems: string[] = [];
+    for (const variant of VARIANTS) {
+      for (const appearance of APPEARANCES) {
+        const fixture = await createButton({ fluid: true, variant, appearance });
+        for (const problem of fluidProblems(nativeOf(fixture), true)) {
+          problems.push(`${variant}/${appearance}: ${problem}`);
+        }
+        fixture.destroy();
+      }
+    }
+    expect(problems, problems.join('\n')).toEqual([]);
+  });
+
+  it('keeps the fluid focus ring over the design ring rule, with the design width and offset', async () => {
+    const problems: string[] = [];
+    for (const variant of VARIANTS) {
+      const fixture = await createButton({ fluid: true, variant });
+      const native = nativeOf(fixture);
+      const winner = winning(native, 'outline', true);
+      const offset = winning(native, 'outline-offset', true);
+      if (!winner) {
+        problems.push(`${variant}: no outline declaration matches a focused fluid button`);
+      } else if (!winner.part.includes('fluid')) {
+        problems.push(`${variant}: the focused fluid button takes its ring from ${winner.part}`);
+      } else if (!compact(winner.value).includes('var(--dasar-ds-focus-ring-width)')) {
+        problems.push(
+          `${variant}: the fluid ring is ${winner.value} and must take its width from var(--dasar-ds-focus-ring-width) with the design on`,
+        );
+      } else if (!compact(winner.value).includes('--dasar-btn-focus-ring')) {
+        problems.push(`${variant}: the fluid ring must read --dasar-btn-focus-ring`);
+      }
+      if (!offset) {
+        problems.push(`${variant}: no outline-offset declaration matches a focused fluid button`);
+      } else if (!compact(offset.value).includes('var(--dasar-ds-focus-ring-offset)')) {
+        problems.push(
+          `${variant}: the fluid ring offset is ${offset.value} and must come from var(--dasar-ds-focus-ring-offset) with the design on`,
+        );
+      }
+      fixture.destroy();
+    }
+    expect(problems, problems.join('\n')).toEqual([]);
+  });
+
+  it('still lets an inline button style win over the fluid rule', async () => {
+    for (const variant of VARIANTS) {
+      const fixture = await createButton({
+        fluid: true,
+        variant,
+        'button-style': { backgroundColor: 'red' },
+      });
+      const native = nativeOf(fixture);
+      expect(native.style.getPropertyValue('background-color')).toBe('red');
+      expect(
+        window.getComputedStyle(native).backgroundColor,
+        `A8 and DR-40 keep the style input winning over the ${variant} fluid rule`,
+      ).toBe('rgb(255, 0, 0)');
+      fixture.destroy();
+    }
+  });
+});

@@ -215,6 +215,45 @@ describe('DasarButton focus ring in both modes', () => {
     }
   });
 
+  it('takes the ring width and offset from the design tokens with the design on', async () => {
+    const service = TestBed.inject(DasarThemeService) as any;
+    if (typeof service?.setNewDesign !== 'function') {
+      throw new Error(
+        'DasarThemeService.setNewDesign is missing, so the design cannot be turned on',
+      );
+    }
+    service.setNewDesign(true);
+    try {
+      const fixture = await createButton({ variant: 'primary' });
+      const native = nativeOf(fixture);
+      const rule = collectRules().find(
+        (entry) =>
+          entry.media === null &&
+          isDesignScoped(entry.selector) &&
+          /:focus-visible/.test(entry.selector) &&
+          matchesWithoutState(entry.selector, native) &&
+          compact(entry.style.getPropertyValue('outline')).includes('--dasar-ds-focus-ring-width'),
+      );
+      expect(
+        rule,
+        'contracts section 7.3 takes the ring width and offset from --dasar-ds-focus-ring-width and --dasar-ds-focus-ring-offset with the design on',
+      ).toBeDefined();
+      if (!rule) return;
+      expect(compact(rule.style.getPropertyValue('outline'))).toContain(
+        compact('var(--dasar-ds-focus-ring-width)'),
+      );
+      const offset =
+        rule.style.getPropertyValue('outline-offset') || rule.style.getPropertyValue('outline');
+      expect(
+        compact(offset),
+        'contracts section 7.3 takes the ring offset from --dasar-ds-focus-ring-offset with the design on',
+      ).toContain(compact('var(--dasar-ds-focus-ring-offset)'));
+    } finally {
+      service.setNewDesign(false);
+      document.documentElement.removeAttribute('data-dasar-design');
+    }
+  });
+
   it('gives a fluid button a visible focus ring from the shared button ring key', async () => {
     const fixture = await createButton({ fluid: true });
     const native = nativeOf(fixture);
