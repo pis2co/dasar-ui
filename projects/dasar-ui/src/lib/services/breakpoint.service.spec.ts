@@ -7,6 +7,18 @@ import {
   isBreakpointMatch,
 } from './breakpoint.service';
 
+// Specs can share one window, so put its size back after each test
+const originalViewport = (['innerWidth', 'innerHeight'] as const).map(
+  (key) => [key, window[key]] as const,
+);
+const restoreViewport = (): void => {
+  for (const [key, value] of originalViewport) {
+    Object.defineProperty(window, key, { configurable: true, value });
+  }
+};
+afterEach(restoreViewport);
+afterAll(restoreViewport);
+
 describe('computeBreakpointState', () => {
   const cases: Array<{
     width: number;

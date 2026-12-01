@@ -33,6 +33,18 @@ class BreakpointHost {
 })
 class BreakpointThemeHost {}
 
+// Specs can share one window, so put its size back after each test
+const originalViewport = (['innerWidth', 'innerHeight'] as const).map(
+  (key) => [key, window[key]] as const,
+);
+const restoreViewport = (): void => {
+  for (const [key, value] of originalViewport) {
+    Object.defineProperty(window, key, { configurable: true, value });
+  }
+};
+afterEach(restoreViewport);
+afterAll(restoreViewport);
+
 const setWidth = (value: number) => {
   Object.defineProperty(window, 'innerWidth', { configurable: true, value });
   Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
