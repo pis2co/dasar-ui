@@ -645,6 +645,13 @@ export interface DasarThemeToggle {
   ghostHoverColor?: string;
   ghostFocusRing?: string;
   elevatedShadow?: string;
+  successHoverBg?: string;
+  successHoverBorder?: string;
+  warningHoverBg?: string;
+  warningHoverBorder?: string;
+  dangerHoverBg?: string;
+  dangerHoverBorder?: string;
+  secondaryHoverBorder?: string;
 }
 export interface DasarThemeTooltip {
   fontSize?: string;

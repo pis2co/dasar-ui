@@ -154,6 +154,13 @@ export class DasarToggle implements ControlValueAccessor, AfterViewInit {
     this.themeService,
   );
 
+  @Input({ alias: 'aria-labelledby' }) ariaLabelledBy?: string;
+  @Input({ alias: 'aria-describedby' }) ariaDescribedBy?: string;
+  @Input({ alias: 'aria-expanded' }) ariaExpanded?: boolean | string;
+  @Input({ alias: 'aria-controls' }) ariaControls?: string;
+  @Input({ alias: 'aria-haspopup' }) ariaHasPopup?: boolean | string;
+  @Input({ alias: 'aria-current' }) ariaCurrent?: boolean | string;
+
   @Output() selectedChange = new EventEmitter<boolean>();
 
   @HostBinding('class.dasar-toggle') readonly hostBaseClass = true;

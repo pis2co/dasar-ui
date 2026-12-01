@@ -6,6 +6,12 @@
   [ngStyle]="toggleStyle"
   [disabled]="disabled"
   [type]="type"
+  [attr.aria-labelledby]="ariaLabelledBy ?? null"
+  [attr.aria-describedby]="ariaDescribedBy ?? null"
+  [attr.aria-expanded]="ariaExpanded ?? null"
+  [attr.aria-controls]="ariaControls ?? null"
+  [attr.aria-haspopup]="ariaHasPopup ?? null"
+  [attr.aria-current]="ariaCurrent ?? null"
   (ngpToggleSelectedChange)="onPrimitiveSelectedChange($event)"
   (blur)="onBlur()"
 >

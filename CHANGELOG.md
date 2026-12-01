@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.13.1](https://github.com/pis2co/dasar-ui/compare/v3.13.0...v3.13.1) (2026-12-01)
+
+#### Added
+
+* **toggle:** `aria-labelledby`, `aria-describedby`, `aria-expanded`, `aria-controls`, `aria-haspopup` and `aria-current` inputs are passed to the native button, with the design on or off
+* **toggle:** the success, warning and danger hover background and border keys and the secondary hover border key can now be set from the theme. The styles already read these variables
+
+#### Changed
+
+* **toggle:** when no focus ring variable is set, every variant now uses `--dasar-ds-focus-ring-color`, a blue that meets 3:1, in both designs. A variant `--dasar-toggle-*-focus-ring` variable still wins
+* **toggle:** pressing a toggle now dims it and adds an inset shadow, in both designs
+
+#### Fixed
+
+* **toggle:** the `xl` height used an undefined variable, so the height was not applied
+* **toggle:** `--dasar-toggle-disabled-opacity` was ignored by the styles
+* **toggle:** reduced motion did not stop the hover and pressed motion
+
+#### Removed
+
+* none
+
 ### [3.13.0](https://github.com/pis2co/dasar-ui/compare/v3.12.1...v3.13.0) (2026-12-01)
 
 #### Added

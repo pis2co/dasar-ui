@@ -534,6 +534,13 @@ export const toggleMap: Record<keyof DasarThemeToggle, string> = {
   ghostHoverColor: '--dasar-toggle-ghost-hover-color',
   ghostFocusRing: '--dasar-toggle-ghost-focus-ring',
   elevatedShadow: '--dasar-toggle-elevated-shadow',
+  successHoverBg: '--dasar-toggle-success-hover-bg',
+  successHoverBorder: '--dasar-toggle-success-hover-border',
+  warningHoverBg: '--dasar-toggle-warning-hover-bg',
+  warningHoverBorder: '--dasar-toggle-warning-hover-border',
+  dangerHoverBg: '--dasar-toggle-danger-hover-bg',
+  dangerHoverBorder: '--dasar-toggle-danger-hover-border',
+  secondaryHoverBorder: '--dasar-toggle-secondary-hover-border',
 };
 export const tooltipMap: Record<keyof DasarThemeTooltip, string> = {
   fontSize: '--dasar-tooltip-font-size',
