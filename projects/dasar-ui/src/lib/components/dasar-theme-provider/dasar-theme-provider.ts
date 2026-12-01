@@ -217,6 +217,8 @@ export class DasarThemeProviderComponent implements OnChanges {
         : defaultDarkCommonTokens;
     const overrideCommonTokens = this.tokenConfig?.[currentMode]?.common || {};
     const commonTokens = { ...baseCommonTokens, ...overrideCommonTokens };
+    hostElement.style.setProperty('--dasar-theme-text-color', commonTokens.textPrimaryColor);
+    this.previouslyInjectedVars.push('--dasar-theme-text-color');
     if (commonTokens) {
       this.injectMappedTokens({
         element: hostElement,

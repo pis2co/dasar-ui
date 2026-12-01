@@ -334,3 +334,181 @@ describe('DasarThemeProviderComponent nested custom colors', () => {
     ).toBe('#123456');
   });
 });
+
+@Component({
+  selector: 'app-light-inside-dark-host',
+  standalone: true,
+  imports: [DasarThemeProviderComponent],
+  template: `
+    <dasar-theme-provider id="outer" mode="dark">
+      <dasar-theme-provider id="inner" mode="light"></dasar-theme-provider>
+    </dasar-theme-provider>
+  `,
+})
+class LightInsideDarkHost {}
+
+describe('DasarThemeProviderComponent plain text color', () => {
+  let fixture: ComponentFixture<LightInsideDarkHost>;
+  const provider = (id: string) => fixture.nativeElement.querySelector('#' + id) as HTMLElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [LightInsideDarkHost] }).compileComponents();
+    fixture = TestBed.createComponent(LightInsideDarkHost);
+    await fixture.whenStable();
+  });
+
+  it('sets the light text color on a light provider inside a dark one', () => {
+    expect(provider('inner').getAttribute('data-theme')).toBe('light');
+    expect(
+      provider('inner').style.getPropertyValue('--dasar-theme-text-color'),
+      'the light provider inside a dark one did not set the light text color',
+    ).toBe('#111827');
+  });
+
+  it('paints the wrapper with the provider text color variable', () => {
+    const rule = wrapperRules().find((entry) =>
+      (entry.declarations['color'] ?? '').includes('var(--dasar-theme-text-color)'),
+    );
+
+    expect(
+      rule,
+      'no .dasar-theme-wrapper rule paints its text with var(--dasar-theme-text-color)',
+    ).toBeTruthy();
+  });
+
+  it('resets the text color for a light selector in the library stylesheet', () => {
+    const lightRule = themeProviderRules().find(
+      (entry) =>
+        /\[data-theme=['"]?light['"]?\]/.test(entry.selector) &&
+        entry.declarations['--dasar-theme-text-color'] !== undefined,
+    );
+
+    expect(
+      lightRule?.declarations['--dasar-theme-text-color'],
+      'no light selector rule in the library stylesheet sets the light text color',
+    ).toBe('#111827');
+  });
+
+  it('keeps the root text color of the library stylesheet', () => {
+    const rootRule = themeProviderRules().find(
+      (entry) =>
+        entry.selector.split(',').some((part) => part.trim() === ':root') &&
+        entry.declarations['--dasar-theme-text-color'] !== undefined,
+    );
+
+    expect(rootRule?.declarations['--dasar-theme-text-color']).toBe('#111827');
+  });
+});
+
+describe('DasarThemeProviderComponent textPrimaryColor', () => {
+  let fixture: ComponentFixture<ThemeProviderHost>;
+  const host = () => fixture.nativeElement.querySelector('dasar-theme-provider') as HTMLElement;
+  const textColor = () => host().style.getPropertyValue('--dasar-theme-text-color');
+  const settle = async () => {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [ThemeProviderHost] }).compileComponents();
+    fixture = TestBed.createComponent(ThemeProviderHost);
+    await settle();
+  });
+
+  it('follows textPrimaryColor in the plain text color', async () => {
+    fixture.componentInstance.tokens.set({ light: { common: { textPrimaryColor: '#0a0b0c' } } });
+    await settle();
+
+    expect(textColor(), 'textPrimaryColor did not reach --dasar-theme-text-color').toBe('#0a0b0c');
+  });
+
+  it('restores the mode default when the textPrimaryColor override is removed', async () => {
+    fixture.componentInstance.tokens.set({ light: { common: { textPrimaryColor: '#0a0b0c' } } });
+    await settle();
+    expect(textColor()).toBe('#0a0b0c');
+
+    fixture.componentInstance.tokens.set({});
+    await settle();
+
+    expect(textColor()).toBe('#111827');
+  });
+
+  it('keeps the default text primary color when the app sets no textPrimaryColor', async () => {
+    expect(host().style.getPropertyValue('--dasar-theme-text-primary-color')).toBe('#111827');
+
+    fixture.componentInstance.mode.set('dark');
+    await settle();
+
+    expect(host().style.getPropertyValue('--dasar-theme-text-primary-color')).toBe('#ffffff');
+  });
+});
+
+interface StyleRule {
+  selector: string;
+  media: string;
+  declarations: Record<string, string>;
+}
+
+let cachedLibraryCss: string | undefined;
+
+function libraryCss(): string {
+  if (cachedLibraryCss === undefined) {
+    cachedLibraryCss = compileString(
+      readFileSync('projects/dasar-ui/src/lib/styles/theme.scss', 'utf8'),
+    ).css;
+  }
+  return cachedLibraryCss;
+}
+
+function declarationsOf(body: string): Record<string, string> {
+  const declarations: Record<string, string> = {};
+  for (const part of body.split(';')) {
+    const separator = part.indexOf(':');
+    if (separator === -1) continue;
+    const name = part.slice(0, separator).trim();
+    if (name) declarations[name] = part.slice(separator + 1).trim();
+  }
+  return declarations;
+}
+
+function parseRules(css: string, media = ''): StyleRule[] {
+  const rules: StyleRule[] = [];
+  let index = 0;
+  while (index < css.length) {
+    const open = css.indexOf('{', index);
+    if (open === -1) break;
+    const prelude = css
+      .slice(index, open)
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .trim();
+    let depth = 0;
+    let close = open;
+    for (; close < css.length; close++) {
+      if (css[close] === '{') depth++;
+      else if (css[close] === '}') {
+        depth--;
+        if (depth === 0) break;
+      }
+    }
+    const body = css.slice(open + 1, close);
+    if (prelude.startsWith('@media')) {
+      rules.push(...parseRules(body, prelude.slice('@media'.length).trim()));
+    } else if (!prelude.startsWith('@')) {
+      rules.push({ selector: prelude, media, declarations: declarationsOf(body) });
+    }
+    index = close + 1;
+  }
+  return rules;
+}
+
+function themeProviderRules(): StyleRule[] {
+  const documentCss = Array.from(document.querySelectorAll('style'))
+    .map((element) => element.textContent ?? '')
+    .join('\n');
+  return [...parseRules(libraryCss()), ...parseRules(documentCss)];
+}
+
+function wrapperRules(): StyleRule[] {
+  return themeProviderRules().filter((entry) => entry.selector.includes('.dasar-theme-wrapper'));
+}

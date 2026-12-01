@@ -252,3 +252,7 @@ $dasar-warning-800: #92400e;
   --dasar-theme-warning-color: #{$dasar-warning-base};
   --dasar-theme-warning-surface-color: rgba(251, 191, 36, 0.1);
 }
+
+[data-theme='light'] {
+  --dasar-theme-text-color: #{$dasar-neutral-900};
+}

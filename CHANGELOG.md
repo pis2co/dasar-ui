@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.5.4](https://github.com/pis2co/dasar-ui/compare/v3.5.3...v3.5.4) (2026-12-01)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **theme-provider:** a provider now writes `--dasar-theme-text-color` on itself from the text primary color of its mode. An app that set this variable in CSS above a provider now gets the provider value inside it. Set `textPrimaryColor` in the theme config instead
+
+#### Fixed
+
+* **theme-provider:** plain text in a light provider inside a dark one could be white on white. A light provider and any `[data-theme="light"]` area now reset the plain text color
+* **theme-provider:** `textPrimaryColor` did not change plain text inside the provider. It now does, which is visible in apps that already set it
+
+#### Removed
+
+* none
+
 ### [3.5.3](https://github.com/pis2co/dasar-ui/compare/v3.5.2...v3.5.3) (2026-12-01)
 
 #### Added
