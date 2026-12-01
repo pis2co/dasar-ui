@@ -1,10 +1,10 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component } from '@angular/core';
+import { DasarPinComponent } from 'dasar-ui';
 
 @Component({
   templateUrl: './pin-appearance-with-elevated.example.html',
   selector: 'app-pin-appearance-with-elevated-example',
-  imports: [],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [DasarPinComponent],
   standalone: true,
 })
 export class PinAppearanceWithElevatedExample {}
