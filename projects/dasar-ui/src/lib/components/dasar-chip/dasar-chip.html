@@ -23,20 +23,21 @@
         <ng-content></ng-content>
       }
     </span>
-    @if (removable) {
-      <span
-        suffix-slot
-        (click)="remove($event)"
-        class="chip-close-wrapper"
-        aria-label="Remove"
-        role="button"
-      >
-        @if (closeSlot) {
-          <ng-content select="[chip-close-slot]"></ng-content>
-        } @else {
-          <dasar-icon [name]="closeIconName" class="chip-close-icon" size="xs" fluid></dasar-icon>
-        }
-      </span>
-    }
   </span>
 </dasar-button>
+@if (removable) {
+  <button
+    type="button"
+    suffix-slot
+    [disabled]="disabled"
+    (click)="remove($event)"
+    class="chip-close-wrapper"
+    aria-label="Remove"
+  >
+    @if (closeSlot) {
+      <ng-content select="[chip-close-slot]"></ng-content>
+    } @else {
+      <dasar-icon [name]="closeIconName" class="chip-close-icon" size="xs" fluid></dasar-icon>
+    }
+  </button>
+}

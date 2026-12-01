@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.14.1](https://github.com/pis2co/dasar-ui/compare/v3.14.0...v3.14.1) (2026-12-01)
+
+#### Added
+
+* **chip:** `closeFocusRing` and `closeInsetInlineEnd` theme keys
+
+#### Changed
+
+* **chip:** the remove control is now a native `button` next to the main button instead of a `span` inside it. Class names stay. A style that expects `.chip-close-wrapper` inside `.dasar-chip-container` no longer matches
+* **chip:** with the design on, the remove button sits 4px from the end edge in both writing directions, with a round corner
+
+#### Fixed
+
+* **chip:** the remove control could not be reached or used by keyboard, and had no focus ring
+* **chip:** the remove control hover background never appeared
+* **chip:** reduced motion did not stop the remove control transition
+
+#### Removed
+
+* none
+
 ### [3.14.0](https://github.com/pis2co/dasar-ui/compare/v3.13.1...v3.14.0) (2026-12-01)
 
 #### Added

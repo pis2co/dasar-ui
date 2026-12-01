@@ -749,6 +749,8 @@ export const chipMap: Record<keyof DasarThemeChip, string> = {
   closeHoverBg: '--dasar-chip-close-hover-bg',
   closePadding: '--dasar-chip-close-padding',
   innerGap: '--dasar-chip-inner-gap',
+  closeFocusRing: '--dasar-chip-close-focus-ring',
+  closeInsetInlineEnd: '--dasar-chip-close-inset-inline-end',
 };
 export const dividerMap: Record<keyof DasarThemeDivider, string> = {
   color: '--dasar-divider-color',

@@ -1,6 +1,10 @@
+@use 'sass:list';
 @use '../../styles/theme.scss' as *;
 
+// A1: the remove control is a sibling of the main button, so it is placed
+// against the chip host, which owns the positioning context
 .dasar-chip {
+  position: relative;
   display: inline-flex;
 
   .chip-inner-content {
@@ -19,6 +23,10 @@
     overflow: hidden;
   }
 
+  // DR-03, partly fixed: the parent owns the sibling gap, but the close control
+  // must overlap the end padding the main button owns, so one offset stays. The
+  // inline padding is an em value that scales with each size font size, so the
+  // offset per size is written below
   .chip-close-wrapper {
     margin-right: var(--dasar-chip-close-margin-right, -6px);
     margin-left: var(--dasar-chip-close-margin-left, 2px);
@@ -29,10 +37,308 @@
     display: inline-flex;
     align-items: center;
     cursor: pointer;
+    position: absolute;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    // A1: the element is a native button, so it resets the platform paint. F2
+    // replaces the inherited colour per state below, because the only colour this
+    // control can inherit now comes from the chip host and not from the button
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    border: 0;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
   }
 }
 
-:host-context(.appearance-filled) .chip-close-wrapper:hover,
-.dasar-chip-container[ng-reflect-appearance='filled'] .chip-close-wrapper:hover {
+// The drawn close icon is 16px wide with the design off, from the DasarIcon
+// computed size of the xs icon, and the space it takes is that width plus its
+// padding, its margins and the gap that used to sit before it
+$dasar-chip-close-icon-width: 16px;
+
+// The native main button paints one transparent border on every side, from
+// `border: 1px solid transparent` in the button sheet. The close control is now a
+// sibling of that button, so the border is not inside the box its inline inset
+// resolves against, while the close control used to sit inside it. Every offset
+// below adds the border, so the drawn position and the clearance to the label
+// match the committed layout instead of sitting 1px nearer the chip end
+$dasar-chip-native-border-width: 1px;
+
+// Per size, the inline padding chain the native button reads, so an app override
+// of a --dasar-btn-padding-horizontal-* variable or of a shared spacing variable
+// moves the button padding and the close control together, and the font size
+// that chain resolves its em fallback against
+$dasar-chip-size-chains: (
+  xs: (
+    var(--dasar-btn-padding-horizontal-xs, var(--dasar-space-base)),
+    var(--dasar-font-size-xs),
+  ),
+  sm: (
+    var(--dasar-btn-padding-horizontal-sm, var(--dasar-space-3)),
+    var(--dasar-font-size-sm),
+  ),
+  md: (
+    var(--dasar-btn-padding-horizontal-md, var(--dasar-space-4)),
+    var(--dasar-font-size-base),
+  ),
+  lg: (
+    var(--dasar-btn-padding-horizontal-lg, var(--dasar-space-5)),
+    var(--dasar-font-size-lg),
+  ),
+  xl: (
+    var(--dasar-btn-padding-horizontal-xl, var(--dasar-space-6)),
+    var(--dasar-font-size-xl),
+  ),
+);
+
+// Section 8.6 as closed by 0a: with the design off the remove control keeps
+// today's drawn position, with one rule per chip size keyed on the size class
+// the native button already renders. The end margin kept above does part of the
+// shift, so the offset is the inline padding of the size plus the button border
+// the close control is no longer measured inside. The close control also keeps the
+// size font, so the em fallback of that chain resolves against the same font size
+// the native button uses instead of the page font. The `:where` keeps these rules
+// below the design rule
+@each $size, $chain in $dasar-chip-size-chains {
+  .dasar-chip:where(:has(.dasar-button-native.size-#{$size})) > .chip-close-wrapper {
+    inset-inline-end: calc(#{list.nth($chain, 1)} + #{$dasar-chip-native-border-width});
+  }
+
+  // F1: the close control used to sit inside the native button and grew it, so
+  // the button reserves that space as extra end padding. Without it an auto width
+  // removable chip is narrower than it was and the close control covers the end
+  // of the label. The sum is the close box, its two margins, its padding and the
+  // inner gap that sat before it. The design off guard is here because section
+  // 5.2 puts the close 4px from the end edge under the design and keeps the
+  // button size padding, so no space is reserved in that mode
+  .dasar-chip:has(> .chip-close-wrapper)
+    > .dasar-chip-container
+    > .dasar-button-native.size-#{$size}:not([data-dasar-design='on'] *) {
+    padding-inline-end: calc(
+      #{list.nth($chain, 1)} +
+        #{$dasar-chip-close-icon-width} +
+        var(--dasar-chip-close-margin-left, 2px) +
+        var(--dasar-chip-close-margin-right, -6px) +
+        var(--dasar-chip-close-padding, 0px) +
+        var(--dasar-chip-close-padding, 0px) +
+        var(--dasar-chip-inner-gap, var(--dasar-space-1))
+    );
+  }
+
+  // The font size of the size, so the em fallback of the two rules above resolves
+  // against the font size the native button has. It is guarded off under the
+  // design, where the button takes its text from the design size table
+  .dasar-chip:where(:has(.dasar-button-native.size-#{$size}))
+    > .chip-close-wrapper:not([data-dasar-design='on'] *) {
+    font-size: list.nth($chain, 2);
+  }
+}
+
+// F1: a fluid chip zeroes the inline padding of the native button, so the space it
+// has to reserve is the close control and the gap alone, which is what the close
+// took inside a fluid button before it became a sibling
+.dasar-chip:has(> .chip-close-wrapper)
+  > .dasar-chip-container
+  > .dasar-button-native.fluid:not([data-dasar-design='on'] *) {
+  padding-inline-end: calc(
+    #{$dasar-chip-close-icon-width} + var(--dasar-chip-close-margin-left, 2px) +
+      var(--dasar-chip-close-margin-right, -6px) + var(--dasar-chip-close-padding, 0px) +
+      var(--dasar-chip-close-padding, 0px) + var(--dasar-chip-inner-gap, var(--dasar-space-1))
+  );
+}
+
+// F1: the same fluid chip, for the close control itself. A fluid button has no
+// inline padding, so the offset the space above was reserved against is the
+// button border alone, and the clearance to the label is the design off value of a
+// non fluid chip instead of the size padding shorter than it
+.dasar-chip:where(:has(> .dasar-chip-container > .dasar-button-native.fluid))
+  > .chip-close-wrapper:not([data-dasar-design='on'] *) {
+  inset-inline-end: $dasar-chip-native-border-width;
+}
+
+// F2: the remove control is a sibling of the main button, so `color: inherit` can
+// no longer read the colour the native button paints last. Each entry carries the
+// variant colour the button sets, with the appearance class and the state that
+// sets it, so a variant, appearance, hover and disabled colour still reaches the
+// icon. A fluid button keeps `color: inherit` and is left out
+$dasar-chip-close-colors:
+  ('primary', '', '', var(--dasar-btn-primary-color, var(--dasar-theme-text-inverse-color))),
+  (
+    'primary',
+    '.subtle',
+    '',
+    var(--dasar-btn-primary-subtle-color, var(--dasar-theme-primary-color))
+  ),
+  (
+    'primary',
+    '.subtle',
+    ':hover',
+    var(--dasar-btn-primary-subtle-hover-color, var(--dasar-theme-text-inverse-color))
+  ),
+  (
+    'primary',
+    '.outline',
+    '',
+    var(--dasar-btn-primary-outline-color, var(--dasar-theme-primary-color))
+  ),
+  ('success', '', '', var(--dasar-btn-success-color, var(--dasar-theme-text-inverse-color))),
+  (
+    'success',
+    '.subtle',
+    '',
+    var(--dasar-btn-success-subtle-color, var(--dasar-theme-success-color))
+  ),
+  (
+    'success',
+    '.subtle',
+    ':hover',
+    var(--dasar-btn-success-subtle-hover-color, var(--dasar-theme-text-inverse-color))
+  ),
+  (
+    'success',
+    '.outline',
+    '',
+    var(--dasar-btn-success-outline-color, var(--dasar-theme-success-color))
+  ),
+  ('warning', '', '', var(--dasar-btn-warning-color, var(--dasar-theme-text-inverse-color))),
+  (
+    'warning',
+    '.subtle',
+    '',
+    var(--dasar-btn-warning-subtle-color, var(--dasar-theme-warning-color))
+  ),
+  (
+    'warning',
+    '.subtle',
+    ':hover',
+    var(--dasar-btn-warning-subtle-hover-color, var(--dasar-theme-text-inverse-color))
+  ),
+  (
+    'warning',
+    '.outline',
+    '',
+    var(--dasar-btn-warning-outline-color, var(--dasar-theme-warning-color))
+  ),
+  ('danger', '', '', var(--dasar-btn-danger-color, var(--dasar-text-white-color))),
+  ('danger', '.subtle', '', var(--dasar-btn-danger-subtle-color, var(--dasar-theme-danger-color))),
+  (
+    'danger',
+    '.subtle',
+    ':hover',
+    var(--dasar-btn-danger-subtle-hover-color, var(--dasar-theme-text-inverse-color))
+  ),
+  (
+    'danger',
+    '.outline',
+    '',
+    var(--dasar-btn-danger-outline-color, var(--dasar-theme-danger-color))
+  ),
+  ('secondary', '', '', var(--dasar-btn-secondary-color, var(--dasar-theme-text-primary-color))),
+  (
+    'secondary',
+    '.subtle',
+    '',
+    var(--dasar-btn-secondary-subtle-color, var(--dasar-theme-text-secondary-color))
+  ),
+  (
+    'secondary',
+    '.subtle',
+    ':hover',
+    var(--dasar-btn-secondary-subtle-hover-color, var(--dasar-theme-text-primary-color))
+  ),
+  (
+    'secondary',
+    '.outline',
+    '',
+    var(--dasar-btn-secondary-outline-color, var(--dasar-theme-text-primary-color))
+  ),
+  ('ghost', '', '', var(--dasar-btn-ghost-color, var(--dasar-theme-text-secondary-color))),
+  ('ghost', '', ':hover', var(--dasar-btn-ghost-hover-color, var(--dasar-theme-text-primary-color)));
+
+@each $variant, $appearance, $state, $color in $dasar-chip-close-colors {
+  .dasar-chip:has(
+      > .dasar-chip-container
+        > .dasar-button-native.#{$variant}#{$appearance}:not(.fluid):not(:disabled)#{$state}
+    )
+    > .chip-close-wrapper {
+    color: $color;
+  }
+}
+
+// F2: a disabled chip disables both controls, so the colour and the painted
+// opacity of the disabled native button reach the remove control as well. The 0.7
+// copies the disabled opacity the button sets, which the close control shared
+// while it sat inside the button. A fluid button keeps `color: inherit`, because
+// its fluid rule is stronger than its disabled rule, so a disabled fluid chip
+// keeps the inherited colour here and only the opacity follows
+.dasar-chip:has(> .dasar-chip-container > .dasar-button-native:disabled:not(.fluid))
+  > .chip-close-wrapper {
+  color: var(--dasar-btn-disabled-color, var(--dasar-theme-text-disabled-color));
+}
+
+.dasar-chip:has(> .dasar-chip-container > .dasar-button-native:disabled) > .chip-close-wrapper {
+  opacity: 0.7;
+}
+
+// DR-09 and DR-15: the span had no ring at all, so a keyboard user had no focus
+// cue on the remove control. The design off width stays at 3px like the button
+.dasar-chip .chip-close-wrapper:focus-visible {
+  outline: 3px solid var(--dasar-chip-close-focus-ring, var(--dasar-ds-focus-ring-color));
+}
+
+// Design on. Every value keeps the component variable first, and each rule comes
+// after the base rule it replaces. `:where` adds no weight, so the rule order in
+// this file decides between two rules of the same weight
+:where([data-dasar-design='on']) {
+  // Section 5.2 and DR-42: the offset is logical, so it mirrors in a right to
+  // left page, and the physical margins retire
+  .dasar-chip .chip-close-wrapper {
+    inset-inline-end: var(--dasar-chip-close-inset-inline-end, var(--dasar-ds-space-4));
+    transition: background-color var(--dasar-ds-duration-150) var(--dasar-ds-easing);
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  // F8 and section 6: the close corner reads the design full radius, so the
+  // shared radius of the base rule stops applying under the design
+  .dasar-chip .chip-close-wrapper {
+    border-radius: var(--dasar-ds-radius-full);
+  }
+
+  // DR-09: the ring width and offset come from the design tokens
+  .dasar-chip .chip-close-wrapper:focus-visible {
+    outline: var(--dasar-ds-focus-ring-width) solid
+      var(--dasar-chip-close-focus-ring, var(--dasar-ds-focus-ring-color));
+    outline-offset: var(--dasar-ds-focus-ring-offset);
+  }
+}
+
+// DR-11: the close transition stops in reduced motion, in both modes. The block
+// comes after the design block, so it also covers the design duration
+@media (prefers-reduced-motion: reduce) {
+  .dasar-chip .chip-close-wrapper {
+    transition: none;
+  }
+}
+
+// F7: both selectors this rule used to carry could not match. The close control
+// is no longer a descendant of .dasar-chip-container, and `:host-context` is not
+// a document selector, so under the global sheet of this component it matches
+// nothing, which the test beside this file proves. The rule now reads the two
+// cases it was written for: a chip inside a filled container, which is the class
+// the other components paint on that container, and a chip whose own main button
+// paints a variant background, which is what the old attribute selector tried to
+// read. Subtle, outline, ghost and fluid buttons paint no variant background under
+// the close control, because a ghost button keeps a transparent background, so
+// they keep the plain hover
+.appearance-filled .chip-close-wrapper:hover,
+.dasar-chip:has(
+    > .dasar-chip-container
+      > .dasar-button-native:not(.fluid):not(.subtle):not(.outline):not(.ghost)
+  )
+  > .chip-close-wrapper:hover {
   background-color: var(--dasar-chip-close-hover-bg, rgba(255, 255, 255, 0.2));
 }

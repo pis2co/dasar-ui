@@ -360,6 +360,8 @@ export interface DasarThemeChip {
   closePadding?: string;
   closeHoverBg?: string;
   innerGap?: string;
+  closeFocusRing?: string;
+  closeInsetInlineEnd?: string;
 }
 export interface DasarThemeInput {
   wrapperGap?: string;
