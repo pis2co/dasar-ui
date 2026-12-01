@@ -116,8 +116,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid
-        var(--dasar-btn-primary-focus-ring, var(--dasar-theme-primary-surface-color));
+      outline: 3px solid var(--dasar-btn-primary-focus-ring, var(--dasar-ds-focus-ring-color));
       border-color: transparent;
     }
 
@@ -175,8 +174,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid
-        var(--dasar-btn-success-focus-ring, var(--dasar-theme-success-surface-color));
+      outline: 3px solid var(--dasar-btn-success-focus-ring, var(--dasar-ds-focus-ring-color));
       border-color: transparent;
     }
 
@@ -234,8 +232,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid
-        var(--dasar-btn-warning-focus-ring, var(--dasar-theme-warning-surface-color));
+      outline: 3px solid var(--dasar-btn-warning-focus-ring, var(--dasar-ds-focus-ring-color));
       border-color: transparent;
     }
 
@@ -293,7 +290,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid var(--dasar-btn-danger-focus-ring, var(--dasar-theme-danger-surface-color));
+      outline: 3px solid var(--dasar-btn-danger-focus-ring, var(--dasar-ds-focus-ring-color));
       border-color: transparent;
     }
 
@@ -345,8 +342,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid
-        var(--dasar-btn-secondary-focus-ring, var(--dasar-theme-border-subtle-color));
+      outline: 3px solid var(--dasar-btn-secondary-focus-ring, var(--dasar-ds-focus-ring-color));
     }
 
     &.pressed:not(:disabled) {
@@ -404,7 +400,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid var(--dasar-btn-ghost-focus-ring, var(--dasar-theme-border-subtle-color));
+      outline: 3px solid var(--dasar-btn-ghost-focus-ring, var(--dasar-ds-focus-ring-color));
     }
 
     &.pressed:not(:disabled) {
@@ -437,12 +433,6 @@
     box-shadow: 0 1px 2px #15395b30;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    &.pressed:not(:disabled) {
-      transition-duration: 0s;
-    }
-  }
-
   &:disabled {
     border-color: var(--dasar-btn-disabled-border, var(--dasar-theme-border-subtle-color));
     background-color: var(--dasar-btn-disabled-bg, var(--dasar-theme-bg-hover-color));
@@ -456,25 +446,50 @@
   &:disabled.subtle {
     border-color: transparent !important;
   }
+}
 
-  &.fluid {
-    background-color: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    color: inherit !important;
-    height: auto !important;
-    width: 100% !important;
-    padding: 0 !important;
+// DR-11: reduced motion covers every animated appearance in both modes. The
+// block comes last among the transition rules, so it wins them on order
+@media (prefers-reduced-motion: reduce) {
+  .dasar-button .dasar-button-native,
+  .dasar-button .dasar-button-native:hover:not(:disabled),
+  .dasar-button .dasar-button-native.subtle:hover:not(:disabled),
+  .dasar-button .dasar-button-native.outline:hover:not(:disabled),
+  .dasar-button .dasar-button-native.pressed:not(:disabled) {
+    transition: none;
+  }
+}
 
-    &:hover,
-    &:focus-visible,
-    &:active {
-      background-color: transparent !important;
-      border-color: transparent !important;
-      color: inherit !important;
-      outline: none !important;
-      filter: none !important;
-    }
+// A8 with the corrected contracts section 10.1: the fluid override carries no
+// important and still wins over every variant, appearance, size, icon only and
+// state rule in both modes, so fluid keeps the look it has today. The native
+// class is repeated to raise the weight above those rules, because no important
+// is allowed here. An inline style or a style input still wins, since nothing
+// in this block is important
+.dasar-button-native.fluid.dasar-button-native.dasar-button-native.dasar-button-native {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  color: inherit;
+  height: auto;
+  width: 100%;
+  padding: 0;
+
+  &:hover,
+  &:active {
+    background-color: transparent;
+    border-color: transparent;
+    color: inherit;
+    filter: none;
+  }
+
+  // A3 and DR-15: a fluid button has no paint, so its ring is the only focus cue
+  &:focus-visible {
+    background-color: transparent;
+    border-color: transparent;
+    color: inherit;
+    filter: none;
+    outline: 3px solid var(--dasar-btn-focus-ring, var(--dasar-ds-focus-ring-color));
   }
 }

@@ -244,6 +244,7 @@ export interface DasarThemeButton {
   ghostFocusRing?: string;
   ghostPressedBg?: string;
   pressedShadow?: string;
+  focusRing?: string;
 }
 export interface DasarThemeButtonGroup {
   gap?: string;

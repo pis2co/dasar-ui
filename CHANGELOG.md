@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.11.1](https://github.com/pis2co/dasar-ui/compare/v3.11.0...v3.11.1) (2026-12-01)
+
+#### Added
+
+* **button:** `aria-labelledby`, `aria-describedby`, `aria-expanded`, `aria-controls`, `aria-haspopup` and `aria-current` inputs are passed to the native button, with the design on or off
+* **button:** `focusRing` theme key, which sets `--dasar-btn-focus-ring` for the `fluid` focus ring
+
+#### Changed
+
+* **button:** when no focus ring variable is set, every variant now uses `--dasar-ds-focus-ring-color`, a blue that meets 3:1, in both designs. A variant `--dasar-btn-*-focus-ring` variable still wins
+* **button:** the `fluid` rules no longer use `!important`, so inline styles and `button-style` now win over them. An app that relied on `fluid` beating its own styles must remove them
+
+#### Fixed
+
+* **button:** `fluid` buttons had no visible keyboard focus. They now show a ring
+* **button:** several focus rings were below 3:1 contrast
+* **button:** reduced motion now stops the transitions of every appearance and variant, not only the pressed one
+
+#### Removed
+
+* none
+
 ### [3.11.0](https://github.com/pis2co/dasar-ui/compare/v3.10.0...v3.11.0) (2026-12-01)
 
 #### Added
