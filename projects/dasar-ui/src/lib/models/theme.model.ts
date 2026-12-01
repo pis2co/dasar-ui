@@ -35,7 +35,7 @@ import { DasarOverlayConfig } from '../components/dasar-overlay/dasar-overlay';
 import { DasarIconConfig } from '../components/dasar-icon/dasar-icon';
 import { DasarMenuConfig } from '../components/dasar-menu/dasar-menu';
 import { DasarTabsConfig } from '../components/dasar-tabs/dasar-tabs';
-import { ScaleAttributeType } from './type.model';
+import { ClassType, ScaleAttributeType, StyleType } from './type.model';
 import { DasarListConfig, DasarListItemConfig } from '@components/dasar-list/dasar-list';
 import { DasarPaginationConfig } from '@components/dasar-pagination/dasar-pagination';
 import {
@@ -255,6 +255,10 @@ export interface DasarThemeButtonGroup {
 }
 export interface DasarThemeRipple {
   color?: string;
+}
+export interface DasarRippleConfig {
+  effectClass?: ClassType;
+  effectStyle?: StyleType;
 }
 export interface DasarThemeAlert {
   padding?: string;
@@ -1344,6 +1348,7 @@ export type DasarComponentConfig = {
   pagination?: DasarPaginationConfig;
   switch?: DasarSwitchConfig;
   skeleton?: DasarSkeletonConfig;
+  ripple?: DasarRippleConfig;
 };
 export interface DasarThemeIcon {
   color?: string;

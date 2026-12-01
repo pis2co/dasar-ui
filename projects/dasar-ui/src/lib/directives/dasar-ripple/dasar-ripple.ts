@@ -1,5 +1,17 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { DestroyRef, Directive, ElementRef, PLATFORM_ID, Renderer2, inject } from '@angular/core';
+import {
+  DestroyRef,
+  Directive,
+  ElementRef,
+  Input,
+  PLATFORM_ID,
+  Renderer2,
+  inject,
+} from '@angular/core';
+import { DASAR_THEME_PROVIDER } from '../../components/dasar-theme-provider/dasar-theme-provider';
+import { ClassType, StyleType } from '../../models/type.model';
+import { DasarThemeService } from '../../services/theme.service';
+import { parseClassesToArray, resolveThemeDefault } from '../../utils/common';
 
 const RIPPLE_STYLES_ID = 'dasar-ripple-styles';
 const RIPPLE_STYLES = `
@@ -17,6 +29,10 @@ const RIPPLE_STYLES = `
     opacity: 0.18;
     transform: scale(0);
     animation: dasar-ripple-expand 500ms ease-out forwards;
+  }
+
+  :where([data-dasar-design='on']) .dasar-ripple-effect {
+    animation: dasar-ripple-expand var(--dasar-ds-duration-250) var(--dasar-ds-easing) forwards;
   }
 
   @keyframes dasar-ripple-expand {
@@ -38,11 +54,16 @@ const RIPPLE_STYLES = `
   standalone: true,
 })
 export class DasarRippleDirective {
+  @Input({ alias: 'effect-class' }) effectClass: ClassType = null;
+  @Input({ alias: 'effect-style' }) effectStyle: StyleType = null;
+
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly renderer = inject(Renderer2);
   private readonly destroyRef = inject(DestroyRef);
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly themeProvider = inject(DASAR_THEME_PROVIDER, { optional: true });
+  private readonly themeService = inject(DasarThemeService, { optional: true });
   private readonly host = this.elementRef.nativeElement;
   private readonly listenerCleanups: Array<() => void> = [];
   private readonly rippleCleanups = new Map<HTMLElement, () => void>();
@@ -146,6 +167,7 @@ export class DasarRippleDirective {
     this.renderer.setStyle(ripple, 'height', `${diameter}px`);
     this.renderer.setStyle(ripple, 'left', `${x - diameter / 2}px`);
     this.renderer.setStyle(ripple, 'top', `${y - diameter / 2}px`);
+    this.applyEffectHooks(ripple);
     this.renderer.appendChild(this.host, ripple);
 
     const unlisten = this.renderer.listen(ripple, 'animationend', () => removeRipple());
@@ -160,6 +182,27 @@ export class DasarRippleDirective {
       this.rippleCleanups.delete(ripple);
     };
     this.rippleCleanups.set(ripple, removeRipple);
+  }
+
+  /** The `effect-class` and `effect-style` hooks, read from the input or the `components.ripple` config. */
+  private applyEffectHooks(ripple: HTMLSpanElement): void {
+    const effectClass =
+      this.effectClass ??
+      resolveThemeDefault('ripple', 'effectClass', null, this.themeProvider, this.themeService);
+    const effectStyle =
+      this.effectStyle ??
+      resolveThemeDefault('ripple', 'effectStyle', null, this.themeProvider, this.themeService);
+
+    for (const className of parseClassesToArray(effectClass)) {
+      this.renderer.addClass(ripple, className);
+    }
+
+    for (const [property, value] of Object.entries(effectStyle ?? {})) {
+      if (value === null || value === undefined || value === '') {
+        continue;
+      }
+      this.renderer.setStyle(ripple, property, String(value));
+    }
   }
 
   private cleanup(): void {

@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.17.0](https://github.com/pis2co/dasar-ui/compare/v3.16.1...v3.17.0) (2026-12-01)
+
+#### Added
+
+* **ripple:** `effect-class` and `effect-style` inputs, with config keys under `components.ripple`
+* **docs:** the ripple page describes the new inputs, with an example
+
+#### Changed
+
+* **ripple:** with the design on, the effect takes 250ms with the design easing. With it off it stays 500ms
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.16.1](https://github.com/pis2co/dasar-ui/compare/v3.16.0...v3.16.1) (2026-12-01)
 
 #### Added
