@@ -141,6 +141,7 @@ export class DasarThemeProviderComponent implements OnChanges {
   private parentProvider = inject(DASAR_THEME_PROVIDER, { optional: true, skipSelf: true });
   public activeMode = signal<DasarThemeMode>('light');
   private previouslyInjectedVars: string[] = [];
+  private previouslyInjectedPaletteVars: string[] = [];
 
   @Input() componentConfig?: DasarComponentConfig;
   @Input() tokenConfig?: DasarThemeConfig['tokens'];
@@ -189,8 +190,8 @@ export class DasarThemeProviderComponent implements OnChanges {
     if (changes['tokenConfig']) {
       this.applyTokenConfig(hostElement);
     }
-    if (changes['colorConfig'] && this.colorConfig) {
-      this.injectColors(hostElement, this.colorConfig);
+    if (changes['colorConfig']) {
+      this.applyColors(hostElement);
     }
   }
 
@@ -201,6 +202,7 @@ export class DasarThemeProviderComponent implements OnChanges {
   }
 
   private applyTokenConfig(hostElement: any) {
+    this.applyColors(hostElement);
     this.previouslyInjectedVars.forEach((cssVar) => {
       hostElement.style.removeProperty(cssVar);
     });
@@ -474,6 +476,12 @@ export class DasarThemeProviderComponent implements OnChanges {
     });
   }
 
+  private applyColors(element: HTMLElement) {
+    this.previouslyInjectedPaletteVars.forEach((cssVar) => element.style.removeProperty(cssVar));
+    this.previouslyInjectedPaletteVars = [];
+    if (this.colorConfig) this.injectColors(element, this.colorConfig);
+  }
+
   private injectColors(element: HTMLElement, colors: DasarThemeColors) {
     Object.entries(colors).forEach(([paletteName, shades]) => {
       if (shades && typeof shades === 'object') {
@@ -481,7 +489,7 @@ export class DasarThemeProviderComponent implements OnChanges {
           if (value !== undefined && value !== null) {
             const cssVar = `--dasar-${paletteName}-${shadeKey}`;
             element.style.setProperty(cssVar, String(value));
-            this.previouslyInjectedVars.push(cssVar);
+            this.previouslyInjectedPaletteVars.push(cssVar);
           }
         });
       }

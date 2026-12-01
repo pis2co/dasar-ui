@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.5.3](https://github.com/pis2co/dasar-ui/compare/v3.5.2...v3.5.3) (2026-12-01)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **theme-provider:** custom palette variables from `colorConfig` were removed when the mode or `tokenConfig` changed, including on a nested provider that follows its parent. They now stay. No app change is needed
+* **theme-provider:** setting `colorConfig` to `undefined`, or leaving a shade out of a new object, kept the old variables. They are now removed
+* **docs:** the PIN examples render real PIN fields, and the production docs build is back under its size budget by loading pages when they are opened
+
+#### Removed
+
+* none
+
 ### [3.5.2](https://github.com/pis2co/dasar-ui/compare/v3.5.1...v3.5.2) (2026-11-30)
 
 #### Added

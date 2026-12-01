@@ -1,7 +1,10 @@
+/// <reference types="node" />
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DasarThemeProviderComponent } from './dasar-theme-provider';
 import { DasarThemeConfig, DasarThemeMode } from '@models/theme.model';
+import { readFileSync } from 'node:fs';
+import { compileString } from 'sass';
 
 @Component({
   selector: 'app-theme-provider-host',
@@ -181,5 +184,153 @@ describe('DasarThemeProviderComponent nested modes', () => {
 
     expect(provider('own').style.getPropertyValue('--dasar-theme-primary-color')).toBe('#eeeeee');
     expect(provider('outer').style.getPropertyValue('--dasar-theme-primary-color')).toBe('#111111');
+  });
+});
+@Component({
+  selector: 'app-color-provider-host',
+  standalone: true,
+  imports: [DasarThemeProviderComponent],
+  template: `<dasar-theme-provider
+    [mode]="mode()"
+    [tokenConfig]="tokens()"
+    [colorConfig]="colors()"
+  ></dasar-theme-provider>`,
+})
+class ColorProviderHost {
+  mode = signal<DasarThemeMode>('light');
+  tokens = signal<DasarThemeConfig['tokens']>({});
+  colors = signal<DasarThemeConfig['colors'] | undefined>(undefined);
+}
+
+function customColors(shades: { [shade: string]: string } = { 500: '#123456', 700: '#123457' }) {
+  return {
+    primary: { base: '#1b4d8e', ...shades },
+    neutral: { base: '#111827' },
+    success: { base: '#059669' },
+    danger: { base: '#dc2626' },
+    warning: { base: '#d97706' },
+  } as DasarThemeConfig['colors'];
+}
+
+describe('DasarThemeProviderComponent custom colors', () => {
+  let fixture: ComponentFixture<ColorProviderHost>;
+  const host = () => fixture.nativeElement.querySelector('dasar-theme-provider') as HTMLElement;
+  const color = (name: string) => host().style.getPropertyValue(name);
+  const settle = async () => {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [ColorProviderHost] }).compileComponents();
+    fixture = TestBed.createComponent(ColorProviderHost);
+    await settle();
+  });
+
+  it('adds the custom color variables to the host element', async () => {
+    fixture.componentInstance.colors.set(customColors());
+    await settle();
+
+    expect(color('--dasar-primary-500')).toBe('#123456');
+    expect(color('--dasar-primary-700')).toBe('#123457');
+  });
+
+  it('keeps the custom color variables after a mode change', async () => {
+    fixture.componentInstance.colors.set(customColors());
+    await settle();
+
+    fixture.componentInstance.mode.set('dark');
+    await settle();
+
+    expect(host().getAttribute('data-theme')).toBe('dark');
+    expect(color('--dasar-primary-500'), 'the mode change removed the custom color').toBe(
+      '#123456',
+    );
+    expect(color('--dasar-primary-700')).toBe('#123457');
+  });
+
+  it('keeps the custom color variables after a tokenConfig change', async () => {
+    fixture.componentInstance.colors.set(customColors());
+    await settle();
+
+    fixture.componentInstance.tokens.set({ light: { overlay: { blur: '3px' } } });
+    await settle();
+
+    expect(color('--dasar-overlay-blur')).toBe('3px');
+    expect(color('--dasar-primary-500'), 'the token change removed the custom color').toBe(
+      '#123456',
+    );
+  });
+
+  it('removes the custom color variables when colorConfig is cleared', async () => {
+    fixture.componentInstance.colors.set(customColors());
+    await settle();
+    expect(color('--dasar-primary-500')).toBe('#123456');
+
+    fixture.componentInstance.colors.set(undefined);
+    await settle();
+
+    expect(color('--dasar-primary-500'), 'the cleared colorConfig kept its custom color').toBe('');
+    expect(color('--dasar-primary-700')).toBe('');
+  });
+
+  it('removes a shade that a new colorConfig leaves out', async () => {
+    fixture.componentInstance.colors.set(customColors({ 500: '#123456', 700: '#123457' }));
+    await settle();
+
+    fixture.componentInstance.colors.set(customColors({ 700: '#123457' }));
+    await settle();
+
+    expect(color('--dasar-primary-700')).toBe('#123457');
+    expect(color('--dasar-primary-500'), 'the dropped shade stayed on the host').toBe('');
+  });
+});
+
+@Component({
+  selector: 'app-nested-color-provider-host',
+  standalone: true,
+  imports: [DasarThemeProviderComponent],
+  template: `
+    <dasar-theme-provider id="outer" [mode]="outer()">
+      <dasar-theme-provider id="inner" [colorConfig]="colors()"></dasar-theme-provider>
+    </dasar-theme-provider>
+  `,
+})
+class NestedColorProviderHost {
+  outer = signal<DasarThemeMode>('light');
+  colors = signal<DasarThemeConfig['colors'] | undefined>(undefined);
+}
+
+describe('DasarThemeProviderComponent nested custom colors', () => {
+  let fixture: ComponentFixture<NestedColorProviderHost>;
+  const provider = (id: string) => fixture.nativeElement.querySelector('#' + id) as HTMLElement;
+  const settle = async () => {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [NestedColorProviderHost],
+    }).compileComponents();
+    fixture = TestBed.createComponent(NestedColorProviderHost);
+    await settle();
+  });
+
+  it('keeps the custom color variables when a parent mode change moves it', async () => {
+    fixture.componentInstance.colors.set(customColors());
+    await settle();
+    expect(provider('inner').style.getPropertyValue('--dasar-primary-500')).toBe('#123456');
+
+    fixture.componentInstance.outer.set('dark');
+    await settle();
+
+    expect(provider('inner').getAttribute('data-theme')).toBe('dark');
+    expect(
+      provider('inner').style.getPropertyValue('--dasar-primary-500'),
+      'the parent mode change removed the custom color of the nested provider',
+    ).toBe('#123456');
   });
 });
