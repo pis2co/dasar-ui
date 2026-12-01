@@ -57,6 +57,7 @@ export class DasarIcon implements OnInit {
   );
   @Input() stroke = resolveThemeDefault('icon', 'stroke', 2, this.themeProvider, this.themeService);
   @Input() name = resolveThemeDefault('icon', 'name', '', this.themeProvider, this.themeService);
+  @Input() label = '';
 
   @HostBinding('class')
   get hostClasses(): string {
@@ -89,7 +90,12 @@ export class DasarIcon implements OnInit {
       })
       .join('');
 
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeSvgAttribute(this.computedSize)}" height="${escapeSvgAttribute(+this.computedSize - 4)}" viewBox="0 0 24 24" fill="none" stroke="${escapeSvgAttribute(this.color)}" stroke-width="${escapeSvgAttribute(this.stroke)}" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+    const accessibility = this.label
+      ? `role="img" aria-label="${escapeSvgAttribute(this.label)}"`
+      : 'aria-hidden="true"';
+    const width = this.computedSize;
+    const height = +width - 4;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeSvgAttribute(width)}" height="${escapeSvgAttribute(height)}" viewBox="0 0 24 24" fill="none" stroke="${escapeSvgAttribute(this.color)}" stroke-width="${escapeSvgAttribute(this.stroke)}" stroke-linecap="round" stroke-linejoin="round" focusable="false" ${accessibility}>${inner}</svg>`;
     return this.sanitizer.bypassSecurityTrustHtml(svg);
   }
   ngOnInit(): void {}

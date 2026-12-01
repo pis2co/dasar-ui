@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.7.1](https://github.com/pis2co/dasar-ui/compare/v3.7.0...v3.7.1) (2026-12-01)
+
+#### Added
+
+* **icon:** `label` input. When set, the SVG gets `role="img"` with that name
+
+#### Changed
+
+* **icon:** the SVG now has `aria-hidden="true"` by default and `focusable="false"`. An icon that carried meaning on its own needs a `label`, or a name on the control around it
+
+#### Fixed
+
+* **icon:** decorative icons were exposed to assistive technology as unnamed graphics
+
+#### Removed
+
+* none
+
 ### [3.7.0](https://github.com/pis2co/dasar-ui/compare/v3.6.0...v3.7.0) (2026-12-01)
 
 #### Added
