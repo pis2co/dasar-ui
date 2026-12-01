@@ -13,33 +13,57 @@ import { ButtonGroupIconsExample } from './examples/icons/button-group-icons.exa
 import { ButtonGroupToggleExample } from './examples/toggle/button-group-toggle.example';
 import { ButtonGroupFullWidthExample } from './examples/full-width/button-group-full-width.example';
 import { ButtonGroupAdvancedThemeExample } from './examples/advanced-theme/button-group-advanced-theme.example';
+import { ButtonGroupAriaExample } from './examples/aria/button-group-aria.example';
 
+// prettier-ignore
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/button-group/examples/basic/button-group-basic.example.html');
+// prettier-ignore
 const basicTs = getDocsContent('projects/documentation/src/app/pages/button-group/examples/basic/button-group-basic.example.ts');
 
+// prettier-ignore
 const orientationHtml = getDocsContent('projects/documentation/src/app/pages/button-group/examples/orientation/button-group-orientation.example.html');
+// prettier-ignore
 const orientationTs = getDocsContent('projects/documentation/src/app/pages/button-group/examples/orientation/button-group-orientation.example.ts');
 
+// prettier-ignore
 const sizeHtml = getDocsContent('projects/documentation/src/app/pages/button-group/examples/size/button-group-size.example.html');
+// prettier-ignore
 const sizeTs = getDocsContent('projects/documentation/src/app/pages/button-group/examples/size/button-group-size.example.ts');
 
+// prettier-ignore
 const variantAppearanceHtml = getDocsContent('projects/documentation/src/app/pages/button-group/examples/variant-appearance/button-group-variant-appearance.example.html');
+// prettier-ignore
 const variantAppearanceTs = getDocsContent('projects/documentation/src/app/pages/button-group/examples/variant-appearance/button-group-variant-appearance.example.ts');
 
+// prettier-ignore
 const detachedHtml = getDocsContent('projects/documentation/src/app/pages/button-group/examples/detached/button-group-detached.example.html');
+// prettier-ignore
 const detachedTs = getDocsContent('projects/documentation/src/app/pages/button-group/examples/detached/button-group-detached.example.ts');
 
+// prettier-ignore
 const iconsHtml = getDocsContent('projects/documentation/src/app/pages/button-group/examples/icons/button-group-icons.example.html');
+// prettier-ignore
 const iconsTs = getDocsContent('projects/documentation/src/app/pages/button-group/examples/icons/button-group-icons.example.ts');
 
+// prettier-ignore
 const toggleHtml = getDocsContent('projects/documentation/src/app/pages/button-group/examples/toggle/button-group-toggle.example.html');
+// prettier-ignore
 const toggleTs = getDocsContent('projects/documentation/src/app/pages/button-group/examples/toggle/button-group-toggle.example.ts');
 
+// prettier-ignore
 const fullWidthHtml = getDocsContent('projects/documentation/src/app/pages/button-group/examples/full-width/button-group-full-width.example.html');
+// prettier-ignore
 const fullWidthTs = getDocsContent('projects/documentation/src/app/pages/button-group/examples/full-width/button-group-full-width.example.ts');
 
+// prettier-ignore
 const advancedThemeHtml = getDocsContent('projects/documentation/src/app/pages/button-group/examples/advanced-theme/button-group-advanced-theme.example.html');
+// prettier-ignore
 const advancedThemeTs = getDocsContent('projects/documentation/src/app/pages/button-group/examples/advanced-theme/button-group-advanced-theme.example.ts');
+
+// prettier-ignore
+const ariaHtml = getDocsContent('projects/documentation/src/app/pages/button-group/examples/aria/button-group-aria.example.html');
+// prettier-ignore
+const ariaTs = getDocsContent('projects/documentation/src/app/pages/button-group/examples/aria/button-group-aria.example.ts');
 
 @Component({
   imports: [
@@ -55,6 +79,7 @@ const advancedThemeTs = getDocsContent('projects/documentation/src/app/pages/but
     ButtonGroupToggleExample,
     ButtonGroupFullWidthExample,
     ButtonGroupAdvancedThemeExample,
+    ButtonGroupAriaExample,
   ],
   templateUrl: './button-group.page.html',
   selector: 'app-button-group-page',
@@ -87,6 +112,9 @@ export class ButtonGroupDocPage {
 
   protected advancedThemeHtml = advancedThemeHtml;
   protected advancedThemeTs = advancedThemeTs;
+
+  protected ariaHtml = ariaHtml;
+  protected ariaTs = ariaTs;
 
   protected readonly apiProps: DocApiProperty[] = [
     {
@@ -152,6 +180,18 @@ export class ButtonGroupDocPage {
       type: 'object',
       defaultValue: 'null',
       description: 'Inline style for the group container.',
+    },
+    {
+      name: 'aria-label',
+      type: 'string | undefined',
+      defaultValue: 'undefined',
+      description: 'Names the group. Bound to the container that carries role group',
+    },
+    {
+      name: 'aria-describedby',
+      type: 'string | undefined',
+      defaultValue: 'undefined',
+      description: 'Id of the element that describes the group, bound to the same container',
     },
     {
       name: 'default slot',

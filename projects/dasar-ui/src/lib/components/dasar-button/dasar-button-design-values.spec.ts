@@ -688,4 +688,33 @@ describe('DasarButton target element with the design on', () => {
     if (!base || !targetRule) return;
     expect(targetRule.index).toBeGreaterThan(base.index);
   });
+
+  for (const orientation of ['horizontal', 'vertical'] as const) {
+    it(`keeps the target on the shared axis closed in an attached ${orientation} group`, async () => {
+      const fixture = TestBed.createComponent(TargetGroupHost);
+      fixture.componentInstance.orientation = orientation;
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const buttons = Array.from(
+        hostOf(fixture).querySelectorAll('.dasar-button-group-container > dasar-button'),
+      ) as HTMLElement[];
+      expect(buttons.length, 'the group must render three buttons').toBe(3);
+      const middle = buttons[1].querySelector('button.dasar-button-native') as HTMLButtonElement;
+      const reducedProperty = orientation === 'horizontal' ? 'width' : 'height';
+      const rule = collectRules().find(
+        (entry) =>
+          entry.media === null &&
+          isDesignScoped(entry.selector) &&
+          /::after/.test(entry.selector) &&
+          entry.selector.includes('attached') &&
+          entry.selector.includes(orientation) &&
+          compact(entry.style.getPropertyValue(reducedProperty)) === '100%' &&
+          matchesAny(entry.selector, middle),
+      );
+      expect(
+        rule,
+        `contracts section 0a sets the target ${reducedProperty} to 100% in an attached ${orientation} group, so a button never takes a point inside its neighbour`,
+      ).toBeDefined();
+    });
+  }
 });

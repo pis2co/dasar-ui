@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.13.0](https://github.com/pis2co/dasar-ui/compare/v3.12.1...v3.13.0) (2026-12-01)
+
+#### Added
+
+* **docs:** the button group page describes the group name and description, with an example
+
+#### Changed
+
+* **button-group:** with the design on, detached buttons use the design gap and corner names use the design radius values. `--dasar-btn-group-gap` still wins. Nothing changes with the design off
+* **button-group:** with the design on, the hit area of a button in an attached group does not grow along the joined side, so it never covers its neighbour
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.12.1](https://github.com/pis2co/dasar-ui/compare/v3.12.0...v3.12.1) (2026-12-01)
 
 #### Added
