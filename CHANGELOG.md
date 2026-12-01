@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.16.1](https://github.com/pis2co/dasar-ui/compare/v3.16.0...v3.16.1) (2026-12-01)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **ripple:** the host `position` and `overflow` are written without `!important`, so app styles with higher priority can change them. An app rule that makes overflow visible lets the ripple show outside the host
+
+#### Fixed
+
+* **ripple:** app styles could not override the host `position` and `overflow`
+
+#### Removed
+
+* none
+
 ### [3.16.0](https://github.com/pis2co/dasar-ui/compare/v3.15.1...v3.16.0) (2026-12-01)
 
 #### Added

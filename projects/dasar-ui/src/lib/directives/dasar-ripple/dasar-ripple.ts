@@ -91,11 +91,11 @@ export class DasarRippleDirective {
     const computed = view?.getComputedStyle(this.host);
 
     if (!computed || !['relative', 'absolute', 'fixed', 'sticky'].includes(computed.position)) {
-      this.host.style.setProperty('position', 'relative', 'important');
+      this.host.style.setProperty('position', 'relative');
     }
 
     if (!computed || computed.overflow === 'visible' || !computed.overflow) {
-      this.host.style.setProperty('overflow', 'hidden', 'important');
+      this.host.style.setProperty('overflow', 'hidden');
     }
   }
 
