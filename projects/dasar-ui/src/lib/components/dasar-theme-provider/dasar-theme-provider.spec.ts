@@ -512,3 +512,30 @@ function themeProviderRules(): StyleRule[] {
 function wrapperRules(): StyleRule[] {
   return themeProviderRules().filter((entry) => entry.selector.includes('.dasar-theme-wrapper'));
 }
+
+describe('DasarThemeProviderComponent wrapper motion and design colors', () => {
+  // The provider ships these rules with its own styles, which exist only while one is rendered
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [DasarThemeProviderComponent],
+    }).compileComponents();
+    await TestBed.createComponent(DasarThemeProviderComponent).whenStable();
+  });
+
+  it('turns the wrapper background transition off for reduced motion', () => {
+    const reduced = wrapperRules().find((entry) =>
+      /prefers-reduced-motion\s*:\s*reduce/.test(entry.media),
+    );
+
+    expect(
+      reduced,
+      'no prefers-reduced-motion reduce rule targets .dasar-theme-wrapper',
+    ).toBeTruthy();
+    const value =
+      reduced?.declarations['transition'] ?? reduced?.declarations['transition-duration'];
+    expect(
+      value,
+      'the reduced motion rule does not turn the wrapper background transition off',
+    ).toMatch(/none|0ms|0s/);
+  });
+});

@@ -128,6 +128,11 @@ export const defaultDarkCommonTokens: DasarThemeCommon = {
         padding: 0;
         margin: 0;
       }
+      @media (prefers-reduced-motion: reduce) {
+        :host .dasar-theme-wrapper {
+          transition: none;
+        }
+      }
     `,
   ],
   providers: [
