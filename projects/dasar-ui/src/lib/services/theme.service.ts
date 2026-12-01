@@ -1,4 +1,5 @@
 import {
+  DasarThemeDesign,
   DasarThemeIcon,
   DasarThemeButton,
   DasarThemeButtonGroup,
@@ -52,6 +53,54 @@ import { BehaviorSubject, Observable } from 'rxjs';
 export const iconMap: Record<keyof DasarThemeIcon, string> = {
   color: '--dasar-icon-color',
   strokeWidth: '--dasar-icon-stroke-width',
+};
+
+export const designMap: Record<keyof DasarThemeDesign, string> = {
+  space4: '--dasar-ds-space-4',
+  space8: '--dasar-ds-space-8',
+  space16: '--dasar-ds-space-16',
+  space24: '--dasar-ds-space-24',
+  space32: '--dasar-ds-space-32',
+  space48: '--dasar-ds-space-48',
+  space64: '--dasar-ds-space-64',
+  radius0: '--dasar-ds-radius-0',
+  radius4: '--dasar-ds-radius-4',
+  radius8: '--dasar-ds-radius-8',
+  radius12: '--dasar-ds-radius-12',
+  radius16: '--dasar-ds-radius-16',
+  radius24: '--dasar-ds-radius-24',
+  radius32: '--dasar-ds-radius-32',
+  radiusFull: '--dasar-ds-radius-full',
+  fontSize12: '--dasar-ds-font-size-12',
+  fontSize14: '--dasar-ds-font-size-14',
+  fontSize16: '--dasar-ds-font-size-16',
+  fontSize20: '--dasar-ds-font-size-20',
+  fontSize24: '--dasar-ds-font-size-24',
+  fontSize32: '--dasar-ds-font-size-32',
+  fontSize48: '--dasar-ds-font-size-48',
+  lineHeight12: '--dasar-ds-line-height-12',
+  lineHeight14: '--dasar-ds-line-height-14',
+  lineHeight16: '--dasar-ds-line-height-16',
+  lineHeight20: '--dasar-ds-line-height-20',
+  lineHeight24: '--dasar-ds-line-height-24',
+  lineHeight32: '--dasar-ds-line-height-32',
+  lineHeight48: '--dasar-ds-line-height-48',
+  elevation1: '--dasar-ds-elevation-1',
+  elevation2: '--dasar-ds-elevation-2',
+  elevation3: '--dasar-ds-elevation-3',
+  duration150: '--dasar-ds-duration-150',
+  duration250: '--dasar-ds-duration-250',
+  easing: '--dasar-ds-easing',
+  targetMin: '--dasar-ds-target-min',
+  focusRingWidth: '--dasar-ds-focus-ring-width',
+  focusRingOffset: '--dasar-ds-focus-ring-offset',
+  focusRingColor: '--dasar-ds-focus-ring-color',
+  textSecondaryColor: '--dasar-ds-text-secondary-color',
+  textPrimaryAccentColor: '--dasar-ds-text-primary-accent-color',
+  textSuccessColor: '--dasar-ds-text-success-color',
+  textDangerColor: '--dasar-ds-text-danger-color',
+  textWarningColor: '--dasar-ds-text-warning-color',
+  controlBorderColor: '--dasar-ds-control-border-color',
 };
 
 export const commonMap: Record<keyof DasarThemeCommon, string> = {
@@ -1286,6 +1335,9 @@ export class DasarThemeService {
       return;
     }
     const root = targetElement || this.document.documentElement;
+    if (config.tokens?.[config.mode]?.design) {
+      this.injectMappedTokens(root, config.tokens[config.mode]!.design, designMap);
+    }
     if (config.mode === 'dark') {
       this.renderer.setAttribute(root, 'data-theme', 'dark');
     } else {

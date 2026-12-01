@@ -1,3 +1,87 @@
+export const dasarDesignTokens = {
+  space: {
+    '4': '0.25rem',
+    '8': '0.5rem',
+    '16': '1rem',
+    '24': '1.5rem',
+    '32': '2rem',
+    '48': '3rem',
+    '64': '4rem',
+  },
+  radius: {
+    '0': '0',
+    '4': '0.25rem',
+    '8': '0.5rem',
+    '12': '0.75rem',
+    '16': '1rem',
+    '24': '1.5rem',
+    '32': '2rem',
+    full: '9999px',
+  },
+  fontSize: {
+    '12': '0.75rem',
+    '14': '0.875rem',
+    '16': '1rem',
+    '20': '1.25rem',
+    '24': '1.5rem',
+    '32': '2rem',
+    '48': '3rem',
+  },
+  lineHeight: {
+    '12': '1.125rem',
+    '14': '1.25rem',
+    '16': '1.5rem',
+    '20': '1.75rem',
+    '24': '2rem',
+    '32': '2.5rem',
+    '48': '3.5rem',
+  },
+  motion: {
+    duration150: '150ms',
+    duration250: '250ms',
+    easing: 'cubic-bezier(0.2, 0, 0, 1)',
+  },
+  target: {
+    min: 'max(2.75rem, 44px)',
+  },
+  focus: {
+    ringWidth: '2px',
+    ringOffset: '2px',
+  },
+  light: {
+    color: {
+      focusRing: '#2563eb',
+      textSecondary: '#4b5563',
+      textPrimaryAccent: '#1b4d8e',
+      textSuccess: '#047857',
+      textDanger: '#b91c1c',
+      textWarning: '#b45309',
+      controlBorder: '#6b7280',
+    },
+    elevation: {
+      '1': '0 1px 3px rgb(17 24 39 / 0.12)',
+      '2': '0 4px 8px -2px rgb(17 24 39 / 0.14)',
+      '3': '0 12px 28px -6px rgb(17 24 39 / 0.2)',
+    },
+  },
+  dark: {
+    color: {
+      focusRing: '#60a5fa',
+      textSecondary: '#d1d5db',
+      textPrimaryAccent: '#93c5fd',
+      textSuccess: '#34d399',
+      textDanger: '#fca5a5',
+      textWarning: '#fbbf24',
+      controlBorder: '#9ca3af',
+    },
+    elevation: {
+      '1': '0 1px 3px rgb(0 0 0 / 0.4)',
+      '2': '0 4px 8px -2px rgb(0 0 0 / 0.5)',
+      '3': '0 12px 28px -6px rgb(0 0 0 / 0.6)',
+    },
+  },
+};
+
 export const dasarVariables = {
   font: {
     sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",

@@ -1334,6 +1334,54 @@ export interface DasarThemeIcon {
   strokeWidth?: string | number;
 }
 
+export interface DasarThemeDesign {
+  space4?: string;
+  space8?: string;
+  space16?: string;
+  space24?: string;
+  space32?: string;
+  space48?: string;
+  space64?: string;
+  radius0?: string;
+  radius4?: string;
+  radius8?: string;
+  radius12?: string;
+  radius16?: string;
+  radius24?: string;
+  radius32?: string;
+  radiusFull?: string;
+  fontSize12?: string;
+  fontSize14?: string;
+  fontSize16?: string;
+  fontSize20?: string;
+  fontSize24?: string;
+  fontSize32?: string;
+  fontSize48?: string;
+  lineHeight12?: string;
+  lineHeight14?: string;
+  lineHeight16?: string;
+  lineHeight20?: string;
+  lineHeight24?: string;
+  lineHeight32?: string;
+  lineHeight48?: string;
+  elevation1?: string;
+  elevation2?: string;
+  elevation3?: string;
+  duration150?: string;
+  duration250?: string;
+  easing?: string;
+  targetMin?: string;
+  focusRingWidth?: string;
+  focusRingOffset?: string;
+  focusRingColor?: string;
+  textSecondaryColor?: string;
+  textPrimaryAccentColor?: string;
+  textSuccessColor?: string;
+  textDangerColor?: string;
+  textWarningColor?: string;
+  controlBorderColor?: string;
+}
+
 export interface DasarThemeConfig {
   mode: DasarThemeMode;
   colors?: DasarThemeColors;
@@ -1341,6 +1389,7 @@ export interface DasarThemeConfig {
   breakpoints?: DasarThemeBreakpoints;
   tokens?: {
     light?: {
+      design?: DasarThemeDesign;
       icon?: DasarThemeIcon;
       common?: DasarThemeCommon;
       button?: DasarThemeButton;
@@ -1376,6 +1425,7 @@ export interface DasarThemeConfig {
       toast?: DasarThemeToast;
     };
     dark?: {
+      design?: DasarThemeDesign;
       icon?: DasarThemeIcon;
       common?: DasarThemeCommon;
       button?: DasarThemeButton;

@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.9.0](https://github.com/pis2co/dasar-ui/compare/v3.8.0...v3.9.0) (2026-12-01)
+
+#### Added
+
+* **theme:** `--dasar-ds-*` variables for spacing, radius, font size, line height, elevation, motion, target size, focus ring and contrast colors, with light and dark values. No component reads them yet, so nothing looks different. Current variables keep their names and values
+* **theme:** `design` group in `tokens.light` and `tokens.dark`, typed as `DasarThemeDesign`. Nothing is written unless an app sets it, and dark does not fall back to light
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.8.0](https://github.com/pis2co/dasar-ui/compare/v3.7.2...v3.8.0) (2026-12-01)
 
 #### Added

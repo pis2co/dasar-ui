@@ -1,3 +1,67 @@
+:root {
+  --dasar-ds-space-4: 0.25rem;
+  --dasar-ds-space-8: 0.5rem;
+  --dasar-ds-space-16: 1rem;
+  --dasar-ds-space-24: 1.5rem;
+  --dasar-ds-space-32: 2rem;
+  --dasar-ds-space-48: 3rem;
+  --dasar-ds-space-64: 4rem;
+  --dasar-ds-radius-0: 0;
+  --dasar-ds-radius-4: 0.25rem;
+  --dasar-ds-radius-8: 0.5rem;
+  --dasar-ds-radius-12: 0.75rem;
+  --dasar-ds-radius-16: 1rem;
+  --dasar-ds-radius-24: 1.5rem;
+  --dasar-ds-radius-32: 2rem;
+  --dasar-ds-radius-full: 9999px;
+  --dasar-ds-font-size-12: 0.75rem;
+  --dasar-ds-font-size-14: 0.875rem;
+  --dasar-ds-font-size-16: 1rem;
+  --dasar-ds-font-size-20: 1.25rem;
+  --dasar-ds-font-size-24: 1.5rem;
+  --dasar-ds-font-size-32: 2rem;
+  --dasar-ds-font-size-48: 3rem;
+  --dasar-ds-line-height-12: 1.125rem;
+  --dasar-ds-line-height-14: 1.25rem;
+  --dasar-ds-line-height-16: 1.5rem;
+  --dasar-ds-line-height-20: 1.75rem;
+  --dasar-ds-line-height-24: 2rem;
+  --dasar-ds-line-height-32: 2.5rem;
+  --dasar-ds-line-height-48: 3.5rem;
+  --dasar-ds-duration-150: 150ms;
+  --dasar-ds-duration-250: 250ms;
+  --dasar-ds-easing: cubic-bezier(0.2, 0, 0, 1);
+  --dasar-ds-target-min: max(2.75rem, 44px);
+  --dasar-ds-focus-ring-width: 2px;
+  --dasar-ds-focus-ring-offset: 2px;
+}
+
+:root,
+[data-theme='light'] {
+  --dasar-ds-focus-ring-color: #2563eb;
+  --dasar-ds-text-secondary-color: #4b5563;
+  --dasar-ds-text-primary-accent-color: #1b4d8e;
+  --dasar-ds-text-success-color: #047857;
+  --dasar-ds-text-danger-color: #b91c1c;
+  --dasar-ds-text-warning-color: #b45309;
+  --dasar-ds-control-border-color: #6b7280;
+  --dasar-ds-elevation-1: 0 1px 3px rgb(17 24 39 / 0.12);
+  --dasar-ds-elevation-2: 0 4px 8px -2px rgb(17 24 39 / 0.14);
+  --dasar-ds-elevation-3: 0 12px 28px -6px rgb(17 24 39 / 0.2);
+}
+
+[data-theme='dark'] {
+  --dasar-ds-focus-ring-color: #60a5fa;
+  --dasar-ds-text-secondary-color: #d1d5db;
+  --dasar-ds-text-primary-accent-color: #93c5fd;
+  --dasar-ds-text-success-color: #34d399;
+  --dasar-ds-text-danger-color: #fca5a5;
+  --dasar-ds-text-warning-color: #fbbf24;
+  --dasar-ds-control-border-color: #9ca3af;
+  --dasar-ds-elevation-1: 0 1px 3px rgb(0 0 0 / 0.4);
+  --dasar-ds-elevation-2: 0 4px 8px -2px rgb(0 0 0 / 0.5);
+  --dasar-ds-elevation-3: 0 12px 28px -6px rgb(0 0 0 / 0.6);
+}
 $dasar-font-sans:
   system-ui,
   -apple-system,

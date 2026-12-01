@@ -1,4 +1,5 @@
 import {
+  designMap,
   iconMap,
   datepickerMap,
   calendarMap,
@@ -218,6 +219,14 @@ export class DasarThemeProviderComponent implements OnChanges {
     this.previouslyInjectedVars = [];
 
     const currentMode = this.activeMode();
+    const designTokens = this.tokenConfig?.[currentMode]?.design;
+    if (designTokens) {
+      this.injectMappedTokens({
+        element: hostElement,
+        payload: designTokens,
+        dictionary: designMap,
+      });
+    }
 
     const baseCommonTokens = this.parentProvider
       ? this.parentProvider.getResolvedCommonTokens(currentMode)
