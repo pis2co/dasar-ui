@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.11.0](https://github.com/pis2co/dasar-ui/compare/v3.10.0...v3.11.0) (2026-12-01)
+
+#### Added
+
+* **theme-provider:** with the design on, the wrapper sets `--dasar-theme-text-secondary-color` to the design color and adds `--dasar-theme-text-primary-accent-color`. Filled controls keep the primary color
+* **docs:** a top bar and menu switch compares both designs, and the Theming Overview page has a New Design guide
+
+#### Changed
+
+* **icon:** with the design on, icons are square: `xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32, `none` and `full` 16, and a number keeps its value for both sides. With it off, sizes stay as before
+* **theme-provider:** with the design on, the background transition takes 250ms instead of 300ms. Other components do not change yet
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.10.0](https://github.com/pis2co/dasar-ui/compare/v3.9.0...v3.10.0) (2026-12-01)
 
 #### Added

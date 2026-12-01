@@ -309,6 +309,49 @@ describe('DasarIcon sizes with the design off', () => {
   });
 });
 
+describe('DasarIcon sizes with the design on', () => {
+  let service: any;
+
+  beforeEach(async () => {
+    await configureIconTestBed();
+    service = TestBed.inject(DasarThemeService);
+    setNewDesign(service, true);
+  });
+
+  afterEach(() => {
+    clearNewDesign(service);
+  });
+
+  for (const { size, side } of ON_SIZES) {
+    it(`gives the size name ${size} a square of ${side}`, async () => {
+      const fixture = await createIcon({ size });
+      const svg = iconSvg(fixture);
+      expect(svg, 'a registry name must render one svg').not.toBeNull();
+      expect(svg!.getAttribute('width')).toBe(String(side));
+      expect(svg!.getAttribute('height')).toBe(String(side));
+    });
+  }
+
+  it('gives a number size the same width and height', async () => {
+    const fixture = await createIcon({ size: 48 });
+    const svg = iconSvg(fixture);
+    expect(svg, 'a registry name must render one svg').not.toBeNull();
+    expect(svg!.getAttribute('width')).toBe('48');
+    expect(svg!.getAttribute('height')).toBe('48');
+  });
+
+  it('changes the rendered size when the setting is turned on after rendering', async () => {
+    setNewDesign(service, false);
+    const fixture = await createIcon({ size: 'md' });
+    expect(iconSvg(fixture)!.getAttribute('width')).toBe('24');
+    setNewDesign(service, true);
+    await fixture.whenStable();
+    const svg = iconSvg(fixture)!;
+    expect(svg.getAttribute('width')).toBe('20');
+    expect(svg.getAttribute('height')).toBe('20');
+  });
+});
+
 describe('DasarIcon attributes in both modes', () => {
   it('hides the generated svg from assistive technology by default', async () => {
     await configureIconTestBed();

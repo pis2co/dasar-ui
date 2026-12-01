@@ -609,4 +609,51 @@ describe('DasarThemeProviderComponent wrapper motion and design colors', () => {
       'the reduced motion rule does not turn the wrapper background transition off',
     ).toMatch(/none|0ms|0s/);
   });
+
+  it('uses the 250ms design duration for the wrapper transition with the design on', () => {
+    const design = wrapperRules().find(
+      (entry) =>
+        /data-dasar-design/.test(entry.selector) &&
+        (entry.declarations['transition'] ?? entry.declarations['transition-duration']) !==
+          undefined,
+    );
+
+    expect(
+      design,
+      'no design on rule sets the .dasar-theme-wrapper transition, so it keeps the current 300ms',
+    ).toBeTruthy();
+    const value = design?.declarations['transition'] ?? design?.declarations['transition-duration'];
+    expect(value, 'the design on wrapper transition is not the 250ms design duration').toMatch(
+      /--dasar-ds-duration-250|250ms/,
+    );
+  });
+
+  it('maps the wrapper secondary text color to the design color with the design on', () => {
+    const design = themeProviderRules().find(
+      (entry) =>
+        /data-dasar-design/.test(entry.selector) &&
+        (entry.declarations['--dasar-theme-text-secondary-color'] ?? '').includes(
+          '--dasar-ds-text-secondary-color',
+        ),
+    );
+
+    expect(
+      design,
+      'no design on rule maps --dasar-theme-text-secondary-color to --dasar-ds-text-secondary-color',
+    ).toBeTruthy();
+  });
+
+  it('maps the accent text design color with the design on', () => {
+    const design = themeProviderRules().find(
+      (entry) =>
+        /data-dasar-design/.test(entry.selector) &&
+        (entry.declarations['--dasar-theme-text-primary-accent-color'] ?? '').includes(
+          'var(--dasar-ds-text-primary-accent-color)',
+        ),
+    );
+    expect(
+      design,
+      'no design on rule maps --dasar-theme-text-primary-accent-color to the design accent color',
+    ).toBeTruthy();
+  });
 });

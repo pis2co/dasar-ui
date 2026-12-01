@@ -53,4 +53,133 @@
   >
     <app-theming-css-override-example />
   </doc-example-component>
+  <section aria-labelledby="new-design-title">
+    <h2 id="new-design-title">New Design</h2>
+    <p>
+      The new design is off by default. Use the New design action in the top bar or mobile menu to
+      compare both settings. Its label shows the current state and the next action
+    </p>
+    <p>
+      Only the icon, theme provider colors and motion, and shared tokens react to the setting now.
+      Other components change in later releases. The tokens exist in both modes, but defining a
+      token changes nothing until a component reads it
+    </p>
+
+    <doc-example-component
+      title="Turn the design on"
+      [codes]="[
+        { label: 'Startup', lang: 'typescript', value: startupCode },
+        { label: 'Runtime', lang: 'typescript', value: runtimeCode },
+      ]"
+    >
+      <p>
+        Add <code>provideDasarDesign()</code> to application providers to enable the design before
+        the first render on the server and in the browser. This docs app leaves it out so the
+        comparison starts off
+      </p>
+      <p>
+        Call <code>DasarThemeService.setNewDesign(true)</code> to enable it at runtime and pass
+        <code>false</code> to disable it. Read the current state with the read only
+        <code>newDesign()</code> signal
+      </p>
+      <p>
+        <code>setGlobalTheme</code> also accepts the optional <code>newDesign</code> boolean.
+        Leaving that key out keeps the current setting. Even with a target element, this setting
+        applies to the whole app
+      </p>
+      <p>
+        The service sets <code>data-dasar-design="on"</code> on the document element and removes it
+        when disabled, including popups attached to the body. Use the service instead of writing the
+        marker yourself because icon sizing reads the signal. The theme provider has no local design
+        setting
+      </p>
+    </doc-example-component>
+
+    <h3>Shared tokens</h3>
+    <p>
+      These CSS variables are defined at the root. Dark values apply under
+      <code>data-theme="dark"</code> and light values reset under <code>data-theme="light"</code>.
+      Existing variable names and values stay. Font weights use the existing weight variables
+    </p>
+    <dasar-table
+      [columns]="tokenColumns"
+      [data]="designTokens"
+      appearance="outline"
+      [striped]="true"
+    />
+    <p>
+      The corner rule is outer radius equals twice the inner radius. For example, use a 1rem outer
+      radius with a 0.5rem inner radius. Type steps map to component sizes as xs 12, sm 14, md 14,
+      lg 16 and xl 20. The sm and md sizes differ by height or padding. The target minimum keeps
+      44px even when the root font size is below 16px
+    </p>
+    <p>
+      The control border color identifies controls and their states. Decorative borders and dividers
+      keep their subtle color. The focus ring offset separates the ring from a filled control. These
+      colors are static and do not change with <code>colorConfig</code>
+    </p>
+
+    <doc-example-component
+      title="Configure design and icon tokens"
+      [codes]="[
+        { label: 'Theme config', lang: 'typescript', value: designConfigCode },
+        { label: 'Scoped provider', lang: 'html', value: providerCode },
+      ]"
+    >
+      <p>
+        Set the <code>design</code> group in <code>tokens.light</code> and
+        <code>tokens.dark</code> with <code>setGlobalTheme</code> or a provider's
+        <code>[tokenConfig]</code>. Keys remove <code>--dasar-ds-</code> and use camelCase, such as
+        <code>space16</code>, <code>radiusFull</code>, <code>fontSize14</code>,
+        <code>lineHeight14</code>, <code>elevation1</code>, <code>duration150</code>,
+        <code>targetMin</code> and <code>focusRingColor</code>. The interface is
+        <code>DasarThemeDesign</code>
+      </p>
+      <p>
+        Dark design tokens do not fall back to the light design group. Set each mode's overrides
+        explicitly. Defaults are not written inline unless an app sets them. CSS can also override
+        the variables
+      </p>
+      <p>
+        With the design on, value priority is the component override, then the new design value,
+        then the current shared variable where no design value exists. New design rules use
+        <code>:where</code> so they add no selector specificity. Existing class and style overrides
+        keep their priority. With the design off, components keep their current values
+      </p>
+      <p>
+        The <code>icon</code> group works in both modes. Its <code>color</code> key sets
+        <code>--dasar-icon-color</code> and <code>strokeWidth</code> sets
+        <code>--dasar-icon-stroke-width</code>. Explicit icon <code>color</code> and
+        <code>stroke</code> inputs win over theme tokens. The scoped example uses the same
+        themeConfig as the theme config example
+      </p>
+    </doc-example-component>
+
+    <h3>Icon sizes</h3>
+    <dasar-table [columns]="iconColumns" [data]="iconSizes" appearance="outline" [striped]="true" />
+    <p>
+      Icons inside fields keep the sizes passed by those fields. Icon inputs
+      <code>icon-class</code> and <code>icon-style</code> have config keys
+      <code>iconClass</code> and <code>iconStyle</code>. Decorative SVGs are hidden from assistive
+      technology and cannot receive focus. Use <code>label</code> for a meaningful icon name and
+      image role. The label has no config key. The color input also applies to registry paths using
+      currentColor
+    </p>
+
+    <h3>Theme provider and breakpoint inputs</h3>
+    <p>
+      The theme provider accepts <code>wrapper-class</code> and <code>wrapper-style</code> for its
+      wrapper element in both modes. They have no component config keys. The provider has no
+      breakpoint input. The breakpoint accepts <code>breakpoint-class</code> and
+      <code>breakpoint-style</code>, with component config keys <code>breakpointClass</code> and
+      <code>breakpointStyle</code>. Existing host classes and visibility behavior stay
+    </p>
+    <p>
+      With the design on, the provider uses the new secondary and primary accent text colors and a
+      250ms background transition. Filled controls keep their primary color. Reduced motion disables
+      the transition in both modes. In both modes, custom palette colors survive mode and token
+      changes, clearing colorConfig removes old palette values, light providers reset plain text
+      color inside dark providers, and an explicit textPrimaryColor also sets plain text color
+    </p>
+  </section>
 </docs-layout>

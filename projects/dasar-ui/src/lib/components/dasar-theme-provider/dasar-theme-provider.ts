@@ -130,6 +130,11 @@ export const defaultDarkCommonTokens: DasarThemeCommon = {
         padding: 0;
         margin: 0;
       }
+      :host-context(:where([data-dasar-design='on'])) .dasar-theme-wrapper {
+        transition-duration: var(--dasar-ds-duration-250);
+        --dasar-theme-text-secondary-color: var(--dasar-ds-text-secondary-color);
+        --dasar-theme-text-primary-accent-color: var(--dasar-ds-text-primary-accent-color);
+      }
       @media (prefers-reduced-motion: reduce) {
         :host .dasar-theme-wrapper {
           transition: none;

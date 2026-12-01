@@ -51,6 +51,89 @@ const variables: Record<string, string> = {
 };
 const values = Object.fromEntries(Object.keys(variables).map((key, i) => [key, String(i + 1)]));
 
+describe('Provider emitted design styles', () => {
+  function styles() {
+    const fixture = TestBed.createComponent(DasarThemeProviderComponent);
+    fixture.detectChanges();
+    const wrapper: HTMLElement = fixture.nativeElement.querySelector('.dasar-theme-wrapper');
+    const css = Array.from(document.querySelectorAll('style'))
+      .map((style) => style.textContent ?? '')
+      .find((text) => text.includes('transition: background-color 0.3s ease'))!;
+    const rules = Array.from(css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      .map((match) => ({
+        selector: match[1].trim(),
+        body: match[2],
+        index: match.index!,
+      }))
+      .filter((rule) => rule.selector.includes('.dasar-theme-wrapper'));
+    return { wrapper, css, rules };
+  }
+
+  function specificity(selector: string): number {
+    const withoutWhere = selector.replace(/:where\([^)]*\)/g, '');
+    return (withoutWhere.match(/\[[^\]]*\]|\.[\w-]+/g) ?? []).length;
+  }
+
+  for (const kind of ['design', 'reduced'] as const) {
+    it(`ships a later scoped ${kind} motion rule that can beat the base transition`, () => {
+      const { wrapper, css, rules } = styles();
+      const base = rules.find((rule) => rule.body.includes('background-color 0.3s ease'))!;
+      expect(base.selector).toMatch(/\[_ngcontent-/);
+      const rule = rules.find((entry) =>
+        kind === 'design'
+          ? entry.body.includes('--dasar-ds-duration-250')
+          : /transition:\s*none/.test(entry.body),
+      );
+      expect(rule, css).toBeDefined();
+      if (!rule) return;
+      expect(rule.index).toBeGreaterThan(base.index);
+      for (const selector of rule.selector.split(',')) {
+        expect(specificity(selector)).toBeGreaterThanOrEqual(specificity(base.selector));
+      }
+      document.documentElement.setAttribute('data-dasar-design', 'on');
+      try {
+        expect(wrapper.matches(rule.selector), rule.selector).toBe(true);
+        expect(
+          document.documentElement.getAttributeNames().some((name) => name.startsWith('_ng')),
+        ).toBe(false);
+        if (kind === 'reduced') {
+          expect(css.slice(0, rule.index)).toMatch(/prefers-reduced-motion:\s*reduce/);
+          const design = rules.find((entry) => entry.body.includes('--dasar-ds-duration-250'))!;
+          expect(rule.index).toBeGreaterThan(design.index);
+          expect(specificity(rule.selector)).toBeGreaterThanOrEqual(
+            Math.max(...design.selector.split(',').map(specificity)),
+          );
+        } else {
+          document.documentElement.removeAttribute('data-dasar-design');
+          expect(wrapper.matches(rule.selector)).toBe(false);
+        }
+      } finally {
+        document.documentElement.removeAttribute('data-dasar-design');
+      }
+    });
+  }
+
+  it('ships secondary and accent mappings with the provider and overrides inherited host values', () => {
+    const { wrapper, rules } = styles();
+    document.documentElement.setAttribute('data-dasar-design', 'on');
+    try {
+      for (const name of ['secondary', 'primary-accent']) {
+        const rule = rules.find((entry) =>
+          entry.body.includes(
+            `--dasar-theme-text-${name}-color: var(--dasar-ds-text-${name}-color)`,
+          ),
+        );
+        expect(rule).toBeDefined();
+        if (rule) expect(wrapper.matches(rule.selector), rule.selector).toBe(true);
+      }
+      expect(wrapper.style.getPropertyValue('--dasar-theme-text-secondary-color')).toBe('');
+      expect(wrapper.style.getPropertyValue('--dasar-theme-text-primary-accent-color')).toBe('');
+    } finally {
+      document.documentElement.removeAttribute('data-dasar-design');
+    }
+  });
+});
+
 describe('Design theme group', () => {
   for (const mode of ['light', 'dark'] as const) {
     it(`maps every design key through setGlobalTheme in ${mode}`, () => {
