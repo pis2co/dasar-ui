@@ -369,3 +369,106 @@ describe('DasarIcon attributes in both modes', () => {
     }
   });
 });
+
+describe('DasarIcon color on currentColor paths', () => {
+  it('reaches a registry path that paints with currentColor', async () => {
+    await configureIconTestBed();
+    const color = 'rgb(1, 2, 3)';
+    const fixture = await createIcon({ name: 'accessible', color });
+    const svg = iconSvg(fixture);
+    expect(svg, 'the accessible icon must render one svg').not.toBeNull();
+    expect(svg!.getAttribute('stroke')).toBe(color);
+    const stuck = currentColorFillsWithoutTheInput(svg!, color);
+    expect(
+      stuck,
+      `these elements still paint with the inherited color instead of the color input: ${stuck.join(', ')}`,
+    ).toEqual([]);
+  });
+});
+
+describe('DasarIcon unknown name', () => {
+  it('renders nothing for a name that is not in the registry', async () => {
+    await configureIconTestBed();
+    const fixture = await createIcon({ name: 'not-a-real-icon-name' });
+    expect(iconSvg(fixture)).toBeNull();
+  });
+
+  it('warns once in development mode for an unknown name', async () => {
+    await configureIconTestBed();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      const fixture = await createIcon({ name: 'not-a-real-icon-name' });
+      fixture.detectChanges();
+      fixture.detectChanges();
+      expect(warn.mock.calls.length, 'an unknown icon name must warn exactly once').toBe(1);
+      expect(error.mock.calls.length, 'an unknown icon name must not log an error').toBe(0);
+    } finally {
+      warn.mockRestore();
+      error.mockRestore();
+    }
+  });
+
+  it('reports nothing for a name that is in the registry', async () => {
+    await configureIconTestBed();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      await createIcon({ name: 'a-b' });
+      expect(warn.mock.calls.length, 'a known icon name must not warn').toBe(0);
+      expect(error.mock.calls.length, 'a known icon name must not log an error').toBe(0);
+    } finally {
+      warn.mockRestore();
+      error.mockRestore();
+    }
+  });
+});
+
+const fluidRules = (): CSSStyleRule[] => {
+  const matches: CSSStyleRule[] = [];
+  for (const sheet of Array.from(document.styleSheets)) {
+    let rules: CSSRule[] = [];
+    try {
+      rules = Array.from(sheet.cssRules);
+    } catch {
+      continue;
+    }
+    for (const rule of rules) {
+      const styleRule = rule as CSSStyleRule;
+      const selector = styleRule.selectorText ?? '';
+      if (selector.includes('.dasar-icon') && selector.includes('fluid')) {
+        matches.push(styleRule);
+      }
+    }
+  }
+  return matches;
+};
+
+const zeroPaddingValues = (rule: CSSStyleRule): string[] => {
+  const shorthand = rule.style.getPropertyValue('padding').trim();
+  if (shorthand) {
+    return [shorthand];
+  }
+  return [
+    ['top', 'right', 'bottom', 'left']
+      .map((side) => rule.style.getPropertyValue(`padding-${side}`).trim())
+      .join(' '),
+  ];
+};
+
+const isZeroPadding = (value: string): boolean =>
+  value !== '' && value.split(/\s+/).every((part) => part === '0' || part === '0px');
+
+describe('DasarIcon fluid padding', () => {
+  it('declares a valid zero padding on the fluid rule', async () => {
+    await configureIconTestBed();
+    await createIcon({ fluid: true });
+    const rules = fluidRules();
+    expect(rules.length, 'the style sheet declares no .dasar-icon fluid rule').toBeGreaterThan(0);
+    const values = rules.flatMap(zeroPaddingValues);
+    expect(
+      values.some(isZeroPadding),
+      `the .dasar-icon fluid rule must set a valid zero padding and declares ${JSON.stringify(values)}`,
+    ).toBe(true);
+  });
+});

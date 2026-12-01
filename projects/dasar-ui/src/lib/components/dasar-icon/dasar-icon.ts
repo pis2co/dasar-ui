@@ -7,6 +7,7 @@ import {
   inject,
   OnInit,
   Input,
+  isDevMode,
 } from '@angular/core';
 import { DASAR_THEME_PROVIDER } from '../dasar-theme-provider/dasar-theme-provider';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -39,6 +40,7 @@ export class DasarIcon implements OnInit {
   private themeService = inject(DasarThemeService, { optional: true });
   private readonly cdr = inject(ChangeDetectorRef);
   private sanitizer = inject(DomSanitizer);
+  private readonly warnedNames = new Set<string>();
 
   @Input({ transform: booleanAttribute }) fluid = resolveThemeDefault(
     'icon',
@@ -80,11 +82,17 @@ export class DasarIcon implements OnInit {
     const nodes = Object.prototype.hasOwnProperty.call(registry, this.name)
       ? registry[this.name]
       : undefined;
-    if (!nodes) return '';
+    if (!nodes) {
+      if (this.name && isDevMode() && !this.warnedNames.has(this.name)) {
+        this.warnedNames.add(this.name);
+        console.warn(`DasarIcon: unknown icon name "${this.name}"`);
+      }
+      return '';
+    }
     const inner = nodes
       .map(([tag, attrs]) => {
         const attrsStr = Object.entries(attrs)
-          .map(([k, v]) => `${k}="${v}"`)
+          .map(([k, v]) => `${k}="${escapeSvgAttribute(v)}"`)
           .join(' ');
         return `<${tag} ${attrsStr}/>`;
       })
@@ -95,7 +103,7 @@ export class DasarIcon implements OnInit {
       : 'aria-hidden="true"';
     const width = this.computedSize;
     const height = +width - 4;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeSvgAttribute(width)}" height="${escapeSvgAttribute(height)}" viewBox="0 0 24 24" fill="none" stroke="${escapeSvgAttribute(this.color)}" stroke-width="${escapeSvgAttribute(this.stroke)}" stroke-linecap="round" stroke-linejoin="round" focusable="false" ${accessibility}>${inner}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeSvgAttribute(width)}" height="${escapeSvgAttribute(height)}" viewBox="0 0 24 24" fill="none" color="${escapeSvgAttribute(this.color)}" stroke="${escapeSvgAttribute(this.color)}" stroke-width="${escapeSvgAttribute(this.stroke)}" stroke-linecap="round" stroke-linejoin="round" focusable="false" ${accessibility}>${inner}</svg>`;
     return this.sanitizer.bypassSecurityTrustHtml(svg);
   }
   ngOnInit(): void {}

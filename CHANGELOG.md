@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.7.2](https://github.com/pis2co/dasar-ui/compare/v3.7.1...v3.7.2) (2026-12-01)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **icon:** an unknown name still renders nothing, and now logs one console warning per name in development mode
+
+#### Fixed
+
+* **icon:** the `color` input did not reach paths that paint with `currentColor`, found in 51 icons. They now follow it, which changes how those icons look when `color` is set
+* **icon:** `fluid` used an invalid padding value. It now sets zero padding
+* **icon:** values from the icon registry are escaped like the other SVG values
+
+#### Removed
+
+* none
+
 ### [3.7.1](https://github.com/pis2co/dasar-ui/compare/v3.7.0...v3.7.1) (2026-12-01)
 
 #### Added
