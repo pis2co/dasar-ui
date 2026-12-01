@@ -424,6 +424,130 @@ describe('DasarIcon unknown name', () => {
   });
 });
 
+describe('DasarIcon icon-class and icon-style', () => {
+  const themeProvider = (componentConfig: any): Provider => ({
+    provide: DASAR_THEME_PROVIDER,
+    useValue: { componentConfig } as any,
+  });
+
+  it('adds the icon-class value to the icon wrapper', async () => {
+    await configureIconTestBed();
+    const fixture = await createIcon({ 'icon-class': 'app-one app-two' });
+    const wrapper = iconWrapper(fixture);
+    expect(wrapper, 'the icon renders a wrapper with the dasar-icon class').not.toBeNull();
+    expect(wrapper!.classList.contains('app-one')).toBe(true);
+    expect(wrapper!.classList.contains('app-two')).toBe(true);
+  });
+
+  it('applies the icon-style value to the icon wrapper', async () => {
+    await configureIconTestBed();
+    const fixture = await createIcon({ 'icon-style': { height: '30px' } });
+    const wrapper = iconWrapper(fixture);
+    expect(wrapper, 'the icon renders a wrapper with the dasar-icon class').not.toBeNull();
+    expect(wrapper!.style.height).toBe('30px');
+  });
+
+  it('reads iconClass from the provider component config', async () => {
+    await configureIconTestBed([themeProvider({ icon: { iconClass: 'from-provider-config' } })]);
+    const fixture = await createIcon();
+    const wrapper = iconWrapper(fixture);
+    expect(wrapper, 'the icon renders a wrapper with the dasar-icon class').not.toBeNull();
+    expect(wrapper!.classList.contains('from-provider-config')).toBe(true);
+  });
+
+  it('reads iconStyle from the provider component config', async () => {
+    await configureIconTestBed([themeProvider({ icon: { iconStyle: { height: '26px' } } })]);
+    const fixture = await createIcon();
+    const wrapper = iconWrapper(fixture);
+    expect(wrapper, 'the icon renders a wrapper with the dasar-icon class').not.toBeNull();
+    expect(wrapper!.style.height).toBe('26px');
+  });
+
+  it('gives the icon-class input priority over the config key', async () => {
+    await configureIconTestBed([themeProvider({ icon: { iconClass: 'from-provider-config' } })]);
+    const fixture = await createIcon({ 'icon-class': 'from-input' });
+    const wrapper = iconWrapper(fixture);
+    expect(wrapper, 'the icon renders a wrapper with the dasar-icon class').not.toBeNull();
+    expect(wrapper!.classList.contains('from-input')).toBe(true);
+    expect(wrapper!.classList.contains('from-provider-config')).toBe(false);
+  });
+
+  it('keeps a class the app writes on the host', async () => {
+    await TestBed.configureTestingModule({ imports: [IconAppClassHost] }).compileComponents();
+    const fixture = TestBed.createComponent(IconAppClassHost);
+    fixture.detectChanges();
+    const host = fixture.nativeElement.querySelector('dasar-icon') as HTMLElement;
+    expect(host.classList.contains('app-owned')).toBe(true);
+    expect(host.classList.contains('dasar-icon')).toBe(true);
+  });
+});
+
+describe('DasarIcon icon theme group', () => {
+  let service: DasarThemeService;
+  let rootVariablesBefore: Set<string>;
+
+  beforeEach(async () => {
+    await configureIconTestBed();
+    service = TestBed.inject(DasarThemeService);
+    rootVariablesBefore = new Set(Object.keys(customProperties(document.documentElement)));
+  });
+
+  afterEach(() => {
+    const root = document.documentElement;
+    for (const name of Object.keys(customProperties(root))) {
+      if (!rootVariablesBefore.has(name)) {
+        root.style.removeProperty(name);
+      }
+    }
+    root.removeAttribute('data-theme');
+  });
+
+  it('sets the icon color and stroke width variables from setGlobalTheme', () => {
+    service.setGlobalTheme({
+      mode: 'light',
+      tokens: { light: { icon: { color: 'red', strokeWidth: 4 } } },
+    } as any);
+    const values = customProperties(document.documentElement);
+    expect(values['--dasar-icon-color'], '--dasar-icon-color is not set').toBe('red');
+    expect(values['--dasar-icon-stroke-width'], '--dasar-icon-stroke-width is not set').toBe('4');
+  });
+
+  it('sets the icon color and stroke width variables from the provider tokenConfig', () => {
+    const fixture = TestBed.createComponent(IconTokenHost);
+    // Set before the first render: a later write to a plain field does not mark the view for check
+    fixture.componentInstance.tokens = { light: { icon: { color: 'red', strokeWidth: 4 } } };
+    fixture.detectChanges();
+    const providerElement = fixture.nativeElement.querySelector(
+      'dasar-theme-provider',
+    ) as HTMLElement;
+    const values = customProperties(providerElement);
+    expect(values['--dasar-icon-color'], 'the provider sets no --dasar-icon-color').toBe('red');
+    expect(
+      values['--dasar-icon-stroke-width'],
+      'the provider sets no --dasar-icon-stroke-width',
+    ).toBe('4');
+  });
+
+  it('gives the explicit color input priority over the provider tokenConfig', () => {
+    const fixture = TestBed.createComponent(IconTokenExplicitHost);
+    fixture.detectChanges();
+    const svg = fixture.nativeElement.querySelector('svg') as SVGElement | null;
+    expect(svg, 'the explicit color host renders one svg').not.toBeNull();
+    expect(svg!.getAttribute('stroke')).toBe('blue');
+  });
+
+  it('gives the explicit color input priority over the setting from setGlobalTheme', async () => {
+    service.setGlobalTheme({
+      mode: 'light',
+      tokens: { light: { icon: { color: 'red', strokeWidth: 4 } } },
+    } as any);
+    const fixture = await createIcon({ color: 'blue' });
+    const svg = iconSvg(fixture);
+    expect(svg, 'a registry name must render one svg').not.toBeNull();
+    expect(svg!.getAttribute('stroke')).toBe('blue');
+  });
+});
+
 const fluidRules = (): CSSStyleRule[] => {
   const matches: CSSStyleRule[] = [];
   for (const sheet of Array.from(document.styleSheets)) {

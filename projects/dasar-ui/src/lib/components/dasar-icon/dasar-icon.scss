@@ -22,3 +22,12 @@
     padding: 0;
   }
 }
+
+:where(.dasar-icon svg[data-dasar-icon-theme-color]) {
+  color: var(--dasar-icon-color, currentColor);
+  stroke: var(--dasar-icon-color, currentColor);
+}
+
+:where(.dasar-icon svg[data-dasar-icon-theme-stroke]) {
+  stroke-width: var(--dasar-icon-stroke-width, 2);
+}

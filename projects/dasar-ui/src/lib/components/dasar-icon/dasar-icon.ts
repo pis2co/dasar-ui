@@ -12,7 +12,7 @@ import {
 import { DASAR_THEME_PROVIDER } from '../dasar-theme-provider/dasar-theme-provider';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DasarThemeService } from '../../services/theme.service';
-import { ScaleAttributeType } from '../../models/type.model';
+import { ClassType, ScaleAttributeType, StyleType } from '../../models/type.model';
 import { resolveThemeDefault } from '../../utils/common';
 import { ICON_REGISTRY } from './dasar-icon.registry';
 import { CommonModule } from '@angular/common';
@@ -25,6 +25,8 @@ export interface DasarIconConfig {
   fluid?: boolean;
   color?: string;
   name?: string;
+  iconClass?: ClassType;
+  iconStyle?: StyleType;
 }
 
 @Component({
@@ -50,16 +52,54 @@ export class DasarIcon implements OnInit {
     this.themeService,
   );
   @Input() size = resolveThemeDefault('icon', 'size', 'md', this.themeProvider, this.themeService);
-  @Input() color = resolveThemeDefault(
+  private colorValue = resolveThemeDefault(
     'icon',
     'color',
-    'currentColor',
+    undefined,
     this.themeProvider,
     this.themeService,
   );
-  @Input() stroke = resolveThemeDefault('icon', 'stroke', 2, this.themeProvider, this.themeService);
+  @Input()
+  set color(value: string) {
+    this.colorValue = value;
+  }
+  get color(): string {
+    return this.colorValue === undefined
+      ? resolveThemeDefault('icon', 'color', 'currentColor', this.themeProvider, this.themeService)
+      : this.colorValue;
+  }
+  private strokeValue = resolveThemeDefault(
+    'icon',
+    'stroke',
+    undefined,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input()
+  set stroke(value: number) {
+    this.strokeValue = value;
+  }
+  get stroke(): number {
+    return this.strokeValue === undefined
+      ? resolveThemeDefault('icon', 'stroke', 2, this.themeProvider, this.themeService)
+      : this.strokeValue;
+  }
   @Input() name = resolveThemeDefault('icon', 'name', '', this.themeProvider, this.themeService);
   @Input() label = '';
+  @Input('icon-class') iconClass = resolveThemeDefault(
+    'icon',
+    'iconClass',
+    null as ClassType,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input('icon-style') iconStyle = resolveThemeDefault(
+    'icon',
+    'iconStyle',
+    null as StyleType,
+    this.themeProvider,
+    this.themeService,
+  );
 
   @HostBinding('class')
   get hostClasses(): string {
@@ -101,9 +141,15 @@ export class DasarIcon implements OnInit {
     const accessibility = this.label
       ? `role="img" aria-label="${escapeSvgAttribute(this.label)}"`
       : 'aria-hidden="true"';
+    const themeMarkers = [
+      this.colorValue === undefined ? 'data-dasar-icon-theme-color' : '',
+      this.strokeValue === undefined ? 'data-dasar-icon-theme-stroke' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
     const width = this.computedSize;
     const height = +width - 4;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeSvgAttribute(width)}" height="${escapeSvgAttribute(height)}" viewBox="0 0 24 24" fill="none" color="${escapeSvgAttribute(this.color)}" stroke="${escapeSvgAttribute(this.color)}" stroke-width="${escapeSvgAttribute(this.stroke)}" stroke-linecap="round" stroke-linejoin="round" focusable="false" ${accessibility}>${inner}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeSvgAttribute(width)}" height="${escapeSvgAttribute(height)}" ${themeMarkers} viewBox="0 0 24 24" fill="none" color="${escapeSvgAttribute(this.color)}" stroke="${escapeSvgAttribute(this.color)}" stroke-width="${escapeSvgAttribute(this.stroke)}" stroke-linecap="round" stroke-linejoin="round" focusable="false" ${accessibility}>${inner}</svg>`;
     return this.sanitizer.bypassSecurityTrustHtml(svg);
   }
   ngOnInit(): void {}

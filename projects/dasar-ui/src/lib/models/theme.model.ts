@@ -1329,6 +1329,11 @@ export type DasarComponentConfig = {
   switch?: DasarSwitchConfig;
   skeleton?: DasarSkeletonConfig;
 };
+export interface DasarThemeIcon {
+  color?: string;
+  strokeWidth?: string | number;
+}
+
 export interface DasarThemeConfig {
   mode: DasarThemeMode;
   colors?: DasarThemeColors;
@@ -1336,6 +1341,7 @@ export interface DasarThemeConfig {
   breakpoints?: DasarThemeBreakpoints;
   tokens?: {
     light?: {
+      icon?: DasarThemeIcon;
       common?: DasarThemeCommon;
       button?: DasarThemeButton;
       ripple?: DasarThemeRipple;
@@ -1370,6 +1376,7 @@ export interface DasarThemeConfig {
       toast?: DasarThemeToast;
     };
     dark?: {
+      icon?: DasarThemeIcon;
       common?: DasarThemeCommon;
       button?: DasarThemeButton;
       ripple?: DasarThemeRipple;

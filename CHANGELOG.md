@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.8.0](https://github.com/pis2co/dasar-ui/compare/v3.7.2...v3.8.0) (2026-12-01)
+
+#### Added
+
+* **icon:** `icon-class` and `icon-style` inputs, with config keys `iconClass` and `iconStyle`
+* **icon:** `icon` theme group in `setGlobalTheme` and provider `tokenConfig`. `color` sets `--dasar-icon-color` and `strokeWidth` sets `--dasar-icon-stroke-width`. An explicit input or component config wins. App style rules on the SVG still win over the theme values
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.7.2](https://github.com/pis2co/dasar-ui/compare/v3.7.1...v3.7.2) (2026-12-01)
 
 #### Added

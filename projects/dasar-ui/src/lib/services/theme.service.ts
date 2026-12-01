@@ -1,4 +1,5 @@
 import {
+  DasarThemeIcon,
   DasarThemeButton,
   DasarThemeButtonGroup,
   DasarThemeCalendar,
@@ -47,6 +48,11 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { BehaviorSubject, Observable } from 'rxjs';
+
+export const iconMap: Record<keyof DasarThemeIcon, string> = {
+  color: '--dasar-icon-color',
+  strokeWidth: '--dasar-icon-stroke-width',
+};
 
 export const commonMap: Record<keyof DasarThemeCommon, string> = {
   primaryColor: '--dasar-theme-primary-color',
@@ -1290,6 +1296,9 @@ export class DasarThemeService {
     }
     if (config.tokens?.[config.mode]?.common) {
       this.injectMappedTokens(root, config.tokens?.[config.mode]?.common, commonMap);
+    }
+    if (config.tokens?.[config.mode]?.icon) {
+      this.injectMappedTokens(root, config.tokens[config.mode]!.icon, iconMap);
     }
     if (config.tokens?.[config.mode]?.button) {
       this.injectMappedTokens(root, config.tokens?.[config.mode]?.button, buttonMap);

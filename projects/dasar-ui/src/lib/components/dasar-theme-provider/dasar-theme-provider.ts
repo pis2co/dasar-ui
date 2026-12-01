@@ -1,4 +1,5 @@
 import {
+  iconMap,
   datepickerMap,
   calendarMap,
   dividerMap,
@@ -235,6 +236,10 @@ export class DasarThemeProviderComponent implements OnChanges {
       });
     }
 
+    const iconTokens = this.tokenConfig?.[currentMode]?.icon || this.tokenConfig?.light?.icon;
+    if (iconTokens) {
+      this.injectMappedTokens({ element: hostElement, payload: iconTokens, dictionary: iconMap });
+    }
     const buttonTokens = this.tokenConfig?.[currentMode]?.button || this.tokenConfig?.light?.button;
     if (buttonTokens) {
       this.injectMappedTokens({
