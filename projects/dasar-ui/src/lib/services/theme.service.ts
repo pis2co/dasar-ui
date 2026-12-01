@@ -1000,6 +1000,8 @@ export const menuMap: Record<keyof DasarThemeMenu, string> = {
   dividerHeight: '--dasar-menu-divider-height',
   dividerBackground: '--dasar-menu-divider-background',
   dividerMarginVertical: '--dasar-menu-divider-margin-vertical',
+  itemFocusRing: '--dasar-menu-item-focus-ring',
+  itemActiveBackground: '--dasar-menu-item-active-background',
 };
 export const tableMap: Record<string, string> = {
   radius: '--dasar-table-radius',

@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.15.1](https://github.com/pis2co/dasar-ui/compare/v3.15.0...v3.15.1) (2026-12-01)
+
+#### Added
+
+* **menu:** `itemFocusRing` and `itemActiveBackground` theme keys
+
+#### Changed
+
+* **menu:** a focused item now has a ring and a pressed item has its own background, in both designs
+
+#### Fixed
+
+* **menu:** keyboard focus on an item had no visible ring
+* **menu:** the `container-class` and `container-style` inputs had no effect. They now apply to the host
+* **menu:** reduced motion did not stop the panel animation or the item transition
+
+#### Removed
+
+* none
+
 ### [3.15.0](https://github.com/pis2co/dasar-ui/compare/v3.14.1...v3.15.0) (2026-12-01)
 
 #### Added

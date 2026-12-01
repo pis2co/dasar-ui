@@ -1067,6 +1067,8 @@ export interface DasarThemeMenu {
   dividerHeight?: string;
   dividerBackground?: string;
   dividerMarginVertical?: string;
+  itemFocusRing?: string;
+  itemActiveBackground?: string;
 }
 export interface DasarThemeList {
   background?: string;

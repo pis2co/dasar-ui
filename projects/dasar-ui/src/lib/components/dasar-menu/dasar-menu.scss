@@ -130,6 +130,51 @@
   margin: var(--dasar-menu-divider-margin-vertical, var(--dasar-space-1)) 0;
 }
 
+// DR-14: NgpMenuItem runs ngpButton, so a press writes data-press on the item.
+// The pressed paint comes after the hover paint it overrides
+.dasar-menu-item[data-press]:not(.disabled) {
+  background-color: var(
+    --dasar-menu-item-active-background,
+    var(--dasar-theme-primary-surface-color)
+  );
+}
+
+// DR-15: a focused item had no visible ring. The ring comes after every item
+// rule that removes the outline, so it wins the tie on order. With the design
+// off it stays 2px with no offset
+.dasar-menu-item:focus-visible:not(.disabled),
+.dasar-menu-item[data-focus-visible]:not(.disabled) {
+  outline: 2px solid var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
+}
+
+// With the design on the item ring takes its width and offset from the design
+// tokens. `:where` adds no specificity
+:where([data-dasar-design='on']) {
+  .dasar-menu-item:focus-visible:not(.disabled) {
+    outline: var(--dasar-ds-focus-ring-width) solid
+      var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
+    outline-offset: var(--dasar-ds-focus-ring-offset);
+  }
+
+  .dasar-menu-item[data-focus-visible]:not(.disabled) {
+    outline: var(--dasar-ds-focus-ring-width) solid
+      var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
+    outline-offset: var(--dasar-ds-focus-ring-offset);
+  }
+}
+
+// DR-11: reduced motion covers the panel animation and the item transition in
+// both modes. The block comes after the design ring block
+@media (prefers-reduced-motion: reduce) {
+  .dasar-menu .dasar-menu-panel {
+    animation: none;
+  }
+
+  .dasar-menu .dasar-menu-item {
+    transition: none;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

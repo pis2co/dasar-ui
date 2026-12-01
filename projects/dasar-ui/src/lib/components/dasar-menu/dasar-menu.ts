@@ -25,7 +25,7 @@ import { DASAR_THEME_PROVIDER } from '../dasar-theme-provider/dasar-theme-provid
 import { ClassType, StyleType, ScaleAttributeType } from '../../models/type.model';
 import { DasarThemeService } from '../../services/theme.service';
 import { DasarIconComponent } from '../dasar-icon/dasar-icon';
-import { resolveThemeDefault } from '../../utils/common';
+import { parseClassesToArray, resolveThemeDefault } from '../../utils/common';
 import { fieldIconSize } from '../../utils/icon-size';
 
 export type DasarMenuPlacementType = NgpMenuPlacement;
@@ -228,7 +228,15 @@ export class DasarMenu {
 
   @Output() onItemClick = new EventEmitter<DasarMenuItem>();
 
-  @HostBinding('class.dasar-menu') readonly baseClass = true;
+  @HostBinding('class')
+  get hostClasses(): string {
+    return ['dasar-menu', ...parseClassesToArray(this.containerClass)].join(' ');
+  }
+
+  @HostBinding('style')
+  get hostStyles(): StyleType {
+    return this.containerStyle;
+  }
 
   get hasMenuItem(): boolean {
     return !!this.providedMenuItem;
