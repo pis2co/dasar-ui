@@ -362,6 +362,7 @@ export interface DasarThemeChip {
   innerGap?: string;
   closeFocusRing?: string;
   closeInsetInlineEnd?: string;
+  closeTargetMin?: string;
 }
 export interface DasarThemeInput {
   wrapperGap?: string;

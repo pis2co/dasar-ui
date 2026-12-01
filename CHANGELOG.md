@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.15.0](https://github.com/pis2co/dasar-ui/compare/v3.14.1...v3.15.0) (2026-12-01)
+
+#### Added
+
+* **chip:** `icon-class`, `icon-style`, `close-class`, `close-style` and `content-fluid` inputs, with matching config keys
+* **chip:** `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-expanded`, `aria-controls`, `aria-haspopup` and `aria-current` inputs are passed to the main button
+* **chip:** `closeTargetMin` theme key. With the design on, the remove button has an invisible 44px hit area, which may overlap the main button
+* **docs:** the chip page describes the new inputs, with an example
+
+#### Changed
+
+* **chip:** with the design on, a long label stays on one line with an ellipsis and the full text is its title, and the inner gap uses the design spacing. Nothing changes with the design off
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.14.1](https://github.com/pis2co/dasar-ui/compare/v3.14.0...v3.14.1) (2026-12-01)
 
 #### Added

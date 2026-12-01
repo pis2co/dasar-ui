@@ -293,6 +293,17 @@ $dasar-chip-close-colors:
 // after the base rule it replaces. `:where` adds no weight, so the rule order in
 // this file decides between two rules of the same weight
 :where([data-dasar-design='on']) {
+  // Section 9.2: the inner content and the label may shrink, so the ellipsis of
+  // the label actually renders instead of overflowing
+  .dasar-chip .chip-inner-content {
+    gap: var(--dasar-chip-inner-gap, var(--dasar-ds-space-4));
+    min-width: 0;
+  }
+
+  .dasar-chip .chip-label-wrapper {
+    min-width: 0;
+  }
+
   // Section 5.2 and DR-42: the offset is logical, so it mirrors in a right to
   // left page, and the physical margins retire
   .dasar-chip .chip-close-wrapper {
@@ -306,6 +317,19 @@ $dasar-chip-close-colors:
   // shared radius of the base rule stops applying under the design
   .dasar-chip .chip-close-wrapper {
     border-radius: var(--dasar-ds-radius-full);
+  }
+
+  // A1: the remove control clips nothing, so the larger target is one centred
+  // pseudo element and the drawn size stays. The remove button is painted after
+  // the main button, so its target wins where the two overlap
+  .dasar-chip .chip-close-wrapper::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: max(100%, var(--dasar-chip-close-target-min, var(--dasar-ds-target-min)));
+    height: max(100%, var(--dasar-chip-close-target-min, var(--dasar-ds-target-min)));
   }
 
   // DR-09: the ring width and offset come from the design tokens
@@ -322,6 +346,15 @@ $dasar-chip-close-colors:
   .dasar-chip .chip-close-wrapper {
     transition: none;
   }
+}
+
+// DR-39: content-fluid zeroes the inner gap, and the label section has no
+// padding or margin to remove. The block comes after the design block, so it
+// wins over the design inner gap
+.dasar-chip .chip-inner-content.fluid {
+  gap: 0;
+  padding: 0;
+  margin: 0;
 }
 
 // F7: both selectors this rule used to carry could not match. The close control

@@ -529,3 +529,195 @@ describe('DasarChip remove control offset, contracts sections 5.2 and 8.6', () =
     ).not.toBe(xl);
   });
 });
+
+describe('DasarChip close target, contracts section 0a', () => {
+  let fixture: Fixture;
+  const target = 'max(100%, var(--dasar-chip-close-target-min, var(--dasar-ds-target-min)))';
+
+  beforeEach(async () => {
+    await configureChip();
+  });
+
+  afterEach(() => {
+    designOff();
+    TestBed.resetTestingModule();
+  });
+
+  it('gives the remove control a centred target of at least its drawn box with the design on', async () => {
+    designOn();
+    fixture = await createChip({ removable: true });
+    const close = closeOf(fixture);
+    const rules = collectRules().filter(
+      (rule) =>
+        rule.media === null &&
+        isDesignScoped(rule.selector) &&
+        /::after/.test(rule.selector) &&
+        matchesAny(rule.selector, close, false),
+    );
+    expect(
+      rules.length,
+      'contracts section 0a gives the chip remove button the same centred pseudo element target as the button, with --dasar-chip-close-target-min',
+    ).toBeGreaterThan(0);
+    const rule = rules[0];
+    expect(
+      compact(rule.style.getPropertyValue('content')),
+      'the target pseudo element must be generated',
+    ).toMatch(/^(''|"")$/);
+    expect(rule.style.getPropertyValue('position'), 'the target must be positioned').toBe(
+      'absolute',
+    );
+    expect(
+      compact(rule.style.getPropertyValue('width')),
+      `the target width must be ${compact(target)}, with the component variable first so an app that sets 0px removes the enlargement`,
+    ).toBe(compact(target));
+    expect(
+      compact(rule.style.getPropertyValue('height')),
+      `the target height must be ${compact(target)}`,
+    ).toBe(compact(target));
+  });
+
+  it('adds no close target with the design off', async () => {
+    fixture = await createChip({ removable: true });
+    const close = closeOf(fixture);
+    const rules = collectRules().filter(
+      (rule) =>
+        rule.media === null &&
+        /::after/.test(rule.selector) &&
+        matchesAny(rule.selector, close, false),
+    );
+    expect(
+      rules.length,
+      'the larger close target is a design on method, so no ::after rule may match the remove control with the design off',
+    ).toBe(0);
+  });
+});
+
+describe('DasarChip label and inner content rules, contracts sections 5.2 and 9.2', () => {
+  let fixture: Fixture;
+
+  beforeEach(async () => {
+    await configureChip();
+  });
+
+  afterEach(() => {
+    designOff();
+    TestBed.resetTestingModule();
+  });
+
+  it('uses the design inner gap with the design on', async () => {
+    designOn();
+    fixture = await createChip({ removable: true });
+    expectWinner(
+      innerContentOf(fixture),
+      'gap',
+      'var(--dasar-chip-inner-gap, var(--dasar-ds-space-4))',
+      'contracts section 5.2 gives the inner content gap 4 from the design grid',
+    );
+  });
+
+  it('keeps the current inner gap with the design off', async () => {
+    fixture = await createChip({ removable: true });
+    expectWinner(
+      innerContentOf(fixture),
+      'gap',
+      'var(--dasar-chip-inner-gap, var(--dasar-space-1))',
+      'the design off inner gap keeps its current fallback',
+    );
+  });
+
+  it('lets content-fluid zero the inner gap, padding and margin', async () => {
+    fixture = await createChip({ removable: true });
+    const content = innerContentOf(fixture);
+    content.classList.add('fluid');
+    for (const property of ['gap', 'padding', 'margin']) {
+      expectWinner(
+        content,
+        property,
+        '0px',
+        `contracts section 2.4 makes content-fluid zero the inner ${property}`,
+      );
+    }
+  });
+
+  it('lets the label shrink so the ellipsis renders with the design on', async () => {
+    designOn();
+    fixture = await createChip({ removable: true, label: 'A long chip label that overflows' });
+    expectWinner(
+      innerContentOf(fixture),
+      'min-width',
+      '0px',
+      'contracts section 9.2 makes .chip-inner-content a shrinking flex item so the ellipsis renders',
+    );
+    expectWinner(
+      labelWrapperOf(fixture),
+      'min-width',
+      '0px',
+      'contracts section 9.2 makes .chip-label-wrapper a shrinking flex item so the ellipsis renders',
+    );
+  });
+
+  it('keeps the one line label clipping rules in both modes', async () => {
+    for (const design of [false, true]) {
+      if (design) {
+        designOn();
+      } else {
+        designOff();
+      }
+      fixture = await createChip({ removable: true, label: 'A long chip label that overflows' });
+      const label = labelWrapperOf(fixture);
+      expectWinner(label, 'text-overflow', 'ellipsis', 'the chip label keeps its ellipsis');
+      expectWinner(label, 'white-space', 'nowrap', 'the chip label stays on one line');
+      expectWinner(label, 'overflow', 'hidden', 'the chip label keeps clipping its overflow');
+    }
+  });
+});
+
+describe('DasarChip theme keys, contracts sections 3.3 and 0a', () => {
+  let service: DasarThemeService;
+
+  beforeEach(async () => {
+    await configureChip();
+    service = TestBed.inject(DasarThemeService);
+  });
+
+  afterEach(() => {
+    const root = document.documentElement;
+    root.style.removeProperty('--dasar-chip-close-focus-ring');
+    root.style.removeProperty('--dasar-chip-close-inset-inline-end');
+    root.style.removeProperty('--dasar-chip-close-target-min');
+    root.removeAttribute('data-theme');
+    TestBed.resetTestingModule();
+  });
+
+  const rows = [
+    {
+      key: 'closeFocusRing',
+      variable: '--dasar-chip-close-focus-ring',
+      value: 'rgb(1, 2, 3)',
+    },
+    {
+      key: 'closeInsetInlineEnd',
+      variable: '--dasar-chip-close-inset-inline-end',
+      value: '7px',
+    },
+    {
+      key: 'closeTargetMin',
+      variable: '--dasar-chip-close-target-min',
+      value: '0px',
+    },
+  ];
+
+  for (const row of rows) {
+    it(`maps the chip ${row.key} key to ${row.variable}`, () => {
+      (service as any).setGlobalTheme({
+        mode: 'light',
+        tokens: { light: { chip: { [row.key]: row.value } } },
+      });
+      const value = document.documentElement.style.getPropertyValue(row.variable);
+      expect(
+        value,
+        `the chip theme key ${row.key} must reach ${row.variable} through chipMap, because the close control rules read it`,
+      ).toBe(row.value);
+    });
+  }
+});

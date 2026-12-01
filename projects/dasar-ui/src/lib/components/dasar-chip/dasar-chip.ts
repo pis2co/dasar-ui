@@ -45,9 +45,14 @@ export interface DasarChipConfig {
   containerStyle?: StyleType;
   contentStyle?: StyleType;
   labelStyle?: StyleType;
+  iconStyle?: StyleType;
+  closeStyle?: StyleType;
   containerClass?: ClassType;
   contentClass?: ClassType;
   labelClass?: ClassType;
+  iconClass?: ClassType;
+  closeClass?: ClassType;
+  contentFluid?: boolean;
 }
 
 @Directive({ selector: '[chip-label-slot]', standalone: true })
@@ -154,6 +159,43 @@ export class DasarChip {
     this.themeProvider,
     this.themeService,
   );
+  @Input({ alias: 'icon-style' }) iconStyle = resolveThemeDefault(
+    'chip',
+    'iconStyle',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'icon-class' }) iconClass = resolveThemeDefault(
+    'chip',
+    'iconClass',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'close-style' }) closeStyle = resolveThemeDefault(
+    'chip',
+    'closeStyle',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'close-class' }) closeClass = resolveThemeDefault(
+    'chip',
+    'closeClass',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'content-fluid', transform: booleanAttribute }) contentFluid =
+    resolveThemeDefault('chip', 'contentFluid', false, this.themeProvider, this.themeService);
+  @Input({ alias: 'aria-label' }) ariaLabel?: string;
+  @Input({ alias: 'aria-labelledby' }) ariaLabelledBy?: string;
+  @Input({ alias: 'aria-describedby' }) ariaDescribedBy?: string;
+  @Input({ alias: 'aria-expanded' }) ariaExpanded?: boolean | string;
+  @Input({ alias: 'aria-controls' }) ariaControls?: string;
+  @Input({ alias: 'aria-haspopup' }) ariaHasPopup?: boolean | string;
+  @Input({ alias: 'aria-current' }) ariaCurrent?: boolean | string;
   @Input({ transform: booleanAttribute }) removable = resolveThemeDefault(
     'chip',
     'removable',
@@ -187,6 +229,15 @@ export class DasarChip {
   onHostClick(event: MouseEvent) {
     event.stopPropagation();
     event.preventDefault();
+  }
+
+  /**
+   * A7: a clipped label is reachable in full through a title, and only with the
+   * design on. A label that comes from a slot or from the default projection is
+   * app content and gets no generated title
+   */
+  get labelTitle(): string | null {
+    return this.themeService?.newDesign() ? (this.label ?? null) : null;
   }
 
   click(event: Event) {
