@@ -60,9 +60,10 @@
       compare both settings. Its label shows the current state and the next action
     </p>
     <p>
-      Only the icon, theme provider colors and motion, and shared tokens react to the setting now.
-      Other components change in later releases. The tokens exist in both modes, but defining a
-      token changes nothing until a component reads it
+      The icon, the theme provider colors and motion, the shared tokens, and the actions react to
+      the setting now: buttons, button groups, toggles, chips, menus and the ripple. Other
+      components change in later releases. The tokens exist in both modes, but defining a token
+      changes nothing until a component reads it
     </p>
 
     <doc-example-component
@@ -154,6 +155,33 @@
         themeConfig as the theme config example
       </p>
     </doc-example-component>
+
+    <h3>Actions</h3>
+    <p>
+      These values apply with the design on. Each one keeps the component variable first, so an app
+      override still wins, and the current shared variable is no longer read where a design value
+      exists
+    </p>
+    <dasar-table
+      [columns]="actionColumns"
+      [data]="actionDesignValues"
+      appearance="outline"
+      [striped]="true"
+    />
+    <p>
+      The hit target is one centred pseudo element on the button and on the toggle, so the drawn
+      size does not change. A 24px control needs 20px of clear space and a 32px control needs 12px,
+      half of it on each side, or the targets of neighbours overlap. Joined controls do not grow
+      along the shared axis, a parent with clipped overflow cuts the target, and a button or toggle
+      with a ripple keeps its clipping and gets no larger target. A chip remove control gets its own
+      target and may overlap the main control, where it wins because it is painted later. A menu
+      item takes the target as a minimum height instead
+    </p>
+    <p>
+      Two parts are only partly fixed: a chip label and a menu item label are cut with an ellipsis
+      and get a <code>title</code> with the full text, and both happen only while the design is on.
+      Keyboard and touch users can reach neither the title nor the full text
+    </p>
 
     <h3>Icon sizes</h3>
     <dasar-table [columns]="iconColumns" [data]="iconSizes" appearance="outline" [striped]="true" />

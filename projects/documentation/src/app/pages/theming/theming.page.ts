@@ -352,6 +352,59 @@ this.theme.setGlobalTheme(themeConfig);`;
     },
   ];
 
+  protected readonly actionColumns: DasarTableColumn[] = [
+    { key: 'part', label: 'Component and part' },
+    { key: 'value', label: 'Design value' },
+  ];
+  protected readonly actionDesignValues = [
+    { part: 'button and toggle, height', value: '24, 32, 40, 48 and 56px for xs to xl' },
+    { part: 'button and toggle, inline padding', value: '8, 8, 16, 16 and 24px for xs to xl' },
+    { part: 'button and toggle, gap', value: '4px at xs and sm, 8px at md to xl' },
+    {
+      part: 'button and toggle, text',
+      value: '12, 14, 14, 16 and 20px with the matching line height',
+    },
+    {
+      part: 'button and toggle, corner',
+      value: '0, 4, 4, 8, 12, 16 and full for none to full, so the default md is 8px',
+    },
+    {
+      part: 'button and toggle, motion and shadow',
+      value: '150ms with the shared easing, elevation 2 elevated and elevation 1 pressed',
+    },
+    {
+      part: 'button and toggle, focus ring',
+      value: 'width, offset and colour from the design focus ring tokens, on every variant',
+    },
+    {
+      part: 'button and toggle, hit target',
+      value: '44px minimum from --dasar-ds-target-min, with a per component override',
+    },
+    {
+      part: 'button group, gap and corners',
+      value:
+        '8px detached gap, inner corners 0, outer corner from the design corner of its radius name',
+    },
+    {
+      part: 'chip, inner content and remove control',
+      value:
+        '4px inner gap, remove control 4px from the end edge, 150ms hover, 2px ring at 2px offset',
+    },
+    {
+      part: 'menu, panel and items',
+      value:
+        '4px panel padding, elevation 2 panel and elevation 3 elevated, 8px item gap, 4px divider margin, item corner at half the panel corner, 44px item minimum height',
+    },
+    {
+      part: 'menu, motion and focus',
+      value: '150ms panel animation and item transition, 2px item ring at 2px offset',
+    },
+    {
+      part: 'ripple, effect',
+      value: '250ms expansion with the shared easing, colour unchanged at --dasar-ripple-color',
+    },
+  ];
+
   protected readonly iconColumns: DasarTableColumn[] = [
     { key: 'size', label: 'Size' },
     { key: 'off', label: 'Design off, width × height in px' },
