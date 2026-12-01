@@ -54,6 +54,10 @@ export interface DasarMenuConfig {
   containerClass?: ClassType;
   panelClass?: ClassType;
   itemClass?: ClassType;
+  dividerClass?: ClassType;
+  dividerStyle?: StyleType;
+  labelClass?: ClassType;
+  labelStyle?: StyleType;
   disabled?: boolean;
   fluid?: boolean;
 }
@@ -93,8 +97,7 @@ const defaultMenuConfig = defaultMenuProvider.useValue;
         const baseConfig = parentConfig ?? defaultMenuConfig;
         return {
           ...baseConfig,
-          container:
-            themeProvider?.wrapperElement ?? baseConfig?.container ?? 'body',
+          container: themeProvider?.wrapperElement ?? baseConfig?.container ?? 'body',
         };
       },
     },
@@ -210,6 +213,38 @@ export class DasarMenu {
     this.themeService,
   );
 
+  @Input('divider-class') dividerClass: ClassType = resolveThemeDefault(
+    'menu',
+    'dividerClass',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+
+  @Input('divider-style') dividerStyle: StyleType = resolveThemeDefault(
+    'menu',
+    'dividerStyle',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+
+  @Input('label-class') labelClass: ClassType = resolveThemeDefault(
+    'menu',
+    'labelClass',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+
+  @Input('label-style') labelStyle: StyleType = resolveThemeDefault(
+    'menu',
+    'labelStyle',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+
   @Input({ transform: booleanAttribute }) disabled: boolean = resolveThemeDefault(
     'menu',
     'disabled',
@@ -244,6 +279,15 @@ export class DasarMenu {
 
   get itemIconSize(): number {
     return fieldIconSize(this.size);
+  }
+
+  /**
+   * A7: the full text of a clipped label is reachable by a title, and only with
+   * the design on. A custom item template renders app content and gets no
+   * generated title, because it does not render this element
+   */
+  labelTitle(item: DasarMenuItem): string | null {
+    return this.themeService?.newDesign() ? (item.label ?? null) : null;
   }
 
   onItemSelect(item: DasarMenuItem): void {

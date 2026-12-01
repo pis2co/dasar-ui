@@ -193,6 +193,140 @@ describe('DasarMenu section inputs', () => {
 
   afterEach(teardownMenuEnvironment);
 
+  it('declares the four new section inputs with their contracts template names', () => {
+    const declared = reflectComponentType(DasarMenu)!.inputs.map((input) => input.templateName);
+    expect(declared, 'divider-class must be declared as a kebab case input').toContain(
+      'divider-class',
+    );
+    expect(declared, 'divider-style must be declared as a kebab case input').toContain(
+      'divider-style',
+    );
+    expect(declared, 'label-class must be declared as a kebab case input').toContain('label-class');
+    expect(declared, 'label-style must be declared as a kebab case input').toContain('label-style');
+    expect(declared, 'the current camel case inputs must stay unnamed, DR-44').toEqual(
+      expect.arrayContaining([
+        'items',
+        'itemClass',
+        'itemStyle',
+        'panelClass',
+        'panelStyle',
+        'containerClass',
+        'containerStyle',
+        'size',
+        'radius',
+        'appearance',
+        'placement',
+        'disabled',
+        'fluid',
+      ]),
+    );
+  });
+
+  it('adds divider-class and divider-style to the divider element', async () => {
+    const fixture = await createHost(MenuNewInputsHost);
+    await openMenu(fixture, '.trigger-new-inputs');
+    applyInputs({ 'divider-class': 'app-divider', 'divider-style': { margin: '2px' } });
+
+    const divider = document.querySelector('.dasar-menu-divider') as HTMLElement | null;
+    expect(divider, 'the menu must render one divider').not.toBeNull();
+    expect(
+      divider!.classList,
+      'divider-class must be added to .dasar-menu-divider, the divider section input is missing',
+    ).toContain('app-divider');
+    expect(
+      divider!.style.getPropertyValue('margin'),
+      'divider-style must be applied to .dasar-menu-divider, the divider style input is missing',
+    ).toBe('2px');
+  });
+
+  it('adds label-class and label-style to the item label element', async () => {
+    const fixture = await createHost(MenuNewInputsHost);
+    await openMenu(fixture, '.trigger-new-inputs');
+    applyInputs({ 'label-class': 'app-label', 'label-style': { color: 'rgb(1, 2, 3)' } });
+
+    const label = labelFor(0);
+    expect(label, 'the menu must render a default item label').not.toBeNull();
+    expect(
+      label!.classList,
+      'label-class must be added to .dasar-menu-item-label, the label section input is missing',
+    ).toContain('app-label');
+    expect(
+      label!.style.getPropertyValue('color'),
+      'label-style must be applied to .dasar-menu-item-label, the label style input is missing',
+    ).toBe('rgb(1, 2, 3)');
+  });
+
+  it('reads the divider and label section keys from the component config', async () => {
+    const fixture = await createHost(MenuNewInputsHost, {
+      menu: {
+        dividerClass: 'cfg-divider',
+        dividerStyle: { margin: '3px' },
+        labelClass: 'cfg-label',
+        labelStyle: { color: 'rgb(4, 5, 6)' },
+      },
+    });
+    await openMenu(fixture, '.trigger-new-inputs');
+
+    const divider = document.querySelector('.dasar-menu-divider') as HTMLElement | null;
+    const label = labelFor(0);
+    expect(divider, 'the menu must render one divider').not.toBeNull();
+    expect(label, 'the menu must render a default item label').not.toBeNull();
+    expect(
+      divider!.classList,
+      'dividerClass must be read from the menu component config',
+    ).toContain('cfg-divider');
+    expect(
+      divider!.style.getPropertyValue('margin'),
+      'dividerStyle must be read from the menu component config',
+    ).toBe('3px');
+    expect(label!.classList, 'labelClass must be read from the menu component config').toContain(
+      'cfg-label',
+    );
+    expect(
+      label!.style.getPropertyValue('color'),
+      'labelStyle must be read from the menu component config',
+    ).toBe('rgb(4, 5, 6)');
+  });
+
+  it('gives the explicit divider and label inputs priority over the component config', async () => {
+    const fixture = await createHost(MenuNewInputsHost, {
+      menu: {
+        dividerClass: 'cfg-divider',
+        dividerStyle: { margin: '3px' },
+        labelClass: 'cfg-label',
+        labelStyle: { color: 'rgb(4, 5, 6)' },
+      },
+    });
+    await openMenu(fixture, '.trigger-new-inputs');
+    applyInputs({
+      'divider-class': 'app-divider',
+      'divider-style': { margin: '2px' },
+      'label-class': 'app-label',
+      'label-style': { color: 'rgb(1, 2, 3)' },
+    });
+
+    const divider = document.querySelector('.dasar-menu-divider') as HTMLElement | null;
+    const label = labelFor(0);
+    expect(divider, 'the menu must render one divider').not.toBeNull();
+    expect(label, 'the menu must render a default item label').not.toBeNull();
+    expect(
+      divider!.classList.contains('cfg-divider'),
+      'the explicit divider-class must replace the config class, not both at once',
+    ).toBe(false);
+    expect(divider!.classList, 'the explicit divider-class must win').toContain('app-divider');
+    expect(divider!.style.getPropertyValue('margin'), 'the explicit divider-style must win').toBe(
+      '2px',
+    );
+    expect(
+      label!.classList.contains('cfg-label'),
+      'the explicit label-class must replace the config class, not both at once',
+    ).toBe(false);
+    expect(label!.classList, 'the explicit label-class must win').toContain('app-label');
+    expect(label!.style.getPropertyValue('color'), 'the explicit label-style must win').toBe(
+      'rgb(1, 2, 3)',
+    );
+  });
+
   it('binds container-class and container-style to the dasar-menu host', async () => {
     const fixture = await createHost(MenuNewInputsHost);
     await openMenu(fixture, '.trigger-new-inputs');
@@ -247,6 +381,110 @@ describe('DasarMenu section inputs', () => {
     expect(menu!.style.getPropertyValue('padding'), 'the explicit containerStyle must win').toBe(
       '6px',
     );
+  });
+});
+
+describe('DasarMenu label titles', () => {
+  const themeService = (): DasarThemeService => TestBed.inject(DasarThemeService);
+
+  /** The menu lives in an overlay, so the app wide tick is what re-renders it. */
+  const refreshOverlay = (fixture: ComponentFixture<unknown>): void => {
+    fixture.detectChanges();
+    TestBed.inject(ApplicationRef).tick();
+  };
+
+  const labelTitles = (): (string | null)[] =>
+    (Array.from(document.querySelectorAll('.dasar-menu-item-label')) as HTMLElement[]).map(
+      (label) => label.getAttribute('title'),
+    );
+
+  beforeEach(rememberDesignMarker);
+
+  afterEach(teardownMenuEnvironment);
+
+  it('adds no title to a default item label while the design is off', async () => {
+    const fixture = await createHost(MenuGuardHost);
+    await openMenu(fixture, '.trigger-guard');
+    expect(themeService().newDesign(), 'the design setting starts off').toBe(false);
+
+    expect(labelTitles().length, 'the guard host renders three default labels').toBe(3);
+    expect(
+      labelTitles(),
+      'a default item label must have no title while the design is off, A7 applies only with the design on',
+    ).toEqual([null, null, null]);
+  });
+
+  it('gives every default item label its full text as the title while the design is on', async () => {
+    const fixture = await createHost(MenuGuardHost);
+    await openMenu(fixture, '.trigger-guard');
+    themeService().setNewDesign(true);
+    refreshOverlay(fixture);
+
+    expect(labelTitles().length, 'the guard host renders three default labels').toBe(3);
+    expect(
+      labelTitles(),
+      'the default item label must carry item.label as its title while the design is on, the A7 title is missing',
+    ).toEqual(['One', 'Two', 'Disabled Item']);
+  });
+
+  it('follows a change of the design setting while the menu is open', async () => {
+    const fixture = await createHost(MenuGuardHost);
+    await openMenu(fixture, '.trigger-guard');
+    expect(labelTitles(), 'the title starts absent with the design off').toEqual([
+      null,
+      null,
+      null,
+    ]);
+
+    themeService().setNewDesign(true);
+    refreshOverlay(fixture);
+    expect(
+      labelTitles(),
+      'turning the design on must add the title without reopening the menu',
+    ).toEqual(['One', 'Two', 'Disabled Item']);
+
+    themeService().setNewDesign(false);
+    refreshOverlay(fixture);
+    expect(
+      labelTitles(),
+      'turning the design off must remove the title again without reopening the menu',
+    ).toEqual([null, null, null]);
+  });
+
+  it('adds no generated title to a custom item template in either design mode', async () => {
+    const fixture = await createHost(MenuCustomGuardHost);
+    await openMenu(fixture, '.trigger-custom-guard');
+
+    const customLabels = () =>
+      Array.from(document.querySelectorAll('.custom-guard-label')) as HTMLElement[];
+    expect(customLabels().length, 'the custom item template still renders').toBe(2);
+    expect(
+      customLabels().map((label) => label.textContent?.trim()),
+      'the custom item template keeps the item and index context',
+    ).toEqual(['0: A long custom label one', '1: A long custom label two']);
+    expect(
+      document.querySelectorAll('.dasar-menu-item-label').length,
+      'a custom item template must not render the default label',
+    ).toBe(0);
+
+    for (const mode of [false, true]) {
+      themeService().setNewDesign(mode);
+      refreshOverlay(fixture);
+      for (const label of customLabels()) {
+        expect(
+          label.hasAttribute('title'),
+          `app content from menu-item-template must not gain a generated title with the design ${
+            mode ? 'on' : 'off'
+          }`,
+        ).toBe(false);
+      }
+      for (const item of items()) {
+        expect(
+          item.hasAttribute('title'),
+          `the item element must not gain a generated title with the design ${mode ? 'on' : 'off'}`,
+        ).toBe(false);
+      }
+    }
   });
 });
 

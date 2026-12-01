@@ -70,6 +70,7 @@
   &.fluid {
     width: 100%;
     min-width: 0;
+    padding: 0;
   }
 }
 
@@ -147,9 +148,103 @@
   outline: 2px solid var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
 }
 
-// With the design on the item ring takes its width and offset from the design
-// tokens. `:where` adds no specificity
+// Design on. Every value keeps the component variable first and replaces the
+// current shared variable with a design token. Each rule comes after the base
+// rule it replaces, and `:where` adds no specificity
+
+$dasar-menu-panel-corners: (
+  none: 0,
+  xs: 4,
+  sm: 4,
+  md: 8,
+  lg: 12,
+  xl: 16,
+  full: full,
+);
+
+// A panel corner and the item corner inside it, from contracts section 5.4
+$dasar-menu-item-corners: (
+  none: 0,
+  xs: 4,
+  sm: 4,
+  md: 4,
+  lg: 8,
+  xl: 8,
+  full: full,
+);
+
+$dasar-menu-item-sizes: (sm 8 8 14, md 8 16 14, lg 8 16 16);
+
 :where([data-dasar-design='on']) {
+  .dasar-menu-panel {
+    padding: var(--dasar-menu-panel-padding, var(--dasar-ds-space-4));
+    box-shadow: var(--dasar-menu-panel-shadow, var(--dasar-ds-elevation-2));
+    animation: fadeIn var(--dasar-ds-duration-150) var(--dasar-ds-easing) forwards;
+  }
+
+  .dasar-menu-panel.appearance-elevated {
+    box-shadow: var(--dasar-menu-elevated-shadow, var(--dasar-ds-elevation-3));
+  }
+
+  @each $name, $corner in $dasar-menu-panel-corners {
+    .dasar-menu-panel.radius-#{$name} {
+      border-radius: var(--dasar-menu-panel-radius-#{$name}, var(--dasar-ds-radius-#{$corner}));
+    }
+  }
+
+  // DR-05: the item corner follows the panel corner it sits in
+  @each $name, $corner in $dasar-menu-item-corners {
+    .dasar-menu-panel.radius-#{$name} .dasar-menu-item {
+      border-radius: var(--dasar-menu-item-radius, var(--dasar-ds-radius-#{$corner}));
+    }
+  }
+
+  // Section 0a, approved on 2026-12-01: an item is as tall as the button of the
+  // same size name and not the 44px target, because a stacked target made every
+  // item far taller than a button. The border box makes the minimum height the
+  // drawn height, which is what a button does with its own height
+  .dasar-menu-item {
+    gap: var(--dasar-menu-item-gap, var(--dasar-ds-space-8));
+    transition: background-color var(--dasar-ds-duration-150) var(--dasar-ds-easing);
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  // A7: the label clips to one line and can shrink, so the ellipsis renders
+  .dasar-menu-item-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  @each $name, $vertical, $horizontal, $font in $dasar-menu-item-sizes {
+    .dasar-menu-panel.size-#{$name} .dasar-menu-item {
+      padding: var(--dasar-menu-item-padding-vertical, var(--dasar-ds-space-#{$vertical}))
+        var(--dasar-menu-item-padding-horizontal, var(--dasar-ds-space-#{$horizontal}));
+      font-size: var(--dasar-ds-font-size-#{$font});
+      line-height: var(--dasar-ds-line-height-#{$font});
+    }
+  }
+
+  // The button height of the same size name, from contracts section 4.1, is the
+  // item minimum height. Stacked items are therefore below the 44px target
+  .dasar-menu-panel.size-sm .dasar-menu-item {
+    min-height: var(--dasar-ds-space-32);
+  }
+
+  .dasar-menu-panel.size-md .dasar-menu-item {
+    min-height: calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8));
+  }
+
+  .dasar-menu-panel.size-lg .dasar-menu-item {
+    min-height: var(--dasar-ds-space-48);
+  }
+
+  .dasar-menu-divider {
+    margin: var(--dasar-menu-divider-margin-vertical, var(--dasar-ds-space-4)) 0;
+  }
+
   .dasar-menu-item:focus-visible:not(.disabled) {
     outline: var(--dasar-ds-focus-ring-width) solid
       var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
@@ -164,7 +259,8 @@
 }
 
 // DR-11: reduced motion covers the panel animation and the item transition in
-// both modes. The block comes after the design ring block
+// both modes. The block comes after the design block, so it also covers the
+// design durations
 @media (prefers-reduced-motion: reduce) {
   .dasar-menu .dasar-menu-panel {
     animation: none;

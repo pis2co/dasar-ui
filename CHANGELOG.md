@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.16.0](https://github.com/pis2co/dasar-ui/compare/v3.15.1...v3.16.0) (2026-12-01)
+
+#### Added
+
+* **menu:** `divider-class`, `divider-style`, `label-class` and `label-style` inputs, with matching config keys
+* **docs:** the menu page describes the new inputs, with an example
+
+#### Changed
+
+* **menu:** `fluid` now also removes the panel padding, in both designs
+* **menu:** with the design on, the panel and items use design spacing, text, corners, motion and elevation. Items are at least 32, 40 and 48px high for `sm`, `md` and `lg`, which is below the 44px target for the first two. A long label ends in an ellipsis and its full text is the title
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.15.1](https://github.com/pis2co/dasar-ui/compare/v3.15.0...v3.15.1) (2026-12-01)
 
 #### Added
