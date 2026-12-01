@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.10.0](https://github.com/pis2co/dasar-ui/compare/v3.9.0...v3.10.0) (2026-12-01)
+
+#### Added
+
+* **theme:** `provideDasarDesign()` turns the new design on at startup, `DasarThemeService.setNewDesign()` switches it at run time, `newDesign` reads it, and `DasarThemeConfig.newDesign` sets it through `setGlobalTheme`. It is off by default and marks the document element with `data-dasar-design="on"`. In this version the setting changes no appearance
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.9.0](https://github.com/pis2co/dasar-ui/compare/v3.8.0...v3.9.0) (2026-12-01)
 
 #### Added

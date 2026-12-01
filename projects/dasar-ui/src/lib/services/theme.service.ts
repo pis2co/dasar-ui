@@ -41,6 +41,9 @@ import {
 import { dasarVariables } from '../styles/theme';
 import {
   DOCUMENT,
+  signal,
+  provideEnvironmentInitializer,
+  EnvironmentProviders,
   inject,
   Injectable,
   PLATFORM_ID,
@@ -102,6 +105,10 @@ export const designMap: Record<keyof DasarThemeDesign, string> = {
   textWarningColor: '--dasar-ds-text-warning-color',
   controlBorderColor: '--dasar-ds-control-border-color',
 };
+
+export function provideDasarDesign(): EnvironmentProviders {
+  return provideEnvironmentInitializer(() => inject(DasarThemeService).setNewDesign(true));
+}
 
 export const commonMap: Record<keyof DasarThemeCommon, string> = {
   primaryColor: '--dasar-theme-primary-color',
@@ -1308,6 +1315,8 @@ function buildDefaultThemeConfig(mode: DasarThemeMode = 'light'): DasarThemeConf
   providedIn: 'root',
 })
 export class DasarThemeService {
+  private readonly newDesignState = signal(false);
+  public readonly newDesign = this.newDesignState.asReadonly();
   private themeState = new BehaviorSubject<DasarThemeConfig>({
     mode: 'light',
   });
@@ -1330,6 +1339,7 @@ export class DasarThemeService {
   }
 
   public setGlobalTheme(config: DasarThemeConfig, targetElement?: HTMLElement) {
+    if (config.newDesign !== undefined) this.setNewDesign(config.newDesign);
     if (!isPlatformBrowser(this.platformId)) {
       this.themeState.next(config);
       return;
@@ -1446,6 +1456,15 @@ export class DasarThemeService {
       this.injectMappedTokens(root, config.tokens?.[config.mode]?.tree, treeMap);
     }
     this.themeState.next(config);
+  }
+
+  public setNewDesign(enabled: boolean): void {
+    this.newDesignState.set(enabled);
+    if (enabled) {
+      this.renderer.setAttribute(this.document.documentElement, 'data-dasar-design', 'on');
+    } else {
+      this.renderer.removeAttribute(this.document.documentElement, 'data-dasar-design');
+    }
   }
 
   public themeVariable(): DasarThemeConfig {

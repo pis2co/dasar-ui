@@ -1383,6 +1383,7 @@ export interface DasarThemeDesign {
 }
 
 export interface DasarThemeConfig {
+  newDesign?: boolean;
   mode: DasarThemeMode;
   colors?: DasarThemeColors;
   components?: DasarComponentConfig;
