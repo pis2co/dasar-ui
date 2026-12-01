@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.7.0](https://github.com/pis2co/dasar-ui/compare/v3.6.0...v3.7.0) (2026-12-01)
+
+#### Added
+
+* **breakpoint:** `breakpoint-class` and `breakpoint-style` inputs apply to the host, with component config keys `breakpointClass` and `breakpointStyle`. Current host classes, classes the app writes and the `hidden-at` and `show-at` behaviour stay
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.6.0](https://github.com/pis2co/dasar-ui/compare/v3.5.5...v3.6.0) (2026-12-01)
 
 #### Added
