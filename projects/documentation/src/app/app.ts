@@ -1,4 +1,4 @@
-import { getDocsContent } from './docs-content.generated';
+import { docsVersion } from './docs-version.generated';
 import {
   DasarThemeProviderComponent,
   DasarBreakpointService,
@@ -26,8 +26,6 @@ interface HeaderAction {
   appearance: 'solid' | 'outline';
   textOnDesktop?: boolean;
 }
-
-const packageJson = getDocsContent('projects/dasar-ui/package.json');
 
 @Component({
   imports: [
@@ -96,10 +94,7 @@ export class App {
       appearance: 'solid',
     },
   ]);
-  protected readonly version: string = (typeof packageJson === 'string'
-    ? (JSON.parse(packageJson) as { version: string })
-    : (packageJson as unknown as { version: string })
-  ).version;
+  protected readonly version: string = docsVersion;
   protected readonly latestVersion = signal<string | null>(null);
 
   constructor() {

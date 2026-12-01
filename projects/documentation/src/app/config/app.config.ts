@@ -1,4 +1,9 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
+import { initializePrism } from '../utils/prism';
 import { provideRouter } from '@angular/router';
 
 import { routes } from '../routes/app.routes';
@@ -10,6 +15,7 @@ registerLocaleData(localeId, 'id-ID');
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideAppInitializer(initializePrism),
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideClientHydration(),

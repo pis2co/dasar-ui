@@ -1,12 +1,7 @@
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { inject, Pipe, PipeTransform, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import * as Prism from 'prismjs';
-
-import 'prismjs/components/prism-typescript';
-import 'prismjs/components/prism-markup';
-import 'prismjs/components/prism-sass';
-import 'prismjs/components/prism-css';
+import { Prism } from './prism';
 
 @Pipe({
   name: 'highlight',
