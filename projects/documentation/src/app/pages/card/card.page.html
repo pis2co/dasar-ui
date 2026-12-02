@@ -109,13 +109,13 @@
       The close corner is the card corner minus the gap minus the border width, and never below 0.
       Size names mean the same corner as on a button.
     </p>
-    <div callout kind="tip" label="Tip">
+    <dasar-alert callout [live]="false" variant="primary" appearance="outline" title="Tip">
       An app that changes the card radius moves both curves, so nothing else needs to change.
-    </div>
-    <div callout kind="compat" label="Radius name">
+    </dasar-alert>
+    <dasar-alert callout [live]="false" variant="success" appearance="outline" title="Radius name">
       Components inside follow the radius name. With <code>none</code> the footer buttons are
       square, unless a button sets its own radius.
-    </div>
+    </dasar-alert>
     <dl facts>
       <dt>Bordered md card</dt>
       <dd>8px card corner, 3px close corner</dd>
@@ -138,9 +138,9 @@
       This keeps the slots of a nested card, modal or drawer from opening an empty section in the
       outer one.
     </p>
-    <div callout kind="warning" label="Not detected">
+    <dasar-alert callout [live]="false" variant="warning" appearance="outline" title="Not detected">
       A slot inside a plain wrapper element is not found, so its section does not open.
-    </div>
+    </dasar-alert>
     <dl facts>
       <dt>Works</dt>
       <dd>A slot element directly in the card</dd>

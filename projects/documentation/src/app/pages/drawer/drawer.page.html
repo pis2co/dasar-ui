@@ -140,13 +140,13 @@
       left or bottom drawer, or a right or bottom one in right to left, the close corner matches it
       at 3px by default, and the button moves 1px so both gaps are equal. Otherwise it stays 8px
     </p>
-    <div callout kind="warning" label="Heads up">
+    <dasar-alert callout [live]="false" variant="warning" appearance="outline" title="Heads up">
       Place each slot directly inside <code>dasar-drawer</code>. A slot element inside
       <code>&#64;if</code> works, and so does an <code>ng-container</code> that carries the slot
       attribute itself, such as <code>&lt;ng-container action-slot&gt;</code>. A slot inside a plain
       wrapper element is not detected. This keeps the slots of a nested card, modal or drawer from
       opening an empty section in the outer one
-    </div>
+    </dasar-alert>
     <dl facts>
       <dt>Inputs</dt>
       <dd>

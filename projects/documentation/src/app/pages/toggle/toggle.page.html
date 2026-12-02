@@ -131,13 +131,13 @@
       <code>--dasar-toggle-&lt;variant&gt;-hover-border</code>. Those hover colours were read with
       no key before, so they could not be themed
     </p>
-    <div callout kind="warning" label="Heads up">
+    <dasar-alert callout [live]="false" variant="warning" appearance="outline" title="Heads up">
       The focus ring colour of every variant is now <code>--dasar-ds-focus-ring-color</code>, and a
       fluid toggle draws a ring for the first time. The <code>xl</code> height fell back to an
       undefined <code>--dasar-space-14</code> and now falls back to <code>--dasar-space-16</code>.
       The native button holds a <code>span.dasar-toggle-content</code> in both modes, so a selector
       aimed at a direct child of <code>.dasar-toggle-native</code> no longer matches
-    </div>
+    </dasar-alert>
     <p>
       With the new design on, the toggle gets the same 44px hit area as a button. The variable
       <code>--dasar-toggle-target-min</code> with theme key <code>targetMin</code> sets it, and

@@ -30,10 +30,11 @@ All notable changes to this project will be documented in this file. See [standa
 #### Changed
 
 * **docs:** the code copy button, changelog filters, search box, icon tiles and the table, PIN and breakpoint examples are drawn with dasar-ui components
+* **docs:** reference notes, callouts, changelog releases, guide steps, link cards and badges are drawn with dasar-ui cards, alerts and chips
 
 #### Fixed
 
-* none
+* **docs:** guides written with Windows line endings lost their step numbers
 
 #### Removed
 
