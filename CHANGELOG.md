@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.28.0](https://github.com/pis2co/dasar-ui/compare/v3.27.0...v3.28.0) (2026-12-02)
+
+#### Added
+
+* **button:** `aria-pressed` input, set on the native button. Unset adds no attribute
+* **button:** `static` input, default false. It draws a `span` with the same classes and content, with nothing to focus or press and no enlarged hit area
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.27.0](https://github.com/pis2co/dasar-ui/compare/v3.26.2...v3.27.0) (2026-12-02)
 
 #### Added

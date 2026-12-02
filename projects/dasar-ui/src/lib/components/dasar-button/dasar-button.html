@@ -1,17 +1,29 @@
-<button
-  ngpButton
-  class="dasar-button-native"
-  [ngClass]="buttonClasses"
-  [ngStyle]="buttonStyle"
-  [disabled]="disabled"
-  [type]="type"
-  [attr.aria-label]="ariaLabel || null"
-  [attr.aria-labelledby]="ariaLabelledBy ?? null"
-  [attr.aria-describedby]="ariaDescribedBy ?? null"
-  [attr.aria-expanded]="ariaExpanded ?? null"
-  [attr.aria-controls]="ariaControls ?? null"
-  [attr.aria-haspopup]="ariaHasPopup ?? null"
-  [attr.aria-current]="ariaCurrent ?? null"
->
+@if (isStatic) {
+  <span class="dasar-button-native" [ngClass]="buttonClasses" [ngStyle]="buttonStyle">
+    <ng-container *ngTemplateOutlet="content"></ng-container>
+  </span>
+} @else {
+  <button
+    ngpButton
+    class="dasar-button-native"
+    [ngClass]="buttonClasses"
+    [ngStyle]="buttonStyle"
+    [disabled]="disabled"
+    [type]="type"
+    [attr.aria-label]="ariaLabel || null"
+    [attr.aria-labelledby]="ariaLabelledBy ?? null"
+    [attr.aria-describedby]="ariaDescribedBy ?? null"
+    [attr.aria-expanded]="ariaExpanded ?? null"
+    [attr.aria-controls]="ariaControls ?? null"
+    [attr.aria-haspopup]="ariaHasPopup ?? null"
+    [attr.aria-current]="ariaCurrent ?? null"
+    [attr.aria-pressed]="ariaPressed ?? null"
+  >
+    <ng-container *ngTemplateOutlet="content"></ng-container>
+  </button>
+}
+
+<!-- One content slot, used by whichever element is drawn -->
+<ng-template #content>
   <span class="dasar-button-content"><ng-content></ng-content></span>
-</button>
+</ng-template>
