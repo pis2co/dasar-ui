@@ -80,14 +80,18 @@ All notable changes to this project will be documented in this file. See [standa
 #### Added
 
 * **input:** `aria-label`, `aria-controls`, `aria-expanded`, `aria-activedescendant`, `role` and `autocomplete` inputs are set on the native field, with the design on or off. Unset adds no attribute. The host element keeps no `role`
+* **docs:** search over pages, examples, API names, config keys, CSS variables and icons, from a top bar button, Ctrl+K or `/`
+* **docs:** resizable sidebar that remembers its width, a page list drawer on narrow screens, and sticky section tabs
+* **docs:** Component Reference notes, icon search, CSS variable values with color swatches and links, searchable theme tokens and component config, and Plus Jakarta Sans in the Customize dialog
 
 #### Changed
 
-* none
+* **docs:** the introduction, installation, getting started, changelog and theming overview pages have a new layout
+* **docs:** the docs app opens with the new design on
 
 #### Fixed
 
-* none
+* **docs:** server rendering threw `cancelAnimationFrame is not defined` when the docs layout was destroyed
 
 #### Removed
 
