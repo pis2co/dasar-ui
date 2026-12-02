@@ -13,6 +13,8 @@ import { DrawerNgModelExample } from './examples/ng-model/drawer-ng-model.exampl
 import { DrawerCallbacksExample } from './examples/callbacks/drawer-callbacks.example';
 import { DrawerFormInputsExample } from './examples/form-inputs/drawer-form-inputs.example';
 
+import { DrawerActionsExample } from './examples/actions/drawer-actions.example';
+
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/basic/drawer-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/basic/drawer-basic.example.ts');
 const appearanceHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/appearance/drawer-appearance.example.html');
@@ -29,6 +31,8 @@ const callbacksHtml = getDocsContent('projects/documentation/src/app/pages/drawe
 const callbacksTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/callbacks/drawer-callbacks.example.ts');
 const formInputsHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/form-inputs/drawer-form-inputs.example.html');
 const formInputsTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/form-inputs/drawer-form-inputs.example.ts');
+const actionsHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/actions/drawer-actions.example.html');
+const actionsTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/actions/drawer-actions.example.ts');
 
 @Component({
   imports: [
@@ -43,12 +47,16 @@ const formInputsTs = getDocsContent('projects/documentation/src/app/pages/drawer
     DrawerNgModelExample,
     DrawerCallbacksExample,
     DrawerFormInputsExample,
+    DrawerActionsExample,
   ],
   templateUrl: './drawer.page.html',
   selector: 'app-drawer-page',
   standalone: true,
 })
 export class DrawerDocPage {
+  protected actionsHtml = actionsHtml;
+  protected actionsTs = actionsTs;
+
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
 
@@ -99,6 +107,27 @@ export class DrawerDocPage {
       defaultValue: "'outline'",
       description:
         'Visual appearance style of the drawer container. Elevated mode provides deeper shadow styling.',
+    },
+    {
+      name: 'spacing',
+      type: "'relaxed' | 'normal' | 'compact'",
+      defaultValue: "'normal' / 'compact' with the new design on",
+      description:
+        'Controls the inner padding scale of the header, body and actions. relaxed is 16px on every side with the new design on. With the new design on the default is compact. normal still works and means the same as relaxed.',
+    },
+    {
+      name: 'radius',
+      type: 'ScaleAttributeType',
+      defaultValue: 'unset',
+      description:
+        'Corner size name for the page facing corners, the same scale as a card. With the new design on, components inside take it unless they set their own. Unset keeps the --dasar-drawer-radius value.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg'",
+      defaultValue: 'unset',
+      description:
+        'Size name for the close button and, with the new design on, for components inside unless they set their own.',
     },
     {
       name: 'closable',
@@ -233,6 +262,26 @@ export class DrawerDocPage {
       type: 'ng-content',
       defaultValue: '-',
       description: 'Footer actions.',
+    },
+    {
+      name: 'action-align',
+      type: "'start' | 'center' | 'end' | 'between'",
+      defaultValue: 'undefined',
+      description:
+        'Aligns the footer actions. Unset keeps them at the end at their own width. Config key actionAlign.',
+    },
+    {
+      name: '[extra-header-slot]',
+      type: 'Content Slot',
+      defaultValue: '-',
+      description: 'A badge or secondary action in the header, before the close button.',
+    },
+    {
+      name: 'extra-header-class / extra-header-style',
+      type: 'string | object',
+      defaultValue: 'null',
+      description:
+        'Class and style for the extra header row. Config keys extraHeaderClass and extraHeaderStyle.',
     },
   ];
 }

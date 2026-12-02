@@ -170,6 +170,11 @@
 }
 
 .dasar-drawer-header {
+  position: relative;
+  --dasar-drawer-current-close-size: var(--dasar-space-8);
+  --dasar-drawer-current-close-inset: 0.25rem;
+  --dasar-drawer-current-close-gap: 0.5rem;
+  gap: var(--dasar-space-base);
   border-bottom: 1px solid var(--dasar-drawer-header-border, var(--dasar-theme-border-strong-color));
   padding: var(--dasar-drawer-header-padding, var(--dasar-space-base) var(--dasar-space-4));
   justify-content: space-between;
@@ -215,8 +220,8 @@
 .dasar-drawer-actions {
   background-color: var(--dasar-drawer-actions-background, transparent);
   border-top: 1px solid var(--dasar-drawer-actions-border, var(--dasar-theme-border-strong-color));
-  padding: var(--dasar-drawer-actions-padding, var(--dasar-space-4));
-  gap: var(--dasar-drawer-actions-gap, 12px);
+  padding: var(--dasar-drawer-actions-padding, var(--dasar-space-base) var(--dasar-space-4));
+  gap: var(--dasar-drawer-actions-gap, var(--dasar-space-base));
   justify-content: flex-end;
   align-items: center;
   display: flex;
@@ -225,6 +230,21 @@
   &.fluid {
     padding: 0 !important;
     margin: 0 !important;
+  }
+}
+
+// Compact spacing: one smaller value on every side
+.dasar-drawer-container.spacing-compact {
+  .dasar-drawer-header {
+    padding: var(--dasar-drawer-compact-header-padding, var(--dasar-space-base));
+  }
+
+  .dasar-drawer-body {
+    padding: var(--dasar-drawer-compact-body-padding, var(--dasar-space-base));
+  }
+
+  .dasar-drawer-actions {
+    padding: var(--dasar-drawer-compact-actions-padding, var(--dasar-space-base));
   }
 }
 
@@ -322,5 +342,230 @@
   .dasar-overlay-backdrop.dasar-drawer-overlay,
   .dasar-drawer-container {
     animation-duration: 1ms;
+  }
+}
+
+// A wrapper element is the only flex child, so it has to lay out its own children.
+// It fills the row, otherwise there is no free space for the alignment to share
+.dasar-drawer-actions > div[action-slot] {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: var(--dasar-drawer-actions-gap, var(--dasar-space-base));
+  justify-content: inherit;
+}
+
+.dasar-drawer-actions[data-align='start'] {
+  justify-content: flex-start;
+}
+
+.dasar-drawer-actions[data-align='center'] {
+  justify-content: center;
+}
+
+.dasar-drawer-actions[data-align='end'] {
+  justify-content: flex-end;
+}
+
+.dasar-drawer-actions[data-align='between'] {
+  justify-content: space-between;
+}
+
+.dasar-drawer-actions[data-align] > :not(div[action-slot]) {
+  flex: 0 1 auto;
+}
+
+.dasar-drawer-extra-header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--dasar-space-base);
+}
+
+// The close is pinned to the header corner, because the header padding is one
+// shorthand an app may set, and the row keeps room for it so nothing runs under it
+.dasar-drawer-header .dasar-drawer-extra-header:has(.dasar-drawer-close.built-in) {
+  align-self: flex-start;
+  padding-inline-end: calc(
+    var(--dasar-drawer-current-close-size) + var(--dasar-drawer-current-close-gap)
+  );
+}
+
+.dasar-drawer-header .dasar-drawer-close.built-in {
+  position: absolute;
+  inset-block-start: var(--dasar-drawer-current-close-inset);
+  inset-inline-end: var(--dasar-drawer-current-close-inset);
+}
+
+// The size follows the card close. Both minimums are reset, so a design button
+// minimum cannot stretch the box
+.dasar-drawer-header .dasar-drawer-close.built-in .dasar-button-native.icon-only {
+  width: var(--dasar-space-8);
+  height: var(--dasar-space-8);
+  min-width: 0;
+  min-height: 0;
+}
+
+// A one line header is shorter than the close and its two insets, so without a
+// minimum the close would reach into the body. The 1px is the bottom border
+.dasar-drawer-header:has(.dasar-drawer-close.built-in) {
+  box-sizing: border-box;
+  min-block-size: calc(
+    var(--dasar-drawer-current-close-size) + 2 * var(--dasar-drawer-current-close-inset) + 1px
+  );
+}
+
+// Design on. The corners that touch a screen edge stay flat. Placements are
+// physical, so they do not swap in a right to left page
+:where([data-dasar-design='on']) {
+  .dasar-drawer-header {
+    --dasar-drawer-current-close-inset: var(--dasar-ds-space-4);
+    --dasar-drawer-current-close-gap: var(--dasar-ds-space-8);
+  }
+
+  .dasar-drawer-header,
+  .dasar-drawer-extra-header {
+    gap: var(--dasar-ds-space-8);
+  }
+
+  .dasar-drawer-actions,
+  .dasar-drawer-actions > div[action-slot] {
+    gap: var(--dasar-drawer-actions-gap, var(--dasar-ds-space-8));
+  }
+
+  .dasar-drawer-header
+    > .dasar-drawer-extra-header
+    > .dasar-drawer-close.built-in
+    > dasar-button
+    > .dasar-button-native.icon-only {
+    border-radius: var(--dasar-ds-radius-8);
+  }
+
+  .dasar-drawer-container.placement-right {
+    border-radius: var(--dasar-drawer-radius, var(--dasar-ds-radius-8)) 0 0
+      var(--dasar-drawer-radius, var(--dasar-ds-radius-8));
+  }
+
+  .dasar-drawer-container.placement-left {
+    border-radius: 0 var(--dasar-drawer-radius, var(--dasar-ds-radius-8))
+      var(--dasar-drawer-radius, var(--dasar-ds-radius-8)) 0;
+  }
+
+  .dasar-drawer-container.placement-top {
+    border-radius: 0 0 var(--dasar-drawer-radius, var(--dasar-ds-radius-8))
+      var(--dasar-drawer-radius, var(--dasar-ds-radius-8));
+  }
+
+  .dasar-drawer-container.placement-bottom {
+    border-radius: var(--dasar-drawer-radius, var(--dasar-ds-radius-8))
+      var(--dasar-drawer-radius, var(--dasar-ds-radius-8)) 0 0;
+  }
+
+  // The radius input, when set, names the same corner as on a button, a card and a modal
+  @each $name, $step in (none: 0, xs: 4, sm: 4, md: 8, lg: 12, xl: 16, full: full) {
+    .dasar-drawer-container.radius-#{$name} {
+      --dasar-drawer-radius: var(--dasar-ds-radius-#{$step});
+    }
+  }
+}
+
+// Matching curve, only where the corner beside the close is rounded. Those drawers
+// have a border on one of the two edges, so the close moves 1px on the other edge
+// and both gaps measured from the outer curve are equal
+:where([data-dasar-design='on'])
+  .dasar-drawer-container.placement-left:dir(ltr)
+  > .dasar-drawer-header
+  > .dasar-drawer-extra-header
+  > .dasar-drawer-close.built-in,
+:where([data-dasar-design='on'])
+  .dasar-drawer-container.placement-right:dir(rtl)
+  > .dasar-drawer-header
+  > .dasar-drawer-extra-header
+  > .dasar-drawer-close.built-in {
+  inset-block-start: calc(var(--dasar-drawer-current-close-offset) + 1px);
+}
+
+:where([data-dasar-design='on'])
+  .dasar-drawer-container.placement-bottom
+  > .dasar-drawer-header
+  > .dasar-drawer-extra-header
+  > .dasar-drawer-close.built-in {
+  inset-inline-end: calc(var(--dasar-drawer-current-close-offset) + 1px);
+}
+
+:where([data-dasar-design='on'])
+  .dasar-drawer-container.placement-left:dir(ltr)
+  > .dasar-drawer-header
+  > .dasar-drawer-extra-header
+  > .dasar-drawer-close.built-in
+  > dasar-button
+  > .dasar-button-native.icon-only,
+:where([data-dasar-design='on'])
+  .dasar-drawer-container.placement-right:dir(rtl)
+  > .dasar-drawer-header
+  > .dasar-drawer-extra-header
+  > .dasar-drawer-close.built-in
+  > dasar-button
+  > .dasar-button-native.icon-only,
+:where([data-dasar-design='on'])
+  .dasar-drawer-container.placement-bottom
+  > .dasar-drawer-header
+  > .dasar-drawer-extra-header
+  > .dasar-drawer-close.built-in
+  > dasar-button
+  > .dasar-button-native.icon-only {
+  border-radius: max(
+    0px,
+    calc(
+      var(--dasar-drawer-radius, var(--dasar-ds-radius-8)) - var(
+          --dasar-drawer-current-close-inset
+        ) -
+        1px
+    )
+  );
+}
+
+// Design on. The header and the footer share one even design padding, and the close sits inside
+// it. The curve keeps the corner inset, so it is the same as before
+:where([data-dasar-design='on']) {
+  .dasar-drawer-container.spacing-normal {
+    --dasar-drawer-current-close-offset: var(--dasar-ds-space-16);
+  }
+
+  .dasar-drawer-container.spacing-compact {
+    --dasar-drawer-current-close-offset: var(--dasar-ds-space-8);
+  }
+
+  .dasar-drawer-header .dasar-drawer-close.built-in {
+    inset-block-start: var(--dasar-drawer-current-close-offset);
+    inset-inline-end: var(--dasar-drawer-current-close-offset);
+  }
+
+  .dasar-drawer-header:has(.dasar-drawer-close.built-in) {
+    min-block-size: calc(
+      var(--dasar-drawer-current-close-size) + 2 * var(--dasar-drawer-current-close-offset) + 1px
+    );
+  }
+
+  .dasar-drawer-container.spacing-normal > .dasar-drawer-header {
+    padding: var(--dasar-drawer-header-padding, var(--dasar-ds-space-16));
+  }
+
+  .dasar-drawer-container.spacing-normal > .dasar-drawer-actions {
+    padding: var(--dasar-drawer-actions-padding, var(--dasar-ds-space-16));
+  }
+
+  .dasar-drawer-container.spacing-compact .dasar-drawer-header {
+    padding: var(--dasar-drawer-compact-header-padding, var(--dasar-ds-space-8));
+  }
+
+  .dasar-drawer-container.spacing-compact .dasar-drawer-body {
+    padding: var(--dasar-drawer-compact-body-padding, var(--dasar-ds-space-8));
+  }
+
+  .dasar-drawer-container.spacing-compact .dasar-drawer-actions {
+    padding: var(--dasar-drawer-compact-actions-padding, var(--dasar-ds-space-8));
   }
 }

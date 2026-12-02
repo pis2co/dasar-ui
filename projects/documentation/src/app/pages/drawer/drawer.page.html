@@ -83,4 +83,56 @@
   >
     <app-drawer-form-inputs-example />
   </doc-example-component>
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: actionsHtml },
+      { label: 'TypeScript', lang: 'typescript', value: actionsTs },
+    ]"
+    title="Action alignment and extra header"
+  >
+    <app-drawer-actions-example />
+  </doc-example-component>
+
+  <section aria-labelledby="drawer-parts-title">
+    <h2 id="drawer-parts-title">Header and footer parts</h2>
+    <p>
+      The footer takes the same padding as the header: about 7px by 14px, and 8px by 16px with the
+      new design on. The gap between footer buttons matches too. Set <code>radius</code> or
+      <code>size</code> on the drawer, and with the new design on the close button and the
+      components inside follow them, unless they set their own. Neither is set by default, so
+      nothing changes until you use them. <code>--dasar-drawer-actions-padding</code> and
+      <code>--dasar-drawer-actions-gap</code> change them
+    </p>
+    <p>
+      Buttons inside a <code>&lt;div action-slot&gt;</code> wrapper have the actions gap and wrap
+      when the footer is narrow. <code>action-align</code> takes <code>start</code>,
+      <code>center</code>, <code>end</code> or <code>between</code>, with the config key
+      <code>actionAlign</code>. Without it the actions stay at the end at their own width
+    </p>
+    <p>
+      <code>extra-header-slot</code> places a badge or a secondary action in one row before the
+      close button. <code>extra-header-class</code> and <code>extra-header-style</code> style that
+      row
+    </p>
+    <p>
+      The built in close button matches the card close button in size and sits 4px from the top and
+      end edges, so a header with it is at least 37px tall at the default text size. A custom
+      <code>--dasar-drawer-header-padding</code> still pads the title, and the close button stays in
+      the corner. A custom <code>closeable-slot</code> keeps its own size and position
+    </p>
+    <p>
+      With the new design off the drawer is square. With it on, the two corners facing the page are
+      8px, which <code>--dasar-drawer-radius</code> or the <code>radius</code> theme key changes,
+      Corners on a screen edge stay flat. Where the corner beside the close button is rounded, on a
+      left or bottom drawer, or a right or bottom one in right to left, the close corner matches it
+      at 3px by default, and the button moves 1px so both gaps are equal. Otherwise it stays 8px
+    </p>
+    <p>
+      Place each slot directly inside <code>dasar-drawer</code>. A slot element inside
+      <code>&#64;if</code> works, and so does an <code>ng-container</code> that carries the slot
+      attribute itself, such as <code>&lt;ng-container action-slot&gt;</code>. A slot inside a plain
+      wrapper element is not detected. This keeps the slots of a nested card, modal or drawer from
+      opening an empty section in the outer one
+    </p>
+  </section>
 </docs-layout>

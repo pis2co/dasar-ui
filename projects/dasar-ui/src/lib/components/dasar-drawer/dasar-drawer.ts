@@ -1,3 +1,5 @@
+import { DASAR_PARENT_STYLE, DasarStyleKey, followParentStyle } from '../../utils/parent-style';
+import { followDefaultSpacing } from '../../utils/spacing-default';
 import {
   booleanAttribute,
   ViewEncapsulation,
@@ -16,6 +18,8 @@ import {
   Input,
   signal,
   afterNextRender,
+  AfterContentChecked,
+  ChangeDetectorRef,
   PLATFORM_ID,
   Injector,
 } from '@angular/core';
@@ -25,15 +29,24 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DasarOverlayComponent } from '../dasar-overlay/dasar-overlay';
 import { DasarButtonComponent } from '../dasar-button/dasar-button';
 import { DasarThemeService } from '../../services/theme.service';
-import { ClassType, StyleType } from '../../models/type.model';
+import { ClassType, ScaleAttributeType, StyleType } from '../../models/type.model';
 import { DasarIconComponent } from '../dasar-icon/dasar-icon';
 import { resolveThemeDefault } from '../../utils/common';
 
 export type DasarDrawerPlacement = 'top' | 'right' | 'bottom' | 'left';
 export type DasarDrawerLength = string | number;
 export type DasarDrawerAppearanceType = 'outline' | 'elevated';
+export type DasarDrawerSizeType = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
+
+export type DasarDrawerActionAlign = 'start' | 'center' | 'end' | 'between';
+
+export type DasarDrawerSpacing = 'relaxed' | 'normal' | 'compact';
 
 export interface DasarDrawerConfig {
+  spacing?: DasarDrawerSpacing;
+  actionAlign?: DasarDrawerActionAlign;
+  extraHeaderClass?: ClassType;
+  extraHeaderStyle?: StyleType;
   placement?: DasarDrawerPlacement;
   appearance?: DasarDrawerAppearanceType;
   label?: string;
@@ -63,6 +76,8 @@ export interface DasarDrawerConfig {
   actionClass?: ClassType;
 }
 
+@Directive({ selector: '[extra-header-slot]', standalone: true })
+export class DasarDrawerExtraHeaderSlot {}
 @Directive({ selector: '[header-slot]', standalone: true })
 export class DasarDrawerHeaderSlot {}
 @Directive({ selector: '[closeable-slot]', standalone: true })
@@ -82,6 +97,7 @@ const toCssLength = (value: DasarDrawerLength | null | undefined): string | null
 
 @Component({
   providers: [
+    { provide: DASAR_PARENT_STYLE, useExisting: forwardRef(() => DasarDrawer) },
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => DasarDrawer),
@@ -95,10 +111,15 @@ const toCssLength = (value: DasarDrawerLength | null | undefined): string | null
   selector: 'dasar-drawer',
   standalone: true,
 })
-export class DasarDrawer implements ControlValueAccessor, OnDestroy {
-  @ContentChild(DasarDrawerHeaderSlot) providedHeader?: DasarDrawerHeaderSlot;
-  @ContentChild(DasarDrawerCloseableSlot) providedCloseable?: DasarDrawerCloseableSlot;
-  @ContentChild(DasarDrawerActionSlot) providedAction?: DasarDrawerActionSlot;
+export class DasarDrawer implements AfterContentChecked, ControlValueAccessor, OnDestroy {
+  @ContentChild(DasarDrawerExtraHeaderSlot, { descendants: false })
+  providedExtraHeader?: DasarDrawerExtraHeaderSlot;
+  @ContentChild(DasarDrawerHeaderSlot, { descendants: false })
+  providedHeader?: DasarDrawerHeaderSlot;
+  @ContentChild(DasarDrawerCloseableSlot, { descendants: false })
+  providedCloseable?: DasarDrawerCloseableSlot;
+  @ContentChild(DasarDrawerActionSlot, { descendants: false })
+  providedAction?: DasarDrawerActionSlot;
   @ViewChild('panel') private panelRef?: ElementRef<HTMLElement>;
 
   private themeProvider = inject(DASAR_THEME_PROVIDER, { optional: true });
@@ -106,6 +127,8 @@ export class DasarDrawer implements ControlValueAccessor, OnDestroy {
   private platformId = inject(PLATFORM_ID);
   private document = inject(DOCUMENT);
   private injector = inject(Injector);
+  private cdr = inject(ChangeDetectorRef);
+  private slotState = '';
 
   private animationTimer: ReturnType<typeof setTimeout> | null = null;
   private previousOverflow: string | null = null;
@@ -127,6 +150,18 @@ export class DasarDrawer implements ControlValueAccessor, OnDestroy {
     this.themeProvider,
     this.themeService,
   );
+  /** Padding scale. `relaxed` is the new name of `normal`. With the new design on the default is compact */
+  @Input() spacing: DasarDrawerSpacing = resolveThemeDefault(
+    'drawer',
+    'spacing',
+    'normal' as DasarDrawerSpacing,
+    this.themeProvider,
+    this.themeService,
+  );
+  /** Corner size name. Unset by default. With the new design on it also reaches the components inside */
+  @Input() radius?: ScaleAttributeType;
+  /** Size name for the components inside and the close button. Unset by default */
+  @Input() size?: DasarDrawerSizeType;
   @Input() appearance: DasarDrawerAppearanceType = resolveThemeDefault(
     'drawer',
     'appearance',
@@ -278,6 +313,22 @@ export class DasarDrawer implements ControlValueAccessor, OnDestroy {
     this.themeProvider,
     this.themeService,
   );
+  @Input({ alias: 'action-align' }) actionAlign: DasarDrawerActionAlign | undefined =
+    resolveThemeDefault('drawer', 'actionAlign', undefined, this.themeProvider, this.themeService);
+  @Input({ alias: 'extra-header-class' }) extraHeaderClass: ClassType = resolveThemeDefault(
+    'drawer',
+    'extraHeaderClass',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'extra-header-style' }) extraHeaderStyle: StyleType = resolveThemeDefault(
+    'drawer',
+    'extraHeaderStyle',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
   @Input({ alias: 'action-style' }) actionStyle = resolveThemeDefault(
     'drawer',
     'actionStyle',
@@ -337,6 +388,19 @@ export class DasarDrawer implements ControlValueAccessor, OnDestroy {
   private onChange: (value: boolean) => void = () => {};
   private onTouched: () => void = () => {};
 
+  // An app can add or remove a slot while the drawer is open. A content query result
+  // does not redraw an OnPush view by itself, so the view is marked when one changes
+  ngAfterContentChecked(): void {
+    const state = [this.hasHeader, this.hasExtraHeader, this.hasCloseable, this.hasAction].join();
+    if (state !== this.slotState) {
+      this.slotState = state;
+      this.cdr.markForCheck();
+    }
+  }
+
+  get hasExtraHeader(): boolean {
+    return !!this.providedExtraHeader;
+  }
   get hasHeader(): boolean {
     return !!this.providedHeader;
   }
@@ -576,9 +640,25 @@ export class DasarDrawer implements ControlValueAccessor, OnDestroy {
     this.previousFocus?.focus?.({ preventScroll: true });
     this.previousFocus = null;
   }
+
+  private readonly parentStyle = followParentStyle(this, 'drawer', ['radius', 'size'], {
+    config: [],
+  });
+
+  protected readonly defaultSpacing = followDefaultSpacing(this, 'drawer');
+
+  /** `relaxed` is the new name of `normal`, so it draws with the `normal` class and adds `spacing-relaxed` */
+  protected get spacingBase(): string {
+    return this.spacing === 'relaxed' ? 'normal' : this.spacing;
+  }
+
+  passedStyle(key: DasarStyleKey): unknown {
+    return this.parentStyle.passedStyle(key);
+  }
 }
 
 export const DasarDrawerComponent = [
+  DasarDrawerExtraHeaderSlot,
   DasarDrawerHeaderSlot,
   DasarDrawerCloseableSlot,
   DasarDrawerActionSlot,

@@ -1228,6 +1228,7 @@ export interface DasarThemeDrawer {
   animationDuration?: string;
   resizeHandleSize?: string;
   resizeHandleHoverColor?: string;
+  radius?: string;
   elevatedBg?: string;
   elevatedBorder?: string;
   elevatedShadow?: string;

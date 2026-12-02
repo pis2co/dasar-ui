@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.21.0](https://github.com/pis2co/dasar-ui/compare/v3.20.0...v3.21.0) (2026-12-02)
+
+#### Added
+
+* **drawer:** `spacing` input (`relaxed`, `normal` or `compact`), as on card and modal. With the design on the default is compact. With it off the default stays normal. `normal` keeps working and means the same as `relaxed`
+* **drawer:** `radius` input (a corner size name for the page facing corners) and `size` input (`sm`, `md` or `lg`, for the close button). Both are unset by default. `components.drawer.radius` is a theme key mapped to `--dasar-drawer-radius`
+* **drawer:** with the design on, components inside follow the drawer `radius` and `size` unless they set their own
+* **drawer:** new overlay specs and a footer actions docs example
+
+#### Changed
+
+* **drawer:** with the design on, the header, body and footer take 16px on every side with `spacing="relaxed"`, and 8px with `spacing="compact"`. The close sits inside the header padding, and its corner curve still uses the 4px inset
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.20.0](https://github.com/pis2co/dasar-ui/compare/v3.19.0...v3.20.0) (2026-12-02)
 
 #### Added

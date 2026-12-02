@@ -1,0 +1,22 @@
+<div style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-base)">
+  @for (align of alignments; track align) {
+    <dasar-button appearance="outline" variant="secondary" (click)="openWith(align)">
+      Align {{ align }}
+    </dasar-button>
+  }
+</div>
+
+<dasar-drawer label="Filters" [(show)]="open" [action-align]="selected()">
+  <div extra-header-slot>
+    <dasar-chip variant="primary" size="xs">2 active</dasar-chip>
+  </div>
+
+  <p>The extra header sits next to the close button.</p>
+
+  <div action-slot>
+    <dasar-button appearance="outline" variant="secondary" (click)="open.set(false)">
+      Cancel
+    </dasar-button>
+    <dasar-button (click)="open.set(false)">Apply filters</dasar-button>
+  </div>
+</dasar-drawer>

@@ -1257,6 +1257,7 @@ export const drawerMap: Record<keyof DasarThemeDrawer, string> = {
   animationDuration: '--dasar-drawer-animation-duration',
   resizeHandleSize: '--dasar-drawer-resize-handle-size',
   resizeHandleHoverColor: '--dasar-drawer-resize-handle-hover-color',
+  radius: '--dasar-drawer-radius',
   elevatedBg: '--dasar-drawer-elevated-bg',
   elevatedBorder: '--dasar-drawer-elevated-border',
   elevatedShadow: '--dasar-drawer-elevated-shadow',

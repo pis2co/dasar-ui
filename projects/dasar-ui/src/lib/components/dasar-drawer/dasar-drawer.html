@@ -8,7 +8,10 @@
   >
     <div
       #panel
-      class="dasar-drawer-container placement-{{ placement }} appearance-{{ appearance }}"
+      class="dasar-drawer-container placement-{{ placement }} appearance-{{ appearance }} spacing-{{
+        spacingBase
+      }} {{ radius ? 'radius-' + radius : '' }}"
+      [class.spacing-relaxed]="spacing === 'relaxed'"
       [class.leaving]="leaving()"
       [class.resizing]="resizing()"
       [style.width]="panelWidth"
@@ -39,7 +42,7 @@
           (keydown)="onResizeKeydown($event)"
         ></div>
       }
-      @if (label || hasHeader || closable || hasCloseable) {
+      @if (label || hasHeader || closable || hasCloseable || hasExtraHeader) {
         <div
           class="dasar-drawer-header"
           [class.fluid]="headerFluid"
@@ -53,14 +56,25 @@
               <span class="dasar-drawer-title">{{ label }}</span>
             }
           </div>
-          @if (hasCloseable || closable) {
-            <div class="dasar-drawer-close">
-              @if (hasCloseable) {
-                <ng-content select="[closeable-slot]"></ng-content>
-              } @else {
-                <dasar-button variant="ghost" icon-only aria-label="Close" (click)="close()">
-                  <dasar-icon name="x"></dasar-icon>
-                </dasar-button>
+          @if (hasCloseable || closable || hasExtraHeader) {
+            <div
+              class="dasar-drawer-extra-header"
+              [ngClass]="extraHeaderClass"
+              [ngStyle]="extraHeaderStyle"
+            >
+              @if (hasExtraHeader) {
+                <ng-content select="[extra-header-slot]"></ng-content>
+              }
+              @if (hasCloseable || closable) {
+                <div class="dasar-drawer-close" [class.built-in]="!hasCloseable">
+                  @if (hasCloseable) {
+                    <ng-content select="[closeable-slot]"></ng-content>
+                  } @else {
+                    <dasar-button variant="ghost" icon-only aria-label="Close" (click)="close()">
+                      <dasar-icon name="x"></dasar-icon>
+                    </dasar-button>
+                  }
+                </div>
               }
             </div>
           }
@@ -78,6 +92,7 @@
         <div
           class="dasar-drawer-actions"
           [class.fluid]="actionFluid"
+          [attr.data-align]="actionAlign || null"
           [ngClass]="actionClass"
           [ngStyle]="actionStyle"
         >
