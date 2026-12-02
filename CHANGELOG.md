@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.24.1](https://github.com/pis2co/dasar-ui/compare/v3.24.0...v3.24.1) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **pagination:** with the design on, the previous and next buttons, the page numbers and the ellipsis were different sizes. Each item is now at least as wide as an icon only button is tall, so one digit is a square and a longer number grows wider
+
+#### Removed
+
+* none
+
 ### [3.24.0](https://github.com/pis2co/dasar-ui/compare/v3.23.1...v3.24.0) (2026-12-02)
 
 #### Added

@@ -100,6 +100,72 @@
   );
 }
 
+// Design on. An item is at least as wide as the icon only button is tall, so it is square, and a
+// page number with more digits grows from there. The size is the one the icon only button uses
+:where([data-dasar-design='on']) {
+  .dasar-pagination-container .dasar-pagination-item .dasar-button-native.icon-only {
+    padding-left: var(--dasar-ds-space-4);
+    padding-right: var(--dasar-ds-space-4);
+  }
+
+  .dasar-pagination-container.size-xs .dasar-pagination-item .dasar-button-native.icon-only {
+    min-width: var(
+      --dasar-pagination-item-min-width,
+      var(--dasar-btn-icon-size-xs, var(--dasar-ds-control-height-xs))
+    );
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .dasar-pagination-container.size-sm .dasar-pagination-item .dasar-button-native.icon-only {
+    min-width: var(
+      --dasar-pagination-item-min-width,
+      var(--dasar-btn-icon-size-sm, var(--dasar-ds-control-height-sm))
+    );
+  }
+
+  .dasar-pagination-container.size-md .dasar-pagination-item .dasar-button-native.icon-only {
+    min-width: var(
+      --dasar-pagination-item-min-width,
+      var(--dasar-btn-icon-size-md, var(--dasar-ds-control-height-md))
+    );
+  }
+
+  .dasar-pagination-container.size-lg .dasar-pagination-item .dasar-button-native.icon-only {
+    min-width: var(
+      --dasar-pagination-item-min-width,
+      var(--dasar-btn-icon-size-lg, var(--dasar-ds-control-height-lg))
+    );
+  }
+
+  .dasar-pagination-container.size-xl .dasar-pagination-item .dasar-button-native.icon-only {
+    min-width: var(
+      --dasar-pagination-item-min-width,
+      var(--dasar-btn-icon-size-xl, var(--dasar-ds-control-height-xl))
+    );
+  }
+}
+
+// Design on. The ellipsis, and the trigger of the ellipsis menu, are as wide and as tall as an
+// item, so the row of items has one size
+$dasar-pagination-item-sizes: (xs, sm, md, lg, xl);
+
+:where([data-dasar-design='on']) {
+  @each $name in $dasar-pagination-item-sizes {
+    .dasar-pagination-container.size-#{$name} .dasar-pagination-ellipsis,
+    .dasar-pagination-container.size-#{$name} .dasar-pagination-ellipsis-menu .dasar-menu-trigger {
+      min-width: var(
+        --dasar-pagination-item-min-width,
+        var(--dasar-btn-icon-size-#{$name}, var(--dasar-ds-control-height-#{$name}))
+      );
+      min-height: var(
+        --dasar-pagination-item-min-width,
+        var(--dasar-btn-icon-size-#{$name}, var(--dasar-ds-control-height-#{$name}))
+      );
+    }
+  }
+}
+
 .dasar-pagination-ellipsis {
   display: inline-flex;
   align-items: center;
