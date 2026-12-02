@@ -109,10 +109,11 @@
       [striped]="true"
     />
     <p>
-      The corner rule is outer radius equals twice the inner radius. For example, use a 1rem outer
-      radius with a 0.5rem inner radius. Type steps map to component sizes as xs 12, sm 14, md 14,
-      lg 16 and xl 20. The sm and md sizes differ by height or padding. The target minimum keeps
-      44px even when the root font size is below 16px
+      A nested part takes half of the outer radius, for example 0.5rem inside 1rem. A part tucked
+      into a corner, such as a close button, takes the outer radius minus the gap minus the border
+      width, so its curve matches. Type steps map to component sizes as xs 12, sm 14, md 14, lg 16
+      and xl 20. The sm and md sizes differ by height or padding. The target minimum keeps 44px even
+      when the root font size is below 16px
     </p>
     <p>
       The control border color identifies controls and their states. Decorative borders and dividers

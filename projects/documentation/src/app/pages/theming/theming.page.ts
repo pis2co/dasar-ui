@@ -393,7 +393,7 @@ this.theme.setGlobalTheme(themeConfig);`;
     {
       part: 'menu, panel and items',
       value:
-        '4px panel padding, elevation 2 panel and elevation 3 elevated, 8px item gap, 4px divider margin, item corner at half the panel corner, 44px item minimum height',
+        '4px panel padding, elevation 2 panel and elevation 3 elevated, 8px item gap, 4px divider margin, item corner at half the panel corner with matching curves on the outer corners, item minimum height equal to the button height',
     },
     {
       part: 'menu, motion and focus',

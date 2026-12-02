@@ -42,6 +42,7 @@
           <div class="docs-navbar-actions docs-navbar-desktop">
             @for (action of actions(); track action.key) {
               <dasar-button
+                radius="md"
                 [appearance]="action.appearance"
                 [variant]="action.variant"
                 [icon-only]="!action.textOnDesktop"
@@ -58,6 +59,7 @@
           </div>
           <div class="docs-navbar-hamburger">
             <dasar-button
+              radius="md"
               icon-only
               appearance="outline"
               variant="secondary"
