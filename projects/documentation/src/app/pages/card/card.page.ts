@@ -75,15 +75,17 @@ export class CardDocPage {
     },
     {
       name: 'spacing',
-      type: "'normal' | 'compact'",
-      defaultValue: "'normal'",
-      description: 'Controls the inner padding scale of the card.',
+      type: "'relaxed' | 'normal' | 'compact'",
+      defaultValue: "'normal' / 'compact' with the new design on",
+      description:
+        'Controls the inner padding scale of the card. relaxed is 16px on every side with the new design on. With the new design on the default is compact. normal still works and means the same as relaxed.',
     },
     {
       name: 'radius',
       type: 'ScaleAttributeType',
-      defaultValue: "'lg'",
-      description: 'Sets the border radius of the card.',
+      defaultValue: "'md'",
+      description:
+        'Sets the border radius of the card. With the new design on, components inside take it unless they set their own.',
     },
     {
       name: 'size',

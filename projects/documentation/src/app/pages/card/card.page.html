@@ -72,4 +72,29 @@
   >
     <app-card-custom-style-example />
   </doc-example-component>
+  <section aria-labelledby="card-corners-title">
+    <h2 id="card-corners-title">Corners and slots</h2>
+    <p>
+      The footer takes the same padding as the header, or the compact value with compact spacing:
+      about 7px by 14px, and 16px on every side with the new design on (8px compact). The gap between footer buttons
+      matches too. <code>--dasar-card-normal-actions-padding</code> and
+      <code>--dasar-card-actions-gap</code> change them
+    </p>
+    <p>
+      The close button corner follows a matching curve in both designs: the container corner minus
+      the gap minus the border width, never below 0. With the new design on, a bordered
+      <code>md</code> card, the default, has an 8px corner and a 3px close corner, and a borderless
+      one has 4px. Size names mean the same corner as on a button: <code>sm</code> 4,
+      <code>md</code> 8, <code>lg</code> 12 and <code>xl</code> 16px. An app that changes the
+      container radius moves both curves. Components inside follow the radius name, so
+      <code>none</code> gives square footer buttons, unless a button sets its own radius
+    </p>
+    <p>
+      Place each slot directly inside <code>dasar-card</code>. A slot element inside
+      <code>&#64;if</code> works, and so does an <code>ng-container</code> that carries the slot
+      attribute itself, such as <code>&lt;ng-container action-slot&gt;</code>. A slot inside a plain
+      wrapper element is not detected. This keeps the slots of a nested card, modal or drawer from
+      opening an empty section in the outer one
+    </p>
+  </section>
 </docs-layout>

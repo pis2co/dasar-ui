@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.19.0](https://github.com/pis2co/dasar-ui/compare/v3.18.0...v3.19.0) (2026-12-02)
+
+#### Added
+
+* **card:** with the design on, components inside follow the card `radius` and `size` unless they set their own
+* **card:** new overlay specs for the action slots, close, caption and fluid states
+
+#### Changed
+
+* **card:** `spacing` accepts `relaxed`, the new name of `normal`. With the design on the default is compact. With it off the default stays normal. `normal` keeps working and means the same as `relaxed`
+* **card:** with the design on, the header and footer take 16px on every side with `spacing="relaxed"`, and 8px with `spacing="compact"`. The close sits inside the header padding, with its corner curve unchanged. A fluid header keeps the 4px corner inset
+* **card:** with the design on, `radius` names map to none 0, xs 4, sm 4, md 8 (default), lg 12, xl 16 and full. Footer buttons follow the radius name instead of keeping their own
+* **docs:** the card page and its API rows describe the corner size and what components inside follow
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.18.0](https://github.com/pis2co/dasar-ui/compare/v3.17.0...v3.18.0) (2026-12-02)
 
 #### Added
