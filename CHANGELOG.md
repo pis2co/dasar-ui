@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.26.2](https://github.com/pis2co/dasar-ui/compare/v3.26.1...v3.26.2) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **slider:** the thumb was measured across the padded box while the track is narrower, so at 0 it sat about 10px left of the track start and at 100 about 10px right of the track end, outside the box. It is now measured along the track and stays inside the box at both ends. The thumb moved inside the track element, and the class names are unchanged
+
+#### Removed
+
+* none
+
 ### [3.26.1](https://github.com/pis2co/dasar-ui/compare/v3.26.0...v3.26.1) (2026-12-02)
 
 #### Added
