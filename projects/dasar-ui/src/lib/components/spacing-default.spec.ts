@@ -9,7 +9,7 @@ import { DasarTabs } from './dasar-tabs/dasar-tabs';
 import { DasarTree } from './dasar-tree/dasar-tree';
 
 /**
- * With the new design on, the default spacing is compact. With it off the default stays normal.
+ * With the new design on, the default spacing is relaxed. With it off the default stays normal.
  * `relaxed` is the new name of `normal`, and `normal` keeps working
  */
 @Component({ imports: [DasarCard], template: `<dasar-card></dasar-card>` })
@@ -79,9 +79,9 @@ describe('default spacing', () => {
       expect(classes(fixture, selector)).toEqual(['spacing-normal']);
     });
 
-    it(`${name} defaults to compact with the design on`, async () => {
+    it(`${name} defaults to relaxed with the design on`, async () => {
       const fixture = await render(Default, true);
-      expect(classes(fixture, selector)).toEqual(['spacing-compact']);
+      expect(classes(fixture, selector).sort()).toEqual(['spacing-normal', 'spacing-relaxed']);
     });
 
     it(`${name} relaxed keeps the normal class and adds its own, in both designs`, async () => {
@@ -110,6 +110,9 @@ describe('default spacing', () => {
     expect(classes(fixture, '.dasar-card-container')).toEqual(['spacing-normal']);
     TestBed.inject(DasarThemeService).setNewDesign(true);
     fixture.detectChanges();
-    expect(classes(fixture, '.dasar-card-container')).toEqual(['spacing-compact']);
+    expect(classes(fixture, '.dasar-card-container').sort()).toEqual([
+      'spacing-normal',
+      'spacing-relaxed',
+    ]);
   });
 });

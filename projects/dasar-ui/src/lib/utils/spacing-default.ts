@@ -11,8 +11,8 @@ export function spacingClassOf(value: unknown): string {
 }
 
 /**
- * Makes the default `spacing` compact while the new design is on. Order: own input, then app
- * config, then the default. The default is compact with the design on and `normal` with it off,
+ * Makes the default `spacing` relaxed while the new design is on. Order: own input, then app
+ * config, then the default. The default is relaxed with the design on and `normal` with it off,
  * so the 3.x look does not change. Use it as the last field of the class, so the input already
  * holds its config or fallback value
  */
@@ -28,7 +28,7 @@ export function followDefaultSpacing(host: object, configKey: string): void {
     (service?.rawThemeVariable?.()?.components as any)?.[configKey]?.spacing;
 
   const value = computed(
-    () => own() ?? configured() ?? (service?.newDesign?.() ? 'compact' : fallback),
+    () => own() ?? configured() ?? (service?.newDesign?.() ? 'relaxed' : fallback),
   );
   Object.defineProperty(host, 'spacing', {
     configurable: true,

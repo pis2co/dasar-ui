@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.23.1](https://github.com/pis2co/dasar-ui/compare/v3.23.0...v3.23.1) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **card, modal, drawer, tabs, tree:** with the design on, the default `spacing` is `relaxed`. With it off the default stays `normal`, so 3.x apps look the same. `normal` still works and means the same as `relaxed`
+* **card, modal, drawer:** with the design on, a relaxed header takes 8px above, below and at the end and 16px at the start, and a relaxed footer and body take 16px on every side. This replaces the 16px on every side described for the header in 3.19.0 to 3.21.0
+* **card, modal, drawer:** with the design on, a compact header, body and footer take 8px on every side, so the title lines up with the body and the footer
+* **card, modal, drawer:** the close button sits inside the header padding, with its corner curve unchanged. In the drawer it is 8px from the top and end edges. A header with no padding keeps a 4px corner inset
+
+#### Fixed
+
+* **card, modal, drawer:** with the design on, the body padding fell back to a smaller value and did not match the header and footer
+
+#### Removed
+
+* none
+
 ### [3.23.0](https://github.com/pis2co/dasar-ui/compare/v3.22.0...v3.23.0) (2026-12-02)
 
 #### Added

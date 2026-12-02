@@ -94,10 +94,12 @@ describe('footer spacing equals the header', () => {
 
     it(`${name} header and footer take the design spacing with the design on`, async () => {
       await render(host);
-      const y = `var(${variable('normal-header-padding-vertical')}, var(--dasar-ds-space-16))`;
-      const x = `var(${variable('normal-header-padding-horizontal')}, var(--dasar-ds-space-16))`;
+      const y = `var(${variable('normal-header-padding-vertical')}, var(--dasar-ds-space-8))`;
+      const x = `var(${variable('normal-header-padding-horizontal')}, var(--dasar-ds-space-8))`;
+      const start = `var(${variable('normal-header-padding-horizontal')}, var(--dasar-ds-space-16))`;
       const normal = rules(true, header, 'spacing-normal');
-      expectDeclared(normal, `padding: ${y} ${x}`, `${name} normal header`);
+      // 8px above, below and at the end, 16px at the start
+      expectDeclared(normal, `padding: ${y} ${x} ${y} ${start}`, `${name} normal header`);
       // the close margins read these, so they must move with the padding
       expectDeclared(normal, `${variable('current-header-padding-y')}: ${y}`, `${name} close y`);
       expectDeclared(normal, `${variable('current-header-padding-x')}: ${x}`, `${name} close x`);
@@ -106,6 +108,7 @@ describe('footer spacing equals the header', () => {
         `padding: var(${variable('normal-actions-padding')}, var(--dasar-ds-space-16))`,
         `${name} normal footer`,
       );
+      // 8px on every side, the same as the compact body and footer
       const compact = `var(${variable('compact-header-padding')}, var(--dasar-ds-space-8))`;
       expectDeclared(
         rules(true, header, 'spacing-compact'),
@@ -135,7 +138,7 @@ describe('footer spacing equals the header', () => {
     const on = 'var(--dasar-ds-space-16)';
     expectDeclared(
       rules(true, '.dasar-drawer-header'),
-      `padding: var(--dasar-drawer-header-padding, ${on})`,
+      'padding: var(--dasar-drawer-header-padding, var(--dasar-ds-space-8) var(--dasar-ds-space-8) var(--dasar-ds-space-8) var(--dasar-ds-space-16))',
       'drawer header on',
     );
     expectDeclared(

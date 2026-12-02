@@ -527,11 +527,13 @@
   );
 }
 
-// Design on. The header and the footer share one even design padding, and the close sits inside
-// it. The curve keeps the corner inset, so it is the same as before
+// Design on. Relaxed: the header takes 8px above, below and at the end, and 16px at the start,
+// the footer and the body 16px on every side.
+// Compact: the header, the footer and the body take 8px on every side. The close sits inside the header padding. Its
+// corner curve still uses the 4px inset
 :where([data-dasar-design='on']) {
   .dasar-drawer-container.spacing-normal {
-    --dasar-drawer-current-close-offset: var(--dasar-ds-space-16);
+    --dasar-drawer-current-close-offset: var(--dasar-ds-space-8);
   }
 
   .dasar-drawer-container.spacing-compact {
@@ -550,11 +552,18 @@
   }
 
   .dasar-drawer-container.spacing-normal > .dasar-drawer-header {
-    padding: var(--dasar-drawer-header-padding, var(--dasar-ds-space-16));
+    padding: var(
+      --dasar-drawer-header-padding,
+      var(--dasar-ds-space-8) var(--dasar-ds-space-8) var(--dasar-ds-space-8) var(--dasar-ds-space-16)
+    );
   }
 
   .dasar-drawer-container.spacing-normal > .dasar-drawer-actions {
     padding: var(--dasar-drawer-actions-padding, var(--dasar-ds-space-16));
+  }
+
+  .dasar-drawer-container.spacing-normal .dasar-drawer-body {
+    padding: var(--dasar-drawer-body-padding, var(--dasar-ds-space-16));
   }
 
   .dasar-drawer-container.spacing-compact .dasar-drawer-header {

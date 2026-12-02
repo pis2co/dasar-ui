@@ -331,20 +331,24 @@ $dasar-modal-corners: (
   }
 }
 
-// Design on. Header, body and footer share one spacing on every side, 16px normal and 8px
-// compact. The current padding variables move with the header, because the close margins
-// subtract them. A fluid header has no padding, so its close keeps the corner inset
+// Design on. Relaxed: the header takes 8px above, below and at the end, and 16px at the start,
+// the footer and the body 16px on every side.
+// Compact: the header, the footer and the body take 8px on every side, so the title lines up with
+// both. The close sits
+// inside the header padding. A fluid header has no padding, so its close keeps the corner inset
 :where([data-dasar-design='on']) {
   .dasar-modal-container.spacing-normal > .dasar-modal-header {
     --dasar-modal-current-header-padding-y: var(
       --dasar-modal-normal-header-padding-vertical,
-      var(--dasar-ds-space-16)
+      var(--dasar-ds-space-8)
     );
     --dasar-modal-current-header-padding-x: var(
       --dasar-modal-normal-header-padding-horizontal,
-      var(--dasar-ds-space-16)
+      var(--dasar-ds-space-8)
     );
-    padding: var(--dasar-modal-normal-header-padding-vertical, var(--dasar-ds-space-16))
+    padding: var(--dasar-modal-normal-header-padding-vertical, var(--dasar-ds-space-8))
+      var(--dasar-modal-normal-header-padding-horizontal, var(--dasar-ds-space-8))
+      var(--dasar-modal-normal-header-padding-vertical, var(--dasar-ds-space-8))
       var(--dasar-modal-normal-header-padding-horizontal, var(--dasar-ds-space-16));
   }
 
@@ -366,6 +370,15 @@ $dasar-modal-corners: (
 
   .dasar-modal-container.spacing-compact > .dasar-modal-actions {
     padding: var(--dasar-modal-compact-actions-padding, var(--dasar-ds-space-8));
+  }
+
+  .dasar-modal-container.spacing-normal > .dasar-modal-body {
+    padding: var(--dasar-modal-normal-body-padding-vertical, var(--dasar-ds-space-16))
+      var(--dasar-modal-normal-body-padding-horizontal, var(--dasar-ds-space-16));
+  }
+
+  .dasar-modal-container.spacing-compact > .dasar-modal-body {
+    padding: var(--dasar-modal-compact-body-padding, var(--dasar-ds-space-8));
   }
 
   .dasar-modal-container:not(.fluid)
