@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.31.0](https://github.com/pis2co/dasar-ui/compare/v3.30.0...v3.31.0) (2026-12-02)
+
+#### Added
+
+* **checkbox:** `presentational` input, default false. Only the box and the label are drawn, with no button, hidden from screen readers. `value` still sets the mark
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.30.0](https://github.com/pis2co/dasar-ui/compare/v3.29.0...v3.30.0) (2026-12-02)
 
 #### Added

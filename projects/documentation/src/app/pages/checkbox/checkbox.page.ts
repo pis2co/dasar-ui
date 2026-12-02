@@ -122,6 +122,13 @@ export class CheckboxDocPage {
 
   protected readonly apiProps: DocApiProperty[] = [
     {
+      name: 'presentational',
+      type: "boolean",
+      defaultValue: 'false',
+      description:
+        'Only draws the box and the label, hidden from screen readers, for a row that is itself the control',
+    },
+    {
       name: 'size',
       type: "'sm' | 'md' | 'lg'",
       defaultValue: "'md'",

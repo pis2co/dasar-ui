@@ -150,6 +150,11 @@ export class DasarCheckbox implements ControlValueAccessor {
     this.themeProvider,
     this.themeService,
   );
+  /** Only draws the box and the label, for a row that is itself the control */
+  @Input({ transform: booleanAttribute }) presentational = false;
+  @HostBinding('attr.aria-hidden') get hiddenFromReaders(): 'true' | null {
+    return this.presentational ? 'true' : null;
+  }
   @Input({ alias: 'checked-value' }) checkedValue = resolveThemeDefault(
     'checkbox',
     'checkedValue',
