@@ -12,6 +12,7 @@ interface DocExampleCodeOption {
 @Component({
   selector: 'doc-example-component',
   standalone: true,
+  host: { '[attr.data-doc-title]': 'title || null' },
   imports: [CommonModule, DasarCardComponent, HighlightPipe, DasarButtonComponent],
   template: `
     <dasar-card [label]="title">

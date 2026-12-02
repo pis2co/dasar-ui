@@ -1,10 +1,11 @@
 import {
+  DasarCardComponent,
   DasarChipComponent,
-  DasarListComponent,
+  DasarSplitComponent,
+  DasarTabsComponent,
   DasarTableColumn,
   DasarTableComponent,
 } from 'dasar-ui';
-import { NavigationEnd, Router } from '@angular/router';
 import {
   afterNextRender,
   booleanAttribute,
@@ -13,12 +14,21 @@ import {
   ElementRef,
   inject,
   Input,
+  OnDestroy,
   signal,
-  ViewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NavigationEnd, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
+import {
+  DocNavComponent,
+  DocsSidebarService,
+  DOC_SIDEBAR_MAX,
+  DOC_SIDEBAR_MIN,
+} from './doc-navigation';
+
+export type { DocNavGroup, DocNavItem } from './doc-navigation';
 
 export interface DocApiProperty {
   name: string;
@@ -33,89 +43,118 @@ export interface DocExample {
   code: string;
 }
 
-export interface DocNavItem {
+interface DocSection {
   label: string;
-  route: string;
-  exact?: boolean;
+  element: HTMLElement;
 }
 
-export interface DocNavGroup {
-  title: string;
-  items: DocNavItem[];
-}
+// The sidebar only shows from this width. Below it the page list opens from the top bar
+const SIDEBAR_QUERY = '(min-width: 768px)';
 
 @Component({
-  imports: [CommonModule, DasarListComponent, DasarTableComponent, DasarChipComponent],
+  imports: [
+    CommonModule,
+    DasarSplitComponent,
+    DasarTabsComponent,
+    DasarTableComponent,
+    DasarChipComponent,
+    DasarCardComponent,
+    DocNavComponent,
+  ],
   selector: 'docs-layout',
   standalone: true,
+  host: { '(dblclick)': 'onDoubleClick($event)' },
   template: `
-    <div class="docs-page-wrapper">
-      <aside class="docs-sidebar">
-        <nav class="docs-nav">
-          @for (group of navigation; track group.title) {
-            <dasar-list
-              class="nav-group"
-              selectable
-              hoverable
-              radius="none"
-              [value]="activeRoute()"
-              (onItemClick)="onNavigate($event.value)"
-            >
-              <div header-slot class="nav-group-title">{{ group.title }}</div>
-              @for (item of group.items; track item.label) {
-                <dasar-list-item [value]="item.route">{{ item.label }}</dasar-list-item>
-              }
-            </dasar-list>
-          }
-        </nav>
-      </aside>
-      <main class="docs-main" #main>
-        <div class="docs-layout">
-          <header class="docs-header">
-            <div class="docs-title-row">
-              <h1 class="docs-title">{{ title }}</h1>
-              @if (builtOnPrimitive) {
-                <dasar-chip variant="primary" appearance="subtle" size="xs">
-                  Built on ng-primitives
-                </dasar-chip>
-              }
-            </div>
-            <span class="docs-description">{{ description }}</span>
-          </header>
-          <div class="docs-content">
-            <ng-content></ng-content>
+    <ng-template #page>
+      <div class="docs-layout">
+        <header class="docs-header">
+          <div class="docs-title-row">
+            <h1 class="docs-title">{{ title }}</h1>
+            @if (builtOnPrimitive) {
+              <dasar-chip variant="primary" appearance="subtle" size="xs">
+                Built on ng-primitives
+              </dasar-chip>
+            }
           </div>
-          <br />
-          @if (apiData && apiData.length > 0) {
-            <div class="api-reference-section">
-              <h2 class="api-title">API Reference</h2>
-              <dasar-table
-                [columns]="apiColumns"
-                [hoverable]="true"
-                [striped]="true"
-                [data]="apiData"
-                appearance="outline"
-                spacing="normal"
-              >
-                <ng-template cell-slot="name" let-value>
-                  <span
-                    ><code>{{ value }}</code></span
-                  >
-                </ng-template>
-                <ng-template cell-slot="type" let-value>
-                  <span
-                    ><code>{{ value }}</code></span
-                  >
-                </ng-template>
-              </dasar-table>
-            </div>
-          }
+          <span class="docs-description">{{ description }}</span>
+        </header>
+        @if (sections().length > 1) {
+          <div class="docs-tabs-bar">
+            <dasar-tabs
+              class="docs-tabs"
+              appearance="outline"
+              [items]="tabLabels()"
+              [active-index]="activeIndex()"
+              (onTabsChange)="goTo($event)"
+            />
+          </div>
+        }
+        <div class="docs-content">
+          <ng-content></ng-content>
         </div>
-      </main>
+        <br />
+        <div class="component-reference-section">
+          <h2 class="api-title">Component Reference</h2>
+          <div class="component-reference-card">
+            <ng-content select="[reference-slot]"></ng-content>
+          </div>
+        </div>
+        @if (apiData && apiData.length > 0) {
+          <div class="api-reference-section">
+            <h2 class="api-title">API Reference</h2>
+            <dasar-table
+              [columns]="apiColumns"
+              [hoverable]="true"
+              [striped]="true"
+              [data]="apiData"
+              appearance="outline"
+              spacing="normal"
+            >
+              <ng-template cell-slot="name" let-value>
+                <span
+                  ><code>{{ value }}</code></span
+                >
+              </ng-template>
+              <ng-template cell-slot="type" let-value>
+                <span
+                  ><code>{{ value }}</code></span
+                >
+              </ng-template>
+            </dasar-table>
+          </div>
+        }
+      </div>
+    </ng-template>
+
+    <div class="docs-page-wrapper">
+      @if (wide()) {
+        <dasar-split
+          class="docs-split"
+          [size]="sidebar.width()"
+          [min]="minWidth"
+          [max]="maxWidth"
+          (sizeChange)="sidebar.set($event)"
+        >
+          <aside first-panel-slot class="docs-sidebar">
+            <doc-nav />
+          </aside>
+          <main second-panel-slot class="docs-main">
+            <ng-container *ngTemplateOutlet="page" />
+          </main>
+        </dasar-split>
+      } @else {
+        <main class="docs-main">
+          <ng-container *ngTemplateOutlet="page" />
+        </main>
+      }
     </div>
   `,
   styles: [
     `
+      :host {
+        display: block;
+        height: 100%;
+      }
       .docs-content {
         flex-direction: column;
         display: flex;
@@ -127,28 +166,39 @@ export interface DocNavGroup {
         display: flex;
         height: 100%;
       }
-      .docs-sidebar {
-        border-right: 1px solid var(--dasar-theme-border-subtle-color);
-        background: var(--dasar-theme-bg-surface-color);
-        overflow-y: auto;
-        flex-shrink: 0;
-        width: 150px;
+      /* The bar between the sidebar and the page is a thin line, like the old border. It turns
+         primary on hover and while dragging, and its grab area stays 10px wide */
+      .docs-split {
+        --dasar-split-bar-size: 1px;
+        --dasar-split-bar-color: var(--dasar-theme-border-subtle-color);
+        width: 100%;
         height: 100%;
       }
-      .docs-main {
-        width: calc(100vw - 150px);
+      .docs-sidebar {
+        background: var(--dasar-theme-bg-surface-color);
         overflow-y: auto;
+        overflow-x: hidden;
+        width: 100%;
+        height: 100%;
+        /* The scrollbar shows, so a visitor can see that the list scrolls. Its look is in styles.scss */
+      }
+      .docs-main {
+        overflow-y: auto;
+        min-width: 0;
         flex: 1;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
       }
       .docs-layout {
         padding: var(--dasar-space-6);
         color: var(--dasar-theme-text-primary-color);
         margin: 0 auto;
+        min-width: 0;
       }
       .docs-header {
         margin-bottom: var(--dasar-space-base);
-        border-bottom: 1px solid var(--dasar-theme-border-subtle-color);
-        padding-bottom: var(--dasar-space-6);
+        padding-bottom: var(--dasar-space-base);
       }
       .docs-title-row {
         display: flex;
@@ -167,17 +217,41 @@ export interface DocNavGroup {
         line-height: 1.5;
         margin: 0;
       }
-      .nav-group-title {
-        padding: var(--dasar-space-base) var(--dasar-space-3) var(--dasar-space-base);
-        font-weight: var(--dasar-font-weight-semibold);
-        font-size: var(--dasar-font-size-xs);
-        text-transform: uppercase;
+      /* The tab bar stays at the top of the scrolling page, in the place of the old divider */
+      .docs-tabs-bar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        margin: 0 calc(var(--dasar-space-6) * -1) var(--dasar-space-4);
+        padding: 0 var(--dasar-space-6);
+        background: var(--dasar-theme-bg-default-color);
       }
-      .docs-sidebar {
-        --dasar-list-background: transparent;
-        --dasar-list-header-padding: 0;
-        --dasar-list-header-border: transparent;
-        --dasar-list-header-background: transparent;
+      /* Tab labels stay on one line. The tabs scroll sideways when there are many */
+      .docs-tabs-bar ::ng-deep .dasar-tab-trigger-btn .dasar-button-native,
+      .docs-tabs-bar ::ng-deep .dasar-tab-trigger-btn .dasar-button-content {
+        white-space: nowrap;
+      }
+      /* The reference card is only drawn when a page puts notes in it */
+      .component-reference-section:not(:has([reference-slot])) {
+        display: none;
+      }
+      .component-reference-card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--dasar-space-4);
+        margin-bottom: var(--dasar-space-6);
+      }
+      .component-reference-card ::ng-deep section + section {
+        margin-top: var(--dasar-space-6);
+      }
+      .component-reference-card ::ng-deep section > h2 {
+        margin: 0 0 var(--dasar-space-base);
+        font-size: var(--dasar-font-size-lg);
+        font-weight: var(--dasar-font-weight-semibold);
+      }
+      .component-reference-card ::ng-deep section > p {
+        margin: 0 0 var(--dasar-space-base);
+        line-height: 1.6;
       }
       .api-title {
         font-weight: var(--dasar-font-weight-semibold);
@@ -198,141 +272,214 @@ export interface DocNavGroup {
     `,
   ],
 })
-export class DocsLayoutComponent {
+export class DocsLayoutComponent implements OnDestroy {
   @Input() title = '';
   @Input() description = '';
   @Input({ transform: booleanAttribute }) builtOnPrimitive = false;
   @Input() apiData: DocApiProperty[] = [];
 
-  @ViewChild('main') private main?: ElementRef<HTMLElement>;
+  protected readonly sidebar = inject(DocsSidebarService);
+  protected readonly minWidth = DOC_SIDEBAR_MIN;
+  protected readonly maxWidth = DOC_SIDEBAR_MAX;
+  protected readonly wide = signal(
+    typeof matchMedia === 'undefined' ? true : matchMedia(SIDEBAR_QUERY).matches,
+  );
+  protected readonly sections = signal<DocSection[]>([]);
+  protected readonly tabLabels = signal<string[]>([]);
+  protected readonly activeIndex = signal(0);
+
   private readonly router = inject(Router);
-  private readonly host = inject(ElementRef<HTMLElement>);
-  protected readonly activeRoute = signal('');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly media = typeof matchMedia === 'undefined' ? null : matchMedia(SIDEBAR_QUERY);
+  private readonly onMedia = (event: MediaQueryListEvent) => {
+    this.wide.set(event.matches);
+    // The sidebar is drawn again after this turn
+    setTimeout(() => this.prepareSidebar());
+  };
+  private scroller: HTMLElement | null = null;
+  private sidebarElement: HTMLElement | null = null;
+  private readonly onScroll = () => this.followScroll();
+  private mutations?: MutationObserver;
+  private frame = 0;
+  private lockUntil = 0;
 
-  constructor() {
-    this.activeRoute.set(this.resolveActiveRoute(this.router.url));
-    this.router.events
-      .pipe(
-        filter((event) => event instanceof NavigationEnd),
-        takeUntilDestroyed(inject(DestroyRef)),
-      )
-      .subscribe((event) => this.activeRoute.set(this.resolveActiveRoute(event.urlAfterRedirects)));
-
-    afterNextRender(() => {
-      this.scrollMainToTop();
-      this.revealActiveItem();
-    });
-  }
-
-  protected onNavigate(route: string): void {
-    if (this.router.url.split(/[?#]/)[0] === route) {
-      this.scrollMainToTop();
-      return;
-    }
-    this.router.navigateByUrl(route);
-  }
-
-  private scrollMainToTop(): void {
-    this.main?.nativeElement.scrollTo({ top: 0 });
-  }
-
-  private revealActiveItem(): void {
-    const active = this.host.nativeElement.querySelector('.docs-sidebar .dasar-list-item.active');
-    active?.scrollIntoView({ block: 'nearest' });
-  }
-
-  private resolveActiveRoute(url: string): string {
-    const path = url.split(/[?#]/)[0];
-    const items = this.navigation.flatMap((group) => group.items);
-    const exact = items.find((item) => item.route === path);
-    if (exact) return exact.route;
-    const prefixed = items
-      .filter((item) => !item.exact && path.startsWith(`${item.route}/`))
-      .sort((a, b) => b.route.length - a.route.length);
-    return prefixed[0]?.route ?? '';
-  }
-
-  navigation: DocNavGroup[] = [
-    {
-      title: 'Getting Started',
-      items: [
-        { label: 'Introduction', route: '/introduction' },
-        { label: 'Installation', route: '/installation' },
-        { label: 'Getting Started', route: '/getting-started' },
-        { label: 'Changelog', route: '/changelog' },
-      ],
-    },
-    {
-      title: 'Theming',
-      items: [
-        { label: 'Overview', route: '/theming', exact: true },
-        { label: 'Theme Tokens', route: '/theming/tokens' },
-        { label: 'CSS Variables', route: '/theming/css-variables' },
-        { label: 'Component Config', route: '/theming/component-config' },
-      ],
-    },
-    {
-      title: 'Basic',
-      items: [
-        { label: 'Button', route: '/components/button' },
-        { label: 'Ripple', route: '/components/ripple' },
-        { label: 'Button Group', route: '/components/button-group' },
-        // { label: 'Toggle', route: '/components/toggle' },
-        { label: 'Icon', route: '/components/icon' },
-        { label: 'Chip', route: '/components/chip' },
-        { label: 'Divider', route: '/components/divider' },
-        { label: 'Alert', route: '/components/alert' },
-        { label: 'Card', route: '/components/card' },
-        { label: 'Modal', route: '/components/modal' },
-        { label: 'Drawer', route: '/components/drawer' },
-        { label: 'Tree', route: '/components/tree' },
-        { label: 'Split', route: '/components/split' },
-        // { label: 'Tooltip', route: '/components/tooltip' },
-        { label: 'Menu', route: '/components/menu' },
-        { label: 'Tabs', route: '/components/tabs' },
-        { label: 'List', route: '/components/list' },
-        { label: 'Pagination', route: '/components/pagination' },
-      ],
-    },
-    {
-      title: 'API',
-      items: [
-        { label: 'Breakpoint', route: '/components/breakpoint' },
-        { label: 'Toast', route: '/components/toast' },
-      ],
-    },
-    {
-      title: 'Date',
-      items: [
-        { label: 'Calendar', route: '/components/calendar' },
-        { label: 'Datepicker', route: '/components/datepicker' },
-      ],
-    },
-    {
-      title: 'Input',
-      items: [
-        { label: 'Input', route: '/components/input' },
-        { label: 'Textarea', route: '/components/textarea' },
-        { label: 'Number Input', route: '/components/number-input' },
-        // { label: 'Pin', route: '/components/pin' },
-        { label: 'Slider', route: '/components/slider' },
-        { label: 'Checkbox', route: '/components/checkbox' },
-        { label: 'Radio', route: '/components/radio' },
-        { label: 'Switch', route: '/components/switch' },
-        { label: 'Skeleton', route: '/components/skeleton' },
-
-        { label: 'Select', route: '/components/select' },
-      ],
-    },
-    {
-      title: 'Data',
-      items: [{ label: 'Table', route: '/components/table' }],
-    },
-  ];
   apiColumns: DasarTableColumn[] = [
     { key: 'name', label: 'Property' },
     { key: 'type', label: 'Type' },
     { key: 'defaultValue', label: 'Default' },
     { key: 'description', label: 'Description' },
   ];
+
+  constructor() {
+    this.media?.addEventListener('change', this.onMedia);
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(inject(DestroyRef)),
+      )
+      .subscribe(() => {
+        this.scroller?.scrollTo({ top: 0 });
+        // A search result on this same page changes only the address, so the target is revealed here
+        setTimeout(() => this.revealTarget(), 200);
+      });
+
+    afterNextRender(() => this.watchPage());
+  }
+
+  ngOnDestroy(): void {
+    this.media?.removeEventListener('change', this.onMedia);
+    this.scroller?.removeEventListener('scroll', this.onScroll);
+    this.mutations?.disconnect();
+    cancelAnimationFrame(this.frame);
+  }
+
+  /** Double clicking the bar sets the default width again */
+  protected onDoubleClick(event: Event): void {
+    if ((event.target as HTMLElement).closest('.dasar-split-bar')) this.sidebar.reset();
+  }
+
+  protected goTo(index: number): void {
+    const section = this.sections()[index];
+    if (!section || !this.scroller) return;
+    this.activeIndex.set(index);
+    // The scroll events of the jump must not pick another tab on the way
+    this.lockUntil = Date.now() + 900;
+    section.element.setAttribute('tabindex', '-1');
+    // The tabs scroll the clicked tab into view right after they emit, and that call stops a
+    // smooth scroll that is already running on the page. So the jump starts one turn later
+    setTimeout(() => {
+      const scroller = this.scroller;
+      if (!scroller) return;
+      const bar = this.host.nativeElement.querySelector<HTMLElement>('.docs-tabs-bar');
+      const top =
+        section.element.getBoundingClientRect().top -
+        scroller.getBoundingClientRect().top +
+        scroller.scrollTop -
+        (bar?.offsetHeight ?? 0);
+      // A person who asks for less motion gets an instant jump
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scroller.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+      section.element.focus({ preventScroll: true });
+    });
+  }
+
+  /**
+   * The sidebar opens with the active page at the very top of the list. Near the end of the list
+   * it stops where the list can scroll to, so the last pages stay lower down
+   */
+  private prepareSidebar(): void {
+    const element = this.host.nativeElement.querySelector<HTMLElement>('.docs-sidebar');
+    if (!element || element === this.sidebarElement) return;
+    this.sidebarElement = element;
+    const active = element.querySelector<HTMLElement>('.dasar-list-item.active');
+    if (active) {
+      element.scrollTop += active.getBoundingClientRect().top - element.getBoundingClientRect().top;
+    }
+  }
+
+  /**
+   * A search result can point at an example card (the address has its id) or at an API row (the
+   * address has hl=name). The page scrolls there and the target is outlined for a moment
+   */
+  private revealTarget(): void {
+    const tree = this.router.parseUrl(this.router.url);
+    const fragment = tree.fragment;
+    const find = tree.queryParams['hl'] as string | undefined;
+    const root = this.host.nativeElement;
+    let target: HTMLElement | null = null;
+    if (fragment) target = root.querySelector<HTMLElement>(`[id="${fragment}"]`);
+    else if (find) {
+      const rows = Array.from(
+        root.querySelectorAll<HTMLElement>('.api-reference-section tbody tr'),
+      );
+      target =
+        rows.find((row) => row.querySelector('code')?.textContent?.trim() === find) ??
+        rows.find((row) => row.textContent?.includes(find)) ??
+        null;
+    }
+    const scroller = this.scroller;
+    if (!target || !scroller) return;
+    const bar = root.querySelector<HTMLElement>('.docs-tabs-bar');
+    const top =
+      target.getBoundingClientRect().top -
+      scroller.getBoundingClientRect().top +
+      scroller.scrollTop -
+      (bar?.offsetHeight ?? 0) -
+      8;
+    this.lockUntil = Date.now() + 900;
+    scroller.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    target.classList.add('doc-highlight');
+    setTimeout(() => target?.classList.remove('doc-highlight'), 2600);
+  }
+
+  private watchPage(): void {
+    this.prepareSidebar();
+    this.collect();
+    setTimeout(() => this.revealTarget(), 350);
+    const content = this.host.nativeElement.querySelector('.docs-content');
+    if (content) {
+      this.mutations = new MutationObserver(() => this.collect());
+      this.mutations.observe(content, { childList: true });
+    }
+  }
+
+  /** The scrolling element changes when the sidebar shows or hides, so it is looked up again */
+  private attachScroller(): void {
+    const scroller = this.host.nativeElement.querySelector<HTMLElement>('.docs-main');
+    if (scroller === this.scroller) return;
+    this.scroller?.removeEventListener('scroll', this.onScroll);
+    this.scroller = scroller;
+    this.scroller?.addEventListener('scroll', this.onScroll, { passive: true });
+  }
+
+  /** Examples, each example card title, then the API table. The cards are read from the page */
+  private collect(): void {
+    this.attachScroller();
+    const root = this.host.nativeElement;
+    const found: DocSection[] = [];
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-doc-title]'));
+    if (cards.length) {
+      found.push({ label: 'Examples', element: cards[0] });
+      for (const card of cards) {
+        card.id = card.id || 'example-' + this.slug(card.dataset['docTitle'] ?? '');
+        found.push({ label: card.dataset['docTitle'] ?? '', element: card });
+      }
+    }
+    const reference = root.querySelector<HTMLElement>('.component-reference-section');
+    if (reference?.querySelector('[reference-slot]')) {
+      found.push({ label: 'Component Reference', element: reference });
+    }
+    const api = root.querySelector<HTMLElement>('.api-reference-section');
+    if (api) found.push({ label: 'API Reference', element: api });
+    this.sections.set(found);
+    this.tabLabels.set(found.map((section) => section.label));
+    this.followScroll();
+  }
+
+  private slug(text: string): string {
+    return text
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+  }
+
+  private followScroll(): void {
+    if (Date.now() < this.lockUntil) return;
+    cancelAnimationFrame(this.frame);
+    this.frame = requestAnimationFrame(() => {
+      const scroller = this.scroller;
+      const sections = this.sections();
+      if (!scroller || !sections.length) return;
+      const bar = this.host.nativeElement.querySelector<HTMLElement>('.docs-tabs-bar');
+      const line = scroller.getBoundingClientRect().top + (bar?.offsetHeight ?? 0) + 24;
+      let index = 0;
+      // The Examples tab and the first card share a position, so the first card starts the count
+      sections.forEach((section, i) => {
+        if (i > 0 && section.element.getBoundingClientRect().top <= line) index = i;
+      });
+      const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
+      if (atEnd && sections.length > 1) index = sections.length - 1;
+      this.activeIndex.set(index);
+    });
+  }
 }

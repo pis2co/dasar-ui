@@ -85,6 +85,17 @@
 
   <doc-example-component
     [codes]="[
+      { label: 'HTML', lang: 'html', value: scrollTopLimitHtml },
+      { label: 'TypeScript', lang: 'typescript', value: scrollTopLimitTs },
+    ]"
+    title="Scroll to the top, limited by the list end"
+    description="With scroll-offset 0, a clicked item moves to the very top. Items near the end of the list stay where the list can scroll to, as in the docs sidebar."
+  >
+    <app-list-scroll-top-limit-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
       { label: 'HTML', lang: 'html', value: scrollToValueHtml },
       { label: 'TypeScript', lang: 'typescript', value: scrollToValueTs },
     ]"

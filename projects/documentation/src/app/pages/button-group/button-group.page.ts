@@ -65,8 +65,11 @@ const ariaHtml = getDocsContent('projects/documentation/src/app/pages/button-gro
 // prettier-ignore
 const ariaTs = getDocsContent('projects/documentation/src/app/pages/button-group/examples/aria/button-group-aria.example.ts');
 
+import { DocNoteComponent } from '../../components/doc-note.component';
+
 @Component({
   imports: [
+    DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,

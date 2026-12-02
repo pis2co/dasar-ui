@@ -19,8 +19,11 @@ const effectHtml = getDocsContent('projects/documentation/src/app/pages/ripple/e
 // @ts-ignore - raw example
 const effectTs = getDocsContent('projects/documentation/src/app/pages/ripple/examples/effect/ripple-effect.example.ts');
 
+import { DocNoteComponent } from '../../components/doc-note.component';
+
 @Component({
-  imports: [DocsLayoutComponent, DocExampleComponent, RippleBasicExample, RippleEffectExample],
+  imports: [
+    DocNoteComponent,DocsLayoutComponent, DocExampleComponent, RippleBasicExample, RippleEffectExample],
   templateUrl: './ripple.page.html',
   selector: 'app-ripple-page',
   standalone: true,

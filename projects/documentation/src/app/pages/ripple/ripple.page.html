@@ -24,10 +24,11 @@
     <app-ripple-effect-example />
   </doc-example-component>
 
-  <section aria-labelledby="host-title">
-    <h2 id="host-title">Host position and overflow</h2>
-    <p>
+  <doc-note reference-slot title="Host position and overflow" icon="layout-list" scope="both">
+    <p lead>
       The directive needs a positioned host with hidden overflow for the effect to stay inside it.
+    </p>
+    <p>
       It writes <code>position: relative</code> and <code>overflow: hidden</code> only when the
       computed value is not already usable, and it writes both without <code>!important</code> now,
       so your own rule wins from the first render. The original values are restored when the
@@ -43,17 +44,19 @@
       element. That is also why a button with a ripple gets no larger hit area with the new design
       on: the enlarged target would be cut off
     </p>
-  </section>
+  </doc-note>
 
-  <section aria-labelledby="effect-title">
-    <h2 id="effect-title">Effect class and style</h2>
-    <p>
+  <doc-note reference-slot title="Effect class and style" icon="sparkles" scope="both">
+    <p lead>
       <code>effect-class</code> adds class names to every generated
       <code>.dasar-ripple-effect</code> span, and <code>effect-style</code> writes an inline style
-      on the same span. Their config keys are <code>effectClass</code> and
-      <code>effectStyle</code> in the new <code>ripple</code> group of
-      <code>DasarComponentConfig</code>, so <code>components.ripple</code> sets a default for the
-      whole app. The directive owns no padding or margin, so it has no fluid input
+      on the same span.
+    </p>
+    <p>
+      Their config keys are <code>effectClass</code> and <code>effectStyle</code> in the new
+      <code>ripple</code> group of <code>DasarComponentConfig</code>, so
+      <code>components.ripple</code> sets a default for the whole app. The directive owns no padding
+      or margin, so it has no fluid input
     </p>
     <p>
       The effect colour stays <code>var(--dasar-ripple-color, currentColor)</code>. With the new
@@ -61,5 +64,11 @@
       design easing instead of the current 500ms ease-out. Reduced motion cuts the animation to 1ms
       in both modes
     </p>
-  </section>
+    <dl facts>
+      <dt>Inputs</dt>
+      <dd><code>effect-class</code> <code>effect-style</code></dd>
+      <dt>Theme keys</dt>
+      <dd><code>effectClass</code> <code>effectStyle</code></dd>
+    </dl>
+  </doc-note>
 </docs-layout>

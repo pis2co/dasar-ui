@@ -63,12 +63,11 @@
     <app-chip-slots-example />
   </doc-example-component>
 
-  <section aria-labelledby="chip-parts-title">
-    <h2 id="chip-parts-title">Content, icon and remove control</h2>
+  <doc-note reference-slot title="Content, icon and remove control" icon="puzzle" scope="both">
+    <p lead>The chip is a main <code>dasar-button</code> with a projected label.</p>
     <p>
-      The chip is a main <code>dasar-button</code> with a projected label. Four new style inputs
-      reach the parts inside it: <code>icon-class</code> and <code>icon-style</code> on
-      <code>dasar-icon.chip-icon</code>, and <code>close-class</code> and
+      Four new style inputs reach the parts inside it: <code>icon-class</code> and
+      <code>icon-style</code> on <code>dasar-icon.chip-icon</code>, and <code>close-class</code> and
       <code>close-style</code> on the remove control. Their config keys are <code>iconClass</code>,
       <code>iconStyle</code>, <code>closeClass</code> and <code>closeStyle</code>
     </p>
@@ -89,16 +88,30 @@
       <code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-haspopup</code> and
       <code>aria-current</code>. The remove control keeps its fixed name Remove
     </p>
-  </section>
+    <dl facts>
+      <dt>Inputs</dt>
+      <dd>
+        <code>icon-class</code> <code>icon-style</code> <code>close-class</code>
+        <code>close-style</code> <code>content-fluid</code> <code>aria-label</code>
+        <code>aria-labelledby</code> <code>aria-describedby</code> <code>aria-expanded</code>
+        <code>aria-controls</code> <code>aria-haspopup</code>
+        <code>aria-current</code>
+      </dd>
+      <dt>Theme keys</dt>
+      <dd>
+        <code>iconClass</code> <code>iconStyle</code> <code>closeClass</code>
+        <code>closeStyle</code> <code>contentFluid</code>
+      </dd>
+    </dl>
+  </doc-note>
 
-  <section aria-labelledby="chip-selectors-title">
-    <h2 id="chip-selectors-title">Selectors that stop matching</h2>
-    <p>
+  <doc-note reference-slot title="Selectors that stop matching" icon="alert-triangle" scope="both">
+    <p lead>
       Because the remove control left the native button, selectors that reached it as a descendant
       stop matching: <code>.dasar-button-native .chip-close-wrapper</code>,
       <code>.chip-inner-content .chip-close-wrapper</code>, a last child rule inside
       <code>.chip-inner-content</code>, and <code>button span.chip-close-wrapper</code>, because the
-      element is now the button itself
+      element is now the button itself.
     </p>
     <p>
       These still work: <code>.dasar-chip .chip-close-wrapper</code>, any rule on the class or on
@@ -106,17 +119,23 @@
       The remove control also inherits the text colour of the main button for every variant,
       appearance, hover and disabled state, so a colour rule on the chip still reaches the icon
     </p>
-  </section>
+  </doc-note>
 
-  <section aria-labelledby="chip-design-title">
-    <h2 id="chip-design-title">New design values and what is partly fixed</h2>
+  <doc-note
+    reference-slot
+    title="New design values and what is partly fixed"
+    icon="wand"
+    scope="on"
+  >
+    <p lead>
+      With the new design on, the inner content gap is 4px from <code>--dasar-chip-inner-gap</code>,
+      the remove control sits 4px from the end edge through the logical
+      <code>--dasar-chip-close-inset-inline-end</code>, and its hover transition takes 150ms with
+      the shared easing.
+    </p>
     <p>
-      With the new design on, the inner content gap is 4px from
-      <code>--dasar-chip-inner-gap</code>, the remove control sits 4px from the end edge through the
-      logical <code>--dasar-chip-close-inset-inline-end</code>, and its hover transition takes 150ms
-      with the shared easing. The corner, text and padding come from the main button. The chips
-      themselves follow the button size table, so <code>xs</code> is 24px high and
-      <code>xl</code> is 56px
+      The corner, text and padding come from the main button. The chips themselves follow the button
+      size table, so <code>xs</code> is 24px high and <code>xl</code> is 56px
     </p>
     <p>
       Three theme keys are new: <code>closeFocusRing</code> for
@@ -130,12 +149,23 @@
       may overlap on a small chip, and the remove control is painted later, so it wins there. A
       parent with clipped overflow cuts both
     </p>
-    <p>
+    <div callout kind="warning" label="Partly fixed">
       A long label is cut with an ellipsis and gets a <code>title</code> with the full text, and
       both happen only while the new design is on. A label from <code>chip-label-slot</code> or from
       the default projection is app content and gets no generated title. This part is only partly
       fixed: keyboard and touch users can reach neither the title nor the full text, so keep a long
       chip label short enough to read and put the full text somewhere reachable
-    </p>
-  </section>
+    </div>
+    <dl facts>
+      <dt>Theme keys</dt>
+      <dd>
+        <code>closeFocusRing</code> <code>closeInsetInlineEnd</code> <code>closeTargetMin</code>
+      </dd>
+      <dt>Variables</dt>
+      <dd>
+        <code>--dasar-chip-inner-gap</code> <code>--dasar-chip-close-inset-inline-end</code>
+        <code>--dasar-chip-close-focus-ring</code> <code>--dasar-chip-close-target-min</code>
+      </dd>
+    </dl>
+  </doc-note>
 </docs-layout>

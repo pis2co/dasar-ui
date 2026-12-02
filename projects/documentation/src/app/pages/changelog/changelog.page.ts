@@ -1,14 +1,14 @@
 import { getDocsContent } from '../../docs-content.generated';
 import { Component } from '@angular/core';
 import { DocsLayoutComponent } from '../../layouts/doc.layout';
-import { DocMarkdownComponent } from '../../components/doc-markdown.component';
+import { DocChangelogComponent } from '../../components/doc-changelog.component';
 
 const source = getDocsContent('CHANGELOG.md');
 
 @Component({
-  imports: [DocsLayoutComponent, DocMarkdownComponent],
+  imports: [DocsLayoutComponent, DocChangelogComponent],
   template: `<docs-layout title="Changelog" description="What changed in each dasar-ui release.">
-    <doc-markdown [source]="source" />
+    <doc-changelog [source]="source" />
   </docs-layout>`,
   selector: 'app-changelog-page',
   standalone: true,

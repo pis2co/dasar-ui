@@ -53,162 +53,272 @@
   >
     <app-theming-css-override-example />
   </doc-example-component>
-  <section aria-labelledby="new-design-title">
-    <h2 id="new-design-title">New Design</h2>
+  <doc-example-component
+    title="Turn the design on"
+    [codes]="[
+      { label: 'Startup', lang: 'typescript', value: startupCode },
+      { label: 'Runtime', lang: 'typescript', value: runtimeCode },
+    ]"
+  >
     <p>
-      The new design is off by default. Use the New design action in the top bar or mobile menu to
-      compare both settings. Its label shows the current state and the next action
+      This docs app opens with the new design on. Use the New design button in the top bar to
+      compare it with the current look.
     </p>
-    <p>
-      The icon, the theme provider colors and motion, the shared tokens, and the actions react to
-      the setting now: buttons, button groups, toggles, chips, menus and the ripple. Other
-      components change in later releases. The tokens exist in both modes, but defining a token
-      changes nothing until a component reads it
-    </p>
+  </doc-example-component>
 
-    <doc-example-component
-      title="Turn the design on"
-      [codes]="[
-        { label: 'Startup', lang: 'typescript', value: startupCode },
-        { label: 'Runtime', lang: 'typescript', value: runtimeCode },
-      ]"
-    >
-      <p>
-        Add <code>provideDasarDesign()</code> to application providers to enable the design before
-        the first render on the server and in the browser. This docs app leaves it out so the
-        comparison starts off
-      </p>
-      <p>
-        Call <code>DasarThemeService.setNewDesign(true)</code> to enable it at runtime and pass
-        <code>false</code> to disable it. Read the current state with the read only
-        <code>newDesign()</code> signal
-      </p>
-      <p>
-        <code>setGlobalTheme</code> also accepts the optional <code>newDesign</code> boolean.
-        Leaving that key out keeps the current setting. Even with a target element, this setting
-        applies to the whole app
-      </p>
-      <p>
-        The service sets <code>data-dasar-design="on"</code> on the document element and removes it
-        when disabled, including popups attached to the body. Use the service instead of writing the
-        marker yourself because icon sizing reads the signal. The theme provider has no local design
-        setting
-      </p>
-    </doc-example-component>
-
-    <h3>Shared tokens</h3>
+  <doc-example-component
+    title="Configure design and icon tokens"
+    [codes]="[
+      { label: 'Theme config', lang: 'typescript', value: designConfigCode },
+      { label: 'Scoped provider', lang: 'html', value: providerCode },
+    ]"
+  >
     <p>
-      These CSS variables are defined at the root. Dark values apply under
-      <code>data-theme="dark"</code> and light values reset under <code>data-theme="light"</code>.
-      Existing variable names and values stay. Font weights use the existing weight variables
+      Set the <code>design</code> group in <code>tokens.light</code> and
+      <code>tokens.dark</code> with <code>setGlobalTheme</code> or a provider's
+      <code>[tokenConfig]</code>.
     </p>
-    <dasar-table
-      [columns]="tokenColumns"
-      [data]="designTokens"
-      appearance="outline"
-      [striped]="true"
-    />
+  </doc-example-component>
+
+  <doc-note reference-slot title="Turn the new design on" icon="wand" scope="both">
+    <p lead>
+      The docs open with the new design on. Your own app opens with it off until you turn it on.
+    </p>
     <p>
+      The setting is one switch for the whole app, even when a theme config has a target element.
+      The theme provider has no local design setting.
+    </p>
+    <div callout kind="tip" label="Use the service">
+      Use the service and not the marker yourself, because icon sizing reads the
+      <code>newDesign()</code> signal.
+    </div>
+    <dl facts>
+      <dt>At startup</dt>
+      <dd>
+        <code>provideDasarDesign()</code> in the application providers. It applies before the first
+        render, on the server and in the browser
+      </dd>
+      <dt>At run time</dt>
+      <dd>
+        <code>DasarThemeService.setNewDesign(true)</code>, and <code>false</code> to turn it off
+      </dd>
+      <dt>Read it</dt>
+      <dd>The read only <code>newDesign()</code> signal</dd>
+      <dt>Theme config</dt>
+      <dd>
+        <code>setGlobalTheme</code> takes an optional <code>newDesign</code> boolean. Leaving it out
+        keeps the current setting
+      </dd>
+      <dt>Marker</dt>
+      <dd>
+        <code>data-dasar-design="on"</code> on the document element, also for popups attached to the
+        body
+      </dd>
+    </dl>
+  </doc-note>
+
+  <doc-note reference-slot title="What reacts to the setting" icon="sparkles" scope="on">
+    <p lead>
+      The icon, the theme provider colors and motion, the shared tokens and many components react.
+    </p>
+    <p>
+      Buttons, button groups, toggles, chips, menus, the ripple, cards, modals, drawers, alerts,
+      inputs, selects, number inputs, date pickers, pagination, tabs, trees and lists have new
+      design values. Other components change in later releases.
+    </p>
+    <div callout kind="compat" label="Compatible">
+      The tokens exist in both modes, but defining a token changes nothing until a component reads
+      it. With the design off every component keeps its current look.
+    </div>
+  </doc-note>
+
+  <doc-note reference-slot title="Which value wins" icon="adjustments-horizontal" scope="on">
+    <p lead>
+      A component override wins, then the new design value, then the current shared variable.
+    </p>
+    <p>
+      New design rules use <code>:where</code>, so they add no selector specificity. Existing class
+      and style overrides keep their priority.
+    </p>
+    <dl facts>
+      <dt>1 Component</dt>
+      <dd>An override on the component, such as <code>--dasar-btn-gap</code></dd>
+      <dt>2 New design</dt>
+      <dd>The design value, such as <code>--dasar-ds-space-8</code></dd>
+      <dt>3 Current</dt>
+      <dd>The current shared variable, where no design value exists</dd>
+      <dt>Design off</dt>
+      <dd>Components keep their current values</dd>
+    </dl>
+  </doc-note>
+
+  <doc-note reference-slot title="Shared tokens" icon="palette" scope="on">
+    <p lead>These CSS variables are defined at the root, with a dark and a light value.</p>
+    <p>
+      Dark values apply under <code>data-theme="dark"</code> and light values reset under
+      <code>data-theme="light"</code>. Existing variable names and values stay. Font weights use the
+      existing weight variables.
+    </p>
+    <div callout kind="tip" label="Corners">
       A nested part takes half of the outer radius, for example 0.5rem inside 1rem. A part tucked
       into a corner, such as a close button, takes the outer radius minus the gap minus the border
-      width, so its curve matches. Type steps map to component sizes as xs 12, sm 14, md 14, lg 16
-      and xl 20. The sm and md sizes differ by height or padding. The target minimum keeps 44px even
-      when the root font size is below 16px
-    </p>
-    <p>
-      The control border color identifies controls and their states. Decorative borders and dividers
-      keep their subtle color. The focus ring offset separates the ring from a filled control. These
-      colors are static and do not change with <code>colorConfig</code>
-    </p>
+      width, so its curve matches.
+    </div>
+    <dl facts>
+      <dt>Type steps</dt>
+      <dd>xs 12, sm 14, md 14, lg 16 and xl 20. The sm and md sizes differ by height or padding</dd>
+      <dt>Target minimum</dt>
+      <dd>Keeps 44px even when the root font size is below 16px</dd>
+      <dt>Control border</dt>
+      <dd>
+        Identifies controls and their states. Decorative borders and dividers keep the subtle color
+      </dd>
+      <dt>Focus ring offset</dt>
+      <dd>Separates the ring from a filled control</dd>
+      <dt>Colors</dt>
+      <dd>Static. They do not change with <code>colorConfig</code></dd>
+    </dl>
+    <div table>
+      <dasar-table
+        [columns]="tokenColumns"
+        [data]="designTokens"
+        appearance="outline"
+        [striped]="true"
+      />
+    </div>
+  </doc-note>
 
-    <doc-example-component
-      title="Configure design and icon tokens"
-      [codes]="[
-        { label: 'Theme config', lang: 'typescript', value: designConfigCode },
-        { label: 'Scoped provider', lang: 'html', value: providerCode },
-      ]"
-    >
-      <p>
-        Set the <code>design</code> group in <code>tokens.light</code> and
-        <code>tokens.dark</code> with <code>setGlobalTheme</code> or a provider's
-        <code>[tokenConfig]</code>. Keys remove <code>--dasar-ds-</code> and use camelCase, such as
-        <code>space16</code>, <code>radiusFull</code>, <code>fontSize14</code>,
-        <code>lineHeight14</code>, <code>elevation1</code>, <code>duration150</code>,
-        <code>targetMin</code> and <code>focusRingColor</code>. The interface is
-        <code>DasarThemeDesign</code>
-      </p>
-      <p>
-        Dark design tokens do not fall back to the light design group. Set each mode's overrides
-        explicitly. Defaults are not written inline unless an app sets them. CSS can also override
-        the variables
-      </p>
-      <p>
-        With the design on, value priority is the component override, then the new design value,
-        then the current shared variable where no design value exists. New design rules use
-        <code>:where</code> so they add no selector specificity. Existing class and style overrides
-        keep their priority. With the design off, components keep their current values
-      </p>
-      <p>
-        The <code>icon</code> group works in both modes. Its <code>color</code> key sets
-        <code>--dasar-icon-color</code> and <code>strokeWidth</code> sets
-        <code>--dasar-icon-stroke-width</code>. Explicit icon <code>color</code> and
-        <code>stroke</code> inputs win over theme tokens. The scoped example uses the same
-        themeConfig as the theme config example
-      </p>
-    </doc-example-component>
-
-    <h3>Actions</h3>
-    <p>
-      These values apply with the design on. Each one keeps the component variable first, so an app
-      override still wins, and the current shared variable is no longer read where a design value
-      exists
+  <doc-note reference-slot title="Design and icon tokens" icon="settings" scope="both">
+    <p lead>
+      Set the <code>design</code> group in <code>tokens.light</code> and <code>tokens.dark</code>.
     </p>
-    <dasar-table
-      [columns]="actionColumns"
-      [data]="actionDesignValues"
-      appearance="outline"
-      [striped]="true"
-    />
     <p>
+      Keys remove <code>--dasar-ds-</code> and use camelCase. Defaults are not written inline unless
+      an app sets them, and CSS can also override the variables.
+    </p>
+    <div callout kind="warning" label="Dark mode">
+      Dark design tokens do not fall back to the light design group. Set each mode's overrides
+      explicitly.
+    </div>
+    <dl facts>
+      <dt>Key examples</dt>
+      <dd>
+        <code>space16</code> <code>radiusFull</code> <code>fontSize14</code>
+        <code>lineHeight14</code> <code>elevation1</code> <code>duration150</code>
+        <code>targetMin</code> <code>focusRingColor</code>
+      </dd>
+      <dt>Interface</dt>
+      <dd><code>DasarThemeDesign</code></dd>
+      <dt>Icon group</dt>
+      <dd>
+        Works in both modes. <code>color</code> sets <code>--dasar-icon-color</code> and
+        <code>strokeWidth</code> sets <code>--dasar-icon-stroke-width</code>
+      </dd>
+      <dt>Explicit inputs</dt>
+      <dd>An icon <code>color</code> or <code>stroke</code> input wins over a theme token</dd>
+    </dl>
+  </doc-note>
+
+  <doc-note reference-slot title="Actions" icon="target" scope="on">
+    <p lead>These values apply with the design on, and each keeps the component variable first.</p>
+    <p>
+      An app override still wins, and the current shared variable is no longer read where a design
+      value exists.
+    </p>
+    <div callout kind="warning" label="Hit target">
       The hit target is one centred pseudo element on the button and on the toggle, so the drawn
       size does not change. A 24px control needs 20px of clear space and a 32px control needs 12px,
-      half of it on each side, or the targets of neighbours overlap. Joined controls do not grow
-      along the shared axis, a parent with clipped overflow cuts the target, and a button or toggle
-      with a ripple keeps its clipping and gets no larger target. A chip remove control gets its own
-      target and may overlap the main control, where it wins because it is painted later. A menu
-      item takes the target as a minimum height instead
-    </p>
-    <p>
-      Two parts are only partly fixed: a chip label and a menu item label are cut with an ellipsis
-      and get a <code>title</code> with the full text, and both happen only while the design is on.
-      Keyboard and touch users can reach neither the title nor the full text
-    </p>
+      half of it on each side, or the targets of neighbours overlap.
+    </div>
+    <div callout kind="warning" label="Partly fixed">
+      A chip label and a menu item label are cut with an ellipsis and get a <code>title</code> with
+      the full text, only while the design is on. Keyboard and touch users can reach neither the
+      title nor the full text.
+    </div>
+    <dl facts>
+      <dt>Joined controls</dt>
+      <dd>Do not grow along the shared axis</dd>
+      <dt>Clipped parents</dt>
+      <dd>A parent with clipped overflow cuts the target</dd>
+      <dt>Ripple</dt>
+      <dd>A button or toggle with a ripple keeps its clipping and gets no larger target</dd>
+      <dt>Chip remove control</dt>
+      <dd>
+        Gets its own target and may overlap the main control, where it wins because it is painted
+        later
+      </dd>
+      <dt>Menu item</dt>
+      <dd>Takes the target as a minimum height instead</dd>
+    </dl>
+    <div table>
+      <dasar-table
+        [columns]="actionColumns"
+        [data]="actionDesignValues"
+        appearance="outline"
+        [striped]="true"
+      />
+    </div>
+  </doc-note>
 
-    <h3>Icon sizes</h3>
-    <dasar-table [columns]="iconColumns" [data]="iconSizes" appearance="outline" [striped]="true" />
-    <p>
-      Icons inside fields keep the sizes passed by those fields. Icon inputs
-      <code>icon-class</code> and <code>icon-style</code> have config keys
-      <code>iconClass</code> and <code>iconStyle</code>. Decorative SVGs are hidden from assistive
-      technology and cannot receive focus. Use <code>label</code> for a meaningful icon name and
-      image role. The label has no config key. The color input also applies to registry paths using
-      currentColor
-    </p>
+  <doc-note reference-slot title="Icon sizes" icon="puzzle" scope="both">
+    <p lead>Icons inside fields keep the sizes passed by those fields.</p>
+    <dl facts>
+      <dt>Style inputs</dt>
+      <dd>
+        <code>icon-class</code> and <code>icon-style</code>, with the config keys
+        <code>iconClass</code> and <code>iconStyle</code>
+      </dd>
+      <dt>Decorative icon</dt>
+      <dd>Hidden from assistive technology and cannot receive focus</dd>
+      <dt>Meaningful icon</dt>
+      <dd>Use <code>label</code> for its name and image role. The label has no config key</dd>
+      <dt>Color input</dt>
+      <dd>Also applies to registry paths that use <code>currentColor</code></dd>
+    </dl>
+    <div table>
+      <dasar-table
+        [columns]="iconColumns"
+        [data]="iconSizes"
+        appearance="outline"
+        [striped]="true"
+      />
+    </div>
+  </doc-note>
 
-    <h3>Theme provider and breakpoint inputs</h3>
-    <p>
-      The theme provider accepts <code>wrapper-class</code> and <code>wrapper-style</code> for its
-      wrapper element in both modes. They have no component config keys. The provider has no
-      breakpoint input. The breakpoint accepts <code>breakpoint-class</code> and
-      <code>breakpoint-style</code>, with component config keys <code>breakpointClass</code> and
-      <code>breakpointStyle</code>. Existing host classes and visibility behavior stay
-    </p>
+  <doc-note
+    reference-slot
+    title="Theme provider and breakpoint"
+    icon="layers-intersect"
+    scope="both"
+  >
+    <p lead>The provider and the breakpoint each take class and style inputs for their element.</p>
     <p>
       With the design on, the provider uses the new secondary and primary accent text colors and a
       250ms background transition. Filled controls keep their primary color. Reduced motion disables
-      the transition in both modes. In both modes, custom palette colors survive mode and token
-      changes, clearing colorConfig removes old palette values, light providers reset plain text
-      color inside dark providers, and an explicit textPrimaryColor also sets plain text color
+      the transition in both modes.
     </p>
-  </section>
+    <dl facts>
+      <dt>Provider</dt>
+      <dd>
+        <code>wrapper-class</code> and <code>wrapper-style</code> for its wrapper element in both
+        modes. No config keys, and no breakpoint input
+      </dd>
+      <dt>Breakpoint</dt>
+      <dd>
+        <code>breakpoint-class</code> and <code>breakpoint-style</code>, with the config keys
+        <code>breakpointClass</code> and <code>breakpointStyle</code>. Existing host classes and
+        visibility behavior stay
+      </dd>
+      <dt>Palette</dt>
+      <dd>
+        Custom palette colors survive mode and token changes, and clearing
+        <code>colorConfig</code> removes old palette values
+      </dd>
+      <dt>Text color</dt>
+      <dd>
+        Light providers reset plain text color inside dark providers, and an explicit
+        <code>textPrimaryColor</code> also sets plain text color
+      </dd>
+    </dl>
+  </doc-note>
 </docs-layout>

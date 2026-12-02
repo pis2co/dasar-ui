@@ -21,6 +21,7 @@ import { ListScrollToValueExample } from './examples/scroll-to-value/list-scroll
 import { ListValueFieldExample } from './examples/value-field/list-value-field.example';
 import { ListReactiveExample } from './examples/reactive/list-reactive.example';
 import { ListKeyboardExample } from './examples/keyboard/list-keyboard.example';
+import { ListScrollTopLimitExample } from './examples/scroll-top-limit/list-scroll-top-limit.example';
 
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/list/examples/basic/list-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/list/examples/basic/list-basic.example.ts');
@@ -63,6 +64,8 @@ const scrollTs = getDocsContent('projects/documentation/src/app/pages/list/examp
 
 const scrollToValueHtml = getDocsContent('projects/documentation/src/app/pages/list/examples/scroll-to-value/list-scroll-to-value.example.html');
 const scrollToValueTs = getDocsContent('projects/documentation/src/app/pages/list/examples/scroll-to-value/list-scroll-to-value.example.ts');
+const scrollTopLimitHtml = getDocsContent('projects/documentation/src/app/pages/list/examples/scroll-top-limit/list-scroll-top-limit.example.html');
+const scrollTopLimitTs = getDocsContent('projects/documentation/src/app/pages/list/examples/scroll-top-limit/list-scroll-top-limit.example.ts');
 
 const valueFieldHtml = getDocsContent('projects/documentation/src/app/pages/list/examples/value-field/list-value-field.example.html');
 const valueFieldTs = getDocsContent('projects/documentation/src/app/pages/list/examples/value-field/list-value-field.example.ts');
@@ -92,6 +95,7 @@ const keyboardTs = getDocsContent('projects/documentation/src/app/pages/list/exa
     ListSelectableExample,
     ListScrollExample,
     ListScrollToValueExample,
+    ListScrollTopLimitExample,
     ListValueFieldExample,
     ListReactiveExample,
     ListKeyboardExample,
@@ -142,6 +146,9 @@ export class ListDocPage {
 
   protected scrollToValueHtml = scrollToValueHtml;
   protected scrollToValueTs = scrollToValueTs;
+
+  protected scrollTopLimitHtml = scrollTopLimitHtml;
+  protected scrollTopLimitTs = scrollTopLimitTs;
 
   protected valueFieldHtml = valueFieldHtml;
   protected valueFieldTs = valueFieldTs;

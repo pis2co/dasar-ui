@@ -134,11 +134,13 @@
     <app-modal-actions-example />
   </doc-example-component>
 
-  <section aria-labelledby="modal-parts-title">
-    <h2 id="modal-parts-title">Header and footer parts</h2>
-    <p>
+  <doc-note reference-slot title="Header and footer parts" icon="puzzle" scope="both">
+    <p lead>
       The footer padding is about 7px by 14px, and 16px on every side with the new design on (8px
-      with compact spacing). The gap between footer buttons matches too.
+      with compact spacing).
+    </p>
+    <p>
+      The gap between footer buttons matches too.
       <code>--dasar-modal-normal-actions-padding</code> and
       <code>--dasar-modal-actions-gap</code> change them
     </p>
@@ -155,8 +157,7 @@
     </p>
     <p>
       The built in close button matches the card close button in size and sits 4px from the top and
-      end edges. A custom
-      <code>close-slot</code> keeps its own size and position
+      end edges. A custom <code>close-slot</code> keeps its own size and position
     </p>
     <p>
       The close button corner follows a matching curve in both designs: the container corner minus
@@ -167,12 +168,25 @@
       container radius moves both curves. Components inside follow the radius name, so
       <code>none</code> gives square footer buttons, unless a button sets its own radius
     </p>
-    <p>
+    <div callout kind="warning" label="Heads up">
       Place each slot directly inside <code>dasar-modal</code>. A slot element inside
       <code>&#64;if</code> works, and so does an <code>ng-container</code> that carries the slot
       attribute itself, such as <code>&lt;ng-container action-slot&gt;</code>. A slot inside a plain
       wrapper element is not detected. This keeps the slots of a nested card, modal or drawer from
       opening an empty section in the outer one
-    </p>
-  </section>
+    </div>
+    <dl facts>
+      <dt>Inputs</dt>
+      <dd>
+        <code>action-align</code> <code>extra-header-slot</code> <code>extra-header-class</code>
+        <code>extra-header-style</code> <code>close-slot</code>
+      </dd>
+      <dt>Theme keys</dt>
+      <dd><code>actionAlign</code></dd>
+      <dt>Variables</dt>
+      <dd>
+        <code>--dasar-modal-normal-actions-padding</code> <code>--dasar-modal-actions-gap</code>
+      </dd>
+    </dl>
+  </doc-note>
 </docs-layout>

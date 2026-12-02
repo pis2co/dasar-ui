@@ -2,6 +2,7 @@ import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
 import { DasarCardComponent, DasarIconComponent } from 'dasar-ui';
 import { CommonModule } from '@angular/common';
+import { IconSearchComponent } from './icon-search.component';
 import { Component } from '@angular/core';
 
 @Component({
@@ -11,6 +12,7 @@ import { Component } from '@angular/core';
     DasarCardComponent,
     DasarIconComponent,
     DocExampleComponent,
+    IconSearchComponent,
   ],
   templateUrl: './icon.page.html',
   selector: 'app-icon-page',

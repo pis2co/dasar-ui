@@ -42,8 +42,11 @@ const labelsHtml = getDocsContent('projects/documentation/src/app/pages/menu/exa
 // @ts-ignore - raw example
 const labelsTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/labels/menu-labels.example.ts');
 
+import { DocNoteComponent } from '../../components/doc-note.component';
+
 @Component({
   imports: [
+    DocNoteComponent,
     MenuCustomTemplateExample,
     MenuPlacementExample,
     MenuAppearanceExample,

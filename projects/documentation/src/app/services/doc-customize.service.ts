@@ -50,6 +50,10 @@ export class DocCustomizeService {
   readonly mode = signal<DasarThemeMode>(this.loadMode());
   readonly renderKey = signal(0);
 
+  constructor() {
+    this.ensureFont(this.settings().fontSans);
+  }
+
   readonly componentConfig = computed<DasarComponentConfig>(() => {
     const s = this.settings();
     const config: DasarComponentConfig = { common: {} };
@@ -86,6 +90,7 @@ export class DocCustomizeService {
   });
 
   apply(next: DocCustomizeSettings) {
+    this.ensureFont(next.fontSans);
     this.settings.set({ ...next });
     this.save(next);
     this.renderKey.update((v) => v + 1);
@@ -99,6 +104,18 @@ export class DocCustomizeService {
     const next: DasarThemeMode = this.mode() === 'light' ? 'dark' : 'light';
     this.mode.set(next);
     if (this.isBrowser) localStorage.setItem(MODE_STORAGE_KEY, next);
+  }
+
+  /** Plus Jakarta Sans is loaded from Google Fonts only when it is chosen, and only once */
+  private ensureFont(stack: string | null): void {
+    if (!this.isBrowser || !stack?.includes('Plus Jakarta Sans')) return;
+    if (document.getElementById('docs-font-plus-jakarta-sans')) return;
+    const link = document.createElement('link');
+    link.id = 'docs-font-plus-jakarta-sans';
+    link.rel = 'stylesheet';
+    link.href =
+      'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+    document.head.appendChild(link);
   }
 
   private load(): DocCustomizeSettings {

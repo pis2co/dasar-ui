@@ -62,8 +62,11 @@ const pressedHtml = getDocsContent('projects/documentation/src/app/pages/button/
 // @ts-ignore - raw example
 const pressedTs = getDocsContent('projects/documentation/src/app/pages/button/examples/pressed/button-pressed.example.ts');
 
+import { DocNoteComponent } from '../../components/doc-note.component';
+
 @Component({
   imports: [
+    DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,

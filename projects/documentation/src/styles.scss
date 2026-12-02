@@ -37,8 +37,15 @@ p {
   gap: 8px;
 }
 
-.docs-navbar-hamburger {
+.docs-navbar-hamburger,
+.docs-navbar-pages {
   display: none;
+}
+
+.docs-navbar-end {
+  align-items: center;
+  display: flex;
+  gap: 8px;
 }
 
 .docs-menu-versions {
@@ -64,14 +71,48 @@ p {
     display: inline-flex;
   }
 
-  .docs-navbar-hamburger {
+  .docs-navbar-hamburger,
+  .docs-navbar-pages {
     display: flex;
+  }
+
+  /* The logo, the name and the versions sit in the middle of the bar. The page list button stays
+     at the start and the menu button at the end */
+  .docs-navbar {
+    position: relative;
+  }
+
+  .docs-navbar-brand {
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* The bar is narrow, so only the current version chip stays beside the name */
+  .docs-navbar-versions dasar-chip:nth-child(n + 2) {
+    display: none;
+  }
+
+  .docs-navbar-pages,
+  .docs-navbar-end {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+
+  .docs-navbar-pages {
+    inset-inline-start: var(--dasar-space-base);
+  }
+
+  .docs-navbar-end {
+    inset-inline-end: var(--dasar-space-base);
   }
 }
 
+/* A slim, round scrollbar with no arrow buttons. The thumb has a clear edge, so it floats */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
 }
 
 ::-webkit-scrollbar-track,
@@ -79,13 +120,22 @@ p {
   background: transparent;
 }
 
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 ::-webkit-scrollbar-thumb {
-  background: var(--dasar-theme-border-strong-color);
+  border: 3px solid transparent;
   border-radius: var(--dasar-radius-full);
+  background-color: color-mix(in srgb, var(--dasar-theme-text-secondary-color) 38%, transparent);
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--dasar-theme-text-secondary-color);
+  background-color: color-mix(in srgb, var(--dasar-theme-text-secondary-color) 62%, transparent);
+  background-clip: padding-box;
 }
 
 // Chromium ignores the rules above when the standard properties are set, so only other engines get them
@@ -93,5 +143,20 @@ p {
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--dasar-theme-border-strong-color) transparent;
+  }
+}
+
+/* The row a search result points at, for a moment after the page opens */
+.doc-highlight {
+  animation: doc-highlight 2.4s ease-out;
+}
+
+@keyframes doc-highlight {
+  0%,
+  40% {
+    box-shadow: 0 0 0 3px var(--dasar-theme-primary-color);
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
   }
 }

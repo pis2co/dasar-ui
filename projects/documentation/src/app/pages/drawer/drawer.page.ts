@@ -37,8 +37,11 @@ const actionsTs = getDocsContent('projects/documentation/src/app/pages/drawer/ex
 const radiusSpacingHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/radius-spacing/drawer-radius-spacing.example.html');
 const radiusSpacingTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/radius-spacing/drawer-radius-spacing.example.ts');
 
+import { DocNoteComponent } from '../../components/doc-note.component';
+
 @Component({
   imports: [
+    DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,

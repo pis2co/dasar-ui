@@ -36,8 +36,11 @@ const hostHtml = getDocsContent('projects/documentation/src/app/pages/toggle/exa
 // prettier-ignore
 const hostTs = getDocsContent('projects/documentation/src/app/pages/toggle/examples/host/toggle-host.example.ts');
 
+import { DocNoteComponent } from '../../components/doc-note.component';
+
 @Component({
   imports: [
+    DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,

@@ -44,8 +44,11 @@ const formInputsTs = getDocsContent('projects/documentation/src/app/pages/modal/
 const actionsHtml = getDocsContent('projects/documentation/src/app/pages/modal/examples/actions/modal-actions.example.html');
 const actionsTs = getDocsContent('projects/documentation/src/app/pages/modal/examples/actions/modal-actions.example.ts');
 
+import { DocNoteComponent } from '../../components/doc-note.component';
+
 @Component({
   imports: [
+    DocNoteComponent,
     CommonModule,
     DasarAlertComponent,
     DocsLayoutComponent,

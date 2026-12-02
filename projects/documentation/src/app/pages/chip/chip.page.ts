@@ -53,8 +53,11 @@ const slotsHtml = getDocsContent('projects/documentation/src/app/pages/chip/exam
 // @ts-ignore - raw example
 const slotsTs = getDocsContent('projects/documentation/src/app/pages/chip/examples/slots/chip-slots.example.ts');
 
+import { DocNoteComponent } from '../../components/doc-note.component';
+
 @Component({
   imports: [
+    DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,

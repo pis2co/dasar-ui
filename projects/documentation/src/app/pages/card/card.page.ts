@@ -9,6 +9,7 @@ import { CardSpacingExample } from './examples/spacing/card-spacing.example';
 import { CardSlotsExample } from './examples/slots/card-slots.example';
 import { CardClosableExample } from './examples/closable/card-closable.example';
 import { CardMediaExample } from './examples/media/card-media.example';
+import { DocNoteComponent } from '../../components/doc-note.component';
 import { CardRadiusExample } from './examples/radius/card-radius.example';
 import { CardCustomStyleExample } from './examples/custom-style/card-custom-style.example';
 
@@ -41,6 +42,7 @@ const formInputsTs = getDocsContent('projects/documentation/src/app/pages/card/e
     CardClosableExample,
     CardMediaExample,
     CardRadiusExample,
+    DocNoteComponent,
     CardFormInputsExample,
     CardCustomStyleExample,
   ],

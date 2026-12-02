@@ -338,6 +338,10 @@ export class DocCustomizeModalComponent implements OnChanges {
   readonly fontOptions: DasarModalOption[] = [
     { label: 'Default', value: DEFAULT_SENTINEL },
     { label: 'System UI', value: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
+    {
+      label: 'Plus Jakarta Sans',
+      value: '"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+    },
     { label: 'Serif', value: 'Georgia, "Times New Roman", serif' },
     { label: 'Monospace', value: 'Menlo, Monaco, "Courier New", monospace' },
   ];

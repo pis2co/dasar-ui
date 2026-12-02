@@ -84,36 +84,44 @@
     <app-button-aria-example />
   </doc-example-component>
 
-  <section aria-labelledby="element-title">
-    <h2 id="element-title">Element structure</h2>
-    <p>
+  <doc-note reference-slot title="Element structure" icon="braces" scope="both">
+    <p lead>
       The native button <code>.dasar-button-native</code> now holds one extra element,
-      <code>span.dasar-button-content</code>, and your content is projected into it. The span is
-      always present. With the new design off it is <code>display: contents</code>, so it makes no
-      box and the current layout, gap, clipping and no wrap stay on the native button
+      <code>span.dasar-button-content</code>, and your content is projected into it.
     </p>
     <p>
+      The span is always present. With the new design off it is <code>display: contents</code>, so
+      it makes no box and the current layout, gap, clipping and no wrap stay on the native button
+    </p>
+    <div callout kind="warning" label="Heads up">
       A selector aimed at a direct child of the native button, such as
       <code>.dasar-button-native &gt; my-icon</code>, no longer matches in either mode because the
       content is one level deeper. Select the projected element itself, or use
       <code>button-class</code> and <code>button-style</code> for the native button
-    </p>
+    </div>
     <p>
       With the new design on, the native button stops clipping and the content span takes over the
       centring, the gap, the hidden overflow and label wrapping. A <code>gap</code> set on
       <code>.dasar-button-native</code> therefore stops spacing the content, while
       <code>--dasar-btn-gap</code> keeps working in both modes
     </p>
-  </section>
+    <dl facts>
+      <dt>Inputs</dt>
+      <dd><code>button-class</code> <code>button-style</code></dd>
+      <dt>Variables</dt>
+      <dd><code>--dasar-btn-gap</code></dd>
+    </dl>
+  </doc-note>
 
-  <section aria-labelledby="target-title">
-    <h2 id="target-title">Hit target</h2>
-    <p>
+  <doc-note reference-slot title="Hit target" icon="target" scope="on">
+    <p lead>
       With the new design on, every button gets a hit area of at least 44 by 44px from
-      <code>--dasar-ds-target-min</code>. The drawn size does not change. The larger area is one
-      centred pseudo element on the native button, and setting
-      <code>--dasar-btn-target-min</code> to <code>0px</code> removes the enlargement. The theme key
-      is <code>targetMin</code>
+      <code>--dasar-ds-target-min</code>.
+    </p>
+    <p>
+      The drawn size does not change. The larger area is one centred pseudo element on the native
+      button, and setting <code>--dasar-btn-target-min</code> to <code>0px</code> removes the
+      enlargement. The theme key is <code>targetMin</code>
     </p>
     <p>
       The library does not know the neighbours of a button. A 24px control grows by 20px and a 32px
@@ -126,15 +134,25 @@
       never takes a point inside its neighbour. A disabled button keeps its larger area, which takes
       pointer hits and does nothing
     </p>
-  </section>
+    <dl facts>
+      <dt>Theme keys</dt>
+      <dd><code>targetMin</code></dd>
+      <dt>Variables</dt>
+      <dd><code>--dasar-ds-target-min</code> <code>--dasar-btn-target-min</code></dd>
+    </dl>
+  </doc-note>
 
-  <section aria-labelledby="fluid-title">
-    <h2 id="fluid-title">Fluid, custom styles and the focus ring</h2>
+  <doc-note
+    reference-slot
+    title="Fluid, custom styles and the focus ring"
+    icon="adjustments-horizontal"
+    scope="on"
+  >
+    <p lead><code>fluid</code> no longer uses <code>!important</code>.</p>
     <p>
-      <code>fluid</code> no longer uses <code>!important</code>. Its rules are written strong enough
-      to beat every variant, appearance, size and state rule, so a fluid button keeps the look it
-      has today. An inline style or the <code>button-style</code> input still wins, so use one of
-      those to paint a fluid button
+      Its rules are written strong enough to beat every variant, appearance, size and state rule, so
+      a fluid button keeps the look it has today. An inline style or the
+      <code>button-style</code> input still wins, so use one of those to paint a fluid button
     </p>
     <p>
       An app class alone does not win, because its weight is below the fluid rule. Match the
@@ -151,5 +169,14 @@
       <code>--dasar-ds-focus-ring-width</code> and <code>--dasar-ds-focus-ring-offset</code>, and
       reduced motion stops every appearance
     </p>
-  </section>
+    <dl facts>
+      <dt>Inputs</dt>
+      <dd><code>button-style</code></dd>
+      <dt>Variables</dt>
+      <dd>
+        <code>--dasar-ds-focus-ring-color</code> <code>--dasar-ds-focus-ring-width</code>
+        <code>--dasar-ds-focus-ring-offset</code>
+      </dd>
+    </dl>
+  </doc-note>
 </docs-layout>
