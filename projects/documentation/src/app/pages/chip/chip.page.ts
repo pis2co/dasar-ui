@@ -91,6 +91,13 @@ export class ChipDocPage {
   protected slotsTs = slotsTs;
   protected readonly apiProps: DocApiProperty[] = [
     {
+      name: 'static',
+      type: "boolean",
+      defaultValue: 'false',
+      description:
+        'The chip is only a label: no button, no focus and no onClick. A remove button stays',
+    },
+    {
       name: 'label',
       type: 'string',
       defaultValue: '-',

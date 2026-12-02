@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.29.0](https://github.com/pis2co/dasar-ui/compare/v3.28.0...v3.29.0) (2026-12-02)
+
+#### Added
+
+* **chip:** `static` input, default false. The chip holds no button, takes no focus, does not emit `onClick` and lets a click reach the element around it. A removable chip keeps its remove button
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.28.0](https://github.com/pis2co/dasar-ui/compare/v3.27.0...v3.28.0) (2026-12-02)
 
 #### Added

@@ -219,6 +219,9 @@ export class DasarChip {
     this.themeService,
   );
 
+  /** The chip is only a label: no button, no focus and no onClick. A remove button stays */
+  @Input({ alias: 'static', transform: booleanAttribute }) isStatic = false;
+
   @ContentChild(DasarChipLabelSlot) labelSlot?: DasarChipLabelSlot;
   @ContentChild(DasarChipCloseSlot) closeSlot?: DasarChipCloseSlot;
 
@@ -228,6 +231,8 @@ export class DasarChip {
   @HostBinding('class.dasar-chip') readonly baseClass = true;
   @HostListener('click', ['$event'])
   onHostClick(event: MouseEvent) {
+    // A static chip lets a click reach the element around it, such as a link
+    if (this.isStatic) return;
     event.stopPropagation();
     event.preventDefault();
   }
@@ -242,7 +247,7 @@ export class DasarChip {
   }
 
   click(event: Event) {
-    if (this.disabled) return;
+    if (this.disabled || this.isStatic) return;
     this.onClick.emit(event);
   }
 
