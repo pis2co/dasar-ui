@@ -330,7 +330,8 @@ export class DocsLayoutComponent implements OnDestroy {
     this.media?.removeEventListener('change', this.onMedia);
     this.scroller?.removeEventListener('scroll', this.onScroll);
     this.mutations?.disconnect();
-    cancelAnimationFrame(this.frame);
+    // The server also destroys the layout, and it has no animation frames
+    if (this.frame) cancelAnimationFrame(this.frame);
   }
 
   /** Double clicking the bar sets the default width again */
