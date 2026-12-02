@@ -160,7 +160,10 @@
 
   &.size-xs {
     font-size: var(--dasar-font-size-xs);
-    height: var(--dasar-number-input-height-xs, var(--dasar-space-6));
+    height: var(
+      --dasar-number-input-height-xs,
+      var(--dasar-ds-control-height-xs, var(--dasar-space-6))
+    );
     padding: 0 var(--dasar-number-input-padding-horizontal-xs, var(--dasar-space-base));
 
     .dasar-number-input-native {
@@ -190,7 +193,10 @@
 
   &.size-sm {
     font-size: var(--dasar-font-size-sm);
-    height: var(--dasar-number-input-height-sm, var(--dasar-space-8));
+    height: var(
+      --dasar-number-input-height-sm,
+      var(--dasar-ds-control-height-sm, var(--dasar-space-8))
+    );
     padding: 0 var(--dasar-number-input-padding-horizontal-sm, var(--dasar-space-3));
 
     .dasar-number-input-native {
@@ -220,7 +226,10 @@
 
   &.size-md {
     padding: 0 var(--dasar-number-input-padding-horizontal-md, var(--dasar-space-4));
-    height: var(--dasar-number-input-height-md, var(--dasar-space-10));
+    height: var(
+      --dasar-number-input-height-md,
+      var(--dasar-ds-control-height-md, var(--dasar-space-10))
+    );
     font-size: var(--dasar-font-size-base);
 
     .dasar-number-input-native {
@@ -250,7 +259,10 @@
 
   &.size-lg {
     font-size: var(--dasar-font-size-lg);
-    height: var(--dasar-number-input-height-lg, var(--dasar-space-12));
+    height: var(
+      --dasar-number-input-height-lg,
+      var(--dasar-ds-control-height-lg, var(--dasar-space-12))
+    );
     padding: 0 var(--dasar-number-input-padding-horizontal-lg, var(--dasar-space-5));
 
     .dasar-number-input-native {
@@ -280,7 +292,10 @@
 
   &.size-xl {
     font-size: var(--dasar-font-size-xl);
-    height: var(--dasar-number-input-height-xl, var(--dasar-space-16));
+    height: var(
+      --dasar-number-input-height-xl,
+      var(--dasar-ds-control-height-xl, var(--dasar-space-16))
+    );
     padding: 0 var(--dasar-number-input-padding-horizontal-xl, var(--dasar-space-6));
 
     .dasar-number-input-native {

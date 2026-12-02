@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.25.0](https://github.com/pis2co/dasar-ui/compare/v3.24.1...v3.25.0) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **input, select, number-input, pin:** with the design on, the height at each size is the label button height: sm 30px, md 38px, lg 42px and xl 54px, so a field and a button sit level in a row. The pin is square at the same size. The height variables, such as `--dasar-input-height-md`, still override it
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.24.1](https://github.com/pis2co/dasar-ui/compare/v3.24.0...v3.24.1) (2026-12-02)
 
 #### Added
