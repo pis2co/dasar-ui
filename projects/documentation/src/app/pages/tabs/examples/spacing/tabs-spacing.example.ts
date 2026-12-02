@@ -8,6 +8,6 @@ import { DasarTabsComponent, DasarTabsSpacingType } from 'dasar-ui';
   standalone: true,
 })
 export class TabsSpacingExample {
-  protected spacings: DasarTabsSpacingType[] = ['normal', 'compact'];
+  protected spacings: DasarTabsSpacingType[] = ['relaxed', 'compact'];
   protected items = ['Daily', 'Weekly', 'Monthly'];
 }

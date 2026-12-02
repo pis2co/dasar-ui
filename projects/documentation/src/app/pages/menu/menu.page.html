@@ -84,11 +84,11 @@
       <code>lg</code>
     </p>
     <p>
-      A menu item follows the panel corner. With panel radius <code>md</code>, the panel is 8px and
-      an item is 4px, and with <code>lg</code> they are 12px and 8px. The rule is outer radius
-      equals twice the inner radius. The item radius chain is
-      <code>--dasar-menu-item-radius</code> with the per radius design value, so an app that sets it
-      keeps its own corner
+      With the design on, panel radius <code>md</code> is 8px and an item is 4px, and with
+      <code>lg</code> they are 12px and 8px. In both designs, the outer corners of the first and
+      last items follow a matching curve: the panel corner minus the panel padding minus the border
+      width, so 3px and 7px with the design on. An app that sets
+      <code>--dasar-menu-item-radius</code> keeps its own corner
     </p>
     <p>
       An item now draws a focus ring at 2px with a 2px offset, from

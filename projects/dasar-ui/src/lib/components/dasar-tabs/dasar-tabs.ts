@@ -1,3 +1,5 @@
+import { followDefaultSpacing } from '../../utils/spacing-default';
+import { followParentStyle } from '../../utils/parent-style';
 import {
   AfterViewInit,
   ChangeDetectorRef,
@@ -35,7 +37,7 @@ import { resolveThemeDefault } from '../../utils/common';
 export type DasarTabsRadiusType = ScaleAttributeType;
 export type DasarTabsAppearanceType = 'solid' | 'subtle' | 'outline' | 'elevated';
 export type DasarTabsSizeType = ScaleAttributeType;
-export type DasarTabsSpacingType = 'compact' | 'normal';
+export type DasarTabsSpacingType = 'compact' | 'normal' | 'relaxed';
 
 export interface DasarTabsConfig {
   appearance?: DasarTabsAppearanceType;
@@ -368,6 +370,14 @@ export class DasarTabs implements OnChanges, AfterViewInit {
 
   private outside<T>(fn: () => T): T {
     return this.zone ? this.zone.runOutsideAngular(fn) : fn();
+  }
+
+  protected readonly parentStyle = followParentStyle(this, 'tabs', ['radius', 'size']);
+  protected readonly defaultSpacing = followDefaultSpacing(this, 'tabs');
+
+  /** `relaxed` is the new name of `normal`, so it draws with the `normal` class and adds `spacing-relaxed` */
+  protected get spacingBase(): string {
+    return this.spacing === 'relaxed' ? 'normal' : this.spacing;
   }
 }
 

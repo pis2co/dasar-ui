@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   booleanAttribute,
   Component,
@@ -294,6 +295,8 @@ export class DasarMenu {
     if (item.disabled || item.divider || this.disabled) return;
     this.onItemClick.emit(item);
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'menu', ['radius', 'size']);
 }
 
 export const DasarMenuComponent = [DasarMenuTrigger, DasarMenuItemTemplate, DasarMenu] as const;

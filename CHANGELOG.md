@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.23.0](https://github.com/pis2co/dasar-ui/compare/v3.22.0...v3.23.0) (2026-12-02)
+
+#### Added
+
+* **tabs:** `spacing="relaxed"`, the new name of `normal`. With the design on the default is compact. With it off the default stays normal. `normal` keeps working and means the same as `relaxed`
+* **menu, list, tabs:** with the design on, `radius` and `size` follow the nearest card, modal, drawer or alert, unless set on the component
+* **specs:** container radius, matching curve corners and footer spacing are covered for card, modal, drawer, alert, menu, list and tabs
+
+#### Changed
+
+* **menu, list, tabs:** with the design on, the first and last items and the active parts follow the container curve
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.22.0](https://github.com/pis2co/dasar-ui/compare/v3.21.0...v3.22.0) (2026-12-02)
 
 #### Added

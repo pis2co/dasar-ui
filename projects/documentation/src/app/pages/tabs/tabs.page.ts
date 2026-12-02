@@ -159,9 +159,10 @@ export class TabsDocPage {
     },
     {
       name: 'spacing',
-      type: "'normal' | 'compact'",
-      defaultValue: "'normal'",
-      description: 'Padding and gap of the tab strip, and the gap above the body content.',
+      type: "'relaxed' | 'normal' | 'compact'",
+      defaultValue: "'normal' / 'compact' with the new design on",
+      description:
+        'Padding and gap of the tab strip, and the gap above the body content. With the new design on the default is compact. normal still works and means the same as relaxed.',
     },
     {
       name: 'radius',

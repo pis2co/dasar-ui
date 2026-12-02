@@ -13,6 +13,7 @@
 .dasar-list-container {
   background-color: var(--dasar-list-background, var(--dasar-theme-bg-surface-color));
   color: var(--dasar-list-color, var(--dasar-theme-text-primary-color));
+  --dasar-list-current-radius: var(--dasar-list-radius, var(--dasar-radius-md));
   border-radius: var(--dasar-list-radius, var(--dasar-radius-md));
   flex-direction: column;
   box-sizing: border-box;
@@ -26,30 +27,40 @@
   }
 
   &.radius-none {
+    --dasar-list-current-radius: var(--dasar-list-radius-none, var(--dasar-radius-none));
     border-radius: var(--dasar-list-radius-none, var(--dasar-radius-none));
   }
 
   &.radius-xs {
+    --dasar-list-current-radius: var(--dasar-list-radius-xs, var(--dasar-radius-xs));
     border-radius: var(--dasar-list-radius-xs, var(--dasar-radius-xs));
   }
 
   &.radius-sm {
+    --dasar-list-current-radius: var(--dasar-list-radius-sm, var(--dasar-radius-sm));
     border-radius: var(--dasar-list-radius-sm, var(--dasar-radius-sm));
   }
 
   &.radius-md {
+    --dasar-list-current-radius: var(
+      --dasar-list-radius-md,
+      var(--dasar-list-radius, var(--dasar-radius-md))
+    );
     border-radius: var(--dasar-list-radius-md, var(--dasar-list-radius, var(--dasar-radius-md)));
   }
 
   &.radius-lg {
+    --dasar-list-current-radius: var(--dasar-list-radius-lg, var(--dasar-radius-lg));
     border-radius: var(--dasar-list-radius-lg, var(--dasar-radius-lg));
   }
 
   &.radius-xl {
+    --dasar-list-current-radius: var(--dasar-list-radius-xl, var(--dasar-radius-xl));
     border-radius: var(--dasar-list-radius-xl, var(--dasar-radius-xl));
   }
 
   &.radius-full {
+    --dasar-list-current-radius: var(--dasar-list-radius-full, var(--dasar-radius-full));
     border-radius: var(--dasar-list-radius-full, var(--dasar-radius-full));
   }
 
@@ -193,4 +204,15 @@
     display: flex;
     flex-shrink: 0;
   }
+}
+
+// Matching curve: inside a border the header and footer corners are 1px tighter
+.dasar-list-container.bordered > .dasar-list-header {
+  border-top-left-radius: max(0px, calc(var(--dasar-list-current-radius) - 1px));
+  border-top-right-radius: max(0px, calc(var(--dasar-list-current-radius) - 1px));
+}
+
+.dasar-list-container.bordered > .dasar-list-footer {
+  border-bottom-left-radius: max(0px, calc(var(--dasar-list-current-radius) - 1px));
+  border-bottom-right-radius: max(0px, calc(var(--dasar-list-current-radius) - 1px));
 }

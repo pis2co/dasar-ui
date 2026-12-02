@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   afterNextRender,
   booleanAttribute,
@@ -549,6 +550,8 @@ export class DasarList implements ControlValueAccessor {
         break;
     }
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'list', ['radius', 'size']);
 }
 
 export const DasarListComponent = [
