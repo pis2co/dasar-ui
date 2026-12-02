@@ -132,31 +132,46 @@
   }
 
   &.size-xs {
-    height: var(--dasar-datepicker-height-xs, var(--dasar-space-6));
+    height: var(
+      --dasar-datepicker-height-xs,
+      var(--dasar-ds-control-height-xs, var(--dasar-space-6))
+    );
     padding: 0 var(--dasar-datepicker-padding-horizontal-xs, var(--dasar-space-base));
     font-size: var(--dasar-font-size-xs);
   }
 
   &.size-sm {
-    height: var(--dasar-datepicker-height-sm, var(--dasar-space-8));
+    height: var(
+      --dasar-datepicker-height-sm,
+      var(--dasar-ds-control-height-sm, var(--dasar-space-8))
+    );
     padding: 0 var(--dasar-datepicker-padding-horizontal-sm, var(--dasar-space-3));
     font-size: var(--dasar-font-size-sm);
   }
 
   &.size-md {
-    height: var(--dasar-datepicker-height-md, var(--dasar-space-10));
+    height: var(
+      --dasar-datepicker-height-md,
+      var(--dasar-ds-control-height-md, var(--dasar-space-10))
+    );
     padding: 0 var(--dasar-datepicker-padding-horizontal-md, var(--dasar-space-4));
     font-size: var(--dasar-font-size-base);
   }
 
   &.size-lg {
-    height: var(--dasar-datepicker-height-lg, var(--dasar-space-12));
+    height: var(
+      --dasar-datepicker-height-lg,
+      var(--dasar-ds-control-height-lg, var(--dasar-space-12))
+    );
     padding: 0 var(--dasar-datepicker-padding-horizontal-lg, var(--dasar-space-5));
     font-size: var(--dasar-font-size-lg);
   }
 
   &.size-xl {
-    height: var(--dasar-datepicker-height-xl, var(--dasar-space-16));
+    height: var(
+      --dasar-datepicker-height-xl,
+      var(--dasar-ds-control-height-xl, var(--dasar-space-16))
+    );
     padding: 0 var(--dasar-datepicker-padding-horizontal-xl, var(--dasar-space-6));
     font-size: var(--dasar-font-size-xl);
   }
@@ -382,6 +397,28 @@
   .modal-title {
     font-size: var(--dasar-font-size-base);
     font-weight: var(--dasar-font-weight-semibold);
+  }
+}
+
+:where([data-dasar-design='on']) {
+  // The date and the date and time dropdowns open straight on the calendar, so the blue title
+  // row is gone. The time dropdown keeps it, with the padding and the height of the time row below it
+  .dasar-datepicker-modal-header:not(.time-only) {
+    display: none;
+  }
+
+  .dasar-datepicker-modal-header.time-only {
+    display: flex;
+    align-items: center;
+    font-size: var(--dasar-ds-font-size-14);
+    padding: var(--dasar-ds-space-8);
+    // The height of the time row: its padding, the input height and the 1px border line
+    min-height: calc(var(--dasar-space-8) + var(--dasar-ds-space-16) + 1px);
+
+    .modal-title {
+      font-size: inherit;
+      line-height: var(--dasar-ds-line-height-14);
+    }
   }
 }
 

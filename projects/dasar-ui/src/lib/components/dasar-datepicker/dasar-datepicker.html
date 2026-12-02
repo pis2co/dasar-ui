@@ -73,7 +73,7 @@
         [ngClass]="dropdownClass"
         [ngStyle]="dropdownStyle"
       >
-        <div class="dasar-datepicker-modal-header">
+        <div class="dasar-datepicker-modal-header" [class.time-only]="type === 'time'">
           <span class="modal-title">{{ modalTitle }}</span>
         </div>
         <div class="dasar-datepicker-panel-body" [class.has-time-section]="showTimeSection">

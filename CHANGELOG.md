@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.26.0](https://github.com/pis2co/dasar-ui/compare/v3.25.0...v3.26.0) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **datepicker:** with the design on, the trigger height matches the button sizes: sm 30px, md 38px, lg 42px and xl 54px
+* **datepicker:** with the design on, the date and the date and time dropdowns open straight on the calendar, with no title row. The time dropdown keeps its title row, at the height and padding of the time row under it
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.25.0](https://github.com/pis2co/dasar-ui/compare/v3.24.1...v3.25.0) (2026-12-02)
 
 #### Added
