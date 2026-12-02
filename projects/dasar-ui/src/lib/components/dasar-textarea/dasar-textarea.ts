@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   booleanAttribute,
   numberAttribute,
@@ -264,6 +265,8 @@ export class DasarTextarea implements ControlValueAccessor {
   isTemplate(value: any): boolean {
     return value instanceof TemplateRef;
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'textarea', ['radius', 'size']);
 }
 
 export const DasarTextareaComponent = [

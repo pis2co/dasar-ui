@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   ViewEncapsulation,
   booleanAttribute,
@@ -322,6 +323,8 @@ export class DasarRadio implements ControlValueAccessor {
   setDisabledState(isDisabled: boolean): void {
     this.ownDisabled.set(isDisabled);
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'radio', ['size']);
 }
 
 export const DasarRadioComponent = [DasarRadio] as const;

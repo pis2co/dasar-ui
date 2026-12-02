@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   Component,
   Input,
@@ -250,6 +251,8 @@ export class DasarChip {
     if (this.disabled) return;
     this.onRemove.emit(event);
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'chip', ['radius', 'size']);
 }
 
 export const DasarChipComponent = [DasarChip, DasarChipLabelSlot, DasarChipCloseSlot] as const;

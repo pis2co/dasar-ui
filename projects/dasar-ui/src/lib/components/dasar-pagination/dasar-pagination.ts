@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   ViewEncapsulation,
   booleanAttribute,
@@ -442,6 +443,8 @@ export class DasarPagination implements OnInit {
   get isLastPage(): boolean {
     return this.innerPage() >= this.innerPageCount();
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'pagination', ['radius', 'size']);
 }
 
 export const DasarPaginationComponent = [

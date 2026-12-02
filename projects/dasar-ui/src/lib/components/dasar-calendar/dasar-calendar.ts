@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   Component,
   Input,
@@ -793,6 +794,8 @@ export class DasarCalendar implements OnInit, OnChanges, AfterViewInit, ControlV
   generateCalendar() {
     this.syncFocusedDateToPrimitive(this._currentViewDate);
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'calendar', ['radius', 'size']);
 }
 
 export const DasarCalendarComponent = [

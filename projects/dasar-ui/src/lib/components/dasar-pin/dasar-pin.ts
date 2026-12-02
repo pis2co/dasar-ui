@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   AfterViewInit,
   booleanAttribute,
@@ -253,6 +254,8 @@ export class DasarPin implements ControlValueAccessor, AfterViewInit {
     this.disabled = isDisabled;
     this.cdr.markForCheck();
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'pin', ['radius', 'size']);
 }
 
 export const DasarPinComponent = [DasarPin] as const;

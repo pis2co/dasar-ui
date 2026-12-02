@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   booleanAttribute,
   Component,
@@ -331,6 +332,8 @@ export class DasarNumberInput implements ControlValueAccessor {
       this.cdr.markForCheck();
     }
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'numberInput', ['radius', 'size']);
 }
 export const DasarNumberInputComponent = [
   DasarNumberInputDecrementSlot,

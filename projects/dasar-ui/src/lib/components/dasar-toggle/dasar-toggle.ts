@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   ViewEncapsulation,
   booleanAttribute,
@@ -262,6 +263,8 @@ export class DasarToggle implements ControlValueAccessor, AfterViewInit {
     (this.ngpToggle as any)?.state?.setDisabled(isDisabled);
     this.cdr.markForCheck();
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'toggle', ['radius', 'size']);
 }
 
 export const DasarToggleComponent = [DasarToggle] as const;

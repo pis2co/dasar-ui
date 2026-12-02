@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.18.0](https://github.com/pis2co/dasar-ui/compare/v3.17.0...v3.18.0) (2026-12-02)
+
+#### Added
+
+* **tree:** `spacing="relaxed"`
+* **parent-style:** `DASAR_PARENT_STYLE` token and the `DasarParentStyle` and `DasarStyleKey` types, exported from the public API
+* **button, button-group, chip, input, textarea, number-input, pin, select, datepicker, calendar, checkbox, radio, switch, slider, toggle, table, tree, pagination:** with the design on, `radius` and `size` follow the nearest card, modal, drawer or alert. A value set on the component itself always wins. Components that have no `radius` or no `size` follow only the one they have
+
+#### Changed
+
+* **tree:** `spacing` accepts `relaxed`, the new name of `normal`. With the design on the default is compact. With it off the default stays normal. `normal` keeps working and means the same as `relaxed`
+* **button-group:** its buttons get the group `size` and `radius` as before. A button that sets none hands the value back to the parent, or to the default
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.17.0](https://github.com/pis2co/dasar-ui/compare/v3.16.1...v3.17.0) (2026-12-01)
 
 #### Added

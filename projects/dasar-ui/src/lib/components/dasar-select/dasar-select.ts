@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   DestroyRef,
   booleanAttribute,
@@ -582,6 +583,8 @@ export class DasarSelect implements ControlValueAccessor {
   onInputBlur(event?: FocusEvent): void {
     if (event) this.onBlurEvent.emit(event);
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'select', ['radius', 'size']);
 }
 export const DasarSelectComponent = [
   DasarSelect,
