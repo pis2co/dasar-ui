@@ -10,7 +10,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 #### Changed
 
-* none
+* **docs:** the code copy button, changelog filters, search box, icon tiles and the table, PIN and breakpoint examples are drawn with dasar-ui components
 
 #### Fixed
 
