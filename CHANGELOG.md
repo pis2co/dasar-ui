@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.30.0](https://github.com/pis2co/dasar-ui/compare/v3.29.0...v3.30.0) (2026-12-02)
+
+#### Added
+
+* **alert:** `live` input, default true. `false` removes the `status` or `alert` role
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.29.0](https://github.com/pis2co/dasar-ui/compare/v3.28.0...v3.29.0) (2026-12-02)
 
 #### Added
