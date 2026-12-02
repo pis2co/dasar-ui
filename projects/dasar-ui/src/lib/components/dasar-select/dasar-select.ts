@@ -373,6 +373,9 @@ export class DasarSelect implements ControlValueAccessor {
   @Input({ alias: 'hide-overflow', transform: booleanAttribute }) hideOverflow =
     resolveThemeDefault('card', 'hideOverflow', false, this.themeProvider, this.themeService);
 
+  /** Names the arrow button, which takes keyboard focus, and the search field */
+  @Input({ alias: 'aria-label' }) ariaLabel?: string;
+
   @Output() valueChange = new EventEmitter<any>();
   @Output() onBlurEvent = new EventEmitter<FocusEvent>();
   @Output() onSearchChange = new EventEmitter<string>();

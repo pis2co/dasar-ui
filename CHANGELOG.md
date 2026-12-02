@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.32.0](https://github.com/pis2co/dasar-ui/compare/v3.31.0...v3.32.0) (2026-12-02)
+
+#### Added
+
+* **select:** `aria-label` input, set on the arrow button, which takes keyboard focus, and on the search field, with the design on or off. Unset adds no attribute
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.31.0](https://github.com/pis2co/dasar-ui/compare/v3.30.0...v3.31.0) (2026-12-02)
 
 #### Added

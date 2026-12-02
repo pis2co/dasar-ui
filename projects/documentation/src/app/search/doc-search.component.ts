@@ -12,7 +12,12 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { DasarIconComponent, DasarModalComponent } from 'dasar-ui';
+import {
+  DasarButtonComponent,
+  DasarIconComponent,
+  DasarInputComponent,
+  DasarModalComponent,
+} from 'dasar-ui';
 import type { DocsSearchEntry } from '../docs-search.generated';
 import { DocSearchService } from './doc-search.service';
 import type { SearchGroup } from './docs-search-index';
@@ -30,7 +35,7 @@ interface Row {
 @Component({
   selector: 'doc-search',
   standalone: true,
-  imports: [DasarModalComponent, DasarIconComponent],
+  imports: [DasarModalComponent, DasarIconComponent, DasarInputComponent, DasarButtonComponent],
   template: `
     <span
       #triggerBtn
@@ -42,24 +47,21 @@ interface Row {
     <ng-template #searchTpl let-close="close">
       <dasar-modal label="Search docs" size="md">
         <div class="ds-box" (keydown)="onKey($event, close)">
-          <label class="ds-field">
-            <dasar-icon name="search" />
-            <input
-              #field
-              class="ds-input"
-              type="text"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="Search pages, examples, API, icons, CSS variables"
-              aria-label="Search docs"
-              role="combobox"
-              aria-expanded="true"
-              aria-controls="doc-search-list"
-              [attr.aria-activedescendant]="rows().length ? 'doc-search-option-' + active() : null"
-              [value]="query()"
-              (input)="onInput($any($event.target).value)"
-            />
-          </label>
+          <dasar-input
+            class="ds-field"
+            full-width
+            placeholder="Search pages, examples, API, icons, CSS variables"
+            autocomplete="off"
+            role="combobox"
+            aria-label="Search docs"
+            aria-controls="doc-search-list"
+            [aria-expanded]="true"
+            [aria-activedescendant]="rows().length ? 'doc-search-option-' + active() : undefined"
+            [value]="query()"
+            (valueChange)="onInput($event)"
+          >
+            <dasar-icon prefix-slot name="search" />
+          </dasar-input>
           <p class="ds-count" aria-live="polite">{{ status() }}</p>
           <div class="ds-results" id="doc-search-list" role="listbox" aria-label="Results">
             @for (group of view(); track group.key) {
@@ -96,9 +98,16 @@ interface Row {
                   </div>
                 }
                 @if (group.hidden > 0) {
-                  <button type="button" class="ds-more" (click)="expand(group.key)">
+                  <dasar-button
+                    class="ds-more"
+                    full-width
+                    appearance="subtle"
+                    variant="secondary"
+                    button-class="ds-more-native"
+                    (click)="expand(group.key)"
+                  >
                     Show all {{ group.total }} in {{ group.label }}
-                  </button>
+                  </dasar-button>
                 }
               </div>
             }
@@ -126,28 +135,7 @@ interface Row {
         min-width: 0;
       }
       .ds-field {
-        display: flex;
-        align-items: center;
-        gap: var(--dasar-space-base);
-        padding: 0 var(--dasar-space-3);
-        min-height: 3rem;
-        border: 1px solid var(--dasar-theme-border-strong-color);
-        border-radius: var(--dasar-radius-md);
-        color: var(--dasar-theme-text-secondary-color);
-        background: var(--dasar-theme-bg-surface-color);
-      }
-      .ds-field:focus-within {
-        border-color: var(--dasar-theme-primary-color);
-        box-shadow: 0 0 0 3px var(--dasar-theme-primary-surface-color);
-      }
-      .ds-input {
-        flex: 1;
-        min-width: 0;
-        border: 0;
-        outline: 0;
-        background: transparent;
-        color: var(--dasar-theme-text-primary-color);
-        font: inherit;
+        display: block;
       }
       .ds-count {
         margin: 0;
@@ -234,20 +222,15 @@ interface Row {
         color: var(--dasar-theme-text-secondary-color);
       }
       .ds-more {
-        width: 100%;
-        min-height: 2.75rem;
-        border: 0;
-        background: transparent;
-        color: var(--dasar-theme-primary-color);
-        font: inherit;
-        text-align: start;
-        padding: 0 var(--dasar-space-3);
-        cursor: pointer;
-        border-radius: var(--dasar-radius-md);
+        display: block;
       }
-      .ds-more:hover,
-      .ds-more:focus-visible {
-        background: var(--dasar-theme-bg-hover-color);
+      .ds-more ::ng-deep .ds-more-native.dasar-button-native {
+        justify-content: flex-start;
+        min-height: 2.75rem;
+      }
+      .ds-more ::ng-deep .ds-more-native .dasar-button-content {
+        justify-content: flex-start;
+        width: 100%;
       }
       .ds-empty {
         padding: var(--dasar-space-6) var(--dasar-space-3);
@@ -356,7 +339,7 @@ export class DocSearchComponent implements OnChanges {
     if (!this.index) this.index = await import('./docs-search-index');
     this.refresh();
     this.ready.set(true);
-    setTimeout(() => document.querySelector<HTMLInputElement>('.ds-input')?.focus(), 50);
+    setTimeout(() => document.querySelector<HTMLInputElement>('.ds-field input')?.focus(), 50);
   }
 
   private refresh(): void {

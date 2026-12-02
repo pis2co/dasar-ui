@@ -19,11 +19,16 @@ interface Release {
   blocks: Block[];
 }
 
-const KINDS: { kind: Kind; label: string; icon: string }[] = [
-  { kind: 'added', label: 'Added', icon: 'circle-plus' },
-  { kind: 'changed', label: 'Changed', icon: 'refresh' },
-  { kind: 'fixed', label: 'Fixed', icon: 'bug' },
-  { kind: 'removed', label: 'Removed', icon: 'trash' },
+const KINDS: {
+  kind: Kind;
+  label: string;
+  icon: string;
+  variant: 'primary' | 'success' | 'warning' | 'danger';
+}[] = [
+  { kind: 'added', label: 'Added', icon: 'circle-plus', variant: 'success' },
+  { kind: 'changed', label: 'Changed', icon: 'refresh', variant: 'primary' },
+  { kind: 'fixed', label: 'Fixed', icon: 'bug', variant: 'warning' },
+  { kind: 'removed', label: 'Removed', icon: 'trash', variant: 'danger' },
 ];
 
 // Older entries come from the release tool, with its own section names
@@ -64,28 +69,27 @@ const inline = new Marked();
 
     <div class="cl-tools">
       <div class="cl-filters" role="group" aria-label="Filter by kind">
-        <button
-          type="button"
-          class="cl-chip"
-          [class.active]="filter() === 'all'"
-          [attr.aria-pressed]="filter() === 'all'"
+        <dasar-button
+          radius="full"
+          [appearance]="filter() === 'all' ? 'subtle' : 'outline'"
+          [variant]="filter() === 'all' ? 'primary' : 'secondary'"
+          [aria-pressed]="filter() === 'all'"
           (click)="setFilter('all')"
         >
           All
-        </button>
+        </dasar-button>
         @for (kind of kinds; track kind.kind) {
-          <button
-            type="button"
-            class="cl-chip"
-            [attr.data-kind]="kind.kind"
-            [class.active]="filter() === kind.kind"
-            [attr.aria-pressed]="filter() === kind.kind"
+          <dasar-button
+            radius="full"
+            [appearance]="filter() === kind.kind ? 'subtle' : 'outline'"
+            [variant]="filter() === kind.kind ? kind.variant : 'secondary'"
+            [aria-pressed]="filter() === kind.kind"
             (click)="setFilter(kind.kind)"
           >
             <dasar-icon [name]="kind.icon" size="sm" />
             {{ kind.label }}
             <span class="cl-chip-count">{{ counts()[kind.kind] }}</span>
-          </button>
+          </dasar-button>
         }
       </div>
       <dasar-input
@@ -200,29 +204,6 @@ const inline = new Marked();
         flex: 1 1 14rem;
         min-width: 0;
       }
-      .cl-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--dasar-space-1);
-        min-height: 2.75rem;
-        padding: 0 var(--dasar-space-3);
-        border: 1px solid var(--dasar-theme-border-strong-color);
-        border-radius: var(--dasar-radius-full);
-        background: transparent;
-        color: var(--dasar-theme-text-primary-color);
-        font: inherit;
-        cursor: pointer;
-      }
-      .cl-chip:hover {
-        background: var(--dasar-theme-bg-hover-color);
-      }
-      .cl-chip.active {
-        border-color: var(--dasar-theme-primary-color);
-        background: var(--dasar-theme-primary-surface-color);
-        color: var(--dasar-theme-primary-color);
-        font-weight: var(--dasar-font-weight-semibold);
-      }
-      .cl-chip:focus-visible,
       .cl-version:focus-visible {
         outline: 2px solid var(--dasar-theme-primary-color);
         outline-offset: 2px;
@@ -316,25 +297,17 @@ const inline = new Marked();
         --kind: var(--dasar-theme-primary-color);
         --kind-surface: var(--dasar-theme-primary-surface-color);
       }
-      .cl-block[data-kind='added'],
-      .cl-chip[data-kind='added'].active {
+      .cl-block[data-kind='added'] {
         --kind: var(--dasar-theme-success-color);
         --kind-surface: var(--dasar-theme-success-surface-color);
       }
-      .cl-block[data-kind='fixed'],
-      .cl-chip[data-kind='fixed'].active {
+      .cl-block[data-kind='fixed'] {
         --kind: var(--dasar-theme-warning-color);
         --kind-surface: var(--dasar-theme-warning-surface-color);
       }
-      .cl-block[data-kind='removed'],
-      .cl-chip[data-kind='removed'].active {
+      .cl-block[data-kind='removed'] {
         --kind: var(--dasar-theme-danger-color);
         --kind-surface: var(--dasar-theme-danger-surface-color);
-      }
-      .cl-chip[data-kind].active {
-        border-color: var(--kind);
-        background: var(--kind-surface);
-        color: var(--kind);
       }
       .cl-block-title {
         display: inline-flex;

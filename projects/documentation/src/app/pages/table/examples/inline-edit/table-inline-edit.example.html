@@ -2,35 +2,20 @@
   <dasar-table [data]="employees" [columns]="columns">
     <ng-template cell-slot="name" let-val let-row="row">
       @if (row.isEditing) {
-        <input
-          type="text"
-          [(ngModel)]="row.editName"
-          style="
-            padding: 4px 8px;
-            border: 1px solid var(--dasar-theme-border-strong-color);
-            border-radius: 4px;
-            width: 100%;
-          "
-        />
+        <dasar-input size="sm" full-width aria-label="Employee name" [(ngModel)]="row.editName" />
       } @else {
         <span>{{ val }}</span>
       }
     </ng-template>
     <ng-template cell-slot="role" let-val let-row="row">
       @if (row.isEditing) {
-        <select
+        <dasar-select
+          size="sm"
+          full-width
+          aria-label="Employee role"
+          [options]="roles"
           [(ngModel)]="row.editRole"
-          style="
-            padding: 4px 8px;
-            border: 1px solid var(--dasar-theme-border-strong-color);
-            border-radius: 4px;
-            width: 100%;
-          "
-        >
-          <option value="Admin">Admin</option>
-          <option value="Editor">Editor</option>
-          <option value="Viewer">Viewer</option>
-        </select>
+        />
       } @else {
         <dasar-chip [variant]="val === 'Admin' ? 'primary' : 'ghost'" size="sm">{{
           val

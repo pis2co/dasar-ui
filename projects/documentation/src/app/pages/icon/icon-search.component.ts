@@ -25,15 +25,18 @@ const STEP = 120;
       <ul class="icon-search-grid">
         @for (name of visible(); track name) {
           <li>
-            <button
-              type="button"
+            <dasar-button
               class="icon-search-tile"
-              [attr.aria-label]="'Copy icon name ' + name"
+              full-width
+              appearance="outline"
+              variant="secondary"
+              button-class="icon-search-native"
+              [aria-label]="'Copy icon name ' + name"
               (click)="copy(name)"
             >
               <dasar-icon [name]="name" size="lg"></dasar-icon>
               <span class="icon-search-name">{{ copied() === name ? 'Copied' : name }}</span>
-            </button>
+            </dasar-button>
           </li>
         }
       </ul>
@@ -65,25 +68,18 @@ const STEP = 120;
         }
       }
       .icon-search-tile {
-        display: flex;
+        display: block;
+      }
+      .icon-search-tile ::ng-deep .icon-search-native.dasar-button-native {
         flex-direction: column;
-        align-items: center;
-        gap: var(--dasar-space-base);
         width: 100%;
+        height: auto;
         padding: var(--dasar-space-4) var(--dasar-space-base);
-        border: 1px solid var(--dasar-theme-border-subtle-color);
-        border-radius: var(--dasar-radius-md);
-        background: transparent;
-        color: var(--dasar-theme-text-primary-color);
-        font: inherit;
-        cursor: pointer;
       }
-      .icon-search-tile:hover {
-        background: var(--dasar-theme-bg-hover-color);
-      }
-      .icon-search-tile:focus-visible {
-        outline: 2px solid var(--dasar-theme-primary-color);
-        outline-offset: 2px;
+      .icon-search-tile ::ng-deep .icon-search-native .dasar-button-content {
+        flex-direction: column;
+        gap: var(--dasar-space-base);
+        max-width: 100%;
       }
       .icon-search-name {
         max-width: 100%;
