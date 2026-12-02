@@ -320,3 +320,23 @@ $dasar-warning-800: #92400e;
 [data-theme='light'] {
   --dasar-theme-text-color: #{$dasar-neutral-900};
 }
+
+// Design on. One height per size for buttons, icon buttons, inputs, selects, number inputs,
+// datepickers and pins, so they sit level in a row. It is the height of a label button: padding
+// above and below (half of the side padding), the text line height and the 2px of border. xs is
+// 24px. Components read it as the fallback of their own height variable
+:where([data-dasar-design='on']) {
+  --dasar-ds-control-height-xs: var(--dasar-ds-space-24);
+  --dasar-ds-control-height-sm: calc(
+    var(--dasar-ds-space-4) * 2 + var(--dasar-ds-line-height-14) + 2px
+  );
+  --dasar-ds-control-height-md: calc(
+    var(--dasar-ds-space-8) * 2 + var(--dasar-ds-line-height-14) + 2px
+  );
+  --dasar-ds-control-height-lg: calc(
+    var(--dasar-ds-space-8) * 2 + var(--dasar-ds-line-height-16) + 2px
+  );
+  --dasar-ds-control-height-xl: calc(
+    (var(--dasar-ds-space-8) + var(--dasar-ds-space-4)) * 2 + var(--dasar-ds-line-height-20) + 2px
+  );
+}

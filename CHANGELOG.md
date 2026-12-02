@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.24.0](https://github.com/pis2co/dasar-ui/compare/v3.23.1...v3.24.0) (2026-12-02)
+
+#### Added
+
+* **theme:** `--dasar-ds-control-height-xs` to `-xl`, defined only with the design on: 24, 30, 38, 42 and 54px
+
+#### Changed
+
+* **button:** with the design on, the vertical padding of a label button is half of the horizontal padding, so a medium button is 8px above and below and 16px at the sides, about 38px tall. `--dasar-btn-height-*` now sets a minimum that an app can raise
+* **button:** with the design on, an icon only button is a square at the shared control height: 24, 30, 38, 42 and 54px from xs to xl. It was 24, 32, 40, 48 and 56px
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.23.1](https://github.com/pis2co/dasar-ui/compare/v3.23.0...v3.23.1) (2026-12-02)
 
 #### Added

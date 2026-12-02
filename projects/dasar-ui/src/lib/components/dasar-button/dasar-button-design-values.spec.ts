@@ -313,7 +313,9 @@ const SIZE_ROWS = [
   },
   {
     size: 'sm',
-    height: 'var(--dasar-btn-height-sm, var(--dasar-ds-space-32))',
+    // sm to xl: the vertical padding is half the horizontal one and gives the height, so the
+    // height variable is only a minimum that an app can raise
+    height: 'var(--dasar-btn-height-sm, 0px)',
     padding: 'var(--dasar-btn-padding-horizontal-sm, var(--dasar-ds-space-8))',
     gap: 'var(--dasar-btn-gap, var(--dasar-ds-space-4))',
     font: 'var(--dasar-ds-font-size-14)',
@@ -321,7 +323,7 @@ const SIZE_ROWS = [
   },
   {
     size: 'md',
-    height: 'var(--dasar-btn-height-md, calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8)))',
+    height: 'var(--dasar-btn-height-md, 0px)',
     padding: 'var(--dasar-btn-padding-horizontal-md, var(--dasar-ds-space-16))',
     gap: 'var(--dasar-btn-gap, var(--dasar-ds-space-8))',
     font: 'var(--dasar-ds-font-size-14)',
@@ -329,7 +331,7 @@ const SIZE_ROWS = [
   },
   {
     size: 'lg',
-    height: 'var(--dasar-btn-height-lg, var(--dasar-ds-space-48))',
+    height: 'var(--dasar-btn-height-lg, 0px)',
     padding: 'var(--dasar-btn-padding-horizontal-lg, var(--dasar-ds-space-16))',
     gap: 'var(--dasar-btn-gap, var(--dasar-ds-space-8))',
     font: 'var(--dasar-ds-font-size-16)',
@@ -337,7 +339,7 @@ const SIZE_ROWS = [
   },
   {
     size: 'xl',
-    height: 'var(--dasar-btn-height-xl, calc(var(--dasar-ds-space-48) + var(--dasar-ds-space-8)))',
+    height: 'var(--dasar-btn-height-xl, 0px)',
     padding: 'var(--dasar-btn-padding-horizontal-xl, var(--dasar-ds-space-24))',
     gap: 'var(--dasar-btn-gap, var(--dasar-ds-space-8))',
     font: 'var(--dasar-ds-font-size-20)',
@@ -436,15 +438,12 @@ describe('DasarButton design on sizes', () => {
         width,
         `contracts section 4.1 makes an icon only ${row.size} button square, with width from var(--dasar-btn-icon-size-${row.size}, the same height chain)`,
       ).toContain(compact(`var(--dasar-btn-icon-size-${row.size}`));
-      const designTokens = Array.from(row.height.matchAll(/--dasar-ds-[\w-]+/g)).map(
-        (match) => match[0],
-      );
-      for (const token of designTokens) {
-        expect(
-          width,
-          `the icon only ${row.size} width must fall back to the design height token ${token}, not to a current space token`,
-        ).toContain(token);
-      }
+      // the size is the shared control height, so a label button, an icon button and a field
+      // of the same size are level
+      expect(
+        width,
+        `the icon only ${row.size} width must fall back to the shared control height token`,
+      ).toContain(`--dasar-ds-control-height-${row.size}`);
     }
   });
 

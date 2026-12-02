@@ -503,6 +503,9 @@ $dasar-btn-corners: (
     gap: var(--dasar-btn-gap, var(--dasar-ds-space-8));
   }
 
+  // The vertical padding is half of the horizontal one, so a label button is wider than it is
+  // tall. The padding and the line height give the height, and `--dasar-btn-height-*` sets a minimum. xs keeps its 24px height. An icon only
+  // button resets the padding below and stays square
   .dasar-button-native.size-xs {
     height: auto;
     min-height: var(--dasar-btn-height-xs, var(--dasar-ds-space-24));
@@ -513,38 +516,48 @@ $dasar-btn-corners: (
 
   .dasar-button-native.size-sm {
     height: auto;
-    min-height: var(--dasar-btn-height-sm, var(--dasar-ds-space-32));
-    padding: 0 var(--dasar-btn-padding-horizontal-sm, var(--dasar-ds-space-8));
+    min-height: var(--dasar-btn-height-sm, 0px);
+    padding: var(
+        --dasar-btn-padding-vertical-sm,
+        calc(var(--dasar-btn-padding-horizontal-sm, var(--dasar-ds-space-8)) * 0.5)
+      )
+      var(--dasar-btn-padding-horizontal-sm, var(--dasar-ds-space-8));
     font-size: var(--dasar-ds-font-size-14);
     line-height: var(--dasar-ds-line-height-14);
   }
 
   .dasar-button-native.size-md {
     height: auto;
-    min-height: var(
-      --dasar-btn-height-md,
-      calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8))
-    );
-    padding: 0 var(--dasar-btn-padding-horizontal-md, var(--dasar-ds-space-16));
+    min-height: var(--dasar-btn-height-md, 0px);
+    padding: var(
+        --dasar-btn-padding-vertical-md,
+        calc(var(--dasar-btn-padding-horizontal-md, var(--dasar-ds-space-16)) * 0.5)
+      )
+      var(--dasar-btn-padding-horizontal-md, var(--dasar-ds-space-16));
     font-size: var(--dasar-ds-font-size-14);
     line-height: var(--dasar-ds-line-height-14);
   }
 
   .dasar-button-native.size-lg {
     height: auto;
-    min-height: var(--dasar-btn-height-lg, var(--dasar-ds-space-48));
-    padding: 0 var(--dasar-btn-padding-horizontal-lg, var(--dasar-ds-space-16));
+    min-height: var(--dasar-btn-height-lg, 0px);
+    padding: var(
+        --dasar-btn-padding-vertical-lg,
+        calc(var(--dasar-btn-padding-horizontal-lg, var(--dasar-ds-space-16)) * 0.5)
+      )
+      var(--dasar-btn-padding-horizontal-lg, var(--dasar-ds-space-16));
     font-size: var(--dasar-ds-font-size-16);
     line-height: var(--dasar-ds-line-height-16);
   }
 
   .dasar-button-native.size-xl {
     height: auto;
-    min-height: var(
-      --dasar-btn-height-xl,
-      calc(var(--dasar-ds-space-48) + var(--dasar-ds-space-8))
-    );
-    padding: 0 var(--dasar-btn-padding-horizontal-xl, var(--dasar-ds-space-24));
+    min-height: var(--dasar-btn-height-xl, 0px);
+    padding: var(
+        --dasar-btn-padding-vertical-xl,
+        calc(var(--dasar-btn-padding-horizontal-xl, var(--dasar-ds-space-24)) * 0.5)
+      )
+      var(--dasar-btn-padding-horizontal-xl, var(--dasar-ds-space-24));
     font-size: var(--dasar-ds-font-size-20);
     line-height: var(--dasar-ds-line-height-20);
   }
@@ -586,28 +599,28 @@ $dasar-btn-corners: (
   // the same chain, so a component class or a style input that sets the box on
   // it is not left with one side from the design
   .dasar-button-native.icon-only.size-xs {
-    width: var(--dasar-btn-icon-size-xs, var(--dasar-ds-space-24));
-    height: var(--dasar-btn-icon-size-xs, var(--dasar-ds-space-24));
+    width: var(--dasar-btn-icon-size-xs, var(--dasar-ds-control-height-xs));
+    height: var(--dasar-btn-icon-size-xs, var(--dasar-ds-control-height-xs));
   }
 
   .dasar-button-native.icon-only.size-sm {
-    width: var(--dasar-btn-icon-size-sm, var(--dasar-ds-space-32));
-    height: var(--dasar-btn-icon-size-sm, var(--dasar-ds-space-32));
+    width: var(--dasar-btn-icon-size-sm, var(--dasar-ds-control-height-sm));
+    height: var(--dasar-btn-icon-size-sm, var(--dasar-ds-control-height-sm));
   }
 
   .dasar-button-native.icon-only.size-md {
-    width: var(--dasar-btn-icon-size-md, calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8)));
-    height: var(--dasar-btn-icon-size-md, calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8)));
+    width: var(--dasar-btn-icon-size-md, var(--dasar-ds-control-height-md));
+    height: var(--dasar-btn-icon-size-md, var(--dasar-ds-control-height-md));
   }
 
   .dasar-button-native.icon-only.size-lg {
-    width: var(--dasar-btn-icon-size-lg, var(--dasar-ds-space-48));
-    height: var(--dasar-btn-icon-size-lg, var(--dasar-ds-space-48));
+    width: var(--dasar-btn-icon-size-lg, var(--dasar-ds-control-height-lg));
+    height: var(--dasar-btn-icon-size-lg, var(--dasar-ds-control-height-lg));
   }
 
   .dasar-button-native.icon-only.size-xl {
-    width: var(--dasar-btn-icon-size-xl, calc(var(--dasar-ds-space-48) + var(--dasar-ds-space-8)));
-    height: var(--dasar-btn-icon-size-xl, calc(var(--dasar-ds-space-48) + var(--dasar-ds-space-8)));
+    width: var(--dasar-btn-icon-size-xl, var(--dasar-ds-control-height-xl));
+    height: var(--dasar-btn-icon-size-xl, var(--dasar-ds-control-height-xl));
   }
 
   @each $name, $step in $dasar-btn-corners {

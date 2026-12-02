@@ -163,11 +163,11 @@ const turnDesignOff = (): void => {
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
 const HEIGHT_CHAINS: Record<(typeof SIZES)[number], string> = {
-  xs: 'var(--dasar-btn-icon-size-xs, var(--dasar-ds-space-24))',
-  sm: 'var(--dasar-btn-icon-size-sm, var(--dasar-ds-space-32))',
-  md: 'var(--dasar-btn-icon-size-md, calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8)))',
-  lg: 'var(--dasar-btn-icon-size-lg, var(--dasar-ds-space-48))',
-  xl: 'var(--dasar-btn-icon-size-xl, calc(var(--dasar-ds-space-48) + var(--dasar-ds-space-8)))',
+  xs: 'var(--dasar-btn-icon-size-xs, var(--dasar-ds-control-height-xs))',
+  sm: 'var(--dasar-btn-icon-size-sm, var(--dasar-ds-control-height-sm))',
+  md: 'var(--dasar-btn-icon-size-md, var(--dasar-ds-control-height-md))',
+  lg: 'var(--dasar-btn-icon-size-lg, var(--dasar-ds-control-height-lg))',
+  xl: 'var(--dasar-btn-icon-size-xl, var(--dasar-ds-control-height-xl))',
 };
 
 describe('DasarButton icon only size against the design rule', () => {
@@ -243,11 +243,7 @@ describe('DasarButton icon only size against the design rule', () => {
     expect(
       compact(minHeight?.value ?? ''),
       'contracts section 9.1 still applies to a labelled button',
-    ).toBe(
-      compact(
-        'var(--dasar-btn-height-md, calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8)))',
-      ),
-    );
+    ).toBe(compact('var(--dasar-btn-height-md, 0px)'));
   });
 
   it('leaves the fluid box alone, because A8 owns the fluid height in both modes', async () => {
