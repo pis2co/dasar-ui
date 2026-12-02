@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.27.0](https://github.com/pis2co/dasar-ui/compare/v3.26.2...v3.27.0) (2026-12-02)
+
+#### Added
+
+* **input:** `aria-label`, `aria-controls`, `aria-expanded`, `aria-activedescendant`, `role` and `autocomplete` inputs are set on the native field, with the design on or off. Unset adds no attribute. The host element keeps no `role`
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.26.2](https://github.com/pis2co/dasar-ui/compare/v3.26.1...v3.26.2) (2026-12-02)
 
 #### Added
