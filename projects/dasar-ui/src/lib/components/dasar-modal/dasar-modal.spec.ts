@@ -55,7 +55,7 @@ describe('DasarModal', () => {
 
     expect(container()).toBeTruthy();
     expect(container()!.classList).toContain('size-md');
-    expect(container()!.classList).toContain('radius-lg');
+    expect(container()!.classList).toContain('radius-md');
     expect(container()!.classList).toContain('appearance-elevated');
     expect(document.querySelector('.dasar-modal-title')!.textContent).toContain('Title');
     expect(document.querySelector('.dasar-modal-body p')!.textContent).toContain('Body');

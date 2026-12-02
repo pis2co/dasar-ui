@@ -9,16 +9,16 @@ import { DasarModalComponent, DasarButtonComponent, DasarModalRadius } from 'das
 })
 export class ModalRadiusSpacingExample {
   protected radius = signal<DasarModalRadius>('lg');
-  protected spacing = signal<'normal' | 'compact'>('normal');
+  protected spacing = signal<'relaxed' | 'compact'>('relaxed');
 
   protected radii: DasarModalRadius[] = ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'];
-  protected spacings: Array<'normal' | 'compact'> = ['normal', 'compact'];
+  protected spacings: Array<'relaxed' | 'compact'> = ['relaxed', 'compact'];
 
   setRadius(radius: DasarModalRadius) {
     this.radius.set(radius);
   }
 
-  setSpacing(spacing: 'normal' | 'compact') {
+  setSpacing(spacing: 'relaxed' | 'compact') {
     this.spacing.set(spacing);
   }
 }

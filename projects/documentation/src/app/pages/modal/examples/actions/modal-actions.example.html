@@ -1,0 +1,27 @@
+<div style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-base)">
+  @for (align of alignments; track align) {
+    <dasar-button
+      appearance="outline"
+      variant="secondary"
+      [dasarModalTrigger]="actionsTpl"
+      (click)="selected.set(align)"
+    >
+      Align {{ align }}
+    </dasar-button>
+  }
+</div>
+
+<ng-template #actionsTpl let-close="close">
+  <dasar-modal label="Invoice" [action-align]="selected()">
+    <div extra-header-slot>
+      <dasar-chip variant="warning" size="xs">Pending</dasar-chip>
+    </div>
+
+    <p>The extra header sits next to the close button.</p>
+
+    <div action-slot>
+      <dasar-button appearance="outline" variant="secondary" (click)="close()">Cancel</dasar-button>
+      <dasar-button (click)="close()">Save invoice</dasar-button>
+    </div>
+  </dasar-modal>
+</ng-template>

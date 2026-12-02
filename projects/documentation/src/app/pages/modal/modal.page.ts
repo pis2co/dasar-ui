@@ -17,6 +17,8 @@ import { ModalOverlayExample } from './examples/overlay/modal-overlay.example';
 import { ModalCustomStyleExample } from './examples/custom-style/modal-custom-style.example';
 import { ModalFormInputsExample } from './examples/form-inputs/modal-form-inputs.example';
 
+import { ModalActionsExample } from './examples/actions/modal-actions.example';
+
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/modal/examples/basic/modal-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/modal/examples/basic/modal-basic.example.ts');
 const sizeHtml = getDocsContent('projects/documentation/src/app/pages/modal/examples/size/modal-size.example.html');
@@ -39,6 +41,8 @@ const customStyleHtml = getDocsContent('projects/documentation/src/app/pages/mod
 const customStyleTs = getDocsContent('projects/documentation/src/app/pages/modal/examples/custom-style/modal-custom-style.example.ts');
 const formInputsHtml = getDocsContent('projects/documentation/src/app/pages/modal/examples/form-inputs/modal-form-inputs.example.html');
 const formInputsTs = getDocsContent('projects/documentation/src/app/pages/modal/examples/form-inputs/modal-form-inputs.example.ts');
+const actionsHtml = getDocsContent('projects/documentation/src/app/pages/modal/examples/actions/modal-actions.example.html');
+const actionsTs = getDocsContent('projects/documentation/src/app/pages/modal/examples/actions/modal-actions.example.ts');
 
 @Component({
   imports: [
@@ -57,12 +61,16 @@ const formInputsTs = getDocsContent('projects/documentation/src/app/pages/modal/
     ModalOverlayExample,
     ModalCustomStyleExample,
     ModalFormInputsExample,
+    ModalActionsExample,
   ],
   templateUrl: './modal.page.html',
   selector: 'app-modal-page',
   standalone: true,
 })
 export class ModalDocPage {
+  protected actionsHtml = actionsHtml;
+  protected actionsTs = actionsTs;
+
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
 
@@ -141,7 +149,8 @@ export class ModalDocPage {
       name: 'size',
       type: "'sm' | 'md' | 'lg'",
       defaultValue: "'md'",
-      description: 'Width preset and typographic scale: sm 400px, md 560px, lg 800px.',
+      description:
+        'Width preset and typographic scale: sm 400px, md 560px, lg 800px. With the new design on, components inside take the size name unless they set their own.',
     },
     {
       name: 'appearance',
@@ -152,14 +161,16 @@ export class ModalDocPage {
     {
       name: 'radius',
       type: 'ScaleAttributeType',
-      defaultValue: "'lg'",
-      description: 'Sets the border radius of the modal.',
+      defaultValue: "'md'",
+      description:
+        'Sets the border radius of the modal. With the new design on, components inside take it unless they set their own.',
     },
     {
       name: 'spacing',
-      type: "'normal' | 'compact'",
-      defaultValue: "'normal'",
-      description: 'Controls the inner padding scale of the header, body and actions.',
+      type: "'relaxed' | 'normal' | 'compact'",
+      defaultValue: "'normal' / 'compact' with the new design on",
+      description:
+        'Controls the inner padding scale of the header, body and actions. relaxed is 16px on every side with the new design on. With the new design on the default is compact. normal still works and means the same as relaxed.',
     },
     {
       name: 'width',
@@ -250,6 +261,26 @@ export class ModalDocPage {
       type: 'Content Slot',
       defaultValue: '-',
       description: 'The modal body. Scrolls on its own when the content exceeds the viewport.',
+    },
+    {
+      name: 'action-align',
+      type: "'start' | 'center' | 'end' | 'between'",
+      defaultValue: 'undefined',
+      description:
+        'Aligns the footer actions. Unset keeps them at the end at their own width. Config key actionAlign.',
+    },
+    {
+      name: '[extra-header-slot]',
+      type: 'Content Slot',
+      defaultValue: '-',
+      description: 'A badge or secondary action in the header, before the close button.',
+    },
+    {
+      name: 'extra-header-class / extra-header-style',
+      type: 'string | object',
+      defaultValue: 'null',
+      description:
+        'Class and style for the extra header row. Config keys extraHeaderClass and extraHeaderStyle.',
     },
   ];
 }
