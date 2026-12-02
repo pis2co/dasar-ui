@@ -1,0 +1,31 @@
+<h4 style="margin: 0 0 8px">Radius</h4>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px">
+  @for (r of radii; track r) {
+    <dasar-button size="sm" appearance="outline" (click)="open({ radius: r })">{{
+      r
+    }}</dasar-button>
+  }
+</div>
+
+<h4 style="margin: 0 0 8px">Spacing</h4>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+  @for (s of spacings; track s) {
+    <dasar-button size="sm" appearance="outline" (click)="open({ spacing: s })">{{
+      s
+    }}</dasar-button>
+  }
+</div>
+
+<dasar-drawer
+  [(show)]="show"
+  [radius]="radius()"
+  [spacing]="spacing()"
+  [label]="'radius: ' + radius() + ' / spacing: ' + spacing()"
+>
+  <p>
+    <code>radius</code> uses the shared corner scale and rounds the corners that face the page.
+    <code>spacing</code> switches the padding of the header, body and actions between
+    <code>relaxed</code> and <code>compact</code>. With the new design on, the components inside
+    follow the radius too.
+  </p>
+</dasar-drawer>

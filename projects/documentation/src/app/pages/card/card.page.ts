@@ -12,6 +12,7 @@ import { CardMediaExample } from './examples/media/card-media.example';
 import { CardRadiusExample } from './examples/radius/card-radius.example';
 import { CardCustomStyleExample } from './examples/custom-style/card-custom-style.example';
 
+import { CardFormInputsExample } from './examples/form-inputs/card-form-inputs.example';
 const appearanceHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/appearance/card-appearance.example.html');
 const appearanceTs = getDocsContent('projects/documentation/src/app/pages/card/examples/appearance/card-appearance.example.ts');
 const spacingHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/spacing/card-spacing.example.html');
@@ -27,6 +28,8 @@ const radiusTs = getDocsContent('projects/documentation/src/app/pages/card/examp
 const customStyleHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/custom-style/card-custom-style.example.html');
 const customStyleTs = getDocsContent('projects/documentation/src/app/pages/card/examples/custom-style/card-custom-style.example.ts');
 
+const formInputsHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/form-inputs/card-form-inputs.example.html');
+const formInputsTs = getDocsContent('projects/documentation/src/app/pages/card/examples/form-inputs/card-form-inputs.example.ts');
 @Component({
   imports: [
     CommonModule,
@@ -38,6 +41,7 @@ const customStyleTs = getDocsContent('projects/documentation/src/app/pages/card/
     CardClosableExample,
     CardMediaExample,
     CardRadiusExample,
+    CardFormInputsExample,
     CardCustomStyleExample,
   ],
   templateUrl: './card.page.html',
@@ -63,6 +67,9 @@ export class CardDocPage {
   protected radiusHtml = radiusHtml;
   protected radiusTs = radiusTs;
 
+  protected formInputsHtml = formInputsHtml;
+  protected formInputsTs = formInputsTs;
+
   protected customStyleHtml = customStyleHtml;
   protected customStyleTs = customStyleTs;
 
@@ -76,9 +83,9 @@ export class CardDocPage {
     {
       name: 'spacing',
       type: "'relaxed' | 'normal' | 'compact'",
-      defaultValue: "'normal' / 'compact' with the new design on",
+      defaultValue: "'normal' / 'relaxed' with the new design on",
       description:
-        'Controls the inner padding scale of the card. relaxed is 16px on every side with the new design on. With the new design on the default is compact. normal still works and means the same as relaxed.',
+        'Controls the inner padding scale of the card. with the new design on, relaxed gives the header 8px above, below and at the end and 16px at the start, the footer and the body 16px on every side. compact gives the header, body and footer 8px on every side. With the new design on the default is relaxed. normal still works and means the same as relaxed.',
     },
     {
       name: 'radius',

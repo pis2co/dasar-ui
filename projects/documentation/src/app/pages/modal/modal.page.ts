@@ -168,9 +168,9 @@ export class ModalDocPage {
     {
       name: 'spacing',
       type: "'relaxed' | 'normal' | 'compact'",
-      defaultValue: "'normal' / 'compact' with the new design on",
+      defaultValue: "'normal' / 'relaxed' with the new design on",
       description:
-        'Controls the inner padding scale of the header, body and actions. relaxed is 16px on every side with the new design on. With the new design on the default is compact. normal still works and means the same as relaxed.',
+        'Controls the inner padding scale of the header, body and actions. with the new design on, relaxed gives the header 8px above, below and at the end and 16px at the start, the footer and the body 16px on every side. compact gives the header, body and footer 8px on every side. With the new design on the default is relaxed. normal still works and means the same as relaxed.',
     },
     {
       name: 'width',

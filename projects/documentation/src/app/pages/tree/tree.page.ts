@@ -131,9 +131,9 @@ export class TreeDocPage {
     {
       name: 'spacing',
       type: "'relaxed' | 'normal' | 'compact'",
-      defaultValue: "'normal' / 'compact' with the new design on",
+      defaultValue: "'normal' / 'relaxed' with the new design on",
       description:
-        'Horizontal spacing. compact narrows the indent of each level, the expander and the gaps inside a row. The row height does not change. With the new design on the default is compact. normal still works and means the same as relaxed.',
+        'Horizontal spacing. compact narrows the indent of each level, the expander and the gaps inside a row. The row height does not change. With the new design on the default is relaxed. normal still works and means the same as relaxed.',
     },
     {
       name: 'disabled',

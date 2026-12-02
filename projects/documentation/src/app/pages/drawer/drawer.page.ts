@@ -14,6 +14,7 @@ import { DrawerCallbacksExample } from './examples/callbacks/drawer-callbacks.ex
 import { DrawerFormInputsExample } from './examples/form-inputs/drawer-form-inputs.example';
 
 import { DrawerActionsExample } from './examples/actions/drawer-actions.example';
+import { DrawerRadiusSpacingExample } from './examples/radius-spacing/drawer-radius-spacing.example';
 
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/basic/drawer-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/basic/drawer-basic.example.ts');
@@ -33,6 +34,8 @@ const formInputsHtml = getDocsContent('projects/documentation/src/app/pages/draw
 const formInputsTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/form-inputs/drawer-form-inputs.example.ts');
 const actionsHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/actions/drawer-actions.example.html');
 const actionsTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/actions/drawer-actions.example.ts');
+const radiusSpacingHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/radius-spacing/drawer-radius-spacing.example.html');
+const radiusSpacingTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/radius-spacing/drawer-radius-spacing.example.ts');
 
 @Component({
   imports: [
@@ -48,6 +51,7 @@ const actionsTs = getDocsContent('projects/documentation/src/app/pages/drawer/ex
     DrawerCallbacksExample,
     DrawerFormInputsExample,
     DrawerActionsExample,
+    DrawerRadiusSpacingExample,
   ],
   templateUrl: './drawer.page.html',
   selector: 'app-drawer-page',
@@ -56,6 +60,9 @@ const actionsTs = getDocsContent('projects/documentation/src/app/pages/drawer/ex
 export class DrawerDocPage {
   protected actionsHtml = actionsHtml;
   protected actionsTs = actionsTs;
+
+  protected radiusSpacingHtml = radiusSpacingHtml;
+  protected radiusSpacingTs = radiusSpacingTs;
 
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
@@ -111,9 +118,9 @@ export class DrawerDocPage {
     {
       name: 'spacing',
       type: "'relaxed' | 'normal' | 'compact'",
-      defaultValue: "'normal' / 'compact' with the new design on",
+      defaultValue: "'normal' / 'relaxed' with the new design on",
       description:
-        'Controls the inner padding scale of the header, body and actions. relaxed is 16px on every side with the new design on. With the new design on the default is compact. normal still works and means the same as relaxed.',
+        'Controls the inner padding scale of the header, body and actions. with the new design on, relaxed gives the header 8px above, below and at the end and 16px at the start, the footer and the body 16px on every side. compact gives the header, body and footer 8px on every side. With the new design on the default is relaxed. normal still works and means the same as relaxed.',
     },
     {
       name: 'radius',
