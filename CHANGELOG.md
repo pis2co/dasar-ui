@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.26.1](https://github.com/pis2co/dasar-ui/compare/v3.26.0...v3.26.1) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **calendar:** in the dropdown, a day inside a date range lost the range background while the pointer was over it. It now keeps the range color, and only the number gets the hover circle
+
+#### Removed
+
+* none
+
 ### [3.26.0](https://github.com/pis2co/dasar-ui/compare/v3.25.0...v3.26.0) (2026-12-02)
 
 #### Added

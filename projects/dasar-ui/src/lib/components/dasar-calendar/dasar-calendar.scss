@@ -703,6 +703,9 @@
         border-bottom-right-radius: var(--dasar-radius-full);
       }
 
+      // As heavy as the hover rule above and after it, so a hovered day inside the range keeps the
+      // range colour. Only the number gets the hover circle
+      &.in-range:hover:not(.selected):not(.other-month),
       &.in-range:hover {
         background-color: var(--dasar-calendar-range-bg, var(--dasar-theme-primary-surface-color));
       }
