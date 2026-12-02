@@ -1,3 +1,4 @@
+import { DASAR_PARENT_STYLE, DasarStyleKey, followParentStyle } from '../../utils/parent-style';
 import {
   ViewEncapsulation,
   booleanAttribute,
@@ -11,6 +12,7 @@ import {
   Input,
   Output,
   signal,
+  forwardRef,
 } from '@angular/core';
 import { DASAR_THEME_PROVIDER } from '../dasar-theme-provider/dasar-theme-provider';
 import { ClassType, ScaleAttributeType, StyleType } from '../../models/type.model';
@@ -50,6 +52,7 @@ export class DasarAlertIconSlot {}
 export class DasarAlertCloseableSlot {}
 
 @Component({
+  providers: [{ provide: DASAR_PARENT_STYLE, useExisting: forwardRef(() => DasarAlert) }],
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['./dasar-alert.scss'],
   templateUrl: './dasar-alert.html',
@@ -264,6 +267,12 @@ export class DasarAlert implements OnDestroy {
 
   ngOnDestroy() {
     this.clearLeaveTimer();
+  }
+
+  private readonly parentStyle = followParentStyle(this, 'alert', ['radius']);
+
+  passedStyle(key: DasarStyleKey): unknown {
+    return this.parentStyle.passedStyle(key);
   }
 }
 

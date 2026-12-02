@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.22.0](https://github.com/pis2co/dasar-ui/compare/v3.21.0...v3.22.0) (2026-12-02)
+
+#### Added
+
+* **alert:** with the design on, components inside follow the alert `radius` unless they set their own
+
+#### Changed
+
+* **alert:** with the design on, the default corner radius is md, 8px, as on button, card and modal
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.21.0](https://github.com/pis2co/dasar-ui/compare/v3.20.0...v3.21.0) (2026-12-02)
 
 #### Added
