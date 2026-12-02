@@ -168,11 +168,23 @@
             (click)="selectOption(option, $event)"
           >
             @if (isMultiple) {
-              <input
-                type="checkbox"
-                [checked]="isOptionSelected(option)"
-                [disabled]="option.disabled"
-              />
+              @if (newDesign) {
+                <dasar-checkbox
+                  class="dasar-select-option-mark"
+                  presentational
+                  [size]="size"
+                  [checked-value]="true"
+                  [unchecked-value]="false"
+                  [value]="isOptionSelected(option)"
+                  [disabled]="option.disabled ?? false"
+                />
+              } @else {
+                <input
+                  type="checkbox"
+                  [checked]="isOptionSelected(option)"
+                  [disabled]="option.disabled"
+                />
+              }
             }
             @if (optionTemplate) {
               <ng-container
