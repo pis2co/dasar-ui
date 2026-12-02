@@ -1,4 +1,4 @@
-import { DasarButtonComponent, DasarCardComponent } from 'dasar-ui';
+import { DasarButtonComponent, DasarCardComponent, DasarChipComponent } from 'dasar-ui';
 import { Component, Input, signal } from '@angular/core';
 import { HighlightPipe } from '../utils/highlight.pipe';
 import { CommonModule } from '@angular/common';
@@ -13,7 +13,13 @@ interface DocExampleCodeOption {
   selector: 'doc-example-component',
   standalone: true,
   host: { '[attr.data-doc-title]': 'title || null' },
-  imports: [CommonModule, DasarCardComponent, HighlightPipe, DasarButtonComponent],
+  imports: [
+    CommonModule,
+    DasarCardComponent,
+    DasarChipComponent,
+    HighlightPipe,
+    DasarButtonComponent,
+  ],
   template: `
     <dasar-card [label]="title">
       <dasar-card
@@ -53,9 +59,7 @@ interface DocExampleCodeOption {
       <div class="code-area" [class.hidden]="mode() !== 'code'">
         @if (selectedCode() != null) {
           <div class="code-header">
-            <div class="code-lang-badge">
-              <span class="lang-text">{{ selectedCode()?.lang | uppercase }}</span>
-            </div>
+            <dasar-chip class="code-lang-badge" static size="xs" variant="secondary">{{ selectedCode()?.lang | uppercase }}</dasar-chip>
             <dasar-button
                 class="copy-btn"
                 size="sm"
@@ -122,19 +126,6 @@ interface DocExampleCodeOption {
         background: #2d2d2d;
         padding: var(--dasar-space-base);
         border-bottom: 1px solid #404040;
-      }
-      .code-lang-badge {
-        display: flex;
-        align-items: center;
-
-        gap: var(--dasar-space-2);
-      }
-      .lang-text {
-        color: #9cdcfe;
-        font-family: var(--dasar-font-sans);
-        font-weight: 600;
-        letter-spacing: 0.05em;
-        margin-left: var(--dasar-space-2);
       }
       .copy-btn ::ng-deep .dasar-button-native.dasar-button-native {
         background: transparent;

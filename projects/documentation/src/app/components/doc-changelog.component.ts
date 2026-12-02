@@ -2,7 +2,13 @@ import { Component, Input, computed, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { Marked } from 'marked';
-import { DasarButtonComponent, DasarIconComponent, DasarInputComponent } from 'dasar-ui';
+import {
+  DasarButtonComponent,
+  DasarCardComponent,
+  DasarChipComponent,
+  DasarIconComponent,
+  DasarInputComponent,
+} from 'dasar-ui';
 
 type Kind = 'added' | 'changed' | 'fixed' | 'removed';
 
@@ -50,7 +56,14 @@ const inline = new Marked();
 @Component({
   selector: 'doc-changelog',
   standalone: true,
-  imports: [FormsModule, DasarButtonComponent, DasarIconComponent, DasarInputComponent],
+  imports: [
+    FormsModule,
+    DasarButtonComponent,
+    DasarCardComponent,
+    DasarChipComponent,
+    DasarIconComponent,
+    DasarInputComponent,
+  ],
   template: `
     <section class="cl-summary" aria-label="Summary">
       <div class="cl-stat">
@@ -88,7 +101,14 @@ const inline = new Marked();
           >
             <dasar-icon [name]="kind.icon" size="sm" />
             {{ kind.label }}
-            <span class="cl-chip-count">{{ counts()[kind.kind] }}</span>
+            <dasar-chip
+              class="cl-count"
+              static
+              size="xs"
+              appearance="outline"
+              variant="secondary"
+              >{{ counts()[kind.kind] }}</dasar-chip
+            >
           </dasar-button>
         }
       </div>
@@ -108,8 +128,8 @@ const inline = new Marked();
       @for (release of visible(); track release.version; let first = $first) {
         <li class="cl-release">
           <span class="cl-dot" aria-hidden="true"></span>
-          <article class="cl-card">
-            <header class="cl-head">
+          <dasar-card class="cl-card" appearance="outline">
+            <div header-slot class="cl-head">
               @if (release.link) {
                 <a
                   class="cl-version"
@@ -122,17 +142,24 @@ const inline = new Marked();
                 <span class="cl-version">v{{ release.version }}</span>
               }
               @if (first && !filtered()) {
-                <span class="cl-latest">Latest</span>
+                <dasar-chip class="cl-latest" static size="xs">Latest</dasar-chip>
               }
               <span class="cl-date">{{ release.date }}</span>
-            </header>
+            </div>
             <div class="cl-blocks">
               @for (block of release.blocks; track block.kind) {
                 <section class="cl-block" [attr.data-kind]="block.kind">
                   <h3 class="cl-block-title">
                     <dasar-icon [name]="iconOf(block.kind)" size="sm" />
                     {{ labelOf(block.kind) }}
-                    <span class="cl-chip-count">{{ block.items.length }}</span>
+                    <dasar-chip
+                      class="cl-count"
+                      static
+                      size="xs"
+                      appearance="outline"
+                      variant="secondary"
+                      >{{ block.items.length }}</dasar-chip
+                    >
                   </h3>
                   <ul class="cl-items">
                     @for (item of block.items; track $index) {
@@ -145,7 +172,7 @@ const inline = new Marked();
                 <p class="cl-empty">No notes for this release.</p>
               }
             </div>
-          </article>
+          </dasar-card>
         </li>
       }
     </ol>
@@ -208,13 +235,6 @@ const inline = new Marked();
         outline: 2px solid var(--dasar-theme-primary-color);
         outline-offset: 2px;
       }
-      .cl-chip-count {
-        padding: 0 var(--dasar-space-base);
-        border-radius: var(--dasar-radius-full);
-        background: var(--dasar-theme-bg-hover-color);
-        font-size: var(--dasar-font-size-xs);
-        color: var(--dasar-theme-text-secondary-color);
-      }
       .cl-status {
         margin: var(--dasar-space-3) 0;
         font-size: var(--dasar-font-size-sm);
@@ -250,19 +270,14 @@ const inline = new Marked();
         box-sizing: content-box;
       }
       .cl-card {
-        border: 1px solid var(--dasar-theme-border-subtle-color);
-        border-radius: var(--dasar-radius-md);
-        background: var(--dasar-theme-bg-surface-color);
-        overflow: hidden;
+        display: block;
       }
       .cl-head {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: var(--dasar-space-3);
-        padding: var(--dasar-space-3) var(--dasar-space-4);
-        border-bottom: 1px solid var(--dasar-theme-border-subtle-color);
-        background: var(--dasar-theme-bg-hover-color);
+        width: 100%;
       }
       .cl-version {
         font-size: var(--dasar-font-size-lg);
@@ -274,14 +289,6 @@ const inline = new Marked();
         color: var(--dasar-theme-primary-color);
         text-decoration: underline;
       }
-      .cl-latest {
-        padding: 0 var(--dasar-space-3);
-        border-radius: var(--dasar-radius-full);
-        background: var(--dasar-theme-primary-color);
-        color: var(--dasar-theme-text-inverse-color);
-        font-size: var(--dasar-font-size-xs);
-        font-weight: var(--dasar-font-weight-semibold);
-      }
       .cl-date {
         margin-inline-start: auto;
         font-size: var(--dasar-font-size-sm);
@@ -291,7 +298,6 @@ const inline = new Marked();
         display: flex;
         flex-direction: column;
         gap: var(--dasar-space-4);
-        padding: var(--dasar-space-4);
       }
       .cl-block {
         --kind: var(--dasar-theme-primary-color);

@@ -1,5 +1,5 @@
 import { Component, ElementRef, Input, inject, signal } from '@angular/core';
-import { DasarIconComponent } from 'dasar-ui';
+import { DasarCardComponent, DasarChipComponent, DasarIconComponent } from 'dasar-ui';
 
 type NoteScope = 'on' | 'off' | 'both' | 'none';
 
@@ -20,20 +20,20 @@ const SCOPES: Record<Exclude<NoteScope, 'none'>, { icon: string; label: string }
 @Component({
   selector: 'doc-note',
   standalone: true,
-  imports: [DasarIconComponent],
+  imports: [DasarCardComponent, DasarChipComponent, DasarIconComponent],
   host: { '(click)': 'copy($event)' },
   template: `
-    <article class="note">
-      <header class="note-header">
+    <dasar-card class="note" appearance="outline">
+      <div header-slot class="note-header">
         <span class="note-icon" aria-hidden="true"><dasar-icon [name]="icon" /></span>
         <h3 class="note-title">{{ title }}</h3>
         @if (scopeInfo(); as info) {
-          <span class="note-scope">
+          <dasar-chip class="note-scope" static size="sm" appearance="outline" variant="secondary">
             <dasar-icon [name]="info.icon" size="sm" />
             {{ info.label }}
-          </span>
+          </dasar-chip>
         }
-      </header>
+      </div>
       <div class="note-body">
         <div class="note-main">
           <div class="note-lead"><ng-content select="[lead]"></ng-content></div>
@@ -46,7 +46,7 @@ const SCOPES: Record<Exclude<NoteScope, 'none'>, { icon: string; label: string }
       @if (copied()) {
         <span class="note-copied" role="status">Copied {{ copied() }}</span>
       }
-    </article>
+    </dasar-card>
   `,
   styles: [
     `
@@ -54,17 +54,14 @@ const SCOPES: Record<Exclude<NoteScope, 'none'>, { icon: string; label: string }
         display: block;
       }
       .note {
+        display: block;
         position: relative;
-        padding: var(--dasar-space-4) var(--dasar-space-5, 1.25em);
-        border: 1px solid var(--dasar-theme-border-subtle-color);
-        border-radius: var(--dasar-radius-md);
-        background: var(--dasar-theme-bg-surface-color);
       }
       .note-header {
         display: flex;
         align-items: center;
         gap: var(--dasar-space-3);
-        margin-bottom: var(--dasar-space-3);
+        width: 100%;
       }
       .note-icon {
         display: inline-flex;
@@ -83,17 +80,6 @@ const SCOPES: Record<Exclude<NoteScope, 'none'>, { icon: string; label: string }
         font-size: var(--dasar-font-size-lg);
         font-weight: var(--dasar-font-weight-semibold);
         color: var(--dasar-theme-text-primary-color);
-      }
-      .note-scope {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--dasar-space-1);
-        padding: 2px var(--dasar-space-base);
-        border: 1px solid var(--dasar-theme-border-strong-color);
-        border-radius: var(--dasar-radius-full);
-        font-size: var(--dasar-font-size-xs);
-        font-weight: var(--dasar-font-weight-medium);
-        color: var(--dasar-theme-text-secondary-color);
       }
       .note-body {
         display: grid;
@@ -165,28 +151,6 @@ const SCOPES: Record<Exclude<NoteScope, 'none'>, { icon: string; label: string }
       }
       :host ::ng-deep [callout] {
         display: block;
-        padding: var(--dasar-space-3);
-        border: 1px solid var(--dasar-theme-primary-color);
-        border-radius: var(--dasar-radius-md);
-        background: var(--dasar-theme-primary-surface-color);
-      }
-      :host ::ng-deep [callout][kind='warning'] {
-        border-color: var(--dasar-theme-warning-color);
-        background: var(--dasar-theme-warning-surface-color);
-      }
-      :host ::ng-deep [callout][kind='compat'] {
-        border-color: var(--dasar-theme-success-color);
-        background: var(--dasar-theme-success-surface-color);
-      }
-      :host ::ng-deep [callout]::before {
-        content: attr(label);
-        display: inline-block;
-        margin-inline-end: var(--dasar-space-3);
-        font-weight: var(--dasar-font-weight-bold);
-        text-transform: uppercase;
-        font-size: var(--dasar-font-size-xs);
-        letter-spacing: 0.04em;
-        padding-top: 0.2em;
       }
       .note-copied {
         position: absolute;

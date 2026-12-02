@@ -14,6 +14,7 @@ import {
 import { Router } from '@angular/router';
 import {
   DasarButtonComponent,
+  DasarChipComponent,
   DasarIconComponent,
   DasarInputComponent,
   DasarModalComponent,
@@ -35,7 +36,13 @@ interface Row {
 @Component({
   selector: 'doc-search',
   standalone: true,
-  imports: [DasarModalComponent, DasarIconComponent, DasarInputComponent, DasarButtonComponent],
+  imports: [
+    DasarModalComponent,
+    DasarIconComponent,
+    DasarInputComponent,
+    DasarButtonComponent,
+    DasarChipComponent,
+  ],
   template: `
     <span
       #triggerBtn
@@ -69,7 +76,14 @@ interface Row {
                 <div class="ds-group-title">
                   <dasar-icon [name]="group.icon" size="sm" />
                   <span>{{ group.label }}</span>
-                  <span class="ds-group-count">{{ group.total }}</span>
+                  <dasar-chip
+                    class="ds-count-chip"
+                    static
+                    size="xs"
+                    appearance="outline"
+                    variant="secondary"
+                    >{{ group.total }}</dasar-chip
+                  >
                 </div>
                 @for (row of group.rows; track row.entry.k + row.entry.l + row.entry.r) {
                   <div
@@ -94,7 +108,14 @@ interface Row {
                       </span>
                       <span class="ds-row-context">{{ row.entry.c }}</span>
                     </span>
-                    <span class="ds-row-kind">{{ row.kindLabel }}</span>
+                    <dasar-chip
+                      class="ds-kind-chip"
+                      static
+                      size="xs"
+                      appearance="outline"
+                      variant="secondary"
+                      >{{ row.kindLabel }}</dasar-chip
+                    >
                   </div>
                 }
                 @if (group.hidden > 0) {
@@ -161,12 +182,6 @@ interface Row {
         text-transform: uppercase;
         color: var(--dasar-theme-text-secondary-color);
       }
-      .ds-group-count {
-        padding: 0 var(--dasar-space-base);
-        border-radius: var(--dasar-radius-full);
-        background: var(--dasar-theme-bg-hover-color);
-        font-weight: var(--dasar-font-weight-medium);
-      }
       .ds-row {
         display: flex;
         align-items: center;
@@ -210,14 +225,6 @@ interface Row {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        font-size: var(--dasar-font-size-xs);
-        color: var(--dasar-theme-text-secondary-color);
-      }
-      .ds-row-kind {
-        flex: 0 0 auto;
-        padding: 0 var(--dasar-space-base);
-        border: 1px solid var(--dasar-theme-border-subtle-color);
-        border-radius: var(--dasar-radius-full);
         font-size: var(--dasar-font-size-xs);
         color: var(--dasar-theme-text-secondary-color);
       }
