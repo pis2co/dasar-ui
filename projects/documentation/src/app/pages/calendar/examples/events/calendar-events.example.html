@@ -1,0 +1,75 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-4); width: 100%">
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-2)">
+    <strong style="font-weight: var(--dasar-font-weight-semibold)">Dashboard variant, default agenda</strong>
+    <dasar-calendar [events]="events" more-label="more events" appearance="outline" full-width />
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-2)">
+    <strong style="font-weight: var(--dasar-font-weight-semibold)">Dashboard variant, custom modal body</strong>
+    <dasar-calendar [events]="events" appearance="outline" full-width>
+      <ng-template calendar-agenda-template let-events let-date="date" let-close="close">
+        <div style="display: flex; flex-direction: column; gap: var(--dasar-space-4)">
+          <strong style="font-weight: var(--dasar-font-weight-semibold)">{{
+            date | date: 'fullDate'
+          }}</strong>
+          <ul style="margin: 0; padding-inline-start: var(--dasar-space-4)">
+            @for (event of events; track $index) {
+              <li>
+                {{ event.label }} at {{ event.time }}
+                @if (event['room']) {
+                  <span>Room: {{ event['room'] }}</span>
+                }
+              </li>
+            }
+          </ul>
+          <dasar-button
+            size="sm"
+            style="--dasar-btn-height-sm: var(--dasar-space-12)"
+            (click)="close()"
+            >Done</dasar-button
+          >
+        </div>
+      </ng-template>
+    </dasar-calendar>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-2)">
+    <strong style="font-weight: var(--dasar-font-weight-semibold)">Dashboard variant, own page</strong>
+    <dasar-calendar
+      [events]="events"
+      [agenda-modal]="false"
+      (onEventsClick)="clicked.set($event)"
+      appearance="outline"
+      full-width
+    />
+    <div
+      aria-live="polite"
+      style="
+        display: flex;
+        flex-direction: column;
+        gap: var(--dasar-space-2);
+        padding: var(--dasar-space-4);
+        font-size: var(--dasar-font-size-base);
+        color: var(--dasar-theme-text-color);
+      "
+    >
+      @if (clicked(); as selection) {
+        <strong style="font-weight: var(--dasar-font-weight-semibold)">{{
+          selection.date | date: 'fullDate'
+        }}</strong>
+        <ul style="margin: 0; padding-inline-start: var(--dasar-space-4)">
+          @for (event of selection.events; track $index) {
+            <li>{{ event.label }}</li>
+          }
+        </ul>
+      } @else {
+        <span>Select a day with dots</span>
+      }
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-2)">
+    <strong style="font-weight: var(--dasar-font-weight-semibold)">Dropdown variant, default agenda</strong>
+    <dasar-calendar variant="dropdown" [events]="events" appearance="outline" />
+  </div>
+</div>

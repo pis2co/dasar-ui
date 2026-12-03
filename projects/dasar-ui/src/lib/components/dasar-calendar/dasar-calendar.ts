@@ -5,12 +5,14 @@ import {
   Output,
   EventEmitter,
   OnInit,
+  OnDestroy,
   OnChanges,
   AfterViewInit,
   Directive,
   TemplateRef,
   ContentChild,
   ViewChild,
+  ViewContainerRef,
   booleanAttribute,
   ViewEncapsulation,
   forwardRef,
@@ -38,11 +40,26 @@ import { DasarThemeService } from '../../services/theme.service';
 import { DasarIconComponent } from '../dasar-icon/dasar-icon';
 import { provideDateAdapter } from 'ng-primitives/date-time';
 import { CommonModule } from '@angular/common';
+import { DasarRippleDirective } from '../../directives/dasar-ripple/dasar-ripple';
+import { NgpDialogContext, NgpDialogManager, NgpDialogRef } from 'ng-primitives/dialog';
+import { DasarModal } from '../dasar-modal/dasar-modal';
 
 export type DasarCalendarSizeType = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
 export type DasarCalendarAppearance = 'outline' | 'borderless' | 'elevated';
 export type DasarCalendarVariant = 'dashboard' | 'dropdown';
 export type DasarCalendarRadius = ScaleAttributeType;
+
+export interface DasarCalendarEvent {
+  date: Date | string;
+  label: string;
+  time?: string;
+  [key: string]: unknown;
+}
+
+export interface DasarCalendarEventsClick {
+  date: Date;
+  events: DasarCalendarEvent[];
+}
 
 export interface DasarCalendarConfig {
   appearance?: DasarCalendarAppearance;
@@ -54,6 +71,8 @@ export interface DasarCalendarConfig {
   headerClass?: ClassType;
   headerStyle?: StyleType;
   hideFullDate?: boolean;
+  moreLabel?: string;
+  agendaModal?: boolean;
   weekdayFormat?: string;
   headerFormat?: string;
   valueFormat?: string;
@@ -106,6 +125,11 @@ export class DasarCalendarNextYearTemplate {
 @Directive({ selector: '[calendar-footer-slot]', standalone: true })
 export class DasarCalendarFooterSlot {}
 
+@Directive({ selector: '[calendar-agenda-template]', standalone: true })
+export class DasarCalendarAgendaTemplate {
+  templateRef = inject(TemplateRef);
+}
+
 @Component({
   providers: [
     {
@@ -117,6 +141,8 @@ export class DasarCalendarFooterSlot {}
   ],
   imports: [
     CommonModule,
+    DasarRippleDirective,
+    DasarModal,
     DasarButtonComponent,
     DasarDividerComponent,
     DasarIconComponent,
@@ -134,7 +160,16 @@ export class DasarCalendarFooterSlot {}
   selector: 'dasar-calendar',
   standalone: true,
 })
-export class DasarCalendar implements OnInit, OnChanges, AfterViewInit, ControlValueAccessor {
+export class DasarCalendar
+  implements OnInit, OnChanges, AfterViewInit, OnDestroy, ControlValueAccessor
+{
+  @ViewChild('agendaDialog') agendaDialogTpl!: TemplateRef<NgpDialogContext>;
+  @ContentChild(DasarCalendarAgendaTemplate) agendaTemplate?: DasarCalendarAgendaTemplate;
+  private dialogManager = inject(NgpDialogManager);
+  private viewContainerRef = inject(ViewContainerRef);
+  private agendaDialogRef: NgpDialogRef | null = null;
+  agendaDate = new Date();
+
   @ViewChild(NgpDatePicker)
   private set ngpDatePickerRef(ref: NgpDatePicker<Date> | undefined) {
     this.ngpDatePicker = ref;
@@ -272,6 +307,49 @@ export class DasarCalendar implements OnInit, OnChanges, AfterViewInit, ControlV
   );
   @Input({ alias: 'hide-full-date', transform: booleanAttribute }) hideFullDate =
     resolveThemeDefault('calendar', 'hideFullDate', false, this.themeProvider, this.themeService);
+  private _events: DasarCalendarEvent[] = [];
+  private eventsByDay = new Map<string, DasarCalendarEvent[]>();
+  @Input()
+  set events(value: DasarCalendarEvent[] | null | undefined) {
+    this._events = value ?? [];
+    this.eventsByDay = new Map();
+    for (const event of this._events) {
+      if (!event.date) continue;
+      let date: Date;
+      if (typeof event.date === 'string') {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(event.date)) {
+          const [year, month, day] = event.date.split('-').map(Number);
+          date = new Date(year, month - 1, day);
+        } else {
+          date = new Date(event.date);
+        }
+      } else {
+        date = event.date;
+      }
+      if (isNaN(date.getTime())) continue;
+      const key = this.localDayKey(date);
+      const events = this.eventsByDay.get(key);
+      if (events) events.push(event);
+      else this.eventsByDay.set(key, [event]);
+    }
+  }
+  get events(): DasarCalendarEvent[] {
+    return this._events;
+  }
+  @Input({ alias: 'more-label' }) moreLabel = resolveThemeDefault(
+    'calendar',
+    'moreLabel',
+    'more',
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'agenda-modal', transform: booleanAttribute }) agendaModal = resolveThemeDefault(
+    'calendar',
+    'agendaModal',
+    true,
+    this.themeProvider,
+    this.themeService,
+  );
 
   @Input({ transform: booleanAttribute }) range = resolveThemeDefault(
     'calendar',
@@ -286,6 +364,7 @@ export class DasarCalendar implements OnInit, OnChanges, AfterViewInit, ControlV
   @Input() agendaItems: { title: string; time: string }[] = [];
 
   @Output() onMonthChange = new EventEmitter<Date>();
+  @Output() onEventsClick = new EventEmitter<DasarCalendarEventsClick>();
   @Output() onYearChange = new EventEmitter<Date>();
   @Output() onPrevMonthClick = new EventEmitter<Date>();
   @Output() onNextMonthClick = new EventEmitter<Date>();
@@ -401,6 +480,9 @@ export class DasarCalendar implements OnInit, OnChanges, AfterViewInit, ControlV
   }
   ngAfterViewInit() {
     this.syncPrimitiveState();
+  }
+  ngOnDestroy(): void {
+    this.agendaDialogRef?.hideImmediate();
   }
   ngOnChanges() {
     if (this.range) {
@@ -569,6 +651,34 @@ export class DasarCalendar implements OnInit, OnChanges, AfterViewInit, ControlV
     this.onTouched();
     this.valueChange.emit(newDate);
     this.cdr.markForCheck();
+  }
+  eventsFor(date: Date): DasarCalendarEvent[] {
+    return this.eventsByDay.get(this.localDayKey(date)) ?? [];
+  }
+  private localDayKey(date: Date): string {
+    return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+  }
+  onDayEventsKey(event: Event, date: Date, isCellDisabled: boolean): void {
+    if (!(event instanceof KeyboardEvent) || event.repeat) return;
+    event.preventDefault();
+    this.onDayEventsClick(date, isCellDisabled);
+  }
+  onDayEventsClick(date: Date, isCellDisabled: boolean): void {
+    if (this.disabled || isCellDisabled) return;
+    const events = this.eventsFor(date);
+    if (!events.length) return;
+    this.onEventsClick.emit({ date, events });
+    if (!this.agendaModal || this.agendaDialogRef) return;
+    this.agendaDate = date;
+    this.agendaDialogRef = this.dialogManager.open(this.agendaDialogTpl, {
+      viewContainerRef: this.viewContainerRef,
+      container: this.themeProvider?.wrapperElement ?? 'body',
+      closeOnEscape: true,
+      closeOnOutsideClick: true,
+    });
+    this.agendaDialogRef.afterClosed.subscribe(() => {
+      this.agendaDialogRef = null;
+    });
   }
   onCellClick(date: Date, isCellDisabled: boolean, event: MouseEvent) {
     if (this.disabled || isCellDisabled) return;
@@ -800,6 +910,7 @@ export class DasarCalendar implements OnInit, OnChanges, AfterViewInit, ControlV
 
 export const DasarCalendarComponent = [
   DasarCalendar,
+  DasarCalendarAgendaTemplate,
   DasarCalendarFooterSlot,
   DasarCalendarHeaderTemplate,
   DasarCalendarPrevYearTemplate,

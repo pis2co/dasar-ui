@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.34.0](https://github.com/pis2co/dasar-ui/compare/v3.33.0...v3.34.0) (2026-12-03)
+
+#### Added
+
+* **calendar:** `events` input, an array of `{ date, label, time?, ...your own fields }`. A day with events shows up to two dots, and a small text after them from the third event. The date is a `Date` or a string, and matches by local day
+* **calendar:** `more-label` input and `calendar.moreLabel` config key for the text beside the dots, default `more`
+* **calendar:** a day with events is a clickable cell with a ripple. A click emits the new `onEventsClick` output with `{ date, events }` and opens an agenda modal listing the events
+* **calendar:** `agenda-modal` input and `calendar.agendaModal` config key, default `true`. Set `false` to skip the modal and use your own page with `onEventsClick`
+* **calendar:** `calendar-agenda-template` slot that replaces the whole agenda modal body, with the events, the date and a `close` function as context
+* **calendar:** theme keys and variables `--dasar-calendar-event-dot-color`, `--dasar-calendar-event-dot-size`, `--dasar-calendar-event-dot-gap`, `--dasar-calendar-event-more-color` and `--dasar-calendar-event-more-font-size`
+
+#### Changed
+
+* **docs:** the Calendar page has an Events and Agenda example with the default modal, a custom modal body and an own page, and the API rows for the new inputs, output, slot and variables
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.33.0](https://github.com/pis2co/dasar-ui/compare/v3.32.0...v3.33.0) (2026-12-02)
 
 #### Added
