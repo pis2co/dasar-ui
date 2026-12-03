@@ -176,7 +176,7 @@ export class CalendarDocPage {
       type: 'string',
       defaultValue: "'more'",
       description:
-        'Text beside the two dots when a day has more than two events. Theme key: calendar.moreLabel',
+        'Text beside the two dots when a day has more than two events, shown in the dashboard variant only. Theme key: calendar.moreLabel',
     },
     {
       name: 'agenda-modal',

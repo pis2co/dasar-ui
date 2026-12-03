@@ -265,7 +265,7 @@
                     @if (events.length >= 2) {
                       <span class="calendar-event-dot"></span>
                     }
-                    @if (events.length >= 3) {
+                    @if (variant !== 'dropdown' && events.length >= 3) {
                       <span class="calendar-event-more">{{ moreLabel }}</span>
                     }
                   </span>
@@ -381,7 +381,7 @@
                     @if (events.length >= 2) {
                       <span class="calendar-event-dot"></span>
                     }
-                    @if (events.length >= 3) {
+                    @if (variant !== 'dropdown' && events.length >= 3) {
                       <span class="calendar-event-more">{{ moreLabel }}</span>
                     }
                   </span>

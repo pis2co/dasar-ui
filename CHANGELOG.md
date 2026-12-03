@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.34.1](https://github.com/pis2co/dasar-ui/compare/v3.34.0...v3.34.1) (2026-12-03)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **calendar:** in the dashboard variant a day with events reserves its own row for the dots, with more space between the date and the dots
+* **calendar:** the dropdown variant never shows the more text, only up to two dots
+
+#### Fixed
+
+* **calendar:** the default agenda list had no gap and padding between its items because of an undefined spacing variable
+
+#### Removed
+
+* none
+
 ### [3.34.0](https://github.com/pis2co/dasar-ui/compare/v3.33.0...v3.34.0) (2026-12-03)
 
 #### Added
