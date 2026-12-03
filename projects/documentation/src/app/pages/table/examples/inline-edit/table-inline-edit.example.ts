@@ -4,6 +4,9 @@ import {
   DasarButtonComponent,
   DasarIconComponent,
   DasarChipComponent,
+  DasarInputComponent,
+  DasarSelectComponent,
+  DasarSelectOption,
 } from 'dasar-ui';
 import { FormsModule } from '@angular/forms';
 import { Component } from '@angular/core';
@@ -15,6 +18,8 @@ import { Component } from '@angular/core';
     DasarButtonComponent,
     DasarIconComponent,
     DasarChipComponent,
+    DasarInputComponent,
+    DasarSelectComponent,
   ],
   templateUrl: './table-inline-edit.example.html',
   selector: 'app-table-inline-edit',
@@ -27,6 +32,10 @@ export class TableInlineEditExample {
     { key: 'role', label: 'Role', width: '150px' },
     { key: 'actions', label: '', align: 'right', width: '160px' },
   ];
+  protected roles: DasarSelectOption[] = ['Admin', 'Editor', 'Viewer'].map((role) => ({
+    label: role,
+    value: role,
+  }));
   protected employees = [
     { id: '1', name: 'Alice Smith', role: 'Admin', isEditing: false },
     { id: '2', name: 'Bob Jones', role: 'Viewer', isEditing: false },
