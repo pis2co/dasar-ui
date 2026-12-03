@@ -1,0 +1,49 @@
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: var(--dasar-font-size-sm); color: var(--dasar-ds-text-secondary-color)">Default</span>
+    <dasar-card label="Scoped theme">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+          <dasar-button variant="primary">Themed button</dasar-button>
+          <dasar-chip variant="primary">Themed chip</dasar-chip>
+        </div>
+        <dasar-input label="Name" placeholder="Type here" full-width />
+      </div>
+    </dasar-card>
+  </div>
+
+  <dasar-theme-provider [tokenConfig]="violet">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: var(--dasar-font-size-sm); color: var(--dasar-ds-text-secondary-color)">Violet</span>
+      <dasar-card label="Scoped theme">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+            <dasar-button variant="primary">Themed button</dasar-button>
+            <dasar-chip variant="primary">Themed chip</dasar-chip>
+          </div>
+          <dasar-input label="Name" placeholder="Type here" full-width />
+        </div>
+      </dasar-card>
+    </div>
+  </dasar-theme-provider>
+
+  <dasar-theme-provider [tokenConfig]="sand">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: var(--dasar-font-size-sm); color: var(--dasar-ds-text-secondary-color)">Sand</span>
+      <dasar-card label="Scoped theme">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+            <dasar-button variant="primary">Themed button</dasar-button>
+            <dasar-chip variant="primary">Themed chip</dasar-chip>
+          </div>
+          <dasar-input label="Name" placeholder="Type here" full-width />
+        </div>
+      </dasar-card>
+    </div>
+  </dasar-theme-provider>
+</div>
+
+<p style="font-size: var(--dasar-font-size-sm); margin-top: 8px; color: var(--dasar-ds-text-secondary-color)">
+  tokens.light.common sets the background, text, border and primary colors, tokens.dark.common does
+  the same in dark mode. Only content inside each provider changes
+</p>

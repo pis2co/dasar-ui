@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 * **calendar:** in the dashboard variant a day with events reserves its own row for the dots, with more space between the date and the dots
 * **calendar:** the dropdown variant never shows the more text, only up to two dots
+* **docs:** the Theming page has a Surface and color tokens example with scoped providers that change background, text, border and primary colors
 
 #### Fixed
 

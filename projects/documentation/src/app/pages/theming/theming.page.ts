@@ -6,6 +6,7 @@ import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
 
 import { ThemingCustomTokensExample } from './examples/custom-tokens/theming-custom-tokens.example';
+import { ThemingSurfaceTokensExample } from './examples/surface-tokens/theming-surface-tokens.example';
 import { ThemingComponentConfigExample } from './examples/component-config/theming-component-config.example';
 import { ThemingLightDarkExample } from './examples/light-dark/theming-light-dark.example';
 import { ThemingGlobalThemeExample } from './examples/global-theme/theming-global-theme.example';
@@ -17,6 +18,11 @@ import { DasarAlertComponent } from 'dasar-ui';
 const customTokensHtml = getDocsContent('projects/documentation/src/app/pages/theming/examples/custom-tokens/theming-custom-tokens.example.html');
 // prettier-ignore
 const customTokensTs = getDocsContent('projects/documentation/src/app/pages/theming/examples/custom-tokens/theming-custom-tokens.example.ts');
+
+// prettier-ignore
+const surfaceTokensHtml = getDocsContent('projects/documentation/src/app/pages/theming/examples/surface-tokens/theming-surface-tokens.example.html');
+// prettier-ignore
+const surfaceTokensTs = getDocsContent('projects/documentation/src/app/pages/theming/examples/surface-tokens/theming-surface-tokens.example.ts');
 
 // prettier-ignore
 const componentConfigHtml = getDocsContent('projects/documentation/src/app/pages/theming/examples/component-config/theming-component-config.example.html');
@@ -49,6 +55,7 @@ const cssOverrideCss = getDocsContent('projects/documentation/src/app/pages/them
     DocsLayoutComponent,
     DocExampleComponent,
     ThemingCustomTokensExample,
+    ThemingSurfaceTokensExample,
     ThemingComponentConfigExample,
     ThemingLightDarkExample,
     ThemingGlobalThemeExample,
@@ -425,6 +432,9 @@ this.theme.setGlobalTheme(themeConfig);`;
   ];
   protected customTokensHtml = customTokensHtml;
   protected customTokensTs = customTokensTs;
+
+  protected surfaceTokensHtml = surfaceTokensHtml;
+  protected surfaceTokensTs = surfaceTokensTs;
 
   protected componentConfigHtml = componentConfigHtml;
   protected componentConfigTs = componentConfigTs;
