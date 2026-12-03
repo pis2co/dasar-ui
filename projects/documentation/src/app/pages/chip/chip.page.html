@@ -149,13 +149,13 @@
       may overlap on a small chip, and the remove control is painted later, so it wins there. A
       parent with clipped overflow cuts both
     </p>
-    <div callout kind="warning" label="Partly fixed">
+    <dasar-alert callout [live]="false" variant="warning" appearance="outline" title="Partly fixed">
       A long label is cut with an ellipsis and gets a <code>title</code> with the full text, and
       both happen only while the new design is on. A label from <code>chip-label-slot</code> or from
       the default projection is app content and gets no generated title. This part is only partly
       fixed: keyboard and touch users can reach neither the title nor the full text, so keep a long
       chip label short enough to read and put the full text somewhere reachable
-    </div>
+    </dasar-alert>
     <dl facts>
       <dt>Theme keys</dt>
       <dd>

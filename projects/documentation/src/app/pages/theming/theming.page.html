@@ -88,10 +88,10 @@
       The setting is one switch for the whole app, even when a theme config has a target element.
       The theme provider has no local design setting.
     </p>
-    <div callout kind="tip" label="Use the service">
+    <dasar-alert callout [live]="false" variant="primary" appearance="outline" title="Use the service">
       Use the service and not the marker yourself, because icon sizing reads the
       <code>newDesign()</code> signal.
-    </div>
+    </dasar-alert>
     <dl facts>
       <dt>At startup</dt>
       <dd>
@@ -126,10 +126,10 @@
       inputs, selects, number inputs, date pickers, pagination, tabs, trees and lists have new
       design values. Other components change in later releases.
     </p>
-    <div callout kind="compat" label="Compatible">
+    <dasar-alert callout [live]="false" variant="success" appearance="outline" title="Compatible">
       The tokens exist in both modes, but defining a token changes nothing until a component reads
       it. With the design off every component keeps its current look.
-    </div>
+    </dasar-alert>
   </doc-note>
 
   <doc-note reference-slot title="Which value wins" icon="adjustments-horizontal" scope="on">
@@ -159,11 +159,11 @@
       <code>data-theme="light"</code>. Existing variable names and values stay. Font weights use the
       existing weight variables.
     </p>
-    <div callout kind="tip" label="Corners">
+    <dasar-alert callout [live]="false" variant="primary" appearance="outline" title="Corners">
       A nested part takes half of the outer radius, for example 0.5rem inside 1rem. A part tucked
       into a corner, such as a close button, takes the outer radius minus the gap minus the border
       width, so its curve matches.
-    </div>
+    </dasar-alert>
     <dl facts>
       <dt>Type steps</dt>
       <dd>xs 12, sm 14, md 14, lg 16 and xl 20. The sm and md sizes differ by height or padding</dd>
@@ -196,10 +196,10 @@
       Keys remove <code>--dasar-ds-</code> and use camelCase. Defaults are not written inline unless
       an app sets them, and CSS can also override the variables.
     </p>
-    <div callout kind="warning" label="Dark mode">
+    <dasar-alert callout [live]="false" variant="warning" appearance="outline" title="Dark mode">
       Dark design tokens do not fall back to the light design group. Set each mode's overrides
       explicitly.
-    </div>
+    </dasar-alert>
     <dl facts>
       <dt>Key examples</dt>
       <dd>
@@ -225,16 +225,16 @@
       An app override still wins, and the current shared variable is no longer read where a design
       value exists.
     </p>
-    <div callout kind="warning" label="Hit target">
+    <dasar-alert callout [live]="false" variant="warning" appearance="outline" title="Hit target">
       The hit target is one centred pseudo element on the button and on the toggle, so the drawn
       size does not change. A 24px control needs 20px of clear space and a 32px control needs 12px,
       half of it on each side, or the targets of neighbours overlap.
-    </div>
-    <div callout kind="warning" label="Partly fixed">
+    </dasar-alert>
+    <dasar-alert callout [live]="false" variant="warning" appearance="outline" title="Partly fixed">
       A chip label and a menu item label are cut with an ellipsis and get a <code>title</code> with
       the full text, only while the design is on. Keyboard and touch users can reach neither the
       title nor the full text.
-    </div>
+    </dasar-alert>
     <dl facts>
       <dt>Joined controls</dt>
       <dd>Do not grow along the shared axis</dd>

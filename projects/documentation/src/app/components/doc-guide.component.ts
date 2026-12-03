@@ -1,6 +1,6 @@
 import { Component, Input, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DasarIconComponent } from 'dasar-ui';
+import { DasarCardComponent, DasarChipComponent, DasarIconComponent } from 'dasar-ui';
 import { DocMarkdownComponent } from './doc-markdown.component';
 
 interface Step {
@@ -19,7 +19,13 @@ interface Step {
 @Component({
   selector: 'doc-guide',
   standalone: true,
-  imports: [RouterLink, DasarIconComponent, DocMarkdownComponent],
+  imports: [
+    RouterLink,
+    DasarCardComponent,
+    DasarChipComponent,
+    DasarIconComponent,
+    DocMarkdownComponent,
+  ],
   template: `
     <ol class="guide" [class.numbered]="numbered()">
       @for (step of steps(); track step.title) {
@@ -29,13 +35,17 @@ interface Step {
             <div class="guide-cards">
               @for (link of step.links; track link.label) {
                 <a class="guide-card" [routerLink]="link.route">
-                  <span class="guide-card-text">
-                    <span class="guide-card-label">{{ link.label }}</span>
-                    @if (link.note) {
-                      <span class="guide-card-note">{{ link.note }}</span>
-                    }
-                  </span>
-                  <dasar-icon name="arrow-right" />
+                  <dasar-card appearance="outline">
+                    <span class="guide-card-row">
+                      <span class="guide-card-text">
+                        <span class="guide-card-label">{{ link.label }}</span>
+                        @if (link.note) {
+                          <span class="guide-card-note">{{ link.note }}</span>
+                        }
+                      </span>
+                      <dasar-icon name="arrow-right" />
+                    </span>
+                  </dasar-card>
                 </a>
               }
             </div>
@@ -51,15 +61,19 @@ interface Step {
                 <dasar-icon name="circle-check" />
               }
             </span>
-            <div class="guide-body">
+            <dasar-card
+              class="guide-body"
+              appearance="outline"
+              [container-class]="step.kind === 'warning' ? 'guide-warning-card' : ''"
+            >
               <h2 class="guide-title">
                 {{ step.title }}
                 @if (step.kind === 'warning') {
-                  <span class="guide-flag">Breaking</span>
+                  <dasar-chip static size="xs" variant="warning">Breaking</dasar-chip>
                 }
               </h2>
               <doc-markdown [source]="step.body" />
-            </div>
+            </dasar-card>
           </li>
         }
       }
@@ -107,13 +121,6 @@ interface Step {
         font-weight: var(--dasar-font-weight-bold);
         z-index: 1;
       }
-      .guide-body {
-        min-width: 0;
-        padding: var(--dasar-space-4) var(--dasar-space-5, 1.25em);
-        border: 1px solid var(--dasar-theme-border-subtle-color);
-        border-radius: var(--dasar-radius-md);
-        background: var(--dasar-theme-bg-surface-color);
-      }
       .guide-title {
         display: flex;
         align-items: center;
@@ -134,42 +141,35 @@ interface Step {
       .guide-step.warning .guide-badge {
         background: var(--dasar-theme-warning-color);
       }
-      .guide-step.warning .guide-body {
-        border-color: var(--dasar-theme-warning-color);
-        background: var(--dasar-theme-warning-surface-color);
-      }
-      .guide-flag {
-        padding: 0 var(--dasar-space-3);
-        border: 1px solid var(--dasar-theme-warning-color);
-        border-radius: var(--dasar-radius-full);
-        font-size: var(--dasar-font-size-xs);
-        font-weight: var(--dasar-font-weight-semibold);
-        color: var(--dasar-theme-warning-color);
-      }
       .guide-cards {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
         gap: var(--dasar-space-3);
       }
+      .guide-body {
+        display: block;
+        min-width: 0;
+      }
+      .guide-body ::ng-deep .guide-warning-card.guide-warning-card {
+        border-color: var(--dasar-theme-warning-color);
+        background: var(--dasar-theme-warning-surface-color);
+      }
       .guide-card {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--dasar-space-3);
-        min-height: 3.5rem;
-        padding: var(--dasar-space-3) var(--dasar-space-4);
-        border: 1px solid var(--dasar-theme-border-strong-color);
+        display: block;
         border-radius: var(--dasar-radius-md);
-        background: var(--dasar-theme-bg-surface-color);
         color: var(--dasar-theme-text-primary-color);
         text-decoration: none;
       }
       .guide-card:hover,
       .guide-card:focus-visible {
-        border-color: var(--dasar-theme-primary-color);
-        background: var(--dasar-theme-primary-surface-color);
-        color: var(--dasar-theme-primary-color);
-        outline: none;
+        outline: 2px solid var(--dasar-theme-primary-color);
+        outline-offset: 2px;
+      }
+      .guide-card-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--dasar-space-3);
       }
       .guide-card-text {
         display: flex;
@@ -196,7 +196,8 @@ export class DocGuideComponent {
 
   private parse(source: string): Step[] {
     const steps: Step[] = [];
-    const parts = source.split(/^## /m).filter((part) => part.trim());
+    const lines = source.split(/\r?\n/).join('\n');
+    const parts = lines.split(/^## /m).filter((part) => part.trim());
     for (const part of parts) {
       const [heading, ...rest] = part.split('\n');
       const body = rest.join('\n').trim();

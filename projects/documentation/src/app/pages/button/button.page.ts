@@ -63,9 +63,11 @@ const pressedHtml = getDocsContent('projects/documentation/src/app/pages/button/
 const pressedTs = getDocsContent('projects/documentation/src/app/pages/button/examples/pressed/button-pressed.example.ts');
 
 import { DocNoteComponent } from '../../components/doc-note.component';
+import { DasarAlertComponent } from 'dasar-ui';
 
 @Component({
   imports: [
+    DasarAlertComponent,
     DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,

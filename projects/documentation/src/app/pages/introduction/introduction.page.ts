@@ -1,7 +1,13 @@
 import { docsVersion } from '../../docs-version.generated';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DasarAlertComponent, DasarButtonComponent, DasarIconComponent } from 'dasar-ui';
+import {
+  DasarAlertComponent,
+  DasarButtonComponent,
+  DasarCardComponent,
+  DasarChipComponent,
+  DasarIconComponent,
+} from 'dasar-ui';
 import { DocsLayoutComponent } from '../../layouts/doc.layout';
 import { DOC_NAVIGATION } from '../../layouts/doc-navigation';
 
@@ -65,6 +71,8 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
     RouterLink,
     DasarAlertComponent,
     DasarButtonComponent,
+    DasarCardComponent,
+    DasarChipComponent,
     DasarIconComponent,
     DocsLayoutComponent,
   ],
@@ -95,11 +103,21 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
         </dasar-button>
       </div>
       <ul class="hero-badges" aria-label="Facts">
-        <li>v{{ version }}</li>
-        <li>Angular 22</li>
-        <li>Standalone</li>
-        <li>SSR safe</li>
-        <li>Light and dark</li>
+        <li>
+          <dasar-chip static size="sm" appearance="outline" variant="secondary">v{{ version }}</dasar-chip>
+        </li>
+        <li>
+          <dasar-chip static size="sm" appearance="outline" variant="secondary">Angular 22</dasar-chip>
+        </li>
+        <li>
+          <dasar-chip static size="sm" appearance="outline" variant="secondary">Standalone</dasar-chip>
+        </li>
+        <li>
+          <dasar-chip static size="sm" appearance="outline" variant="secondary">SSR safe</dasar-chip>
+        </li>
+        <li>
+          <dasar-chip static size="sm" appearance="outline" variant="secondary">Light and dark</dasar-chip>
+        </li>
       </ul>
     </section>
 
@@ -117,11 +135,13 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
       <ul class="features">
         @for (feature of features; track feature.title) {
           <li class="feature">
-            <span class="feature-icon" aria-hidden="true">
-              <dasar-icon [name]="feature.icon" />
-            </span>
-            <h3 class="feature-title">{{ feature.title }}</h3>
-            <p class="feature-text">{{ feature.text }}</p>
+            <dasar-card appearance="outline">
+              <span class="feature-icon" aria-hidden="true">
+                <dasar-icon [name]="feature.icon" />
+              </span>
+              <h3 class="feature-title">{{ feature.title }}</h3>
+              <p class="feature-text">{{ feature.text }}</p>
+            </dasar-card>
           </li>
         }
       </ul>
@@ -146,11 +166,15 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
       <div class="cards">
         @for (guide of guides; track guide.route) {
           <a class="card" [routerLink]="guide.route">
-            <span class="card-text">
-              <span class="card-label">{{ guide.label }}</span>
-              <span class="card-note">{{ guide.note }}</span>
-            </span>
-            <dasar-icon name="arrow-right" />
+            <dasar-card appearance="outline">
+              <span class="card-row">
+                <span class="card-text">
+                  <span class="card-label">{{ guide.label }}</span>
+                  <span class="card-note">{{ guide.note }}</span>
+                </span>
+                <dasar-icon name="arrow-right" />
+              </span>
+            </dasar-card>
           </a>
         }
       </div>
@@ -163,7 +187,11 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
         <ul class="pills">
           @for (item of group.items; track item.route) {
             <li>
-              <a class="pill" [routerLink]="item.route">{{ item.label }}</a>
+              <a class="pill" [routerLink]="item.route">
+                <dasar-chip static size="md" appearance="outline" variant="secondary">{{
+                  item.label
+                }}</dasar-chip>
+              </a>
             </li>
           }
         </ul>
@@ -176,6 +204,8 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
         @for (person of people; track person.name) {
           <li>
             <a class="person" [href]="person.url" target="_blank" rel="noopener noreferrer">
+              <dasar-card appearance="outline">
+                <span class="person-row">
               <img
                 class="avatar"
                 [src]="'https://github.com/' + person.name + '.png?size=80'"
@@ -187,6 +217,8 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
                 <span class="person-name">{{ person.name }}</span>
                 <span class="person-role">{{ person.role }}</span>
               </span>
+                </span>
+              </dasar-card>
             </a>
           </li>
         }
@@ -252,13 +284,6 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
         padding: 0;
         list-style: none;
       }
-      .hero-badges li {
-        padding: 2px var(--dasar-space-3);
-        border: 1px solid var(--dasar-theme-border-strong-color);
-        border-radius: var(--dasar-radius-full);
-        font-size: var(--dasar-font-size-sm);
-        color: var(--dasar-theme-text-secondary-color);
-      }
       dasar-alert {
         display: block;
         margin-bottom: var(--dasar-space-6);
@@ -274,12 +299,6 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
         margin: 0;
         padding: 0;
         list-style: none;
-      }
-      .feature {
-        padding: var(--dasar-space-4);
-        border: 1px solid var(--dasar-theme-border-subtle-color);
-        border-radius: var(--dasar-radius-md);
-        background: var(--dasar-theme-bg-surface-color);
       }
       .feature-icon {
         display: inline-flex;
@@ -328,25 +347,37 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
         grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
         gap: var(--dasar-space-3);
       }
-      .card {
+      .feature {
+        display: grid;
+      }
+      .card,
+      .pill,
+      .person {
+        display: block;
+        border-radius: var(--dasar-radius-md);
+        color: var(--dasar-theme-text-primary-color);
+        text-decoration: none;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+      }
+      .card:hover,
+      .card:focus-visible,
+      .pill:hover,
+      .pill:focus-visible,
+      .person:hover,
+      .person:focus-visible {
+        outline: 2px solid var(--dasar-theme-primary-color);
+        outline-offset: 2px;
+      }
+      .card-row,
+      .person-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: var(--dasar-space-3);
-        min-height: 4rem;
-        padding: var(--dasar-space-3) var(--dasar-space-4);
-        border: 1px solid var(--dasar-theme-border-strong-color);
-        border-radius: var(--dasar-radius-md);
-        background: var(--dasar-theme-bg-surface-color);
-        color: var(--dasar-theme-text-primary-color);
-        text-decoration: none;
-      }
-      .card:hover,
-      .card:focus-visible {
-        border-color: var(--dasar-theme-primary-color);
-        background: var(--dasar-theme-primary-surface-color);
-        color: var(--dasar-theme-primary-color);
-        outline: none;
       }
       .card-text {
         display: flex;
@@ -374,23 +405,6 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
         padding: 0;
         list-style: none;
       }
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        min-height: 2.75rem;
-        padding: 0 var(--dasar-space-4);
-        border: 1px solid var(--dasar-theme-border-strong-color);
-        border-radius: var(--dasar-radius-full);
-        color: var(--dasar-theme-text-primary-color);
-        text-decoration: none;
-      }
-      .pill:hover,
-      .pill:focus-visible {
-        border-color: var(--dasar-theme-primary-color);
-        background: var(--dasar-theme-primary-surface-color);
-        color: var(--dasar-theme-primary-color);
-        outline: none;
-      }
       .people {
         display: flex;
         flex-wrap: wrap;
@@ -398,19 +412,6 @@ const COMPONENTS = DOC_NAVIGATION.filter((group) =>
         margin: 0 0 var(--dasar-space-3);
         padding: 0;
         list-style: none;
-      }
-      .person {
-        display: flex;
-        align-items: center;
-        gap: var(--dasar-space-3);
-        padding: var(--dasar-space-3) var(--dasar-space-4);
-        border: 1px solid var(--dasar-theme-border-subtle-color);
-        border-radius: var(--dasar-radius-md);
-        color: inherit;
-        text-decoration: none;
-      }
-      .person:hover {
-        border-color: var(--dasar-theme-primary-color);
       }
       .avatar {
         border-radius: var(--dasar-radius-full);

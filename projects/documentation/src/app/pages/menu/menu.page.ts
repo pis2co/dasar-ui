@@ -43,9 +43,11 @@ const labelsHtml = getDocsContent('projects/documentation/src/app/pages/menu/exa
 const labelsTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/labels/menu-labels.example.ts');
 
 import { DocNoteComponent } from '../../components/doc-note.component';
+import { DasarAlertComponent } from 'dasar-ui';
 
 @Component({
   imports: [
+    DasarAlertComponent,
     DocNoteComponent,
     MenuCustomTemplateExample,
     MenuPlacementExample,

@@ -37,9 +37,11 @@ const hostHtml = getDocsContent('projects/documentation/src/app/pages/toggle/exa
 const hostTs = getDocsContent('projects/documentation/src/app/pages/toggle/examples/host/toggle-host.example.ts');
 
 import { DocNoteComponent } from '../../components/doc-note.component';
+import { DasarAlertComponent } from 'dasar-ui';
 
 @Component({
   imports: [
+    DasarAlertComponent,
     DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
