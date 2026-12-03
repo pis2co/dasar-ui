@@ -14,6 +14,7 @@ import { CardRadiusExample } from './examples/radius/card-radius.example';
 import { CardCustomStyleExample } from './examples/custom-style/card-custom-style.example';
 
 import { CardFormInputsExample } from './examples/form-inputs/card-form-inputs.example';
+import { DasarAlertComponent } from 'dasar-ui';
 const appearanceHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/appearance/card-appearance.example.html');
 const appearanceTs = getDocsContent('projects/documentation/src/app/pages/card/examples/appearance/card-appearance.example.ts');
 const spacingHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/spacing/card-spacing.example.html');
@@ -33,6 +34,7 @@ const formInputsHtml = getDocsContent('projects/documentation/src/app/pages/card
 const formInputsTs = getDocsContent('projects/documentation/src/app/pages/card/examples/form-inputs/card-form-inputs.example.ts');
 @Component({
   imports: [
+    DasarAlertComponent,
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,

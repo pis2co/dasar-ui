@@ -132,12 +132,12 @@
       no gap and the list is a column of targets, so a stacked item is below the 44px target that a
       button reaches with its centred hit area. The item text and padding stay as above
     </p>
-    <div callout kind="warning" label="Partly fixed">
+    <dasar-alert callout [live]="false" variant="warning" appearance="outline" title="Partly fixed">
       A long label is cut with an ellipsis and gets a <code>title</code> with the full text, and
       both happen only while the new design is on. A custom <code>menu-item-template</code> renders
       app content and gets no generated title. This part is only partly fixed: keyboard and touch
       users can reach neither the title nor the full text
-    </div>
+    </dasar-alert>
     <dl facts>
       <dt>Inputs</dt>
       <dd><code>menu-item-template</code></dd>
