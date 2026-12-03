@@ -403,3 +403,8 @@
     cursor: not-allowed;
   }
 }
+
+// A hovered option can share the subtle border colour, which hid the empty mark in dark mode
+.dasar-select-option-mark .dasar-checkbox-box:not(.checked, .indeterminate) {
+  border-color: var(--dasar-checkbox-border-color, var(--dasar-theme-text-secondary-color));
+}

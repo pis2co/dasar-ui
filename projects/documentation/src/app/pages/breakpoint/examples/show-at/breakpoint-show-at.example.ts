@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { DasarBreakpointComponent } from 'dasar-ui';
+import { DasarBreakpointComponent, DasarButtonComponent } from 'dasar-ui';
 
 @Component({
   templateUrl: './breakpoint-show-at.example.html',
   selector: 'app-breakpoint-show-at-example',
-  imports: [DasarBreakpointComponent],
+  imports: [DasarButtonComponent, DasarBreakpointComponent],
   standalone: true,
 })
 export class BreakpointShowAtExample {}

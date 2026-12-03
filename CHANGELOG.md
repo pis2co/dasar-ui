@@ -2,6 +2,43 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.33.0](https://github.com/pis2co/dasar-ui/compare/v3.32.0...v3.33.0) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **select:** with the new design on, the multi select draws each option mark with a presentational `dasar-checkbox` in the size of the select. The option row stays the only control. With the design off the native checkbox stays
+
+#### Fixed
+
+* **select:** with the new design on, an option no longer holds a second focusable control
+* **select:** the empty option mark keeps a visible border on a highlighted row, also in dark mode. `--dasar-checkbox-border-color` still overrides it
+
+#### Removed
+
+* none
+
+### [3.32.0](https://github.com/pis2co/dasar-ui/compare/v3.31.0...v3.32.0) (2026-12-02)
+
+#### Added
+
+* **select:** `aria-label` input, set on the arrow button, which takes keyboard focus, and on the search field, with the design on or off. Unset adds no attribute
+
+#### Changed
+
+* **docs:** the code copy button, changelog filters, search box, icon tiles and the table, PIN and breakpoint examples are drawn with dasar-ui components
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.31.0](https://github.com/pis2co/dasar-ui/compare/v3.30.0...v3.31.0) (2026-12-02)
 
 #### Added

@@ -67,6 +67,13 @@ export class SelectDocPage {
 
   protected readonly apiProps: DocApiProperty[] = [
     {
+      name: 'aria-label',
+      type: 'string',
+      defaultValue: 'unset',
+      description:
+        'Names the arrow button, which takes keyboard focus, and the search field',
+    },
+    {
       name: 'value',
       type: 'any | any[]',
       defaultValue: "'' | []",

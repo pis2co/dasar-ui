@@ -82,6 +82,7 @@
           #searchInput
           type="text"
           class="dasar-select-search-input"
+          [attr.aria-label]="ariaLabel || null"
           [placeholder]="
             hasValue && isMultiple && multipleType === 'chip'
               ? ''
@@ -117,6 +118,7 @@
     <ng-content select="[suffix-slot]"></ng-content>
     <dasar-button
       class="dasar-select-arrow-btn"
+      [aria-label]="ariaLabel"
       variant="ghost"
       tabindex="-1"
       icon-only
@@ -166,11 +168,23 @@
             (click)="selectOption(option, $event)"
           >
             @if (isMultiple) {
-              <input
-                type="checkbox"
-                [checked]="isOptionSelected(option)"
-                [disabled]="option.disabled"
-              />
+              @if (newDesign) {
+                <dasar-checkbox
+                  class="dasar-select-option-mark"
+                  presentational
+                  [size]="size"
+                  [checked-value]="true"
+                  [unchecked-value]="false"
+                  [value]="isOptionSelected(option)"
+                  [disabled]="option.disabled ?? false"
+                />
+              } @else {
+                <input
+                  type="checkbox"
+                  [checked]="isOptionSelected(option)"
+                  [disabled]="option.disabled"
+                />
+              }
             }
             @if (optionTemplate) {
               <ng-container

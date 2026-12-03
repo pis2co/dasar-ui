@@ -56,9 +56,16 @@ interface DocExampleCodeOption {
             <div class="code-lang-badge">
               <span class="lang-text">{{ selectedCode()?.lang | uppercase }}</span>
             </div>
-            <button class="copy-btn" (click)="copyCode(selectedCode())" [class.copied]="isCopied()">
-              {{ isCopied() ? 'Copied!' : 'Copy' }}
-            </button>
+            <dasar-button
+                class="copy-btn"
+                size="sm"
+                appearance="outline"
+                variant="secondary"
+                [class.copied]="isCopied()"
+                (click)="copyCode(selectedCode())"
+              >
+                {{ isCopied() ? 'Copied!' : 'Copy' }}
+              </dasar-button>
           </div>
           @if (selectedCode()?.value != null && selectedCode()?.lang != null) {
             <div class="code-content">
@@ -129,20 +136,16 @@ interface DocExampleCodeOption {
         letter-spacing: 0.05em;
         margin-left: var(--dasar-space-2);
       }
-      .copy-btn {
+      .copy-btn ::ng-deep .dasar-button-native.dasar-button-native {
         background: transparent;
         border: 1px solid #555;
         color: #cccccc;
-        padding: 4px 12px;
-        border-radius: var(--dasar-radius-xs);
-        cursor: pointer;
-        font-family: var(--dasar-font-sans);
       }
-      .copy-btn:hover {
+      .copy-btn ::ng-deep .dasar-button-native.dasar-button-native:hover {
         background: #444;
         color: #ffffff;
       }
-      .copy-btn.copied {
+      .copy-btn.copied ::ng-deep .dasar-button-native.dasar-button-native {
         background: var(--dasar-theme-success-color);
         border-color: var(--dasar-theme-success-color);
         color: #ffffff;

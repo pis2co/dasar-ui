@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { DasarPinComponent } from 'dasar-ui';
+import { DasarButtonComponent, DasarPinComponent } from 'dasar-ui';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   templateUrl: './pin-error.example.html',
   selector: 'app-pin-error-example',
-  imports: [FormsModule, DasarPinComponent],
+  imports: [FormsModule, DasarPinComponent, DasarButtonComponent],
   standalone: true,
 })
 export class PinErrorExample {

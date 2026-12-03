@@ -30,6 +30,7 @@ import {
 } from '../../utils/panel-placement';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
 import { DASAR_THEME_PROVIDER } from '../dasar-theme-provider/dasar-theme-provider';
+import { DasarCheckbox } from '../dasar-checkbox/dasar-checkbox';
 import { DasarChipComponent, DasarChipVariantType } from '../dasar-chip/dasar-chip';
 import { ClassType, StyleType, ScaleAttributeType } from '../../models/type.model';
 import { DasarButtonComponent } from '../dasar-button/dasar-button';
@@ -131,6 +132,7 @@ export interface DasarSelectOption {
     DasarIconComponent,
     DasarButtonComponent,
     DasarChipComponent,
+    DasarCheckbox,
     NgpSelectOption,
   ],
   encapsulation: ViewEncapsulation.None,
@@ -373,6 +375,9 @@ export class DasarSelect implements ControlValueAccessor {
   @Input({ alias: 'hide-overflow', transform: booleanAttribute }) hideOverflow =
     resolveThemeDefault('card', 'hideOverflow', false, this.themeProvider, this.themeService);
 
+  /** Names the arrow button, which takes keyboard focus, and the search field */
+  @Input({ alias: 'aria-label' }) ariaLabel?: string;
+
   @Output() valueChange = new EventEmitter<any>();
   @Output() onBlurEvent = new EventEmitter<FocusEvent>();
   @Output() onSearchChange = new EventEmitter<string>();
@@ -425,6 +430,10 @@ export class DasarSelect implements ControlValueAccessor {
       return Array.isArray(val) && val.length > 0;
     }
     return val !== null && val !== undefined && val !== '';
+  }
+  /** With the new design the option mark is drawn by dasar-checkbox */
+  get newDesign(): boolean {
+    return this.themeService?.newDesign() ?? false;
   }
   get isMultiple(): boolean {
     return this.multipleType != null;
