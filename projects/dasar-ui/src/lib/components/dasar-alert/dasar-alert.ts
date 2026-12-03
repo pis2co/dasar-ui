@@ -168,6 +168,9 @@ export class DasarAlert implements OnDestroy {
     return this.shown();
   }
 
+  /** false gives the alert no role, so a fixed note is not announced */
+  @Input({ transform: booleanAttribute }) live = true;
+
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() onClose = new EventEmitter<MouseEvent>();
   @Output() onAfterLeave = new EventEmitter<void>();
@@ -182,7 +185,8 @@ export class DasarAlert implements OnDestroy {
   }
 
   @HostBinding('attr.role')
-  get role(): string {
+  get role(): string | null {
+    if (!this.live) return null;
     return this.variant === 'danger' || this.variant === 'warning' ? 'alert' : 'status';
   }
 

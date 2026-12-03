@@ -83,6 +83,9 @@ export class DasarButton {
   @Input({ alias: 'aria-controls' }) ariaControls?: string;
   @Input({ alias: 'aria-haspopup' }) ariaHasPopup?: boolean | string;
   @Input({ alias: 'aria-current' }) ariaCurrent?: boolean | string;
+  @Input({ alias: 'aria-pressed' }) ariaPressed?: boolean | string;
+  /** Draws the button as a label: a span with the same classes, with nothing to focus or press */
+  @Input({ alias: 'static', transform: booleanAttribute }) isStatic = false;
   @Input({ alias: 'button-style' }) buttonStyle = resolveThemeDefault(
     'button',
     'buttonStyle',
@@ -166,6 +169,7 @@ export class DasarButton {
       [this.variant]: true,
       'icon-only': this.iconOnly,
       fluid: this.fluid,
+      static: this.isStatic,
     };
     if (overrideClass && overrideClass?.length > 0) {
       return {

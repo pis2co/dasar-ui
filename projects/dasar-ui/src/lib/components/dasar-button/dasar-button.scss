@@ -724,3 +724,18 @@ $dasar-btn-corners: (
     outline-offset: var(--dasar-ds-focus-ring-offset);
   }
 }
+
+// A static button is only a label. It takes no pointer, so no hover or pressed look, and it has
+// no enlarged hit area. A label that carries its full text as a title can still be hovered
+.dasar-button-native.static.static {
+  cursor: default;
+  pointer-events: none;
+
+  &::after {
+    content: none;
+  }
+
+  [title] {
+    pointer-events: auto;
+  }
+}

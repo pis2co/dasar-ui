@@ -12,7 +12,8 @@ export interface ValuePart {
  * default read from the component styles: the fallback with the design off and the design on
  */
 export function valueOfVariable(cssVar: string, foundation = false): string {
-  if (typeof document !== 'undefined') {
+  // The server has a document but cannot compute styles
+  if (typeof getComputedStyle !== 'undefined') {
     const live = getComputedStyle(document.documentElement).getPropertyValue(cssVar).trim();
     if (live) return live;
   }

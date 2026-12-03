@@ -246,6 +246,15 @@ export class DasarInput implements ControlValueAccessor {
       this.cdr.markForCheck();
     }
   }
+  @Input({ alias: 'aria-label' }) ariaLabel?: string;
+  @Input({ alias: 'aria-controls' }) ariaControls?: string;
+  @Input({ alias: 'aria-expanded' }) ariaExpanded?: boolean | string;
+  @Input({ alias: 'aria-activedescendant' }) ariaActiveDescendant?: string;
+  @Input() role?: string;
+  @Input() autocomplete?: string;
+  // The role belongs to the native field, so the host element keeps none
+  @HostBinding('attr.role') readonly hostRole = null;
+
   @Output() valueChange = new EventEmitter<any>();
 
   @HostBinding('class')

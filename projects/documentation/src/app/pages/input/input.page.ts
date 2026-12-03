@@ -67,6 +67,34 @@ export class InputDocPage {
   protected decimalCursorTs = decimalCursorTs;
   protected readonly apiProps: DocApiProperty[] = [
     {
+      name: 'aria-label / aria-controls / aria-activedescendant',
+      type: "string",
+      defaultValue: 'unset',
+      description:
+        'Passed to the native field. Unset adds no attribute',
+    },
+    {
+      name: 'aria-expanded',
+      type: "boolean",
+      defaultValue: 'unset',
+      description:
+        'Passed to the native field as true or false',
+    },
+    {
+      name: 'role',
+      type: "string",
+      defaultValue: 'unset',
+      description:
+        'Role of the native field, such as combobox. The host element keeps none',
+    },
+    {
+      name: 'autocomplete',
+      type: "string",
+      defaultValue: 'unset',
+      description:
+        'The autocomplete attribute of the native field',
+    },
+    {
       name: 'value',
       type: 'any',
       defaultValue: "''",

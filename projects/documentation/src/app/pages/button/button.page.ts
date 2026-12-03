@@ -102,6 +102,20 @@ export class ButtonDocPage {
   protected ariaTs = ariaTs;
   protected readonly apiProps: DocApiProperty[] = [
     {
+      name: 'aria-pressed',
+      type: "boolean",
+      defaultValue: 'unset',
+      description:
+        'Says whether a toggle style button is on. Unset adds no attribute',
+    },
+    {
+      name: 'static',
+      type: "boolean",
+      defaultValue: 'false',
+      description:
+        'Draws the button as a label: a span with the same classes, with nothing to focus or press',
+    },
+    {
       name: 'variant',
       type: "'primary' | 'success' | 'warning' | 'danger' | 'secondary' | 'ghost'",
       defaultValue: "'primary'",

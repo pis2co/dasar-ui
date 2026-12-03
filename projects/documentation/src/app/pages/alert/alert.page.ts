@@ -129,6 +129,13 @@ export class AlertDocPage {
 
   protected readonly apiProps: DocApiProperty[] = [
     {
+      name: 'live',
+      type: "boolean",
+      defaultValue: 'true',
+      description:
+        'false gives the alert no role, so a fixed note is not announced',
+    },
+    {
       name: 'variant',
       type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger'",
       defaultValue: "'primary'",

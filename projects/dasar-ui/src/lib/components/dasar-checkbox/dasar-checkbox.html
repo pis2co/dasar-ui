@@ -1,18 +1,20 @@
 <label [ngClass]="containerClasses" [ngStyle]="containerStyle">
-  <button
-    type="button"
-    ngpCheckbox
-    class="dasar-checkbox-native"
-    [disabled]="isDisabled"
-    [ngpCheckboxChecked]="isChecked"
-    [ngpCheckboxIndeterminate]="indeterminate"
-    [ngpCheckboxDisabled]="isDisabled"
-    (ngpCheckboxCheckedChange)="toggle()"
-    (ngpCheckboxIndeterminateChange)="onIndeterminateChange($event)"
-    (blur)="onTouched()"
-    [attr.aria-invalid]="hasError || null"
-    [attr.aria-describedby]="hint ? hintId : null"
-  ></button>
+  @if (!presentational) {
+    <button
+      type="button"
+      ngpCheckbox
+      class="dasar-checkbox-native"
+      [disabled]="isDisabled"
+      [ngpCheckboxChecked]="isChecked"
+      [ngpCheckboxIndeterminate]="indeterminate"
+      [ngpCheckboxDisabled]="isDisabled"
+      (ngpCheckboxCheckedChange)="toggle()"
+      (ngpCheckboxIndeterminateChange)="onIndeterminateChange($event)"
+      (blur)="onTouched()"
+      [attr.aria-invalid]="hasError || null"
+      [attr.aria-describedby]="hint ? hintId : null"
+    ></button>
+  }
   <span [ngClass]="boxClasses" [ngStyle]="boxStyle" aria-hidden="true">
     @if (indeterminate) {
       <dasar-icon name="minus" size="sm" />

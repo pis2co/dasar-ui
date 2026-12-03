@@ -2,6 +2,101 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.31.0](https://github.com/pis2co/dasar-ui/compare/v3.30.0...v3.31.0) (2026-12-02)
+
+#### Added
+
+* **checkbox:** `presentational` input, default false. Only the box and the label are drawn, with no button, hidden from screen readers. `value` still sets the mark
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.30.0](https://github.com/pis2co/dasar-ui/compare/v3.29.0...v3.30.0) (2026-12-02)
+
+#### Added
+
+* **alert:** `live` input, default true. `false` removes the `status` or `alert` role
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.29.0](https://github.com/pis2co/dasar-ui/compare/v3.28.0...v3.29.0) (2026-12-02)
+
+#### Added
+
+* **chip:** `static` input, default false. The chip holds no button, takes no focus, does not emit `onClick` and lets a click reach the element around it. A removable chip keeps its remove button
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.28.0](https://github.com/pis2co/dasar-ui/compare/v3.27.0...v3.28.0) (2026-12-02)
+
+#### Added
+
+* **button:** `aria-pressed` input, set on the native button. Unset adds no attribute
+* **button:** `static` input, default false. It draws a `span` with the same classes and content, with nothing to focus or press and no enlarged hit area
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.27.0](https://github.com/pis2co/dasar-ui/compare/v3.26.2...v3.27.0) (2026-12-02)
+
+#### Added
+
+* **input:** `aria-label`, `aria-controls`, `aria-expanded`, `aria-activedescendant`, `role` and `autocomplete` inputs are set on the native field, with the design on or off. Unset adds no attribute. The host element keeps no `role`
+* **docs:** search over pages, examples, API names, config keys, CSS variables and icons, from a top bar button, Ctrl+K or `/`
+* **docs:** resizable sidebar that remembers its width, a page list drawer on narrow screens, and sticky section tabs
+* **docs:** Component Reference notes, icon search, CSS variable values with color swatches and links, searchable theme tokens and component config, and Plus Jakarta Sans in the Customize dialog
+
+#### Changed
+
+* **docs:** the introduction, installation, getting started, changelog and theming overview pages have a new layout
+* **docs:** the docs app opens with the new design on
+
+#### Fixed
+
+* **docs:** server rendering threw `cancelAnimationFrame is not defined` when the docs layout was destroyed
+
+#### Removed
+
+* none
+
 ### [3.26.2](https://github.com/pis2co/dasar-ui/compare/v3.26.1...v3.26.2) (2026-12-02)
 
 #### Added
