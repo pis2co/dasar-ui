@@ -10,6 +10,7 @@ import { CalendarLocaleExample } from './examples/locale/calendar-locale.example
 import { CalendarFormatExample } from './examples/format/calendar-format.example';
 import { CalendarCustomHeaderExample } from './examples/custom-header/calendar-custom-header.example';
 import { CalendarActionsExample } from './examples/actions/calendar-actions.example';
+import { CalendarEventsExample } from './examples/events/calendar-events.example';
 import { CalendarStylesExample } from './examples/styles/calendar-styles.example';
 import { CalendarRangeExample } from './examples/range/calendar-range.example';
 import { CalendarDisabledDatesExample } from './examples/disabled-dates/calendar-disabled-dates.example';
@@ -42,6 +43,9 @@ const headerTs = getDocsContent('projects/documentation/src/app/pages/calendar/e
 const actionsHtml = getDocsContent('projects/documentation/src/app/pages/calendar/examples/actions/calendar-actions.example.html');
 const actionsTs = getDocsContent('projects/documentation/src/app/pages/calendar/examples/actions/calendar-actions.example.ts');
 
+const eventsHtml = getDocsContent('projects/documentation/src/app/pages/calendar/examples/events/calendar-events.example.html');
+const eventsTs = getDocsContent('projects/documentation/src/app/pages/calendar/examples/events/calendar-events.example.ts');
+
 const stylesHtml = getDocsContent('projects/documentation/src/app/pages/calendar/examples/styles/calendar-styles.example.html');
 const stylesTs = getDocsContent('projects/documentation/src/app/pages/calendar/examples/styles/calendar-styles.example.ts');
 
@@ -59,6 +63,7 @@ const stylesTs = getDocsContent('projects/documentation/src/app/pages/calendar/e
     CalendarFormatExample,
     CalendarCustomHeaderExample,
     CalendarActionsExample,
+    CalendarEventsExample,
     CalendarStylesExample,
   ],
   templateUrl: './calendar.page.html',
@@ -84,6 +89,8 @@ export class CalendarDocPage {
   protected headerTs = headerTs;
   protected actionsHtml = actionsHtml;
   protected actionsTs = actionsTs;
+  protected eventsHtml = eventsHtml;
+  protected eventsTs = eventsTs;
   protected stylesHtml = stylesHtml;
   protected stylesTs = stylesTs;
 
@@ -156,6 +163,48 @@ export class CalendarDocPage {
       defaultValue: '-',
       description:
         'Slot directives to override UI: header, today, prev/next buttons. Yields component context.',
+    },
+    {
+      name: 'events',
+      type: 'DasarCalendarEvent[]',
+      defaultValue: '[]',
+      description:
+        'Events shown as up to two dots on their day, with a more label from the third event. Each event has a date, a label, an optional time and any fields of your own. Replace the array to update the calendar, changing it in place is not detected',
+    },
+    {
+      name: 'more-label',
+      type: 'string',
+      defaultValue: "'more'",
+      description:
+        'Text beside the two dots when a day has more than two events. Theme key: calendar.moreLabel',
+    },
+    {
+      name: 'agenda-modal',
+      type: 'boolean',
+      defaultValue: 'true',
+      description:
+        'Opens the agenda modal when a day with events is clicked. Set false to use your own page. Theme key: calendar.agendaModal',
+    },
+    {
+      name: '(onEventsClick)',
+      type: 'EventEmitter<DasarCalendarEventsClick>',
+      defaultValue: '-',
+      description:
+        'Emitted when a day with events is clicked, with the date and its events, also when the modal is turned off',
+    },
+    {
+      name: '[calendar-agenda-template]',
+      type: 'TemplateRef<any>',
+      defaultValue: '-',
+      description:
+        'Replaces the whole body of the agenda modal. Context: $implicit is the events array, date, and a close function',
+    },
+    {
+      name: 'Event variables',
+      type: 'CSS variables',
+      defaultValue: '-',
+      description:
+        '--dasar-calendar-event-dot-color, --dasar-calendar-event-dot-size, --dasar-calendar-event-dot-gap, --dasar-calendar-event-more-color, --dasar-calendar-event-more-font-size',
     },
     {
       name: '[calendar-footer-slot]',
