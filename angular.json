@@ -27,7 +27,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/dasar-ui/tsconfig.spec.json"
+            "tsConfig": "projects/dasar-ui/tsconfig.spec.json",
+            "runnerConfig": "projects/dasar-ui/vitest.config.mts"
           }
         }
       }

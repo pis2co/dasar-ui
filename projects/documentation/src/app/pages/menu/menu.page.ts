@@ -9,32 +9,51 @@ import { MenuCustomTemplateExample } from './examples/custom-template/menu-custo
 import { MenuPlacementExample } from './examples/placement/menu-placement.example';
 import { MenuAppearanceExample } from './examples/appearance/menu-appearance.example';
 import { MenuBasicExample } from './examples/basic/menu-basic.example';
+import { MenuLabelsExample } from './examples/labels/menu-labels.example';
 
+// prettier-ignore
 // @ts-ignore - raw example
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/basic/menu-basic.example.html');
+// prettier-ignore
 // @ts-ignore - raw example
 const basicTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/basic/menu-basic.example.ts');
+// prettier-ignore
 // @ts-ignore - raw example
 const appearanceHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/appearance/menu-appearance.example.html');
+// prettier-ignore
 // @ts-ignore - raw example
 const appearanceTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/appearance/menu-appearance.example.ts');
+// prettier-ignore
 // @ts-ignore - raw example
 const placementHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/placement/menu-placement.example.html');
+// prettier-ignore
 // @ts-ignore - raw example
 const placementTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/placement/menu-placement.example.ts');
+// prettier-ignore
 // @ts-ignore - raw example
 const templateHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/custom-template/menu-custom-template.example.html');
+// prettier-ignore
 // @ts-ignore - raw example
 const templateTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/custom-template/menu-custom-template.example.ts');
+// prettier-ignore
+// @ts-ignore - raw example
+const labelsHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/labels/menu-labels.example.html');
+// prettier-ignore
+// @ts-ignore - raw example
+const labelsTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/labels/menu-labels.example.ts');
+
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 @Component({
   imports: [
+    DocNoteComponent,
     MenuCustomTemplateExample,
     MenuPlacementExample,
     MenuAppearanceExample,
     DocExampleComponent,
     DocsLayoutComponent,
     MenuBasicExample,
+    MenuLabelsExample,
     CommonModule,
   ],
   templateUrl: './menu.page.html',
@@ -50,6 +69,8 @@ export class MenuDocPage {
   protected placementTs = placementTs;
   protected templateHtml = templateHtml;
   protected templateTs = templateTs;
+  protected labelsHtml = labelsHtml;
+  protected labelsTs = labelsTs;
   protected readonly apiProps: DocApiProperty[] = [
     {
       name: '[dasarMenuTrigger]',
@@ -128,18 +149,56 @@ export class MenuDocPage {
       description: 'Allows the menu panel to expand to 100% width of its container.',
     },
     {
-      name: 'container-class / panel-class / item-class',
+      name: 'containerClass / panelClass / itemClass',
       type: 'ClassType',
       defaultValue: 'null',
       description:
-        'Injects custom CSS classes into the root wrapper, panel, or individual menu items.',
+        'Injects custom CSS classes into the host element, the panel, or the individual menu items',
     },
     {
-      name: 'container-style / panel-style / item-style',
+      name: 'containerStyle / panelStyle / itemStyle',
       type: 'StyleType',
       defaultValue: 'null',
       description:
-        'Injects custom inline styles into the root wrapper, panel, or individual menu items.',
+        'Injects custom inline styles into the host element, the panel, or the individual menu items. The host carries the primitive placement attributes and inline left and top, so a container style must not set position, left or top',
+    },
+    {
+      name: 'divider-class',
+      type: 'ClassType',
+      defaultValue: 'null',
+      description: 'Class names for the divider element. Config key dividerClass',
+    },
+    {
+      name: 'divider-style',
+      type: 'StyleType',
+      defaultValue: 'null',
+      description: 'Inline style for the divider element. Config key dividerStyle',
+    },
+    {
+      name: 'label-class',
+      type: 'ClassType',
+      defaultValue: 'null',
+      description: 'Class names for the item label. Config key labelClass',
+    },
+    {
+      name: 'label-style',
+      type: 'StyleType',
+      defaultValue: 'null',
+      description: 'Inline style for the item label. Config key labelStyle',
+    },
+    {
+      name: 'theme tokens',
+      type: 'DasarThemeMenu',
+      defaultValue: '-',
+      description:
+        'Set through tokens.light.menu (or tokens.dark.menu) in DasarThemeService.setGlobalTheme, or [tokenConfig] on dasar-theme-provider. New keys: itemFocusRing and itemActiveBackground, mapped to --dasar-menu-item-focus-ring and --dasar-menu-item-active-background',
+    },
+    {
+      name: 'component config',
+      type: 'DasarMenuConfig',
+      defaultValue: '-',
+      description:
+        'Defaults via components.menu in DasarComponentConfig, including the new dividerClass, dividerStyle, labelClass and labelStyle keys',
     },
     {
       name: '(onItemClick)',

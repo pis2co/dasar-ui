@@ -1,0 +1,17 @@
+<dasar-list
+  selectable
+  bordered
+  max-height="220px"
+  [(ngModel)]="selected"
+  [scroll-offset]="0"
+  scroll-behavior="smooth"
+>
+  @for (page of pages; track page) {
+    <dasar-list-item [value]="page">{{ page }}</dasar-list-item>
+  }
+</dasar-list>
+
+<p style="font-size: 12px; margin-top: 8px; color: gray">
+  Selected: {{ selected() }}. A click scrolls the item to the very top of the list. The last items
+  cannot reach the top, because the list ends, so they stay where the list can scroll to.
+</p>

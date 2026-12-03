@@ -1,0 +1,14 @@
+<div [style]="{ display: 'flex', gap: '12px', 'flex-wrap': 'wrap', 'align-items': 'center' }">
+  <dasar-chip
+    label="Assigned"
+    icon-name="user"
+    [icon-style]="{ opacity: 0.75 }"
+    [removable]="true"
+    [close-style]="{ opacity: 0.75 }"
+    close-class="chip-close-example"
+  ></dasar-chip>
+
+  <dasar-chip label="No inner spacing" content-fluid variant="secondary" appearance="subtle" />
+
+  <dasar-chip label="Removable" [removable]="true" (onRemove)="removed()" variant="danger" />
+</div>

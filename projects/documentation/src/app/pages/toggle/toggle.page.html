@@ -4,6 +4,11 @@
   description="A two-state button component that can be toggled on or off, supporting appearance styles, color variants, size scales, and full ControlValueAccessor integration."
   [apiData]="apiProps"
 >
+  <p>
+    This page is not listed in the sidebar. The route stays available and the component stays
+    public, so reach the page by URL or link it from your own navigation
+  </p>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },
@@ -53,4 +58,107 @@
   >
     <app-toggle-disabled-example />
   </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: hostHtml },
+      { label: 'TypeScript', lang: 'typescript', value: hostTs },
+    ]"
+    title="Host Overrides and Fluid"
+  >
+    <app-toggle-host-example />
+  </doc-example-component>
+
+  <doc-note
+    reference-slot
+    title="Host, fluid and accessible attributes"
+    icon="adjustments-horizontal"
+    scope="both"
+  >
+    <p lead>
+      <code>host-class</code> adds class names to the <code>dasar-toggle</code> element beside the
+      existing host classes, and <code>host-style</code> writes an inline style on the same element.
+    </p>
+    <p>Their config keys are <code>hostClass</code> and <code>hostStyle</code></p>
+    <p>
+      <code>toggle-fluid</code> adds the fluid class to the native button, which removes the inline
+      padding of that button so the content sits against its edges. It is separate from
+      <code>fullWidth</code>, which stretches the host. The config key is <code>toggleFluid</code>
+    </p>
+    <p>
+      Six attributes reach the native button: <code>aria-labelledby</code>,
+      <code>aria-describedby</code>, <code>aria-expanded</code>, <code>aria-controls</code>,
+      <code>aria-haspopup</code> and <code>aria-current</code>. The toggle takes no
+      <code>aria-label</code>, because the projected content names it. An icon only toggle therefore
+      needs an <code>aria-labelledby</code> element or a labelled wrapper
+    </p>
+    <dl facts>
+      <dt>Inputs</dt>
+      <dd>
+        <code>host-class</code> <code>host-style</code> <code>toggle-fluid</code>
+        <code>aria-labelledby</code> <code>aria-describedby</code> <code>aria-expanded</code>
+        <code>aria-controls</code> <code>aria-haspopup</code> <code>aria-current</code>
+        <code>aria-label</code>
+      </dd>
+      <dt>Theme keys</dt>
+      <dd>
+        <code>hostClass</code> <code>hostStyle</code> <code>fullWidth</code>
+        <code>toggleFluid</code>
+      </dd>
+    </dl>
+  </doc-note>
+
+  <doc-note reference-slot title="New design values" icon="wand" scope="on">
+    <p lead>The toggle follows the button size table.</p>
+    <p>
+      With the new design on, the drawn heights are 24, 32, 40, 48 and 56px for <code>xs</code> to
+      <code>xl</code>, the inline padding is 8, 8, 16, 16 and 24px, the gap is 4px up to
+      <code>sm</code> and 8px from <code>md</code>, and the text is 12, 14, 14, 16 and 20px. The
+      corners follow the design scale, so <code>md</code> is 8px and <code>lg</code> is 12px
+    </p>
+    <p>
+      A pressed toggle now shows a transient state: brightness 0.92 and an inset shadow, the same in
+      both designs. Every hover transition takes 150ms with the shared design easing, reduced motion
+      stops the motion in both modes, and the disabled state reads
+      <code>--dasar-toggle-disabled-opacity</code> with its current 0.6 fallback
+    </p>
+    <p>
+      Eight theme keys were added: <code>focusRing</code>, <code>successHoverBg</code>,
+      <code>successHoverBorder</code>, <code>warningHoverBg</code>, <code>warningHoverBorder</code>,
+      <code>dangerHoverBg</code>, <code>dangerHoverBorder</code> and
+      <code>secondaryHoverBorder</code>, mapped to <code>--dasar-toggle-focus-ring</code> and
+      <code>--dasar-toggle-&lt;variant&gt;-hover-bg</code> or
+      <code>--dasar-toggle-&lt;variant&gt;-hover-border</code>. Those hover colours were read with
+      no key before, so they could not be themed
+    </p>
+    <div callout kind="warning" label="Heads up">
+      The focus ring colour of every variant is now <code>--dasar-ds-focus-ring-color</code>, and a
+      fluid toggle draws a ring for the first time. The <code>xl</code> height fell back to an
+      undefined <code>--dasar-space-14</code> and now falls back to <code>--dasar-space-16</code>.
+      The native button holds a <code>span.dasar-toggle-content</code> in both modes, so a selector
+      aimed at a direct child of <code>.dasar-toggle-native</code> no longer matches
+    </div>
+    <p>
+      With the new design on, the toggle gets the same 44px hit area as a button. The variable
+      <code>--dasar-toggle-target-min</code> with theme key <code>targetMin</code> sets it, and
+      <code>0px</code> removes the enlargement. The spacing limits are the button limits, and a
+      toggle with the same font settings differs in width, so check the clear space around it
+    </p>
+    <dl facts>
+      <dt>Theme keys</dt>
+      <dd>
+        <code>focusRing</code> <code>successHoverBg</code> <code>successHoverBorder</code>
+        <code>warningHoverBg</code> <code>warningHoverBorder</code> <code>dangerHoverBg</code>
+        <code>dangerHoverBorder</code> <code>secondaryHoverBorder</code> <code>targetMin</code>
+      </dd>
+      <dt>Variables</dt>
+      <dd>
+        <code>--dasar-toggle-disabled-opacity</code> <code>--dasar-toggle-focus-ring</code>
+        <code>--dasar-toggle-&lt;variant&gt;-hover-bg</code>
+        <code>--dasar-toggle-&lt;variant&gt;-hover-border</code>
+        <code>--dasar-ds-focus-ring-color</code> <code>--dasar-space-14</code>
+        <code>--dasar-space-16</code> <code>--dasar-toggle-target-min</code>
+      </dd>
+    </dl>
+  </doc-note>
 </docs-layout>

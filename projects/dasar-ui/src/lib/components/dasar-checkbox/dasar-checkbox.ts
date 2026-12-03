@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   ViewEncapsulation,
   booleanAttribute,
@@ -370,6 +371,8 @@ export class DasarCheckbox implements ControlValueAccessor {
   setDisabledState(isDisabled: boolean): void {
     this.ownDisabled.set(isDisabled);
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'checkbox', ['size']);
 }
 
 export const DasarCheckboxComponent = [DasarCheckbox] as const;

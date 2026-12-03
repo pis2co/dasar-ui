@@ -2,6 +2,730 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.26.2](https://github.com/pis2co/dasar-ui/compare/v3.26.1...v3.26.2) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **slider:** the thumb was measured across the padded box while the track is narrower, so at 0 it sat about 10px left of the track start and at 100 about 10px right of the track end, outside the box. It is now measured along the track and stays inside the box at both ends. The thumb moved inside the track element, and the class names are unchanged
+
+#### Removed
+
+* none
+
+### [3.26.1](https://github.com/pis2co/dasar-ui/compare/v3.26.0...v3.26.1) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **calendar:** in the dropdown, a day inside a date range lost the range background while the pointer was over it. It now keeps the range color, and only the number gets the hover circle
+
+#### Removed
+
+* none
+
+### [3.26.0](https://github.com/pis2co/dasar-ui/compare/v3.25.0...v3.26.0) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **datepicker:** with the design on, the trigger height matches the button sizes: sm 30px, md 38px, lg 42px and xl 54px
+* **datepicker:** with the design on, the date and the date and time dropdowns open straight on the calendar, with no title row. The time dropdown keeps its title row, at the height and padding of the time row under it
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.25.0](https://github.com/pis2co/dasar-ui/compare/v3.24.1...v3.25.0) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **input, select, number-input, pin:** with the design on, the height at each size is the label button height: sm 30px, md 38px, lg 42px and xl 54px, so a field and a button sit level in a row. The pin is square at the same size. The height variables, such as `--dasar-input-height-md`, still override it
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.24.1](https://github.com/pis2co/dasar-ui/compare/v3.24.0...v3.24.1) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **pagination:** with the design on, the previous and next buttons, the page numbers and the ellipsis were different sizes. Each item is now at least as wide as an icon only button is tall, so one digit is a square and a longer number grows wider
+
+#### Removed
+
+* none
+
+### [3.24.0](https://github.com/pis2co/dasar-ui/compare/v3.23.1...v3.24.0) (2026-12-02)
+
+#### Added
+
+* **theme:** `--dasar-ds-control-height-xs` to `-xl`, defined only with the design on: 24, 30, 38, 42 and 54px
+
+#### Changed
+
+* **button:** with the design on, the vertical padding of a label button is half of the horizontal padding, so a medium button is 8px above and below and 16px at the sides, about 38px tall. `--dasar-btn-height-*` now sets a minimum that an app can raise
+* **button:** with the design on, an icon only button is a square at the shared control height: 24, 30, 38, 42 and 54px from xs to xl. It was 24, 32, 40, 48 and 56px
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.23.1](https://github.com/pis2co/dasar-ui/compare/v3.23.0...v3.23.1) (2026-12-02)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **card, modal, drawer, tabs, tree:** with the design on, the default `spacing` is `relaxed`. With it off the default stays `normal`, so 3.x apps look the same. `normal` still works and means the same as `relaxed`
+* **card, modal, drawer:** with the design on, a relaxed header takes 8px above, below and at the end and 16px at the start, and a relaxed footer and body take 16px on every side. This replaces the 16px on every side described for the header in 3.19.0 to 3.21.0
+* **card, modal, drawer:** with the design on, a compact header, body and footer take 8px on every side, so the title lines up with the body and the footer
+* **card, modal, drawer:** the close button sits inside the header padding, with its corner curve unchanged. In the drawer it is 8px from the top and end edges. A header with no padding keeps a 4px corner inset
+
+#### Fixed
+
+* **card, modal, drawer:** with the design on, the body padding fell back to a smaller value and did not match the header and footer
+
+#### Removed
+
+* none
+
+### [3.23.0](https://github.com/pis2co/dasar-ui/compare/v3.22.0...v3.23.0) (2026-12-02)
+
+#### Added
+
+* **tabs:** `spacing="relaxed"`, the new name of `normal`. With the design on the default is compact. With it off the default stays normal. `normal` keeps working and means the same as `relaxed`
+* **menu, list, tabs:** with the design on, `radius` and `size` follow the nearest card, modal, drawer or alert, unless set on the component
+* **specs:** container radius, matching curve corners and footer spacing are covered for card, modal, drawer, alert, menu, list and tabs
+
+#### Changed
+
+* **menu, list, tabs:** with the design on, the first and last items and the active parts follow the container curve
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.22.0](https://github.com/pis2co/dasar-ui/compare/v3.21.0...v3.22.0) (2026-12-02)
+
+#### Added
+
+* **alert:** with the design on, components inside follow the alert `radius` unless they set their own
+
+#### Changed
+
+* **alert:** with the design on, the default corner radius is md, 8px, as on button, card and modal
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.21.0](https://github.com/pis2co/dasar-ui/compare/v3.20.0...v3.21.0) (2026-12-02)
+
+#### Added
+
+* **drawer:** `spacing` input (`relaxed`, `normal` or `compact`), as on card and modal. With the design on the default is compact. With it off the default stays normal. `normal` keeps working and means the same as `relaxed`
+* **drawer:** `radius` input (a corner size name for the page facing corners) and `size` input (`sm`, `md` or `lg`, for the close button). Both are unset by default. `components.drawer.radius` is a theme key mapped to `--dasar-drawer-radius`
+* **drawer:** with the design on, components inside follow the drawer `radius` and `size` unless they set their own
+* **drawer:** new overlay specs and a footer actions docs example
+
+#### Changed
+
+* **drawer:** with the design on, the header, body and footer take 16px on every side with `spacing="relaxed"`, and 8px with `spacing="compact"`. The close sits inside the header padding, and its corner curve still uses the 4px inset
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.20.0](https://github.com/pis2co/dasar-ui/compare/v3.19.0...v3.20.0) (2026-12-02)
+
+#### Added
+
+* **modal:** with the design on, components inside follow the modal `radius` and `size` unless they set their own
+* **modal:** new overlay specs for the API, close, layout, projection and action slots
+
+#### Changed
+
+* **modal:** `spacing` accepts `relaxed`, the new name of `normal`. With the design on the default is compact. With it off the default stays normal. `normal` keeps working and means the same as `relaxed`
+* **modal:** with the design on, the header and footer take 16px on every side with `spacing="relaxed"`, and 8px with `spacing="compact"`. The close sits inside the header padding, with its corner curve unchanged. A fluid header keeps the 4px corner inset
+* **modal:** with the design on, `radius` names map to none 0, xs 4, sm 4, md 8 (default), lg 12, xl 16 and full. Footer buttons follow the radius name
+* **docs:** the modal examples no longer set `size` and `radius` on their footer buttons, so they follow the modal
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.19.0](https://github.com/pis2co/dasar-ui/compare/v3.18.0...v3.19.0) (2026-12-02)
+
+#### Added
+
+* **card:** with the design on, components inside follow the card `radius` and `size` unless they set their own
+* **card:** new overlay specs for the action slots, close, caption and fluid states
+
+#### Changed
+
+* **card:** `spacing` accepts `relaxed`, the new name of `normal`. With the design on the default is compact. With it off the default stays normal. `normal` keeps working and means the same as `relaxed`
+* **card:** with the design on, the header and footer take 16px on every side with `spacing="relaxed"`, and 8px with `spacing="compact"`. The close sits inside the header padding, with its corner curve unchanged. A fluid header keeps the 4px corner inset
+* **card:** with the design on, `radius` names map to none 0, xs 4, sm 4, md 8 (default), lg 12, xl 16 and full. Footer buttons follow the radius name instead of keeping their own
+* **docs:** the card page and its API rows describe the corner size and what components inside follow
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.18.0](https://github.com/pis2co/dasar-ui/compare/v3.17.0...v3.18.0) (2026-12-02)
+
+#### Added
+
+* **tree:** `spacing="relaxed"`
+* **parent-style:** `DASAR_PARENT_STYLE` token and the `DasarParentStyle` and `DasarStyleKey` types, exported from the public API
+* **button, button-group, chip, input, textarea, number-input, pin, select, datepicker, calendar, checkbox, radio, switch, slider, toggle, table, tree, pagination:** with the design on, `radius` and `size` follow the nearest card, modal, drawer or alert. A value set on the component itself always wins. Components that have no `radius` or no `size` follow only the one they have
+
+#### Changed
+
+* **tree:** `spacing` accepts `relaxed`, the new name of `normal`. With the design on the default is compact. With it off the default stays normal. `normal` keeps working and means the same as `relaxed`
+* **button-group:** its buttons get the group `size` and `radius` as before. A button that sets none hands the value back to the parent, or to the default
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.17.0](https://github.com/pis2co/dasar-ui/compare/v3.16.1...v3.17.0) (2026-12-01)
+
+#### Added
+
+* **ripple:** `effect-class` and `effect-style` inputs, with config keys under `components.ripple`
+* **docs:** the ripple page describes the new inputs, with an example
+
+#### Changed
+
+* **ripple:** with the design on, the effect takes 250ms with the design easing. With it off it stays 500ms
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.16.1](https://github.com/pis2co/dasar-ui/compare/v3.16.0...v3.16.1) (2026-12-01)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **ripple:** the host `position` and `overflow` are written without `!important`, so app styles with higher priority can change them. An app rule that makes overflow visible lets the ripple show outside the host
+
+#### Fixed
+
+* **ripple:** app styles could not override the host `position` and `overflow`
+
+#### Removed
+
+* none
+
+### [3.16.0](https://github.com/pis2co/dasar-ui/compare/v3.15.1...v3.16.0) (2026-12-01)
+
+#### Added
+
+* **menu:** `divider-class`, `divider-style`, `label-class` and `label-style` inputs, with matching config keys
+* **docs:** the menu page describes the new inputs, with an example
+
+#### Changed
+
+* **menu:** `fluid` now also removes the panel padding, in both designs
+* **menu:** with the design on, the panel and items use design spacing, text, corners, motion and elevation. Items are at least 32, 40 and 48px high for `sm`, `md` and `lg`, which is below the 44px target for the first two. A long label ends in an ellipsis and its full text is the title
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.15.1](https://github.com/pis2co/dasar-ui/compare/v3.15.0...v3.15.1) (2026-12-01)
+
+#### Added
+
+* **menu:** `itemFocusRing` and `itemActiveBackground` theme keys
+
+#### Changed
+
+* **menu:** a focused item now has a ring and a pressed item has its own background, in both designs
+
+#### Fixed
+
+* **menu:** keyboard focus on an item had no visible ring
+* **menu:** the `container-class` and `container-style` inputs had no effect. They now apply to the host
+* **menu:** reduced motion did not stop the panel animation or the item transition
+
+#### Removed
+
+* none
+
+### [3.15.0](https://github.com/pis2co/dasar-ui/compare/v3.14.1...v3.15.0) (2026-12-01)
+
+#### Added
+
+* **chip:** `icon-class`, `icon-style`, `close-class`, `close-style` and `content-fluid` inputs, with matching config keys
+* **chip:** `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-expanded`, `aria-controls`, `aria-haspopup` and `aria-current` inputs are passed to the main button
+* **chip:** `closeTargetMin` theme key. With the design on, the remove button has an invisible 44px hit area, which may overlap the main button
+* **docs:** the chip page describes the new inputs, with an example
+
+#### Changed
+
+* **chip:** with the design on, a long label stays on one line with an ellipsis and the full text is its title, and the inner gap uses the design spacing. Nothing changes with the design off
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.14.1](https://github.com/pis2co/dasar-ui/compare/v3.14.0...v3.14.1) (2026-12-01)
+
+#### Added
+
+* **chip:** `closeFocusRing` and `closeInsetInlineEnd` theme keys
+
+#### Changed
+
+* **chip:** the remove control is now a native `button` next to the main button instead of a `span` inside it. Class names stay. A style that expects `.chip-close-wrapper` inside `.dasar-chip-container` no longer matches
+* **chip:** with the design on, the remove button sits 4px from the end edge in both writing directions, with a round corner
+
+#### Fixed
+
+* **chip:** the remove control could not be reached or used by keyboard, and had no focus ring
+* **chip:** the remove control hover background never appeared
+* **chip:** reduced motion did not stop the remove control transition
+
+#### Removed
+
+* none
+
+### [3.14.0](https://github.com/pis2co/dasar-ui/compare/v3.13.1...v3.14.0) (2026-12-01)
+
+#### Added
+
+* **toggle:** `toggle-fluid`, `host-class` and `host-style` inputs, with config keys `toggleFluid`, `hostClass` and `hostStyle`
+* **toggle:** `focusRing` and `targetMin` theme keys. `--dasar-toggle-focus-ring` sets the fluid focus ring
+* **toggle:** with the design on, an invisible 44 by 44px hit area that keeps the drawn size. `--dasar-toggle-target-min` changes it
+* **docs:** the toggle page describes the new inputs, with an example
+
+#### Changed
+
+* **toggle:** with the design on, sizes, spacing, text, corners, motion and elevation use the design values and labels wrap. Component variables still win. Nothing changes with the design off
+* **toggle:** a `dasar-toggle-content` element inside the native button holds the projected content. It makes no box with the design off. A style aimed at direct children of `.dasar-toggle-native` no longer matches projected content
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.13.1](https://github.com/pis2co/dasar-ui/compare/v3.13.0...v3.13.1) (2026-12-01)
+
+#### Added
+
+* **toggle:** `aria-labelledby`, `aria-describedby`, `aria-expanded`, `aria-controls`, `aria-haspopup` and `aria-current` inputs are passed to the native button, with the design on or off
+* **toggle:** the success, warning and danger hover background and border keys and the secondary hover border key can now be set from the theme. The styles already read these variables
+
+#### Changed
+
+* **toggle:** when no focus ring variable is set, every variant now uses `--dasar-ds-focus-ring-color`, a blue that meets 3:1, in both designs. A variant `--dasar-toggle-*-focus-ring` variable still wins
+* **toggle:** pressing a toggle now dims it and adds an inset shadow, in both designs
+
+#### Fixed
+
+* **toggle:** the `xl` height used an undefined variable, so the height was not applied
+* **toggle:** `--dasar-toggle-disabled-opacity` was ignored by the styles
+* **toggle:** reduced motion did not stop the hover and pressed motion
+
+#### Removed
+
+* none
+
+### [3.13.0](https://github.com/pis2co/dasar-ui/compare/v3.12.1...v3.13.0) (2026-12-01)
+
+#### Added
+
+* **docs:** the button group page describes the group name and description, with an example
+
+#### Changed
+
+* **button-group:** with the design on, detached buttons use the design gap and corner names use the design radius values. `--dasar-btn-group-gap` still wins. Nothing changes with the design off
+* **button-group:** with the design on, the hit area of a button in an attached group does not grow along the joined side, so it never covers its neighbour
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.12.1](https://github.com/pis2co/dasar-ui/compare/v3.12.0...v3.12.1) (2026-12-01)
+
+#### Added
+
+* **button-group:** `aria-label` and `aria-describedby` inputs are set on the element with `role="group"`, with the design on or off. An app can now name a group without extra markup
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **button-group:** there was no way to give the element with `role="group"` an accessible name or description
+
+#### Removed
+
+* none
+
+### [3.12.0](https://github.com/pis2co/dasar-ui/compare/v3.11.1...v3.12.0) (2026-12-01)
+
+#### Added
+
+* **button:** with the design on, an invisible 44 by 44px hit area that keeps the drawn size. `--dasar-btn-target-min`, theme key `targetMin`, changes it, and `0px` removes it. Closely spaced, joined or clipped buttons get less
+* **button:** a `dasar-button-content` element inside the native button holds the projected content. It makes no box with the design off. A style aimed at direct children of `.dasar-button-native` no longer matches projected content
+* **docs:** the button page describes the accessibility inputs, with an example
+
+#### Changed
+
+* **button:** with the design on, heights are `xs` 24, `sm` 32, `md` 40, `lg` 48 and `xl` 56px, with design spacing, text sizes, corners, motion and elevation. Component variables still win. Nothing changes with the design off
+* **button:** with the design on, labels wrap and the height is a minimum. Icon only buttons are square, and a size set by another component, such as the card close button, is kept
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.11.1](https://github.com/pis2co/dasar-ui/compare/v3.11.0...v3.11.1) (2026-12-01)
+
+#### Added
+
+* **button:** `aria-labelledby`, `aria-describedby`, `aria-expanded`, `aria-controls`, `aria-haspopup` and `aria-current` inputs are passed to the native button, with the design on or off
+* **button:** `focusRing` theme key, which sets `--dasar-btn-focus-ring` for the `fluid` focus ring
+
+#### Changed
+
+* **button:** when no focus ring variable is set, every variant now uses `--dasar-ds-focus-ring-color`, a blue that meets 3:1, in both designs. A variant `--dasar-btn-*-focus-ring` variable still wins
+* **button:** the `fluid` rules no longer use `!important`, so inline styles and `button-style` now win over them. An app that relied on `fluid` beating its own styles must remove them
+
+#### Fixed
+
+* **button:** `fluid` buttons had no visible keyboard focus. They now show a ring
+* **button:** several focus rings were below 3:1 contrast
+* **button:** reduced motion now stops the transitions of every appearance and variant, not only the pressed one
+
+#### Removed
+
+* none
+
+### [3.11.0](https://github.com/pis2co/dasar-ui/compare/v3.10.0...v3.11.0) (2026-12-01)
+
+#### Added
+
+* **theme-provider:** with the design on, the wrapper sets `--dasar-theme-text-secondary-color` to the design color and adds `--dasar-theme-text-primary-accent-color`. Filled controls keep the primary color
+* **docs:** a top bar and menu switch compares both designs, and the Theming Overview page has a New Design guide
+
+#### Changed
+
+* **icon:** with the design on, icons are square: `xs` 12, `sm` 16, `md` 20, `lg` 24, `xl` 32, `none` and `full` 16, and a number keeps its value for both sides. With it off, sizes stay as before
+* **theme-provider:** with the design on, the background transition takes 250ms instead of 300ms. Other components do not change yet
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.10.0](https://github.com/pis2co/dasar-ui/compare/v3.9.0...v3.10.0) (2026-12-01)
+
+#### Added
+
+* **theme:** `provideDasarDesign()` turns the new design on at startup, `DasarThemeService.setNewDesign()` switches it at run time, `newDesign` reads it, and `DasarThemeConfig.newDesign` sets it through `setGlobalTheme`. It is off by default and marks the document element with `data-dasar-design="on"`. In this version the setting changes no appearance
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.9.0](https://github.com/pis2co/dasar-ui/compare/v3.8.0...v3.9.0) (2026-12-01)
+
+#### Added
+
+* **theme:** `--dasar-ds-*` variables for spacing, radius, font size, line height, elevation, motion, target size, focus ring and contrast colors, with light and dark values. No component reads them yet, so nothing looks different. Current variables keep their names and values
+* **theme:** `design` group in `tokens.light` and `tokens.dark`, typed as `DasarThemeDesign`. Nothing is written unless an app sets it, and dark does not fall back to light
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.8.0](https://github.com/pis2co/dasar-ui/compare/v3.7.2...v3.8.0) (2026-12-01)
+
+#### Added
+
+* **icon:** `icon-class` and `icon-style` inputs, with config keys `iconClass` and `iconStyle`
+* **icon:** `icon` theme group in `setGlobalTheme` and provider `tokenConfig`. `color` sets `--dasar-icon-color` and `strokeWidth` sets `--dasar-icon-stroke-width`. An explicit input or component config wins. App style rules on the SVG still win over the theme values
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.7.2](https://github.com/pis2co/dasar-ui/compare/v3.7.1...v3.7.2) (2026-12-01)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **icon:** an unknown name still renders nothing, and now logs one console warning per name in development mode
+
+#### Fixed
+
+* **icon:** the `color` input did not reach paths that paint with `currentColor`, found in 51 icons. They now follow it, which changes how those icons look when `color` is set
+* **icon:** `fluid` used an invalid padding value. It now sets zero padding
+* **icon:** values from the icon registry are escaped like the other SVG values
+
+#### Removed
+
+* none
+
+### [3.7.1](https://github.com/pis2co/dasar-ui/compare/v3.7.0...v3.7.1) (2026-12-01)
+
+#### Added
+
+* **icon:** `label` input. When set, the SVG gets `role="img"` with that name
+
+#### Changed
+
+* **icon:** the SVG now has `aria-hidden="true"` by default and `focusable="false"`. An icon that carried meaning on its own needs a `label`, or a name on the control around it
+
+#### Fixed
+
+* **icon:** decorative icons were exposed to assistive technology as unnamed graphics
+
+#### Removed
+
+* none
+
+### [3.7.0](https://github.com/pis2co/dasar-ui/compare/v3.6.0...v3.7.0) (2026-12-01)
+
+#### Added
+
+* **breakpoint:** `breakpoint-class` and `breakpoint-style` inputs apply to the host, with component config keys `breakpointClass` and `breakpointStyle`. Current host classes, classes the app writes and the `hidden-at` and `show-at` behaviour stay
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.6.0](https://github.com/pis2co/dasar-ui/compare/v3.5.5...v3.6.0) (2026-12-01)
+
+#### Added
+
+* **theme-provider:** `wrapper-class` and `wrapper-style` inputs apply to the inner `.dasar-theme-wrapper` element. They have no component config keys, because the provider is the source of config
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.5.5](https://github.com/pis2co/dasar-ui/compare/v3.5.4...v3.5.5) (2026-12-01)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **theme-provider:** the background transition ran even when the system asks for reduced motion. It is now turned off in that case. No app change is needed
+
+#### Removed
+
+* none
+
+### [3.5.4](https://github.com/pis2co/dasar-ui/compare/v3.5.3...v3.5.4) (2026-12-01)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **theme-provider:** a provider now writes `--dasar-theme-text-color` on itself from the text primary color of its mode. An app that set this variable in CSS above a provider now gets the provider value inside it. Set `textPrimaryColor` in the theme config instead
+
+#### Fixed
+
+* **theme-provider:** plain text in a light provider inside a dark one could be white on white. A light provider and any `[data-theme="light"]` area now reset the plain text color
+* **theme-provider:** `textPrimaryColor` did not change plain text inside the provider. It now does, which is visible in apps that already set it
+
+#### Removed
+
+* none
+
+### [3.5.3](https://github.com/pis2co/dasar-ui/compare/v3.5.2...v3.5.3) (2026-12-01)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **theme-provider:** custom palette variables from `colorConfig` were removed when the mode or `tokenConfig` changed, including on a nested provider that follows its parent. They now stay. No app change is needed
+* **theme-provider:** setting `colorConfig` to `undefined`, or leaving a shade out of a new object, kept the old variables. They are now removed
+* **docs:** the PIN examples render real PIN fields, and the production docs build is back under its size budget by loading pages when they are opened
+
+#### Removed
+
+* none
+
+### [3.5.2](https://github.com/pis2co/dasar-ui/compare/v3.5.1...v3.5.2) (2026-11-30)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **icon (security):** `color`, `stroke` and `size` on `dasar-icon` went into the SVG markup unescaped, and that markup skips the Angular HTML sanitizer. A value holding quotes or angle brackets could add attributes or elements, so an app that binds user controlled data to these inputs was open to script injection. The characters `&`, `<`, `>` and `"` are now escaped. Normal values such as named colors, `currentColor`, `rgb()`, `var()` and numbers render as before. The fix applies to every app and needs no code change. Apps that pass user controlled data to these inputs should upgrade
+* **icon:** a `name` that exists on every JavaScript object, such as `constructor`, threw an error. Only names in the icon registry are looked up now, and any other name renders no icon
+
+#### Removed
+
+* none
+
 ### [3.5.1](///compare/v3.5.0...v3.5.1) (2026-11-30)
 
 ## [3.5.0](///compare/v3.4.1...v3.5.0) (2026-11-30)

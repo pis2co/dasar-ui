@@ -1,7 +1,8 @@
 <div
   class="dasar-card-container appearance-{{ appearance }} size-{{ size }} radius-{{
     radius
-  }} spacing-{{ spacing }}"
+  }} spacing-{{ spacingBase }}"
+  [class.spacing-relaxed]="spacing === 'relaxed'"
   [class.hide-overflow]="hideOverflow"
   [class.fluid]="fluid"
   [ngClass]="containerClass"

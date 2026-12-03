@@ -18,16 +18,18 @@
     [ngClass]="containerClass"
     [ngStyle]="containerStyle"
   >
+    <!-- The thumb sits inside the track, so its position is measured along the track and not along
+         the padded box, and it stays inside the box at both ends -->
     <div ngpSliderTrack class="dasar-slider-track" [ngClass]="trackClass" [ngStyle]="trackStyle">
       <div ngpSliderRange class="dasar-slider-range"></div>
+      <div
+        ngpSliderThumb
+        class="dasar-slider-thumb"
+        [ngClass]="thumbClass"
+        [ngStyle]="thumbStyle"
+        (blur)="onBlur()"
+      ></div>
     </div>
-    <div
-      ngpSliderThumb
-      class="dasar-slider-thumb"
-      [ngClass]="thumbClass"
-      [ngStyle]="thumbStyle"
-      (blur)="onBlur()"
-    ></div>
   </div>
   @if (hint) {
     <div class="dasar-slider-hint" [class.error]="error" [class.disabled]="disabled">

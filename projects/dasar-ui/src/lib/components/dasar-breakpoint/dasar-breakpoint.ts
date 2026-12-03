@@ -17,11 +17,14 @@ import { DASAR_THEME_PROVIDER } from '../dasar-theme-provider/dasar-theme-provid
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { DasarThemeService } from '../../services/theme.service';
 import { DasarBreakpointName } from '../../models/theme.model';
-import { resolveThemeDefault } from '../../utils/common';
+import { ClassType, StyleType } from '../../models/type.model';
+import { parseClassesToArray, resolveThemeDefault } from '../../utils/common';
 
 export interface DasarBreakpointConfig {
   hiddenAt?: DasarBreakpointName[] | null;
   showAt?: DasarBreakpointName[] | null;
+  breakpointClass?: ClassType;
+  breakpointStyle?: StyleType;
 }
 
 export const normalizeBreakpointList = (
@@ -109,13 +112,40 @@ export class DasarBreakpoint {
     return this.showList();
   }
 
+  @Input({ alias: 'breakpoint-class' }) breakpointClass = resolveThemeDefault(
+    'breakpoint',
+    'breakpointClass',
+    null as ClassType,
+    this.themeProvider,
+    this.themeService,
+  );
+
+  @Input({ alias: 'breakpoint-style' }) breakpointStyle = resolveThemeDefault(
+    'breakpoint',
+    'breakpointStyle',
+    null as StyleType,
+    this.themeProvider,
+    this.themeService,
+  );
+
   @Output() onMediaUpdate = new EventEmitter<DasarBreakpointState>();
   @Output() onHidden = new EventEmitter<DasarBreakpointState>();
   @Output() onShow = new EventEmitter<DasarBreakpointState>();
 
   @HostBinding('class')
   get hostClasses(): string {
-    return `dasar-breakpoint ${this.breakpoint.name()}`;
+    return [
+      'dasar-breakpoint',
+      this.breakpoint.name(),
+      ...parseClassesToArray(this.breakpointClass),
+    ]
+      .filter(Boolean)
+      .join(' ');
+  }
+
+  @HostBinding('style')
+  get hostStyles(): StyleType {
+    return this.breakpointStyle;
   }
 
   @HostBinding('attr.hidden')

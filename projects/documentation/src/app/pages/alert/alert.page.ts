@@ -150,7 +150,8 @@ export class AlertDocPage {
       name: 'radius',
       type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
       defaultValue: "'md'",
-      description: 'Corner radius of the container. Default via components.alert.radius.',
+      description:
+        'Corner radius of the container. Default via components.alert.radius. With the new design on, components inside take it unless they set their own.',
     },
     {
       name: 'closeable',

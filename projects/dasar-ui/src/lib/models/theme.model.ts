@@ -35,7 +35,7 @@ import { DasarOverlayConfig } from '../components/dasar-overlay/dasar-overlay';
 import { DasarIconConfig } from '../components/dasar-icon/dasar-icon';
 import { DasarMenuConfig } from '../components/dasar-menu/dasar-menu';
 import { DasarTabsConfig } from '../components/dasar-tabs/dasar-tabs';
-import { ScaleAttributeType } from './type.model';
+import { ClassType, ScaleAttributeType, StyleType } from './type.model';
 import { DasarListConfig, DasarListItemConfig } from '@components/dasar-list/dasar-list';
 import { DasarPaginationConfig } from '@components/dasar-pagination/dasar-pagination';
 import {
@@ -244,6 +244,8 @@ export interface DasarThemeButton {
   ghostFocusRing?: string;
   ghostPressedBg?: string;
   pressedShadow?: string;
+  focusRing?: string;
+  targetMin?: string;
 }
 export interface DasarThemeButtonGroup {
   gap?: string;
@@ -253,6 +255,10 @@ export interface DasarThemeButtonGroup {
 }
 export interface DasarThemeRipple {
   color?: string;
+}
+export interface DasarRippleConfig {
+  effectClass?: ClassType;
+  effectStyle?: StyleType;
 }
 export interface DasarThemeAlert {
   padding?: string;
@@ -358,6 +364,9 @@ export interface DasarThemeChip {
   closePadding?: string;
   closeHoverBg?: string;
   innerGap?: string;
+  closeFocusRing?: string;
+  closeInsetInlineEnd?: string;
+  closeTargetMin?: string;
 }
 export interface DasarThemeInput {
   wrapperGap?: string;
@@ -643,6 +652,15 @@ export interface DasarThemeToggle {
   ghostHoverColor?: string;
   ghostFocusRing?: string;
   elevatedShadow?: string;
+  focusRing?: string;
+  targetMin?: string;
+  successHoverBg?: string;
+  successHoverBorder?: string;
+  warningHoverBg?: string;
+  warningHoverBorder?: string;
+  dangerHoverBg?: string;
+  dangerHoverBorder?: string;
+  secondaryHoverBorder?: string;
 }
 export interface DasarThemeTooltip {
   fontSize?: string;
@@ -1053,6 +1071,8 @@ export interface DasarThemeMenu {
   dividerHeight?: string;
   dividerBackground?: string;
   dividerMarginVertical?: string;
+  itemFocusRing?: string;
+  itemActiveBackground?: string;
 }
 export interface DasarThemeList {
   background?: string;
@@ -1208,6 +1228,7 @@ export interface DasarThemeDrawer {
   animationDuration?: string;
   resizeHandleSize?: string;
   resizeHandleHoverColor?: string;
+  radius?: string;
   elevatedBg?: string;
   elevatedBorder?: string;
   elevatedShadow?: string;
@@ -1328,14 +1349,71 @@ export type DasarComponentConfig = {
   pagination?: DasarPaginationConfig;
   switch?: DasarSwitchConfig;
   skeleton?: DasarSkeletonConfig;
+  ripple?: DasarRippleConfig;
 };
+export interface DasarThemeIcon {
+  color?: string;
+  strokeWidth?: string | number;
+}
+
+export interface DasarThemeDesign {
+  space4?: string;
+  space8?: string;
+  space16?: string;
+  space24?: string;
+  space32?: string;
+  space48?: string;
+  space64?: string;
+  radius0?: string;
+  radius4?: string;
+  radius8?: string;
+  radius12?: string;
+  radius16?: string;
+  radius24?: string;
+  radius32?: string;
+  radiusFull?: string;
+  fontSize12?: string;
+  fontSize14?: string;
+  fontSize16?: string;
+  fontSize20?: string;
+  fontSize24?: string;
+  fontSize32?: string;
+  fontSize48?: string;
+  lineHeight12?: string;
+  lineHeight14?: string;
+  lineHeight16?: string;
+  lineHeight20?: string;
+  lineHeight24?: string;
+  lineHeight32?: string;
+  lineHeight48?: string;
+  elevation1?: string;
+  elevation2?: string;
+  elevation3?: string;
+  duration150?: string;
+  duration250?: string;
+  easing?: string;
+  targetMin?: string;
+  focusRingWidth?: string;
+  focusRingOffset?: string;
+  focusRingColor?: string;
+  textSecondaryColor?: string;
+  textPrimaryAccentColor?: string;
+  textSuccessColor?: string;
+  textDangerColor?: string;
+  textWarningColor?: string;
+  controlBorderColor?: string;
+}
+
 export interface DasarThemeConfig {
+  newDesign?: boolean;
   mode: DasarThemeMode;
   colors?: DasarThemeColors;
   components?: DasarComponentConfig;
   breakpoints?: DasarThemeBreakpoints;
   tokens?: {
     light?: {
+      design?: DasarThemeDesign;
+      icon?: DasarThemeIcon;
       common?: DasarThemeCommon;
       button?: DasarThemeButton;
       ripple?: DasarThemeRipple;
@@ -1370,6 +1448,8 @@ export interface DasarThemeConfig {
       toast?: DasarThemeToast;
     };
     dark?: {
+      design?: DasarThemeDesign;
+      icon?: DasarThemeIcon;
       common?: DasarThemeCommon;
       button?: DasarThemeButton;
       ripple?: DasarThemeRipple;

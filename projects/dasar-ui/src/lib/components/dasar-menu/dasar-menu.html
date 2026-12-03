@@ -6,7 +6,7 @@
 >
   @for (item of items; track item.value; let i = $index) {
     @if (item.divider) {
-      <div class="dasar-menu-divider"></div>
+      <div class="dasar-menu-divider" [ngClass]="dividerClass" [ngStyle]="dividerStyle"></div>
     } @else {
       <div
         ngpMenuItem
@@ -28,7 +28,13 @@
           @if (item.iconName) {
             <dasar-icon [name]="item.iconName" [size]="itemIconSize"></dasar-icon>
           }
-          <span class="dasar-menu-item-label">{{ item.label }}</span>
+          <span
+            class="dasar-menu-item-label"
+            [ngClass]="labelClass"
+            [ngStyle]="labelStyle"
+            [attr.title]="labelTitle(item)"
+            >{{ item.label }}</span
+          >
         }
       </div>
     }

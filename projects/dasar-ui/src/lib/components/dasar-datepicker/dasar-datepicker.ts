@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   DestroyRef,
   Component,
@@ -952,6 +953,8 @@ export class DasarDatepicker implements OnInit, ControlValueAccessor {
     this.originalPanelFontFamily = null;
     this.dropdownOrigin = null;
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'datepicker', ['radius', 'size']);
 }
 
 export const DasarDatepickerComponent = [

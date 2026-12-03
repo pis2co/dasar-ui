@@ -48,42 +48,60 @@
   }
 
   &.appearance-outline {
+    --dasar-modal-current-border: 1px;
     border: 1px solid var(--dasar-modal-outline-border, var(--dasar-theme-border-strong-color));
   }
 
   &.appearance-borderless {
+    --dasar-modal-current-border: 0px;
     border: none;
   }
 
   &.appearance-elevated {
+    --dasar-modal-current-border: 1px;
     border: 1px solid var(--dasar-modal-elevated-border, var(--dasar-theme-border-strong-color));
     box-shadow: var(--dasar-modal-elevated-shadow, 0 20px 50px rgba(0, 0, 0, 0.25));
   }
 
   &.radius-none {
+    --dasar-modal-current-radius: var(--dasar-modal-radius-none, var(--dasar-radius-none));
     border-radius: var(--dasar-modal-radius-none, var(--dasar-radius-none));
   }
   &.radius-xs {
+    --dasar-modal-current-radius: var(--dasar-modal-radius-xs, var(--dasar-radius-xs));
     border-radius: var(--dasar-modal-radius-xs, var(--dasar-radius-xs));
   }
   &.radius-sm {
+    --dasar-modal-current-radius: var(--dasar-modal-radius-sm, var(--dasar-radius-sm));
     border-radius: var(--dasar-modal-radius-sm, var(--dasar-radius-sm));
   }
   &.radius-md {
+    --dasar-modal-current-radius: var(--dasar-modal-radius-md, var(--dasar-radius-md));
     border-radius: var(--dasar-modal-radius-md, var(--dasar-radius-md));
   }
   &.radius-lg {
+    --dasar-modal-current-radius: var(--dasar-modal-radius-lg, var(--dasar-radius-lg));
     border-radius: var(--dasar-modal-radius-lg, var(--dasar-radius-lg));
   }
   &.radius-xl {
+    --dasar-modal-current-radius: var(--dasar-modal-radius-xl, var(--dasar-radius-xl));
     border-radius: var(--dasar-modal-radius-xl, var(--dasar-radius-xl));
   }
   &.radius-full {
+    --dasar-modal-current-radius: var(--dasar-modal-radius-full, var(--dasar-radius-full));
     border-radius: var(--dasar-modal-radius-full, var(--dasar-radius-full));
   }
 
   &.spacing-normal {
     .dasar-modal-header {
+      --dasar-modal-current-header-padding-y: var(
+        --dasar-modal-normal-header-padding-vertical,
+        var(--dasar-space-base)
+      );
+      --dasar-modal-current-header-padding-x: var(
+        --dasar-modal-normal-header-padding-horizontal,
+        var(--dasar-space-4)
+      );
       padding: var(--dasar-modal-normal-header-padding-vertical, var(--dasar-space-base))
         var(--dasar-modal-normal-header-padding-horizontal, var(--dasar-space-4));
     }
@@ -92,12 +110,23 @@
         var(--dasar-modal-normal-body-padding-horizontal, var(--dasar-space-4));
     }
     .dasar-modal-actions {
-      padding: var(--dasar-modal-normal-actions-padding, var(--dasar-space-4));
+      padding: var(
+        --dasar-modal-normal-actions-padding,
+        var(--dasar-space-base) var(--dasar-space-4)
+      );
     }
   }
 
   &.spacing-compact {
     .dasar-modal-header {
+      --dasar-modal-current-header-padding-y: var(
+        --dasar-modal-compact-header-padding,
+        var(--dasar-space-base)
+      );
+      --dasar-modal-current-header-padding-x: var(
+        --dasar-modal-compact-header-padding,
+        var(--dasar-space-base)
+      );
       padding: var(--dasar-modal-compact-header-padding, var(--dasar-space-base));
     }
     .dasar-modal-body {
@@ -119,6 +148,8 @@
 }
 
 .dasar-modal-header {
+  --dasar-modal-current-close-inset: 0.25rem;
+  gap: var(--dasar-space-base);
   border-bottom: 1px solid var(--dasar-modal-header-border, var(--dasar-theme-border-strong-color));
   justify-content: space-between;
   align-items: center;
@@ -171,10 +202,188 @@
   align-items: center;
   display: flex;
   flex-shrink: 0;
-  gap: var(--dasar-modal-actions-gap, 12px);
+  gap: var(--dasar-modal-actions-gap, var(--dasar-space-base));
 
   &.fluid {
     padding: 0 !important;
     margin: 0 !important;
+  }
+}
+
+// A wrapper element is the only flex child, so it has to lay out its own children.
+// It fills the row, otherwise there is no free space for the alignment to share
+.dasar-modal-actions > div[action-slot] {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: var(--dasar-modal-actions-gap, var(--dasar-space-base));
+  justify-content: inherit;
+}
+
+.dasar-modal-actions[data-align='start'] {
+  justify-content: flex-start;
+}
+
+.dasar-modal-actions[data-align='center'] {
+  justify-content: center;
+}
+
+.dasar-modal-actions[data-align='end'] {
+  justify-content: flex-end;
+}
+
+.dasar-modal-actions[data-align='between'] {
+  justify-content: space-between;
+}
+
+.dasar-modal-actions[data-align] > :not(div[action-slot]) {
+  flex: 0 1 auto;
+}
+
+.dasar-modal-extra-header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--dasar-space-base);
+}
+
+// The fluid header has no padding, so the close margins must not subtract any.
+// These selectors are as heavy as the spacing rules and come after them
+.dasar-modal-container.fluid.fluid .dasar-modal-header,
+.dasar-modal-container .dasar-modal-header.fluid.fluid {
+  --dasar-modal-current-header-padding-y: 0px;
+  --dasar-modal-current-header-padding-x: 0px;
+}
+
+// Top alignment keeps the corner gap equal when a tall header grows
+.dasar-modal-header .dasar-modal-extra-header:has(.dasar-modal-close.built-in) {
+  align-self: flex-start;
+}
+
+// The margins replace the header padding with one equal gap from the modal corner
+.dasar-modal-header .dasar-modal-close.built-in {
+  // The wrapper hugs the button at the top of the row, otherwise the button sits lower
+  // than the inset and its curve no longer matches the corner
+  display: flex;
+  align-self: flex-start;
+  margin-block: calc(
+    var(--dasar-modal-current-close-inset) - var(--dasar-modal-current-header-padding-y, 0px)
+  );
+  margin-inline-end: calc(
+    var(--dasar-modal-current-close-inset) - var(--dasar-modal-current-header-padding-x, 0px)
+  );
+}
+
+// The size follows the card close. Both minimums are reset, so a design button
+// minimum cannot stretch the box
+.dasar-modal-header .dasar-modal-close.built-in .dasar-button-native.icon-only {
+  width: var(--dasar-space-8);
+  height: var(--dasar-space-8);
+  min-width: 0;
+  min-height: 0;
+  border-radius: max(
+    0px,
+    calc(
+      var(--dasar-modal-current-radius) - var(--dasar-modal-current-close-inset) - var(
+          --dasar-modal-current-border,
+          0px
+        )
+    )
+  );
+}
+
+// Container corner per radius name
+$dasar-modal-corners: (
+  none: 0,
+  xs: 4,
+  sm: 4,
+  md: 8,
+  lg: 12,
+  xl: 16,
+  full: full,
+);
+
+:where([data-dasar-design='on']) {
+  .dasar-modal-header {
+    --dasar-modal-current-close-inset: var(--dasar-ds-space-4);
+  }
+
+  .dasar-modal-header,
+  .dasar-modal-extra-header {
+    gap: var(--dasar-ds-space-8);
+  }
+
+  .dasar-modal-actions,
+  .dasar-modal-actions > div[action-slot] {
+    gap: var(--dasar-modal-actions-gap, var(--dasar-ds-space-8));
+  }
+
+  @each $name, $step in $dasar-modal-corners {
+    .dasar-modal-container.radius-#{$name} {
+      --dasar-modal-current-radius: var(
+        --dasar-modal-radius-#{$name},
+        var(--dasar-ds-radius-#{$step})
+      );
+      border-radius: var(--dasar-modal-current-radius);
+    }
+  }
+}
+
+// Design on. Relaxed: the header takes 8px above, below and at the end, and 16px at the start,
+// the footer and the body 16px on every side.
+// Compact: the header, the footer and the body take 8px on every side, so the title lines up with
+// both. The close sits
+// inside the header padding. A fluid header has no padding, so its close keeps the corner inset
+:where([data-dasar-design='on']) {
+  .dasar-modal-container.spacing-normal > .dasar-modal-header {
+    --dasar-modal-current-header-padding-y: var(
+      --dasar-modal-normal-header-padding-vertical,
+      var(--dasar-ds-space-8)
+    );
+    --dasar-modal-current-header-padding-x: var(
+      --dasar-modal-normal-header-padding-horizontal,
+      var(--dasar-ds-space-8)
+    );
+    padding: var(--dasar-modal-normal-header-padding-vertical, var(--dasar-ds-space-8))
+      var(--dasar-modal-normal-header-padding-horizontal, var(--dasar-ds-space-8))
+      var(--dasar-modal-normal-header-padding-vertical, var(--dasar-ds-space-8))
+      var(--dasar-modal-normal-header-padding-horizontal, var(--dasar-ds-space-16));
+  }
+
+  .dasar-modal-container.spacing-normal > .dasar-modal-actions {
+    padding: var(--dasar-modal-normal-actions-padding, var(--dasar-ds-space-16));
+  }
+
+  .dasar-modal-container.spacing-compact > .dasar-modal-header {
+    --dasar-modal-current-header-padding-y: var(
+      --dasar-modal-compact-header-padding,
+      var(--dasar-ds-space-8)
+    );
+    --dasar-modal-current-header-padding-x: var(
+      --dasar-modal-compact-header-padding,
+      var(--dasar-ds-space-8)
+    );
+    padding: var(--dasar-modal-compact-header-padding, var(--dasar-ds-space-8));
+  }
+
+  .dasar-modal-container.spacing-compact > .dasar-modal-actions {
+    padding: var(--dasar-modal-compact-actions-padding, var(--dasar-ds-space-8));
+  }
+
+  .dasar-modal-container.spacing-normal > .dasar-modal-body {
+    padding: var(--dasar-modal-normal-body-padding-vertical, var(--dasar-ds-space-16))
+      var(--dasar-modal-normal-body-padding-horizontal, var(--dasar-ds-space-16));
+  }
+
+  .dasar-modal-container.spacing-compact > .dasar-modal-body {
+    padding: var(--dasar-modal-compact-body-padding, var(--dasar-ds-space-8));
+  }
+
+  .dasar-modal-container:not(.fluid)
+    .dasar-modal-header:not(.fluid)
+    .dasar-modal-close.built-in {
+    margin: 0;
   }
 }

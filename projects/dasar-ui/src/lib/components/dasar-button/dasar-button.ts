@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   ViewEncapsulation,
   booleanAttribute,
@@ -76,6 +77,12 @@ export class DasarButton {
     this.themeService,
   );
   @Input({ alias: 'aria-label' }) ariaLabel?: string;
+  @Input({ alias: 'aria-labelledby' }) ariaLabelledBy?: string;
+  @Input({ alias: 'aria-describedby' }) ariaDescribedBy?: string;
+  @Input({ alias: 'aria-expanded' }) ariaExpanded?: boolean | string;
+  @Input({ alias: 'aria-controls' }) ariaControls?: string;
+  @Input({ alias: 'aria-haspopup' }) ariaHasPopup?: boolean | string;
+  @Input({ alias: 'aria-current' }) ariaCurrent?: boolean | string;
   @Input({ alias: 'button-style' }) buttonStyle = resolveThemeDefault(
     'button',
     'buttonStyle',
@@ -136,12 +143,13 @@ export class DasarButton {
   }
 
   applyGroupState(state: {
-    size: DasarButtonSizeType;
+    size: DasarButtonSizeType | undefined;
     variant: DasarButtonVariantType;
     appearance: DasarButtonAppearanceType;
     disabled: boolean;
   }) {
-    this.size = state.size;
+    // undefined hands the size back to the parent or the default
+    this.size = state.size as DasarButtonSizeType;
     this.variant = state.variant;
     this.appearance = state.appearance;
     this.disabled = state.disabled;
@@ -167,6 +175,8 @@ export class DasarButton {
     }
     return baseClass;
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'button', ['radius', 'size']);
 }
 
 export const DasarButtonComponent = [DasarButton] as const;

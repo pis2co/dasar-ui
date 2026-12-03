@@ -9,6 +9,7 @@
   z-index: var(--dasar-menu-z-index, 1030);
   background-color: var(--dasar-menu-panel-background, var(--dasar-theme-bg-surface-color));
   border: 1px solid var(--dasar-menu-panel-border, var(--dasar-theme-border-subtle-color));
+  --dasar-menu-current-radius: var(--dasar-menu-panel-radius, var(--dasar-radius-md));
   border-radius: var(--dasar-menu-panel-radius, var(--dasar-radius-md));
   min-width: var(--dasar-menu-panel-min-width, 180px);
   box-shadow: var(
@@ -16,6 +17,8 @@
     0 10px 15px -3px rgba(0, 0, 0, 0.1),
     0 4px 6px -4px rgba(0, 0, 0, 0.1)
   );
+  --dasar-menu-current-border: 1px;
+  --dasar-menu-current-padding: var(--dasar-menu-panel-padding, var(--dasar-space-1));
   padding: var(--dasar-menu-panel-padding, var(--dasar-space-1));
   display: flex;
   flex-direction: column;
@@ -40,36 +43,46 @@
   }
 
   &.appearance-none {
+    --dasar-menu-current-border: 0px;
     border: none;
     box-shadow: none;
     background: transparent;
   }
 
   &.radius-none {
+    --dasar-menu-current-radius: var(--dasar-menu-panel-radius-none, var(--dasar-radius-none));
     border-radius: var(--dasar-menu-panel-radius-none, var(--dasar-radius-none));
   }
   &.radius-xs {
+    --dasar-menu-current-radius: var(--dasar-menu-panel-radius-xs, var(--dasar-radius-xs));
     border-radius: var(--dasar-menu-panel-radius-xs, var(--dasar-radius-xs));
   }
   &.radius-sm {
+    --dasar-menu-current-radius: var(--dasar-menu-panel-radius-sm, var(--dasar-radius-sm));
     border-radius: var(--dasar-menu-panel-radius-sm, var(--dasar-radius-sm));
   }
   &.radius-md {
+    --dasar-menu-current-radius: var(--dasar-menu-panel-radius-md, var(--dasar-radius-md));
     border-radius: var(--dasar-menu-panel-radius-md, var(--dasar-radius-md));
   }
   &.radius-lg {
+    --dasar-menu-current-radius: var(--dasar-menu-panel-radius-lg, var(--dasar-radius-lg));
     border-radius: var(--dasar-menu-panel-radius-lg, var(--dasar-radius-lg));
   }
   &.radius-xl {
+    --dasar-menu-current-radius: var(--dasar-menu-panel-radius-xl, var(--dasar-radius-xl));
     border-radius: var(--dasar-menu-panel-radius-xl, var(--dasar-radius-xl));
   }
   &.radius-full {
+    --dasar-menu-current-radius: var(--dasar-menu-panel-radius-full, var(--dasar-radius-lg));
     border-radius: var(--dasar-menu-panel-radius-full, var(--dasar-radius-lg));
   }
 
   &.fluid {
     width: 100%;
     min-width: 0;
+    --dasar-menu-current-padding: 0px;
+    padding: 0;
   }
 }
 
@@ -130,6 +143,151 @@
   margin: var(--dasar-menu-divider-margin-vertical, var(--dasar-space-1)) 0;
 }
 
+// DR-14: NgpMenuItem runs ngpButton, so a press writes data-press on the item.
+// The pressed paint comes after the hover paint it overrides
+.dasar-menu-item[data-press]:not(.disabled) {
+  background-color: var(
+    --dasar-menu-item-active-background,
+    var(--dasar-theme-primary-surface-color)
+  );
+}
+
+// DR-15: a focused item had no visible ring. The ring comes after every item
+// rule that removes the outline, so it wins the tie on order. With the design
+// off it stays 2px with no offset
+.dasar-menu-item:focus-visible:not(.disabled),
+.dasar-menu-item[data-focus-visible]:not(.disabled) {
+  outline: 2px solid var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
+}
+
+// Design on. Every value keeps the component variable first and replaces the
+// current shared variable with a design token. Each rule comes after the base
+// rule it replaces, and `:where` adds no specificity
+
+$dasar-menu-panel-corners: (
+  none: 0,
+  xs: 4,
+  sm: 4,
+  md: 8,
+  lg: 12,
+  xl: 16,
+  full: full,
+);
+
+// A panel corner and the item corner inside it, from contracts section 5.4
+$dasar-menu-item-corners: (
+  none: 0,
+  xs: 4,
+  sm: 4,
+  md: 4,
+  lg: 8,
+  xl: 8,
+  full: full,
+);
+
+$dasar-menu-item-sizes: (sm 8 8 14, md 8 16 14, lg 8 16 16);
+
+:where([data-dasar-design='on']) {
+  .dasar-menu-panel {
+    --dasar-menu-current-padding: var(--dasar-menu-panel-padding, var(--dasar-ds-space-4));
+    padding: var(--dasar-menu-panel-padding, var(--dasar-ds-space-4));
+    box-shadow: var(--dasar-menu-panel-shadow, var(--dasar-ds-elevation-2));
+    animation: fadeIn var(--dasar-ds-duration-150) var(--dasar-ds-easing) forwards;
+  }
+
+  .dasar-menu-panel.appearance-elevated {
+    box-shadow: var(--dasar-menu-elevated-shadow, var(--dasar-ds-elevation-3));
+  }
+
+  @each $name, $corner in $dasar-menu-panel-corners {
+    .dasar-menu-panel.radius-#{$name} {
+      --dasar-menu-current-radius: var(
+        --dasar-menu-panel-radius-#{$name},
+        var(--dasar-ds-radius-#{$corner})
+      );
+      border-radius: var(--dasar-menu-panel-radius-#{$name}, var(--dasar-ds-radius-#{$corner}));
+    }
+  }
+
+  // DR-05: the item corner follows the panel corner it sits in
+  @each $name, $corner in $dasar-menu-item-corners {
+    .dasar-menu-panel.radius-#{$name} .dasar-menu-item {
+      border-radius: var(--dasar-menu-item-radius, var(--dasar-ds-radius-#{$corner}));
+    }
+  }
+
+  // Section 0a, approved on 2026-12-01: an item is as tall as the button of the
+  // same size name and not the 44px target, because a stacked target made every
+  // item far taller than a button. The border box makes the minimum height the
+  // drawn height, which is what a button does with its own height
+  .dasar-menu-item {
+    gap: var(--dasar-menu-item-gap, var(--dasar-ds-space-8));
+    transition: background-color var(--dasar-ds-duration-150) var(--dasar-ds-easing);
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  // A7: the label clips to one line and can shrink, so the ellipsis renders
+  .dasar-menu-item-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  @each $name, $vertical, $horizontal, $font in $dasar-menu-item-sizes {
+    .dasar-menu-panel.size-#{$name} .dasar-menu-item {
+      padding: var(--dasar-menu-item-padding-vertical, var(--dasar-ds-space-#{$vertical}))
+        var(--dasar-menu-item-padding-horizontal, var(--dasar-ds-space-#{$horizontal}));
+      font-size: var(--dasar-ds-font-size-#{$font});
+      line-height: var(--dasar-ds-line-height-#{$font});
+    }
+  }
+
+  // The button height of the same size name, from contracts section 4.1, is the
+  // item minimum height. Stacked items are therefore below the 44px target
+  .dasar-menu-panel.size-sm .dasar-menu-item {
+    min-height: var(--dasar-ds-space-32);
+  }
+
+  .dasar-menu-panel.size-md .dasar-menu-item {
+    min-height: calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8));
+  }
+
+  .dasar-menu-panel.size-lg .dasar-menu-item {
+    min-height: var(--dasar-ds-space-48);
+  }
+
+  .dasar-menu-divider {
+    margin: var(--dasar-menu-divider-margin-vertical, var(--dasar-ds-space-4)) 0;
+  }
+
+  .dasar-menu-item:focus-visible:not(.disabled) {
+    outline: var(--dasar-ds-focus-ring-width) solid
+      var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
+    outline-offset: var(--dasar-ds-focus-ring-offset);
+  }
+
+  .dasar-menu-item[data-focus-visible]:not(.disabled) {
+    outline: var(--dasar-ds-focus-ring-width) solid
+      var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
+    outline-offset: var(--dasar-ds-focus-ring-offset);
+  }
+}
+
+// DR-11: reduced motion covers the panel animation and the item transition in
+// both modes. The block comes after the design block, so it also covers the
+// design durations
+@media (prefers-reduced-motion: reduce) {
+  .dasar-menu .dasar-menu-panel {
+    animation: none;
+  }
+
+  .dasar-menu .dasar-menu-item {
+    transition: none;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -139,4 +297,60 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+// Matching curve for the items in the panel corners. A fluid panel has no padding
+// These rules come last, so they replace the all round item radius in both designs
+.dasar-menu-panel > .dasar-menu-item:first-child {
+  border-top-left-radius: var(
+    --dasar-menu-item-radius,
+    max(
+      0px,
+      calc(
+        var(--dasar-menu-current-radius) - var(--dasar-menu-current-padding) - var(
+            --dasar-menu-current-border,
+            0px
+          )
+      )
+    )
+  );
+  border-top-right-radius: var(
+    --dasar-menu-item-radius,
+    max(
+      0px,
+      calc(
+        var(--dasar-menu-current-radius) - var(--dasar-menu-current-padding) - var(
+            --dasar-menu-current-border,
+            0px
+          )
+      )
+    )
+  );
+}
+
+.dasar-menu-panel > .dasar-menu-item:last-child {
+  border-bottom-left-radius: var(
+    --dasar-menu-item-radius,
+    max(
+      0px,
+      calc(
+        var(--dasar-menu-current-radius) - var(--dasar-menu-current-padding) - var(
+            --dasar-menu-current-border,
+            0px
+          )
+      )
+    )
+  );
+  border-bottom-right-radius: var(
+    --dasar-menu-item-radius,
+    max(
+      0px,
+      calc(
+        var(--dasar-menu-current-radius) - var(--dasar-menu-current-padding) - var(
+            --dasar-menu-current-border,
+            0px
+          )
+      )
+    )
+  );
 }

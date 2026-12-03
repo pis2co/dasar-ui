@@ -134,7 +134,7 @@
   }
 
   &.size-xs {
-    height: var(--dasar-select-height-xs, var(--dasar-space-6));
+    height: var(--dasar-select-height-xs, var(--dasar-ds-control-height-xs, var(--dasar-space-6)));
     padding: 0 var(--dasar-select-padding-horizontal-xs, var(--dasar-space-base));
     font-size: var(--dasar-font-size-xs);
     padding-right: 0;
@@ -145,7 +145,7 @@
   }
 
   &.size-sm {
-    height: var(--dasar-select-height-sm, var(--dasar-space-8));
+    height: var(--dasar-select-height-sm, var(--dasar-ds-control-height-sm, var(--dasar-space-8)));
     padding: 0 var(--dasar-select-padding-horizontal-sm, var(--dasar-space-3));
     font-size: var(--dasar-font-size-sm);
     padding-right: 0;
@@ -156,7 +156,7 @@
   }
 
   &.size-md {
-    height: var(--dasar-select-height-md, var(--dasar-space-10));
+    height: var(--dasar-select-height-md, var(--dasar-ds-control-height-md, var(--dasar-space-10)));
     padding: 0 var(--dasar-select-padding-horizontal-md, var(--dasar-space-4));
     font-size: var(--dasar-font-size-base);
     padding-right: 0;
@@ -167,7 +167,7 @@
   }
 
   &.size-lg {
-    height: var(--dasar-select-height-lg, var(--dasar-space-12));
+    height: var(--dasar-select-height-lg, var(--dasar-ds-control-height-lg, var(--dasar-space-12)));
     padding: 0 var(--dasar-select-padding-horizontal-lg, var(--dasar-space-5));
     font-size: var(--dasar-font-size-lg);
     padding-right: 0;
@@ -178,7 +178,7 @@
   }
 
   &.size-xl {
-    height: var(--dasar-select-height-xl, var(--dasar-space-16));
+    height: var(--dasar-select-height-xl, var(--dasar-ds-control-height-xl, var(--dasar-space-16)));
     padding: 0 var(--dasar-select-padding-horizontal-xl, var(--dasar-space-6));
     font-size: var(--dasar-font-size-xl, chip-template);
     padding-right: 0;

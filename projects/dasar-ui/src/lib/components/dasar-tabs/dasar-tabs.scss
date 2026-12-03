@@ -29,6 +29,10 @@
 
   &.spacing-normal {
     .dasar-tabs-list {
+      --dasar-tabs-current-list-padding: var(
+        --dasar-tabs-list-padding-normal,
+        var(--dasar-space-1)
+      );
       padding: var(--dasar-tabs-list-padding-normal, var(--dasar-space-1));
       gap: var(--dasar-tabs-gap-normal, var(--dasar-space-1));
     }
@@ -39,6 +43,10 @@
 
   &.spacing-compact {
     .dasar-tabs-list {
+      --dasar-tabs-current-list-padding: var(
+        --dasar-tabs-list-padding-compact,
+        var(--dasar-space-0-5)
+      );
       padding: var(--dasar-tabs-list-padding-compact, var(--dasar-space-0-5));
       gap: var(--dasar-tabs-gap-compact, var(--dasar-space-0-5));
     }
@@ -66,24 +74,31 @@
   }
 
   &.radius-none .dasar-tabs-list-wrapper {
+    --dasar-tabs-current-radius: var(--dasar-tabs-list-radius-none, var(--dasar-radius-none));
     border-radius: var(--dasar-tabs-list-radius-none, var(--dasar-radius-none));
   }
   &.radius-xs .dasar-tabs-list-wrapper {
+    --dasar-tabs-current-radius: var(--dasar-tabs-list-radius-xs, var(--dasar-radius-xs));
     border-radius: var(--dasar-tabs-list-radius-xs, var(--dasar-radius-xs));
   }
   &.radius-sm .dasar-tabs-list-wrapper {
+    --dasar-tabs-current-radius: var(--dasar-tabs-list-radius-sm, var(--dasar-radius-sm));
     border-radius: var(--dasar-tabs-list-radius-sm, var(--dasar-radius-sm));
   }
   &.radius-md .dasar-tabs-list-wrapper {
+    --dasar-tabs-current-radius: var(--dasar-tabs-list-radius-md, var(--dasar-radius-md));
     border-radius: var(--dasar-tabs-list-radius-md, var(--dasar-radius-md));
   }
   &.radius-lg .dasar-tabs-list-wrapper {
+    --dasar-tabs-current-radius: var(--dasar-tabs-list-radius-lg, var(--dasar-radius-lg));
     border-radius: var(--dasar-tabs-list-radius-lg, var(--dasar-radius-lg));
   }
   &.radius-xl .dasar-tabs-list-wrapper {
+    --dasar-tabs-current-radius: var(--dasar-tabs-list-radius-xl, var(--dasar-radius-xl));
     border-radius: var(--dasar-tabs-list-radius-xl, var(--dasar-radius-xl));
   }
   &.radius-full .dasar-tabs-list-wrapper {
+    --dasar-tabs-current-radius: var(--dasar-tabs-list-radius-full, var(--dasar-radius-full));
     border-radius: var(--dasar-tabs-list-radius-full, var(--dasar-radius-full));
   }
 }
@@ -91,6 +106,7 @@
 .dasar-tabs-list-wrapper {
   --dasar-tabs-fade-left: 0px;
   --dasar-tabs-fade-right: 0px;
+  --dasar-tabs-current-border: 0px;
 
   min-width: 0;
   max-width: 100%;
@@ -154,6 +170,7 @@
 }
 
 .dasar-tabs-container.appearance-solid .dasar-tabs-list-wrapper {
+  --dasar-tabs-current-border: 1px;
   background-color: var(--dasar-theme-bg-surface-color);
   border: 1px solid var(--dasar-theme-border-strong-color);
   transition:
@@ -162,6 +179,7 @@
 }
 
 .dasar-tabs-container.appearance-elevated .dasar-tabs-list-wrapper {
+  --dasar-tabs-current-border: 1px;
   background-color: var(--dasar-theme-bg-surface-color);
   border: 1px solid var(--dasar-theme-border-strong-color);
   box-shadow:
@@ -244,4 +262,32 @@
   to {
     opacity: 1;
   }
+}
+
+// Matching curve for the buttons inside a rounded list. An outline list is square
+// and a fluid button has no paint, so both keep their own corners
+.dasar-tabs-container:not(.appearance-outline):not(.fluid)
+  .dasar-tabs-list
+  .dasar-tab-trigger-btn
+  .dasar-button-native {
+  border-radius: max(
+    0px,
+    calc(
+      var(--dasar-tabs-current-radius) - var(--dasar-tabs-current-list-padding, 0px) - var(
+          --dasar-tabs-current-border,
+          0px
+        )
+    )
+  );
+}
+
+// A scroll button reaches the sides of the list, so only the border is between them
+.dasar-tabs-container:not(.appearance-outline):not(.fluid)
+  .dasar-tabs-list-wrapper
+  .dasar-tabs-scroll-btn
+  .dasar-button-native {
+  border-radius: max(
+    0px,
+    calc(var(--dasar-tabs-current-radius) - var(--dasar-tabs-current-border, 0px))
+  );
 }

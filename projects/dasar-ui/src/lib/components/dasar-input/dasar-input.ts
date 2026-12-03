@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   booleanAttribute,
   Component,
@@ -313,6 +314,8 @@ export class DasarInput implements ControlValueAccessor {
   onBlur(): void {
     this.onTouched();
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'input', ['radius', 'size']);
 }
 
 export const DasarInputComponent = [

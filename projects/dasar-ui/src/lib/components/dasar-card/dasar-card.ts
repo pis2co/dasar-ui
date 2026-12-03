@@ -1,6 +1,9 @@
+import { followDefaultSpacing } from '../../utils/spacing-default';
+import { DASAR_PARENT_STYLE, DasarStyleKey, followParentStyle } from '../../utils/parent-style';
 import {
   booleanAttribute,
   ViewEncapsulation,
+  AfterContentChecked,
   ChangeDetectorRef,
   EventEmitter,
   ContentChild,
@@ -11,6 +14,7 @@ import {
   inject,
   signal,
   Input,
+  forwardRef,
 } from '@angular/core';
 import { DASAR_THEME_PROVIDER } from '../dasar-theme-provider/dasar-theme-provider';
 import { ClassType, ScaleAttributeType, StyleType } from '../../models/type.model';
@@ -22,13 +26,13 @@ import { CommonModule } from '@angular/common';
 
 export type DasarCardSize = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
 export type DasarCardAppearance = 'outline' | 'borderless' | 'elevated';
-export type DasarCardSpacing = 'normal' | 'compact';
+export type DasarCardSpacing = 'relaxed' | 'normal' | 'compact';
 export type DasarCardRadius = ScaleAttributeType;
 export type DasarCardActionAlign = 'start' | 'center' | 'end' | 'between';
 
 export interface DasarCardConfig {
   appearance?: 'outline' | 'borderless' | 'elevated';
-  spacing?: 'normal' | 'compact';
+  spacing?: DasarCardSpacing;
   radius?: ScaleAttributeType;
   size?: Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
   label?: string;
@@ -67,6 +71,7 @@ export class DasarCardHeaderSlot {}
 export class DasarCardActionSlot {}
 
 @Component({
+  providers: [{ provide: DASAR_PARENT_STYLE, useExisting: forwardRef(() => DasarCard) }],
   imports: [CommonModule, DasarButtonComponent, DasarIconComponent],
   encapsulation: ViewEncapsulation.None,
   templateUrl: './dasar-card.html',
@@ -74,16 +79,19 @@ export class DasarCardActionSlot {}
   selector: 'dasar-card',
   standalone: true,
 })
-export class DasarCard {
-  @ContentChild(DasarCardExtraHeaderSlot) providedExtraHeader?: DasarCardExtraHeaderSlot;
-  @ContentChild(DasarCardCaptionSlot) providedCaption?: DasarCardCaptionSlot;
-  @ContentChild(DasarCardHeaderSlot) providedHeader?: DasarCardHeaderSlot;
-  @ContentChild(DasarCardActionSlot) providedAction?: DasarCardActionSlot;
+export class DasarCard implements AfterContentChecked {
+  @ContentChild(DasarCardExtraHeaderSlot, { descendants: false })
+  providedExtraHeader?: DasarCardExtraHeaderSlot;
+  @ContentChild(DasarCardCaptionSlot, { descendants: false })
+  providedCaption?: DasarCardCaptionSlot;
+  @ContentChild(DasarCardHeaderSlot, { descendants: false }) providedHeader?: DasarCardHeaderSlot;
+  @ContentChild(DasarCardActionSlot, { descendants: false }) providedAction?: DasarCardActionSlot;
 
   private themeProvider = inject(DASAR_THEME_PROVIDER, { optional: true });
   private themeService = inject(DasarThemeService, { optional: true });
 
   private cdr = inject(ChangeDetectorRef);
+  private slotState = '';
   isClosed = signal<boolean>(false);
 
   @Input() appearance = resolveThemeDefault(
@@ -103,7 +111,7 @@ export class DasarCard {
   @Input() radius = resolveThemeDefault(
     'card',
     'radius',
-    'lg',
+    'md',
     this.themeProvider,
     this.themeService,
   );
@@ -269,6 +277,16 @@ export class DasarCard {
     return this.fullWidth;
   }
 
+  // An app can add or remove a slot while the card is shown. A content query result
+  // does not redraw an OnPush view by itself, so the view is marked when one changes
+  ngAfterContentChecked(): void {
+    const state = [this.hasHeader, this.hasCaption, this.hasExtraHeader, this.hasAction].join();
+    if (state !== this.slotState) {
+      this.slotState = state;
+      this.cdr.markForCheck();
+    }
+  }
+
   get hasExtraHeader(): boolean {
     return !!this.providedExtraHeader;
   }
@@ -285,6 +303,18 @@ export class DasarCard {
   closeCard(): void {
     this.isClosed.set(true);
     this.onClose.emit();
+  }
+
+  private readonly parentStyle = followParentStyle(this, 'card', ['radius', 'size']);
+  protected readonly defaultSpacing = followDefaultSpacing(this, 'card');
+
+  /** `relaxed` is the new name of `normal`, so it draws with the `normal` class and adds `spacing-relaxed` */
+  protected get spacingBase(): string {
+    return this.spacing === 'relaxed' ? 'normal' : this.spacing;
+  }
+
+  passedStyle(key: DasarStyleKey): unknown {
+    return this.parentStyle.passedStyle(key);
   }
 }
 

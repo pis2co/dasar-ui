@@ -209,3 +209,30 @@
     animation-duration: 1ms;
   }
 }
+
+// Design on. The size names mean the same corner as on a button, a card and a modal,
+// and every alert radius variable still wins
+$dasar-alert-corners: (
+  none: 0,
+  xs: 4,
+  sm: 4,
+  lg: 12,
+  xl: 16,
+  full: full,
+);
+
+:where([data-dasar-design='on']) {
+  @each $name, $step in $dasar-alert-corners {
+    .dasar-alert-container.radius-#{$name} {
+      border-radius: var(--dasar-alert-radius-#{$name}, var(--dasar-ds-radius-#{$step}));
+    }
+  }
+
+  // The default name also reads the general alert radius variable
+  .dasar-alert-container.radius-md {
+    border-radius: var(
+      --dasar-alert-radius-md,
+      var(--dasar-alert-radius, var(--dasar-ds-radius-8))
+    );
+  }
+}

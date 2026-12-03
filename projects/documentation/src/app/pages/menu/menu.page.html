@@ -43,4 +43,111 @@
   >
     <app-menu-custom-template-example />
   </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: labelsHtml },
+      { label: 'TypeScript', lang: 'typescript', value: labelsTs },
+    ]"
+    title="Dividers and Labels"
+  >
+    <app-menu-labels-example />
+  </doc-example-component>
+
+  <doc-note
+    reference-slot
+    title="Dividers, labels and host overrides"
+    icon="layout-list"
+    scope="both"
+  >
+    <p lead>
+      Four new inputs style the parts of the list: <code>divider-class</code> and
+      <code>divider-style</code> on the divider, and <code>label-class</code> and
+      <code>label-style</code> on the item label.
+    </p>
+    <p>
+      Their config keys are <code>dividerClass</code>, <code>dividerStyle</code>,
+      <code>labelClass</code> and <code>labelStyle</code>. The older <code>containerClass</code>,
+      <code>panelClass</code>, <code>itemClass</code> and their style inputs keep their camelCase
+      names with no kebab alias
+    </p>
+    <p>
+      <code>containerClass</code> and <code>containerStyle</code> were declared and never bound.
+      They now reach the <code>dasar-menu</code> element itself. That element is where the primitive
+      writes <code>role="menu"</code>, the placement attribute, the overlay attribute and inline
+      <code>left</code> and <code>top</code>, so a container style must not set those three
+      properties and expect to keep them
+    </p>
+    <dl facts>
+      <dt>Inputs</dt>
+      <dd>
+        <code>divider-class</code> <code>divider-style</code> <code>label-class</code>
+        <code>label-style</code>
+      </dd>
+      <dt>Theme keys</dt>
+      <dd>
+        <code>dividerClass</code> <code>dividerStyle</code> <code>labelClass</code>
+        <code>labelStyle</code> <code>containerClass</code> <code>panelClass</code>
+        <code>itemClass</code> <code>containerStyle</code>
+      </dd>
+    </dl>
+  </doc-note>
+
+  <doc-note
+    reference-slot
+    title="New design values and what is partly fixed"
+    icon="wand"
+    scope="on"
+  >
+    <p lead>
+      With the new design on, the panel padding is 4px from <code>--dasar-menu-panel-padding</code>,
+      the item gap between icon and label is 8px, the divider takes a 4px vertical margin and keeps
+      its 1px height, and the panel shadow is elevation 2, or elevation 3 for the elevated
+      appearance.
+    </p>
+    <p>
+      Item padding is 8px by 8px at <code>sm</code> and 8px by 16px at <code>md</code> and
+      <code>lg</code>. Item text is 14px up to <code>md</code> and 16px at <code>lg</code>
+    </p>
+    <p>
+      With the design on, panel radius <code>md</code> is 8px and an item is 4px, and with
+      <code>lg</code> they are 12px and 8px. In both designs, the outer corners of the first and
+      last items follow a matching curve: the panel corner minus the panel padding minus the border
+      width, so 3px and 7px with the design on. An app that sets
+      <code>--dasar-menu-item-radius</code> keeps its own corner
+    </p>
+    <p>
+      An item now draws a focus ring at 2px with a 2px offset, from
+      <code>--dasar-menu-item-focus-ring</code>, which is the new <code>itemFocusRing</code> theme
+      key. It used to draw nothing, and white on the hover background measured 1.10. With the design
+      off the ring stays 2px with no offset. A pressed item takes
+      <code>--dasar-menu-item-active-background</code>, the new
+      <code>itemActiveBackground</code> key, which falls back to the primary surface colour. Reduced
+      motion stops the panel animation and the item transition in both modes
+    </p>
+    <p>
+      <code>fluid</code> now also sets the panel padding to zero, in both modes. With the new design
+      on, an item has a minimum height equal to the height of a button of the same size name, so
+      32px at <code>sm</code>, 40px at <code>md</code> and 48px at <code>lg</code>. Items stack with
+      no gap and the list is a column of targets, so a stacked item is below the 44px target that a
+      button reaches with its centred hit area. The item text and padding stay as above
+    </p>
+    <div callout kind="warning" label="Partly fixed">
+      A long label is cut with an ellipsis and gets a <code>title</code> with the full text, and
+      both happen only while the new design is on. A custom <code>menu-item-template</code> renders
+      app content and gets no generated title. This part is only partly fixed: keyboard and touch
+      users can reach neither the title nor the full text
+    </div>
+    <dl facts>
+      <dt>Inputs</dt>
+      <dd><code>menu-item-template</code></dd>
+      <dt>Theme keys</dt>
+      <dd><code>itemFocusRing</code> <code>itemActiveBackground</code></dd>
+      <dt>Variables</dt>
+      <dd>
+        <code>--dasar-menu-panel-padding</code> <code>--dasar-menu-item-radius</code>
+        <code>--dasar-menu-item-focus-ring</code> <code>--dasar-menu-item-active-background</code>
+      </dd>
+    </dl>
+  </doc-note>
 </docs-layout>

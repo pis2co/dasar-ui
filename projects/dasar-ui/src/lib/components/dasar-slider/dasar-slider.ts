@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   AfterViewInit,
   booleanAttribute,
@@ -254,6 +255,8 @@ export class DasarSlider implements ControlValueAccessor, AfterViewInit {
     (this.ngpSlider as any)?.state?.setDisabled(isDisabled);
     this.cdr.markForCheck();
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'slider', ['size']);
 }
 
 export const DasarSliderComponent = [DasarSlider] as const;

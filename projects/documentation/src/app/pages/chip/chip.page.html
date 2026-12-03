@@ -52,4 +52,120 @@
   >
     <app-chip-more-example />
   </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: slotsHtml },
+      { label: 'TypeScript', lang: 'typescript', value: slotsTs },
+    ]"
+    title="Content, Icon and Close Styling"
+  >
+    <app-chip-slots-example />
+  </doc-example-component>
+
+  <doc-note reference-slot title="Content, icon and remove control" icon="puzzle" scope="both">
+    <p lead>The chip is a main <code>dasar-button</code> with a projected label.</p>
+    <p>
+      Four new style inputs reach the parts inside it: <code>icon-class</code> and
+      <code>icon-style</code> on <code>dasar-icon.chip-icon</code>, and <code>close-class</code> and
+      <code>close-style</code> on the remove control. Their config keys are <code>iconClass</code>,
+      <code>iconStyle</code>, <code>closeClass</code> and <code>closeStyle</code>
+    </p>
+    <p>
+      <code>content-fluid</code> adds the fluid class to <code>.chip-inner-content</code>, which
+      zeroes its gap, padding and margin. The config key is <code>contentFluid</code>. The label
+      section has no padding or margin to remove, so it has no fluid input
+    </p>
+    <p>
+      The remove control is a native <code>button</code> and a sibling of the main button, not a
+      child of it. It has a tab stop and the platform handles Enter and Space, so a keyboard user
+      can remove a chip for the first time. A click on it stops at the chip host as before, and it
+      is disabled with the chip so it leaves the tab order
+    </p>
+    <p>
+      Seven accessibility attributes are passed to the main button and forwarded to its native
+      button: <code>aria-label</code>, <code>aria-labelledby</code>, <code>aria-describedby</code>,
+      <code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-haspopup</code> and
+      <code>aria-current</code>. The remove control keeps its fixed name Remove
+    </p>
+    <dl facts>
+      <dt>Inputs</dt>
+      <dd>
+        <code>icon-class</code> <code>icon-style</code> <code>close-class</code>
+        <code>close-style</code> <code>content-fluid</code> <code>aria-label</code>
+        <code>aria-labelledby</code> <code>aria-describedby</code> <code>aria-expanded</code>
+        <code>aria-controls</code> <code>aria-haspopup</code>
+        <code>aria-current</code>
+      </dd>
+      <dt>Theme keys</dt>
+      <dd>
+        <code>iconClass</code> <code>iconStyle</code> <code>closeClass</code>
+        <code>closeStyle</code> <code>contentFluid</code>
+      </dd>
+    </dl>
+  </doc-note>
+
+  <doc-note reference-slot title="Selectors that stop matching" icon="alert-triangle" scope="both">
+    <p lead>
+      Because the remove control left the native button, selectors that reached it as a descendant
+      stop matching: <code>.dasar-button-native .chip-close-wrapper</code>,
+      <code>.chip-inner-content .chip-close-wrapper</code>, a last child rule inside
+      <code>.chip-inner-content</code>, and <code>button span.chip-close-wrapper</code>, because the
+      element is now the button itself.
+    </p>
+    <p>
+      These still work: <code>.dasar-chip .chip-close-wrapper</code>, any rule on the class or on
+      <code>[chip-close-slot]</code>, and a global <code>dasar-chip .chip-close-wrapper</code> rule.
+      The remove control also inherits the text colour of the main button for every variant,
+      appearance, hover and disabled state, so a colour rule on the chip still reaches the icon
+    </p>
+  </doc-note>
+
+  <doc-note
+    reference-slot
+    title="New design values and what is partly fixed"
+    icon="wand"
+    scope="on"
+  >
+    <p lead>
+      With the new design on, the inner content gap is 4px from <code>--dasar-chip-inner-gap</code>,
+      the remove control sits 4px from the end edge through the logical
+      <code>--dasar-chip-close-inset-inline-end</code>, and its hover transition takes 150ms with
+      the shared easing.
+    </p>
+    <p>
+      The corner, text and padding come from the main button. The chips themselves follow the button
+      size table, so <code>xs</code> is 24px high and <code>xl</code> is 56px
+    </p>
+    <p>
+      Three theme keys are new: <code>closeFocusRing</code> for
+      <code>--dasar-chip-close-focus-ring</code>, <code>closeInsetInlineEnd</code> for
+      <code>--dasar-chip-close-inset-inline-end</code> and <code>closeTargetMin</code> for
+      <code>--dasar-chip-close-target-min</code>. The remove control draws a focus ring for the
+      first time, at 2px with a 2px offset under the design and 3px without it
+    </p>
+    <p>
+      The chip gets the same 44px hit area as a button, and the remove control gets one too. The two
+      may overlap on a small chip, and the remove control is painted later, so it wins there. A
+      parent with clipped overflow cuts both
+    </p>
+    <div callout kind="warning" label="Partly fixed">
+      A long label is cut with an ellipsis and gets a <code>title</code> with the full text, and
+      both happen only while the new design is on. A label from <code>chip-label-slot</code> or from
+      the default projection is app content and gets no generated title. This part is only partly
+      fixed: keyboard and touch users can reach neither the title nor the full text, so keep a long
+      chip label short enough to read and put the full text somewhere reachable
+    </div>
+    <dl facts>
+      <dt>Theme keys</dt>
+      <dd>
+        <code>closeFocusRing</code> <code>closeInsetInlineEnd</code> <code>closeTargetMin</code>
+      </dd>
+      <dt>Variables</dt>
+      <dd>
+        <code>--dasar-chip-inner-gap</code> <code>--dasar-chip-close-inset-inline-end</code>
+        <code>--dasar-chip-close-focus-ring</code> <code>--dasar-chip-close-target-min</code>
+      </dd>
+    </dl>
+  </doc-note>
 </docs-layout>

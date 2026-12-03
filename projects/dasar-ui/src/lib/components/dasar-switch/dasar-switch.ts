@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   ViewEncapsulation,
   booleanAttribute,
@@ -338,6 +339,8 @@ export class DasarSwitch implements ControlValueAccessor, OnInit {
   setDisabledState(isDisabled: boolean): void {
     this.ownDisabled.set(isDisabled);
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'switch', ['size']);
 }
 
 export const DasarSwitchComponent = [

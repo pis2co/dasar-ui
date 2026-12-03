@@ -44,4 +44,9 @@ export * from './lib/directives/dasar-ripple/dasar-ripple';
 export * from './lib/services/theme.service';
 export * from './lib/utils/panel-placement';
 export * from './lib/utils/icon-size';
+export {
+  DASAR_PARENT_STYLE,
+  type DasarParentStyle,
+  type DasarStyleKey,
+} from './lib/utils/parent-style';
 export * from './lib/models/theme.model';

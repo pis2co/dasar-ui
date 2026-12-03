@@ -1,0 +1,16 @@
+<div [style]="{ display: 'flex', gap: '12px', 'align-items': 'center', 'flex-wrap': 'wrap' }">
+  <dasar-button
+    aria-controls="button-aria-panel"
+    [aria-expanded]="expanded()"
+    (click)="expanded.set(!expanded())"
+  >
+    Toggle details
+  </dasar-button>
+  <dasar-button aria-describedby="button-aria-help">Save draft</dasar-button>
+</div>
+
+<p id="button-aria-help">Saves the draft and keeps this page open</p>
+
+@if (expanded()) {
+  <p id="button-aria-panel">The panel the first button controls</p>
+}

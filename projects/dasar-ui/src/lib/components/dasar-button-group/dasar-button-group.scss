@@ -41,6 +41,10 @@
   }
 
   &.attached {
+    // DR-03: an attached group draws one border per join, so each button after
+    // the first pulls itself back by one border width. The two borders then sit
+    // on the same line and read as a single line instead of a double one, and
+    // the later button's border is the one that shows
     > .dasar-button .dasar-button-native {
       border-radius: 0;
     }
@@ -138,5 +142,49 @@
 
   &.radius-full {
     --dasar-btn-group-radius-local: var(--dasar-radius-full);
+  }
+}
+
+// Design on. Every value keeps the component variable first and replaces the
+// current shared variable with a design token. These rules come after the base
+// rules they replace, and `:where` adds no specificity, so an app override that
+// wins today still wins
+
+$dasar-btn-group-corners: (
+  none: 0,
+  xs: 4,
+  sm: 4,
+  md: 8,
+  lg: 12,
+  xl: 16,
+  full: full,
+);
+
+:where([data-dasar-design='on']) {
+  .dasar-button-group-container {
+    &:not(.attached) {
+      gap: var(--dasar-btn-group-gap, var(--dasar-ds-space-8));
+    }
+
+    &.attached > .dasar-button .dasar-button-native {
+      border-radius: var(--dasar-ds-radius-0);
+    }
+
+    // Section 0a: the target of a joined control does not grow along the shared
+    // axis, so it never takes a point inside its neighbour. The button target
+    // rule lives in the button style sheet, so this rule wins by weight
+    &.attached.horizontal .dasar-button .dasar-button-native::after {
+      width: 100%;
+    }
+
+    &.attached.vertical .dasar-button .dasar-button-native::after {
+      height: 100%;
+    }
+
+    @each $name, $corner in $dasar-btn-group-corners {
+      &.radius-#{$name} {
+        --dasar-btn-group-radius-local: var(--dasar-ds-radius-#{$corner});
+      }
+    }
   }
 }

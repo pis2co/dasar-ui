@@ -108,9 +108,9 @@ describe('DasarRippleDirective', () => {
       '#important-ripple-host',
     ) as HTMLElement;
     expect(host.style.position).toBe('relative');
-    expect(host.style.getPropertyPriority('position')).toBe('important');
+    expect(host.style.getPropertyPriority('position')).toBe('');
     expect(host.style.overflow).toBe('hidden');
-    expect(host.style.getPropertyPriority('overflow')).toBe('important');
+    expect(host.style.getPropertyPriority('overflow')).toBe('');
 
     importantFixture.destroy();
 

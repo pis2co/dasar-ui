@@ -13,6 +13,13 @@
   }
 }
 
+// A1 target method: this element always holds the projected content. With the
+// design off it makes no box, so the flex layout, gap, clipping and nowrap stay
+// on the native button exactly as before. The design block below moves them here
+.dasar-button-content {
+  display: contents;
+}
+
 .dasar-button-native {
   font-weight: var(--dasar-btn-font-weight, var(--dasar-font-weight-medium));
   gap: var(--dasar-btn-gap, var(--dasar-space-base));
@@ -116,8 +123,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid
-        var(--dasar-btn-primary-focus-ring, var(--dasar-theme-primary-surface-color));
+      outline: 3px solid var(--dasar-btn-primary-focus-ring, var(--dasar-ds-focus-ring-color));
       border-color: transparent;
     }
 
@@ -175,8 +181,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid
-        var(--dasar-btn-success-focus-ring, var(--dasar-theme-success-surface-color));
+      outline: 3px solid var(--dasar-btn-success-focus-ring, var(--dasar-ds-focus-ring-color));
       border-color: transparent;
     }
 
@@ -234,8 +239,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid
-        var(--dasar-btn-warning-focus-ring, var(--dasar-theme-warning-surface-color));
+      outline: 3px solid var(--dasar-btn-warning-focus-ring, var(--dasar-ds-focus-ring-color));
       border-color: transparent;
     }
 
@@ -293,7 +297,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid var(--dasar-btn-danger-focus-ring, var(--dasar-theme-danger-surface-color));
+      outline: 3px solid var(--dasar-btn-danger-focus-ring, var(--dasar-ds-focus-ring-color));
       border-color: transparent;
     }
 
@@ -345,8 +349,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid
-        var(--dasar-btn-secondary-focus-ring, var(--dasar-theme-border-subtle-color));
+      outline: 3px solid var(--dasar-btn-secondary-focus-ring, var(--dasar-ds-focus-ring-color));
     }
 
     &.pressed:not(:disabled) {
@@ -404,7 +407,7 @@
     }
 
     &:focus-visible {
-      outline: 3px solid var(--dasar-btn-ghost-focus-ring, var(--dasar-theme-border-subtle-color));
+      outline: 3px solid var(--dasar-btn-ghost-focus-ring, var(--dasar-ds-focus-ring-color));
     }
 
     &.pressed:not(:disabled) {
@@ -437,12 +440,6 @@
     box-shadow: 0 1px 2px #15395b30;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    &.pressed:not(:disabled) {
-      transition-duration: 0s;
-    }
-  }
-
   &:disabled {
     border-color: var(--dasar-btn-disabled-border, var(--dasar-theme-border-subtle-color));
     background-color: var(--dasar-btn-disabled-bg, var(--dasar-theme-bg-hover-color));
@@ -456,25 +453,274 @@
   &:disabled.subtle {
     border-color: transparent !important;
   }
+}
 
-  &.fluid {
-    background-color: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    color: inherit !important;
-    height: auto !important;
-    width: 100% !important;
-    padding: 0 !important;
+// Design on. Every value keeps the component variable first and replaces the
+// current shared variable with a design token. These rules come after the base
+// rules they replace, and `:where` adds no specificity, so an app override that
+// wins today still wins
 
-    &:hover,
-    &:focus-visible,
-    &:active {
-      background-color: transparent !important;
-      border-color: transparent !important;
-      color: inherit !important;
-      outline: none !important;
-      filter: none !important;
+$dasar-btn-variants: primary, success, warning, danger, secondary, ghost;
+$dasar-btn-corners: (
+  none: 0,
+  xs: 4,
+  sm: 4,
+  md: 8,
+  lg: 12,
+  xl: 16,
+  full: full,
+);
+
+:where([data-dasar-design='on']) {
+  // The 44 by 44 target is one centred pseudo element, so the drawn size does
+  // not change. With less clear space than it needs, the targets of neighbours
+  // overlap, a parent with hidden overflow clips it, and an attached group keeps
+  // the shared axis closed
+  .dasar-button-native::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: max(100%, var(--dasar-btn-target-min, var(--dasar-ds-target-min)));
+    height: max(100%, var(--dasar-btn-target-min, var(--dasar-ds-target-min)));
+  }
+
+  // Section 0a: the native button stops clipping and becomes the positioning
+  // context of the target, so the inner element does the clipping
+  .dasar-button-native {
+    position: relative;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .dasar-button-content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    white-space: normal;
+    gap: var(--dasar-btn-gap, var(--dasar-ds-space-8));
+  }
+
+  // The vertical padding is half of the horizontal one, so a label button is wider than it is
+  // tall. The padding and the line height give the height, and `--dasar-btn-height-*` sets a minimum. xs keeps its 24px height. An icon only
+  // button resets the padding below and stays square
+  .dasar-button-native.size-xs {
+    height: auto;
+    min-height: var(--dasar-btn-height-xs, var(--dasar-ds-space-24));
+    padding: 0 var(--dasar-btn-padding-horizontal-xs, var(--dasar-ds-space-8));
+    font-size: var(--dasar-ds-font-size-12);
+    line-height: var(--dasar-ds-line-height-12);
+  }
+
+  .dasar-button-native.size-sm {
+    height: auto;
+    min-height: var(--dasar-btn-height-sm, 0px);
+    padding: var(
+        --dasar-btn-padding-vertical-sm,
+        calc(var(--dasar-btn-padding-horizontal-sm, var(--dasar-ds-space-8)) * 0.5)
+      )
+      var(--dasar-btn-padding-horizontal-sm, var(--dasar-ds-space-8));
+    font-size: var(--dasar-ds-font-size-14);
+    line-height: var(--dasar-ds-line-height-14);
+  }
+
+  .dasar-button-native.size-md {
+    height: auto;
+    min-height: var(--dasar-btn-height-md, 0px);
+    padding: var(
+        --dasar-btn-padding-vertical-md,
+        calc(var(--dasar-btn-padding-horizontal-md, var(--dasar-ds-space-16)) * 0.5)
+      )
+      var(--dasar-btn-padding-horizontal-md, var(--dasar-ds-space-16));
+    font-size: var(--dasar-ds-font-size-14);
+    line-height: var(--dasar-ds-line-height-14);
+  }
+
+  .dasar-button-native.size-lg {
+    height: auto;
+    min-height: var(--dasar-btn-height-lg, 0px);
+    padding: var(
+        --dasar-btn-padding-vertical-lg,
+        calc(var(--dasar-btn-padding-horizontal-lg, var(--dasar-ds-space-16)) * 0.5)
+      )
+      var(--dasar-btn-padding-horizontal-lg, var(--dasar-ds-space-16));
+    font-size: var(--dasar-ds-font-size-16);
+    line-height: var(--dasar-ds-line-height-16);
+  }
+
+  .dasar-button-native.size-xl {
+    height: auto;
+    min-height: var(--dasar-btn-height-xl, 0px);
+    padding: var(
+        --dasar-btn-padding-vertical-xl,
+        calc(var(--dasar-btn-padding-horizontal-xl, var(--dasar-ds-space-24)) * 0.5)
+      )
+      var(--dasar-btn-padding-horizontal-xl, var(--dasar-ds-space-24));
+    font-size: var(--dasar-ds-font-size-20);
+    line-height: var(--dasar-ds-line-height-20);
+  }
+
+  // The gap sits on the element that lays out the icon and the label, from the
+  // same chain, so xs and sm reach 4px
+  .dasar-button-native.size-xs .dasar-button-content {
+    gap: var(--dasar-btn-gap, var(--dasar-ds-space-4));
+  }
+
+  .dasar-button-native.size-sm .dasar-button-content {
+    gap: var(--dasar-btn-gap, var(--dasar-ds-space-4));
+  }
+
+  // An icon only button keeps zero inline padding with the design on. The size
+  // padding rules above come after the base icon-only rule and win on order, so
+  // without this rule a 40px md button is left a 6px content box that clips the
+  // icon on both sides. Measured in headless Chrome at 1280 and 360
+  .dasar-button-native.icon-only {
+    padding: 0;
+  }
+
+  // An icon only button carries no minimum height. Contracts section 9.1 makes
+  // the drawn height a minimum only so a wrapped label can grow the button, and
+  // an icon only button has no label. A minimum height is not a size a component
+  // can beat: it wins over any height, whatever the weight, so with one here a
+  // component that fixes a smaller box, as the card close button and a
+  // pagination item do, is drawn taller than it is wide. Measured in headless
+  // Chrome on the card close button, which is 28 wide and 40 tall without this
+  // rule. This rule comes after the size rules above, so it wins the tie. A
+  // fluid button keeps its minimum, because A8 gives fluid the height and the
+  // rest of the fluid box in both modes, and no library or docs case combines
+  // fluid with icon only
+  .dasar-button-native.icon-only:not(.fluid) {
+    min-height: 0;
+  }
+
+  // An icon only button is square at the design icon size, width and height from
+  // the same chain, so a component class or a style input that sets the box on
+  // it is not left with one side from the design
+  .dasar-button-native.icon-only.size-xs {
+    width: var(--dasar-btn-icon-size-xs, var(--dasar-ds-control-height-xs));
+    height: var(--dasar-btn-icon-size-xs, var(--dasar-ds-control-height-xs));
+  }
+
+  .dasar-button-native.icon-only.size-sm {
+    width: var(--dasar-btn-icon-size-sm, var(--dasar-ds-control-height-sm));
+    height: var(--dasar-btn-icon-size-sm, var(--dasar-ds-control-height-sm));
+  }
+
+  .dasar-button-native.icon-only.size-md {
+    width: var(--dasar-btn-icon-size-md, var(--dasar-ds-control-height-md));
+    height: var(--dasar-btn-icon-size-md, var(--dasar-ds-control-height-md));
+  }
+
+  .dasar-button-native.icon-only.size-lg {
+    width: var(--dasar-btn-icon-size-lg, var(--dasar-ds-control-height-lg));
+    height: var(--dasar-btn-icon-size-lg, var(--dasar-ds-control-height-lg));
+  }
+
+  .dasar-button-native.icon-only.size-xl {
+    width: var(--dasar-btn-icon-size-xl, var(--dasar-ds-control-height-xl));
+    height: var(--dasar-btn-icon-size-xl, var(--dasar-ds-control-height-xl));
+  }
+
+  @each $name, $step in $dasar-btn-corners {
+    .dasar-button-native.radius-#{$name} {
+      border-radius: var(--dasar-btn-radius-#{$name}, var(--dasar-ds-radius-#{$step}));
     }
+  }
+
+  // A2 and DR-09: every variant ring reads the shared ring colour, and the ring
+  // width and offset come from the design tokens
+  @each $variant in $dasar-btn-variants {
+    .dasar-button-native.#{$variant}:focus-visible {
+      outline: var(--dasar-ds-focus-ring-width)
+        solid
+        var(--dasar-btn-#{$variant}-focus-ring, var(--dasar-ds-focus-ring-color));
+      outline-offset: var(--dasar-ds-focus-ring-offset);
+    }
+
+    .dasar-button-native.#{$variant}.pressed:not(:disabled) {
+      box-shadow: var(--dasar-btn-pressed-shadow, var(--dasar-ds-elevation-1));
+    }
+  }
+
+  // One hover transition covers every variant. The `.dasar-button` ancestor
+  // carries the weight of the subtle and outline hover rules, so the design
+  // duration wins on a tie by order
+  .dasar-button .dasar-button-native:hover:not(:disabled),
+  .dasar-button .dasar-button-native.subtle:hover:not(:disabled),
+  .dasar-button .dasar-button-native.outline:hover:not(:disabled) {
+    transition: all var(--dasar-ds-duration-150) var(--dasar-ds-easing);
+  }
+
+  // DR-01 and DR-11: the pressed state without hover takes the design duration
+  // and the shared design easing, which replaces the literal easing list of the
+  // base rule as well as its three durations
+  .dasar-button-native.pressed:not(:disabled) {
+    transition-duration: var(--dasar-ds-duration-150);
+    transition-timing-function: var(--dasar-ds-easing);
+  }
+
+  .dasar-button-native.elevated {
+    box-shadow: var(--dasar-btn-elevated-shadow, var(--dasar-ds-elevation-2));
+  }
+}
+
+// DR-11: reduced motion covers every animated appearance in both modes. The
+// block comes after the design block, so it also covers the design durations
+@media (prefers-reduced-motion: reduce) {
+  .dasar-button .dasar-button-native,
+  .dasar-button .dasar-button-native:hover:not(:disabled),
+  .dasar-button .dasar-button-native.subtle:hover:not(:disabled),
+  .dasar-button .dasar-button-native.outline:hover:not(:disabled),
+  .dasar-button .dasar-button-native.pressed:not(:disabled) {
+    transition: none;
+  }
+}
+
+// A8 with the corrected contracts section 10.1: the fluid override carries no
+// important and still wins over every variant, appearance, size, icon only and
+// state rule in both modes, so fluid keeps the look it has today. The native
+// class is repeated to raise the weight above those rules, because no important
+// is allowed here. An inline style or a style input still wins, since nothing
+// in this block is important. Only the design fluid ring block below comes
+// after it, because its ring has to replace the 3px ring of this block
+.dasar-button-native.fluid.dasar-button-native.dasar-button-native.dasar-button-native {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  color: inherit;
+  height: auto;
+  width: 100%;
+  padding: 0;
+
+  &:hover,
+  &:active {
+    background-color: transparent;
+    border-color: transparent;
+    color: inherit;
+    filter: none;
+  }
+
+  // A3 and DR-15: a fluid button has no paint, so its ring is the only focus cue
+  &:focus-visible {
+    background-color: transparent;
+    border-color: transparent;
+    color: inherit;
+    filter: none;
+    outline: 3px solid var(--dasar-btn-focus-ring, var(--dasar-ds-focus-ring-color));
+  }
+}
+
+// A2, A3 and section 7.3: with the design on the fluid ring keeps the shared
+// fluid colour and takes the width and offset from the design tokens. This block
+// comes after the fluid rule above, so the fluid ring still beats every variant
+// ring rule and takes its width from the design instead of the 3px literal
+:where([data-dasar-design='on']) {
+  .dasar-button-native.fluid.dasar-button-native.dasar-button-native.dasar-button-native:focus-visible {
+    outline: var(--dasar-ds-focus-ring-width) solid
+      var(--dasar-btn-focus-ring, var(--dasar-ds-focus-ring-color));
+    outline-offset: var(--dasar-ds-focus-ring-offset);
   }
 }

@@ -60,7 +60,7 @@
 
   &.size-xs {
     padding: 0 var(--dasar-input-padding-horizontal-xs, var(--dasar-space-base));
-    height: var(--dasar-input-height-xs, var(--dasar-space-6));
+    height: var(--dasar-input-height-xs, var(--dasar-ds-control-height-xs, var(--dasar-space-6)));
     font-size: var(--dasar-font-size-xs);
 
     &:has([prefix-slot]) {
@@ -74,7 +74,7 @@
 
   &.size-sm {
     padding: 0 var(--dasar-input-padding-horizontal-sm, var(--dasar-space-3));
-    height: var(--dasar-input-height-sm, var(--dasar-space-8));
+    height: var(--dasar-input-height-sm, var(--dasar-ds-control-height-sm, var(--dasar-space-8)));
     font-size: var(--dasar-font-size-sm);
 
     &:has([prefix-slot]) {
@@ -88,7 +88,7 @@
 
   &.size-md {
     padding: 0 var(--dasar-input-padding-horizontal-md, var(--dasar-space-4));
-    height: var(--dasar-input-height-md, var(--dasar-space-10));
+    height: var(--dasar-input-height-md, var(--dasar-ds-control-height-md, var(--dasar-space-10)));
     font-size: var(--dasar-font-size-base);
 
     &:has([prefix-slot]) {
@@ -102,7 +102,7 @@
 
   &.size-lg {
     padding: 0 var(--dasar-input-padding-horizontal-lg, var(--dasar-space-5));
-    height: var(--dasar-input-height-lg, var(--dasar-space-12));
+    height: var(--dasar-input-height-lg, var(--dasar-ds-control-height-lg, var(--dasar-space-12)));
     font-size: var(--dasar-font-size-lg);
 
     &:has([prefix-slot]) {
@@ -116,7 +116,7 @@
 
   &.size-xl {
     padding: 0 var(--dasar-input-padding-horizontal-xl, var(--dasar-space-6));
-    height: var(--dasar-input-height-xl, var(--dasar-space-16));
+    height: var(--dasar-input-height-xl, var(--dasar-ds-control-height-xl, var(--dasar-space-16)));
     font-size: var(--dasar-font-size-xl);
 
     &:has([prefix-slot]) {

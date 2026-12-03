@@ -1,4 +1,6 @@
 import {
+  DasarThemeDesign,
+  DasarThemeIcon,
   DasarThemeButton,
   DasarThemeButtonGroup,
   DasarThemeCalendar,
@@ -39,6 +41,9 @@ import {
 import { dasarVariables } from '../styles/theme';
 import {
   DOCUMENT,
+  signal,
+  provideEnvironmentInitializer,
+  EnvironmentProviders,
   inject,
   Injectable,
   PLATFORM_ID,
@@ -47,6 +52,63 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { BehaviorSubject, Observable } from 'rxjs';
+
+export const iconMap: Record<keyof DasarThemeIcon, string> = {
+  color: '--dasar-icon-color',
+  strokeWidth: '--dasar-icon-stroke-width',
+};
+
+export const designMap: Record<keyof DasarThemeDesign, string> = {
+  space4: '--dasar-ds-space-4',
+  space8: '--dasar-ds-space-8',
+  space16: '--dasar-ds-space-16',
+  space24: '--dasar-ds-space-24',
+  space32: '--dasar-ds-space-32',
+  space48: '--dasar-ds-space-48',
+  space64: '--dasar-ds-space-64',
+  radius0: '--dasar-ds-radius-0',
+  radius4: '--dasar-ds-radius-4',
+  radius8: '--dasar-ds-radius-8',
+  radius12: '--dasar-ds-radius-12',
+  radius16: '--dasar-ds-radius-16',
+  radius24: '--dasar-ds-radius-24',
+  radius32: '--dasar-ds-radius-32',
+  radiusFull: '--dasar-ds-radius-full',
+  fontSize12: '--dasar-ds-font-size-12',
+  fontSize14: '--dasar-ds-font-size-14',
+  fontSize16: '--dasar-ds-font-size-16',
+  fontSize20: '--dasar-ds-font-size-20',
+  fontSize24: '--dasar-ds-font-size-24',
+  fontSize32: '--dasar-ds-font-size-32',
+  fontSize48: '--dasar-ds-font-size-48',
+  lineHeight12: '--dasar-ds-line-height-12',
+  lineHeight14: '--dasar-ds-line-height-14',
+  lineHeight16: '--dasar-ds-line-height-16',
+  lineHeight20: '--dasar-ds-line-height-20',
+  lineHeight24: '--dasar-ds-line-height-24',
+  lineHeight32: '--dasar-ds-line-height-32',
+  lineHeight48: '--dasar-ds-line-height-48',
+  elevation1: '--dasar-ds-elevation-1',
+  elevation2: '--dasar-ds-elevation-2',
+  elevation3: '--dasar-ds-elevation-3',
+  duration150: '--dasar-ds-duration-150',
+  duration250: '--dasar-ds-duration-250',
+  easing: '--dasar-ds-easing',
+  targetMin: '--dasar-ds-target-min',
+  focusRingWidth: '--dasar-ds-focus-ring-width',
+  focusRingOffset: '--dasar-ds-focus-ring-offset',
+  focusRingColor: '--dasar-ds-focus-ring-color',
+  textSecondaryColor: '--dasar-ds-text-secondary-color',
+  textPrimaryAccentColor: '--dasar-ds-text-primary-accent-color',
+  textSuccessColor: '--dasar-ds-text-success-color',
+  textDangerColor: '--dasar-ds-text-danger-color',
+  textWarningColor: '--dasar-ds-text-warning-color',
+  controlBorderColor: '--dasar-ds-control-border-color',
+};
+
+export function provideDasarDesign(): EnvironmentProviders {
+  return provideEnvironmentInitializer(() => inject(DasarThemeService).setNewDesign(true));
+}
 
 export const commonMap: Record<keyof DasarThemeCommon, string> = {
   primaryColor: '--dasar-theme-primary-color',
@@ -176,6 +238,8 @@ export const buttonMap: Record<keyof DasarThemeButton, string> = {
   ghostFocusRing: '--dasar-btn-ghost-focus-ring',
   ghostPressedBg: '--dasar-btn-ghost-pressed-bg',
   pressedShadow: '--dasar-btn-pressed-shadow',
+  focusRing: '--dasar-btn-focus-ring',
+  targetMin: '--dasar-btn-target-min',
 };
 export const rippleMap: Record<keyof DasarThemeRipple, string> = {
   color: '--dasar-ripple-color',
@@ -470,6 +534,15 @@ export const toggleMap: Record<keyof DasarThemeToggle, string> = {
   ghostHoverColor: '--dasar-toggle-ghost-hover-color',
   ghostFocusRing: '--dasar-toggle-ghost-focus-ring',
   elevatedShadow: '--dasar-toggle-elevated-shadow',
+  focusRing: '--dasar-toggle-focus-ring',
+  targetMin: '--dasar-toggle-target-min',
+  successHoverBg: '--dasar-toggle-success-hover-bg',
+  successHoverBorder: '--dasar-toggle-success-hover-border',
+  warningHoverBg: '--dasar-toggle-warning-hover-bg',
+  warningHoverBorder: '--dasar-toggle-warning-hover-border',
+  dangerHoverBg: '--dasar-toggle-danger-hover-bg',
+  dangerHoverBorder: '--dasar-toggle-danger-hover-border',
+  secondaryHoverBorder: '--dasar-toggle-secondary-hover-border',
 };
 export const tooltipMap: Record<keyof DasarThemeTooltip, string> = {
   fontSize: '--dasar-tooltip-font-size',
@@ -676,6 +749,9 @@ export const chipMap: Record<keyof DasarThemeChip, string> = {
   closeHoverBg: '--dasar-chip-close-hover-bg',
   closePadding: '--dasar-chip-close-padding',
   innerGap: '--dasar-chip-inner-gap',
+  closeFocusRing: '--dasar-chip-close-focus-ring',
+  closeInsetInlineEnd: '--dasar-chip-close-inset-inline-end',
+  closeTargetMin: '--dasar-chip-close-target-min',
 };
 export const dividerMap: Record<keyof DasarThemeDivider, string> = {
   color: '--dasar-divider-color',
@@ -924,6 +1000,8 @@ export const menuMap: Record<keyof DasarThemeMenu, string> = {
   dividerHeight: '--dasar-menu-divider-height',
   dividerBackground: '--dasar-menu-divider-background',
   dividerMarginVertical: '--dasar-menu-divider-margin-vertical',
+  itemFocusRing: '--dasar-menu-item-focus-ring',
+  itemActiveBackground: '--dasar-menu-item-active-background',
 };
 export const tableMap: Record<string, string> = {
   radius: '--dasar-table-radius',
@@ -1179,6 +1257,7 @@ export const drawerMap: Record<keyof DasarThemeDrawer, string> = {
   animationDuration: '--dasar-drawer-animation-duration',
   resizeHandleSize: '--dasar-drawer-resize-handle-size',
   resizeHandleHoverColor: '--dasar-drawer-resize-handle-hover-color',
+  radius: '--dasar-drawer-radius',
   elevatedBg: '--dasar-drawer-elevated-bg',
   elevatedBorder: '--dasar-drawer-elevated-border',
   elevatedShadow: '--dasar-drawer-elevated-shadow',
@@ -1253,6 +1332,8 @@ function buildDefaultThemeConfig(mode: DasarThemeMode = 'light'): DasarThemeConf
   providedIn: 'root',
 })
 export class DasarThemeService {
+  private readonly newDesignState = signal(false);
+  public readonly newDesign = this.newDesignState.asReadonly();
   private themeState = new BehaviorSubject<DasarThemeConfig>({
     mode: 'light',
   });
@@ -1275,11 +1356,15 @@ export class DasarThemeService {
   }
 
   public setGlobalTheme(config: DasarThemeConfig, targetElement?: HTMLElement) {
+    if (config.newDesign !== undefined) this.setNewDesign(config.newDesign);
     if (!isPlatformBrowser(this.platformId)) {
       this.themeState.next(config);
       return;
     }
     const root = targetElement || this.document.documentElement;
+    if (config.tokens?.[config.mode]?.design) {
+      this.injectMappedTokens(root, config.tokens[config.mode]!.design, designMap);
+    }
     if (config.mode === 'dark') {
       this.renderer.setAttribute(root, 'data-theme', 'dark');
     } else {
@@ -1290,6 +1375,9 @@ export class DasarThemeService {
     }
     if (config.tokens?.[config.mode]?.common) {
       this.injectMappedTokens(root, config.tokens?.[config.mode]?.common, commonMap);
+    }
+    if (config.tokens?.[config.mode]?.icon) {
+      this.injectMappedTokens(root, config.tokens[config.mode]!.icon, iconMap);
     }
     if (config.tokens?.[config.mode]?.button) {
       this.injectMappedTokens(root, config.tokens?.[config.mode]?.button, buttonMap);
@@ -1385,6 +1473,15 @@ export class DasarThemeService {
       this.injectMappedTokens(root, config.tokens?.[config.mode]?.tree, treeMap);
     }
     this.themeState.next(config);
+  }
+
+  public setNewDesign(enabled: boolean): void {
+    this.newDesignState.set(enabled);
+    if (enabled) {
+      this.renderer.setAttribute(this.document.documentElement, 'data-dasar-design', 'on');
+    } else {
+      this.renderer.removeAttribute(this.document.documentElement, 'data-dasar-design');
+    }
   }
 
   public themeVariable(): DasarThemeConfig {

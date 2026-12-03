@@ -10,14 +10,19 @@ import {
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { isPlatformBrowser } from '@angular/common';
-import { marked } from 'marked';
-import * as Prism from 'prismjs';
+import { Marked } from 'marked';
+import { Prism } from '../utils/prism';
 
-import 'prismjs/components/prism-typescript';
-import 'prismjs/components/prism-markup';
-import 'prismjs/components/prism-bash';
-import 'prismjs/components/prism-scss';
-import 'prismjs/components/prism-css';
+const markdown = new Marked({
+  renderer: {
+    code({ text, lang }) {
+      const language = (lang ?? '').split(/\s+/)[0];
+      if (!/^[\w-]+$/.test(language) || !Object.hasOwn(Prism.languages, language)) return false;
+      const grammar = Prism.languages[language];
+      return `<pre><code class="language-${language}">${Prism.highlight(text, grammar, language)}</code></pre>\n`;
+    },
+  },
+});
 
 const INTERNAL_DOC_LINKS: Array<[string, string]> = [
   ['./installation.md', '/installation'],
@@ -125,7 +130,7 @@ export class DocMarkdownComponent {
   private rendered = signal(false);
 
   protected html = computed(() => {
-    const raw = marked.parse(this.source, { async: false }) as unknown as string;
+    const raw = markdown.parse(this.source, { async: false }) as unknown as string;
     return this.sanitizer.bypassSecurityTrustHtml(this.rewriteLinks(String(raw)));
   });
 

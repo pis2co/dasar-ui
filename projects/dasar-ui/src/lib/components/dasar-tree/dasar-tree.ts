@@ -1,3 +1,5 @@
+import { followDefaultSpacing, spacingClassOf } from '../../utils/spacing-default';
+import { followParentStyle } from '../../utils/parent-style';
 import {
   booleanAttribute,
   ViewEncapsulation,
@@ -59,7 +61,7 @@ export type {
 export type DasarTreeFilterMethod = (item: DasarTreeItem, query: string) => boolean;
 export type DasarTreeSize = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
 export type DasarTreeType = 'file' | 'selectable' | 'multiple' | null;
-export type DasarTreeSpacing = 'normal' | 'compact';
+export type DasarTreeSpacing = 'relaxed' | 'normal' | 'compact';
 
 export interface DasarTreeConfig {
   type?: DasarTreeType;
@@ -530,7 +532,11 @@ export class DasarTree implements ControlValueAccessor, OnInit, OnChanges {
     return {
       ...Object.fromEntries(parseClassesToArray(this.containerClass).map((name) => [name, true])),
       [`size-${this.size}`]: true,
-      [`spacing-${this.spacing}`]: true,
+      ...Object.fromEntries(
+        spacingClassOf(this.spacing)
+          .split(' ')
+          .map((name) => [name, true]),
+      ),
       'show-line': this.showLine,
       'is-file': this.isFile,
       'is-selectable': this.isSelectable,
@@ -821,6 +827,9 @@ export class DasarTree implements ControlValueAccessor, OnInit, OnChanges {
       { injector: this.injector },
     );
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'tree', ['size']);
+  protected readonly defaultSpacing = followDefaultSpacing(this, 'tree');
 }
 
 export const DasarTreeComponent = [

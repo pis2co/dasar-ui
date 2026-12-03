@@ -1,3 +1,4 @@
+import { followParentStyle } from '../../utils/parent-style';
 import {
   Component,
   Directive,
@@ -375,6 +376,8 @@ export class DasarTable {
   rowContextMenu(row: any, index: number, event: MouseEvent): void {
     this.onRowContextMenu.emit({ row, index, event });
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'table', ['radius', 'size']);
 }
 
 export const DasarTableComponent = [

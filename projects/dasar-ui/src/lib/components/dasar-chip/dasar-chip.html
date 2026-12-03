@@ -7,14 +7,39 @@
   [radius]="radius"
   [fluid]="fluid"
   [size]="size"
+  [aria-label]="ariaLabel"
+  [aria-labelledby]="ariaLabelledBy"
+  [aria-describedby]="ariaDescribedBy"
+  [aria-expanded]="ariaExpanded"
+  [aria-controls]="ariaControls"
+  [aria-haspopup]="ariaHasPopup"
+  [aria-current]="ariaCurrent"
   (click)="click($event)"
   class="dasar-chip-container"
 >
-  <span class="chip-inner-content" [ngStyle]="contentStyle" [ngClass]="contentClass">
+  <span
+    class="chip-inner-content"
+    [ngStyle]="contentStyle"
+    [ngClass]="contentClass"
+    [class.fluid]="contentFluid"
+  >
     @if (iconName) {
-      <dasar-icon proje prefix-slot [name]="iconName" class="chip-icon" size="xs"></dasar-icon>
+      <dasar-icon
+        proje
+        prefix-slot
+        [name]="iconName"
+        class="chip-icon"
+        size="xs"
+        [ngClass]="iconClass"
+        [ngStyle]="iconStyle"
+      ></dasar-icon>
     }
-    <span class="chip-label-wrapper" [ngStyle]="labelStyle" [ngClass]="labelClass">
+    <span
+      class="chip-label-wrapper"
+      [ngStyle]="labelStyle"
+      [ngClass]="labelClass"
+      [attr.title]="labelTitle"
+    >
       @if (label) {
         {{ label }}
       } @else if (labelSlot) {
@@ -23,20 +48,23 @@
         <ng-content></ng-content>
       }
     </span>
-    @if (removable) {
-      <span
-        suffix-slot
-        (click)="remove($event)"
-        class="chip-close-wrapper"
-        aria-label="Remove"
-        role="button"
-      >
-        @if (closeSlot) {
-          <ng-content select="[chip-close-slot]"></ng-content>
-        } @else {
-          <dasar-icon [name]="closeIconName" class="chip-close-icon" size="xs" fluid></dasar-icon>
-        }
-      </span>
-    }
   </span>
 </dasar-button>
+@if (removable) {
+  <button
+    type="button"
+    suffix-slot
+    [disabled]="disabled"
+    [ngStyle]="closeStyle"
+    [ngClass]="closeClass"
+    (click)="remove($event)"
+    class="chip-close-wrapper"
+    aria-label="Remove"
+  >
+    @if (closeSlot) {
+      <ng-content select="[chip-close-slot]"></ng-content>
+    } @else {
+      <dasar-icon [name]="closeIconName" class="chip-close-icon" size="xs" fluid></dasar-icon>
+    }
+  </button>
+}

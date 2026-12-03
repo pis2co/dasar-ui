@@ -15,6 +15,16 @@
 
   <doc-example-component
     [codes]="[
+      { label: 'HTML', lang: 'html', value: ariaHtml },
+      { label: 'TypeScript', lang: 'typescript', value: ariaTs },
+    ]"
+    title="Accessible Name"
+  >
+    <app-button-group-aria-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
       { label: 'HTML', lang: 'html', value: orientationHtml },
       { label: 'TypeScript', lang: 'typescript', value: orientationTs },
     ]"
@@ -92,4 +102,43 @@
   >
     <app-button-group-advanced-theme-example />
   </doc-example-component>
+
+  <doc-note reference-slot title="Group name and description" icon="tag" scope="both">
+    <p lead>The group container carries <code>role="group"</code>.</p>
+    <p>
+      <code>aria-label</code> and <code>aria-describedby</code> reach that element, so a group holds
+      a name even when its buttons show no text. A group is named either by
+      <code>aria-label</code> or by a visible label, and <code>aria-labelledby</code> is not
+      forwarded. Neither attribute has a config key, because a name is content and not a theme
+      default
+    </p>
+    <dl facts>
+      <dt>Inputs</dt>
+      <dd><code>aria-label</code> <code>aria-describedby</code> <code>aria-labelledby</code></dd>
+    </dl>
+  </doc-note>
+
+  <doc-note reference-slot title="New design values" icon="wand" scope="on">
+    <p lead>
+      With the new design on, a detached group uses a gap of 8px from
+      <code>--dasar-btn-group-gap</code> and its fallback <code>--dasar-ds-space-8</code>.
+    </p>
+    <p>
+      The inner corners where attached buttons meet read <code>--dasar-ds-radius-0</code>, and the
+      outer corners follow the radius name from the design scale, so <code>md</code> is 8px and
+      <code>lg</code> is 12px. The join keeps its 1px overlap so the shared border reads as one line
+    </p>
+    <p>
+      The target of an attached button stays inside the group along the shared axis, so a hit never
+      lands on the neighbour. The gap is the only clear space a detached group gives the enlarged
+      targets of its buttons
+    </p>
+    <dl facts>
+      <dt>Variables</dt>
+      <dd>
+        <code>--dasar-btn-group-gap</code> <code>--dasar-ds-space-8</code>
+        <code>--dasar-ds-radius-0</code>
+      </dd>
+    </dl>
+  </doc-note>
 </docs-layout>

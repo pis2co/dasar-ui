@@ -1,11 +1,11 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component } from '@angular/core';
+import { DasarPinComponent } from 'dasar-ui';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   templateUrl: './pin-basic.example.html',
   selector: 'app-pin-basic-example',
-  imports: [FormsModule],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [FormsModule, DasarPinComponent],
   standalone: true,
 })
 export class PinBasicExample {

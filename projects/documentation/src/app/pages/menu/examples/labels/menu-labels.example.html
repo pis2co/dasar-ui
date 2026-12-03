@@ -1,0 +1,12 @@
+<dasar-button [dasarMenuTrigger]="menuTpl">Options</dasar-button>
+
+<ng-template #menuTpl>
+  <dasar-menu
+    [items]="menuItems"
+    label-class="menu-label-example"
+    [label-style]="{ 'font-weight': 600 }"
+    [divider-style]="{ background: 'currentColor', opacity: 0.4 }"
+    panelClass="menu-panel-example"
+    (onItemClick)="onItemClick($event)"
+  />
+</ng-template>

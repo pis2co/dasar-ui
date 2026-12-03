@@ -2,8 +2,9 @@
   ngpTabset
   (ngpTabsetValueChange)="onPrimitiveTabChange($event)"
   class="dasar-tabs-container appearance-{{ appearance }} size-{{ size }} spacing-{{
-    spacing
+    spacingBase
   }} radius-{{ radius }}"
+  [class.spacing-relaxed]="spacing === 'relaxed'"
   [class.fluid]="fluid"
   [ngClass]="containerClass"
   [ngStyle]="containerStyle"

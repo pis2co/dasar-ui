@@ -21,6 +21,7 @@ import { TabsScrollExample } from './examples/scroll/tabs-scroll.example';
 import { TabsScrollIconExample } from './examples/scroll-icon/tabs-scroll-icon.example';
 import { TabsScrollSlotExample } from './examples/scroll-slot/tabs-scroll-slot.example';
 
+import { TabsFormInputsExample } from './examples/form-inputs/tabs-form-inputs.example';
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/tabs/examples/basic/tabs-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/tabs/examples/basic/tabs-basic.example.ts');
 const appearanceHtml = getDocsContent('projects/documentation/src/app/pages/tabs/examples/appearance/tabs-appearance.example.html');
@@ -54,6 +55,8 @@ const scrollIconTs = getDocsContent('projects/documentation/src/app/pages/tabs/e
 const scrollSlotHtml = getDocsContent('projects/documentation/src/app/pages/tabs/examples/scroll-slot/tabs-scroll-slot.example.html');
 const scrollSlotTs = getDocsContent('projects/documentation/src/app/pages/tabs/examples/scroll-slot/tabs-scroll-slot.example.ts');
 
+const formInputsHtml = getDocsContent('projects/documentation/src/app/pages/tabs/examples/form-inputs/tabs-form-inputs.example.html');
+const formInputsTs = getDocsContent('projects/documentation/src/app/pages/tabs/examples/form-inputs/tabs-form-inputs.example.ts');
 @Component({
   imports: [
     CommonModule,
@@ -71,6 +74,7 @@ const scrollSlotTs = getDocsContent('projects/documentation/src/app/pages/tabs/e
     TabsEventsExample,
     TabsAdvancedDynamicExample,
     TabsAdvancedFormExample,
+    TabsFormInputsExample,
     TabsAdvancedThemeExample,
     TabsScrollExample,
     TabsScrollIconExample,
@@ -117,6 +121,9 @@ export class TabsDocPage {
   protected advancedFormHtml = advancedFormHtml;
   protected advancedFormTs = advancedFormTs;
 
+  protected formInputsHtml = formInputsHtml;
+  protected formInputsTs = formInputsTs;
+
   protected advancedThemeHtml = advancedThemeHtml;
   protected advancedThemeTs = advancedThemeTs;
 
@@ -159,9 +166,10 @@ export class TabsDocPage {
     },
     {
       name: 'spacing',
-      type: "'normal' | 'compact'",
-      defaultValue: "'normal'",
-      description: 'Padding and gap of the tab strip, and the gap above the body content.',
+      type: "'relaxed' | 'normal' | 'compact'",
+      defaultValue: "'normal' / 'relaxed' with the new design on",
+      description:
+        'Padding and gap of the tab strip, and the gap above the body content. With the new design on the default is relaxed. normal still works and means the same as relaxed.',
     },
     {
       name: 'radius',

@@ -586,7 +586,8 @@ export const COMPONENT_CONFIG_DOCS: Record<string, DocApiProperty[]> = {
       name: 'radius',
       type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
       defaultValue: "'md'",
-      description: 'Default corner radius of the alert container.',
+      description:
+        'Default corner radius of the alert container. With the new design on, md is 8px, as on button, card and modal.',
     },
     {
       name: 'closeable',
@@ -1206,6 +1207,18 @@ export const COMPONENT_CONFIG_DOCS: Record<string, DocApiProperty[]> = {
       defaultValue: '-',
       description: 'Classes for the drawer parts.',
     },
+    {
+      name: 'actionAlign',
+      type: "'start' | 'center' | 'end' | 'between'",
+      defaultValue: '-',
+      description: 'Alignment of the drawer footer actions. Unset keeps them at the end.',
+    },
+    {
+      name: 'extraHeaderClass / extraHeaderStyle',
+      type: 'ClassType / StyleType',
+      defaultValue: '-',
+      description: 'Class and style for the extra header row.',
+    },
   ],
   modal: [
     {
@@ -1223,7 +1236,7 @@ export const COMPONENT_CONFIG_DOCS: Record<string, DocApiProperty[]> = {
     {
       name: 'radius / size',
       type: 'DasarModalRadius / DasarModalSize',
-      defaultValue: '-',
+      defaultValue: "'md' / 'md'",
       description: 'Corner radius and width preset.',
     },
     {
@@ -1268,6 +1281,18 @@ export const COMPONENT_CONFIG_DOCS: Record<string, DocApiProperty[]> = {
       type: 'ClassType',
       defaultValue: '-',
       description: 'Classes for the modal parts.',
+    },
+    {
+      name: 'actionAlign',
+      type: "'start' | 'center' | 'end' | 'between'",
+      defaultValue: '-',
+      description: 'Alignment of the modal footer actions. Unset keeps them at the end.',
+    },
+    {
+      name: 'extraHeaderClass / extraHeaderStyle',
+      type: 'ClassType / StyleType',
+      defaultValue: '-',
+      description: 'Class and style for the extra header row.',
     },
   ],
   overlay: [

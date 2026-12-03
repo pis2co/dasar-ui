@@ -38,20 +38,20 @@
 
   // Sizing
   &.size-sm {
-    width: var(--dasar-pin-size-sm, var(--dasar-space-8));
-    height: var(--dasar-pin-height-sm, var(--dasar-space-8));
+    width: var(--dasar-pin-size-sm, var(--dasar-ds-control-height-sm, var(--dasar-space-8)));
+    height: var(--dasar-pin-height-sm, var(--dasar-ds-control-height-sm, var(--dasar-space-8)));
     font-size: var(--dasar-pin-font-size-sm, var(--dasar-font-size-sm));
   }
 
   &.size-md {
-    width: var(--dasar-pin-size-md, var(--dasar-space-10));
-    height: var(--dasar-pin-height-md, var(--dasar-space-10));
+    width: var(--dasar-pin-size-md, var(--dasar-ds-control-height-md, var(--dasar-space-10)));
+    height: var(--dasar-pin-height-md, var(--dasar-ds-control-height-md, var(--dasar-space-10)));
     font-size: var(--dasar-pin-font-size-md, var(--dasar-font-size-base));
   }
 
   &.size-lg {
-    width: var(--dasar-pin-size-lg, var(--dasar-space-12));
-    height: var(--dasar-pin-height-lg, var(--dasar-space-12));
+    width: var(--dasar-pin-size-lg, var(--dasar-ds-control-height-lg, var(--dasar-space-12)));
+    height: var(--dasar-pin-height-lg, var(--dasar-ds-control-height-lg, var(--dasar-space-12)));
     font-size: var(--dasar-pin-font-size-lg, var(--dasar-font-size-lg));
   }
 

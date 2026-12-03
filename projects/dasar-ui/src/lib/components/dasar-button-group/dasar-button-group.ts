@@ -1,3 +1,4 @@
+import { followParentStyle, ownStyleValue } from '../../utils/parent-style';
 import {
   ViewEncapsulation,
   booleanAttribute,
@@ -51,7 +52,7 @@ export class DasarButtonGroup implements AfterContentInit, OnChanges {
   private originals = new WeakMap<
     DasarButton,
     {
-      size: DasarButtonSizeType;
+      size: DasarButtonSizeType | undefined;
       variant: DasarButtonVariantType;
       appearance: DasarButtonAppearanceType;
       disabled: boolean;
@@ -128,6 +129,8 @@ export class DasarButtonGroup implements AfterContentInit, OnChanges {
     this.themeProvider,
     this.themeService,
   );
+  @Input({ alias: 'aria-label' }) ariaLabel?: string;
+  @Input({ alias: 'aria-describedby' }) ariaDescribedBy?: string;
 
   @HostBinding('class')
   get hostClasses(): string {
@@ -149,7 +152,8 @@ export class DasarButtonGroup implements AfterContentInit, OnChanges {
       let original = this.originals.get(button);
       if (!original) {
         original = {
-          size: button.size,
+          // only the size the button sets itself, so an unset button keeps following its parent
+          size: ownStyleValue<DasarButtonSizeType>(button, 'size'),
           variant: button.variant,
           appearance: button.appearance,
           disabled: button.disabled,
@@ -182,6 +186,8 @@ export class DasarButtonGroup implements AfterContentInit, OnChanges {
     }
     return baseClass;
   }
+
+  protected readonly parentStyle = followParentStyle(this, 'buttonGroup', ['radius']);
 }
 
 export const DasarButtonGroupComponent = [DasarButtonGroup] as const;

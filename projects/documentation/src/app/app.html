@@ -7,6 +7,7 @@
     <div [ngStyle]="{ height: '100vh', overflow: 'hidden' }">
       @for (key of [customize.renderKey()]; track key) {
         <dasar-card
+          class="docs-navbar"
           appearance="borderless"
           radius="none"
           [container-style]="{
@@ -25,6 +26,20 @@
           }"
         >
           <div class="docs-navbar-brand">
+            <div class="docs-navbar-pages">
+              <dasar-button
+                radius="md"
+                icon-only
+                appearance="outline"
+                variant="secondary"
+                aria-label="Pages"
+                aria-haspopup="dialog"
+                [attr.aria-expanded]="pagesOpen()"
+                (click)="pagesOpen.set(true)"
+              >
+                <dasar-icon name="layout-sidebar" />
+              </dasar-button>
+            </div>
             <a class="docs-navbar-logo" routerLink="/" aria-label="Dasar UI home">
               <!-- <dasar-ui-logo
               class="docs-navbar-logo-wide"
@@ -39,35 +54,53 @@
               <ng-container *ngTemplateOutlet="versions" />
             </span>
           </div>
-          <div class="docs-navbar-actions docs-navbar-desktop">
-            @for (action of actions(); track action.key) {
-              <dasar-button
-                [appearance]="action.appearance"
-                [variant]="action.variant"
-                [icon-only]="!action.textOnDesktop"
-                [attr.aria-label]="action.label"
-                (click)="runAction(action)"
-              >
-                @if (action.textOnDesktop) {
-                  {{ action.label }}
-                } @else {
-                  <dasar-icon [name]="action.icon" />
-                }
-              </dasar-button>
-            }
-          </div>
-          <div class="docs-navbar-hamburger">
+          <div class="docs-navbar-end">
             <dasar-button
+              class="docs-navbar-search"
+              radius="md"
               icon-only
               appearance="outline"
               variant="secondary"
-              aria-label="Open menu"
+              aria-label="Search docs"
+              title="Search docs (Ctrl K)"
               aria-haspopup="dialog"
-              [attr.aria-expanded]="menuOpen()"
-              (click)="menuOpen.set(true)"
+              (click)="search.show()"
             >
-              <dasar-icon name="menu-2" />
+              <dasar-icon name="search" />
             </dasar-button>
+            <div class="docs-navbar-actions docs-navbar-desktop">
+              @for (action of actions(); track action.key) {
+                <dasar-button
+                  radius="md"
+                  [appearance]="action.appearance"
+                  [variant]="action.variant"
+                  [icon-only]="!action.textOnDesktop"
+                  [aria-label]="action.label"
+                  [attr.title]="action.label"
+                  (click)="runAction(action)"
+                >
+                  @if (action.textOnDesktop) {
+                    {{ action.label }}
+                  } @else {
+                    <dasar-icon [name]="action.icon" />
+                  }
+                </dasar-button>
+              }
+            </div>
+            <div class="docs-navbar-hamburger">
+              <dasar-button
+                radius="md"
+                icon-only
+                appearance="outline"
+                variant="secondary"
+                aria-label="Open menu"
+                aria-haspopup="dialog"
+                [attr.aria-expanded]="menuOpen()"
+                (click)="menuOpen.set(true)"
+              >
+                <dasar-icon name="menu-2" />
+              </dasar-button>
+            </div>
           </div>
         </dasar-card>
       }
@@ -77,6 +110,9 @@
         }
       </div>
       @for (key of [customize.renderKey()]; track key) {
+        <dasar-drawer [(show)]="pagesOpen" placement="left" label="Pages" width="280px">
+          <doc-nav (navigated)="pagesOpen.set(false)" />
+        </dasar-drawer>
         <dasar-drawer [(show)]="menuOpen" placement="right" label="Menu" width="280px">
           <div class="docs-menu-actions">
             @for (action of actions(); track action.key) {
@@ -92,6 +128,7 @@
             }
           </div>
         </dasar-drawer>
+        <doc-search [open]="search.open()" (closed)="search.open.set(false)"></doc-search>
         <doc-customize-modal
           [open]="customizeOpen()"
           (closed)="customizeOpen.set(false)"

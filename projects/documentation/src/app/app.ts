@@ -1,6 +1,7 @@
-import { getDocsContent } from './docs-content.generated';
+import { docsVersion } from './docs-version.generated';
 import {
   DasarThemeProviderComponent,
+  DasarThemeService,
   DasarBreakpointService,
   DasarButtonComponent,
   DasarCardComponent,
@@ -17,17 +18,18 @@ import { CommonModule } from '@angular/common';
 import { DocCustomizeService } from './services/doc-customize.service';
 import { DocCustomizeModalComponent } from './components/doc-customize-modal.component';
 import { DasarUiLogoComponent } from './components/dasar-ui-logo.component';
+import { DocNavComponent } from './layouts/doc-navigation';
+import { DocSearchComponent } from './search/doc-search.component';
+import { DocSearchService } from './search/doc-search.service';
 
 interface HeaderAction {
-  key: 'changelog' | 'github' | 'npm' | 'customize' | 'theme';
+  key: 'changelog' | 'github' | 'npm' | 'customize' | 'theme' | 'design';
   label: string;
   icon: string;
   variant: 'primary' | 'secondary' | 'danger';
   appearance: 'solid' | 'outline';
   textOnDesktop?: boolean;
 }
-
-const packageJson = getDocsContent('projects/dasar-ui/package.json');
 
 @Component({
   imports: [
@@ -43,6 +45,8 @@ const packageJson = getDocsContent('projects/dasar-ui/package.json');
     DasarToastComponent,
     DocCustomizeModalComponent,
     DasarUiLogoComponent,
+    DocNavComponent,
+    DocSearchComponent,
   ],
   providers: [
     {
@@ -58,9 +62,13 @@ const packageJson = getDocsContent('projects/dasar-ui/package.json');
 })
 export class App {
   protected readonly customize = inject(DocCustomizeService);
+  protected readonly search = inject(DocSearchService);
+  private readonly theme = inject(DasarThemeService);
   private readonly breakpoint = inject(DasarBreakpointService);
   protected readonly customizeOpen = signal(false);
   protected readonly menuOpen = signal(false);
+  // The page list opens from the top bar below 768px, where the sidebar is hidden
+  protected readonly pagesOpen = signal(false);
   protected readonly logoVariant = computed(() =>
     this.customize.mode() === 'dark' ? 'horizontal-dark' : 'horizontal-light',
   );
@@ -89,6 +97,13 @@ export class App {
       appearance: 'outline',
     },
     {
+      key: 'design',
+      label: this.theme.newDesign() ? 'New design on: turn off' : 'New design off: turn on',
+      icon: this.theme.newDesign() ? 'wand' : 'wand-off',
+      variant: this.theme.newDesign() ? 'primary' : 'secondary',
+      appearance: this.theme.newDesign() ? 'solid' : 'outline',
+    },
+    {
       key: 'theme',
       label: this.customize.mode() === 'light' ? 'Dark mode' : 'Light mode',
       icon: this.customize.mode() === 'light' ? 'moon' : 'sun',
@@ -96,16 +111,33 @@ export class App {
       appearance: 'solid',
     },
   ]);
-  protected readonly version: string = (typeof packageJson === 'string'
-    ? (JSON.parse(packageJson) as { version: string })
-    : (packageJson as unknown as { version: string })
-  ).version;
+  protected readonly version: string = docsVersion;
   protected readonly latestVersion = signal<string | null>(null);
 
   constructor() {
+    // Ctrl+K or Cmd+K opens the search anywhere, and / opens it when no field has the focus
+    if (isPlatformBrowser(inject(PLATFORM_ID))) {
+      document.addEventListener('keydown', (event) => {
+        const target = event.target as HTMLElement | null;
+        const typing =
+          !!target &&
+          (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable);
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          this.search.show();
+        } else if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey) {
+          event.preventDefault();
+          this.search.show();
+        }
+      });
+    }
+
     // The menu only exists on small screens, so close it when the window grows.
     effect(() => {
-      if (!this.breakpoint.smAndDown()) this.menuOpen.set(false);
+      if (!this.breakpoint.smAndDown()) {
+        this.menuOpen.set(false);
+        this.pagesOpen.set(false);
+      }
     });
 
     if (isPlatformBrowser(inject(PLATFORM_ID))) {
@@ -125,6 +157,10 @@ export class App {
   }
 
   protected runAction(action: HeaderAction, fromMenu = false) {
+    if (action.key === 'design') {
+      this.theme.setNewDesign(!this.theme.newDesign());
+      return;
+    }
     if (action.key === 'theme') {
       this.customize.toggleMode();
       return;

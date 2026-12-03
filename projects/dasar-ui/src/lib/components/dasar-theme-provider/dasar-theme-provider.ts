@@ -1,4 +1,6 @@
 import {
+  designMap,
+  iconMap,
   datepickerMap,
   calendarMap,
   dividerMap,
@@ -101,7 +103,7 @@ export const defaultDarkCommonTokens: DasarThemeCommon = {
     '[attr.data-theme]': 'activeMode()',
   },
   template: `
-    <div class="dasar-theme-wrapper" #wrapper>
+    <div class="dasar-theme-wrapper" [ngClass]="wrapperClass" [ngStyle]="wrapperStyle" #wrapper>
       <ng-content></ng-content>
     </div>
   `,
@@ -128,6 +130,16 @@ export const defaultDarkCommonTokens: DasarThemeCommon = {
         padding: 0;
         margin: 0;
       }
+      :host-context(:where([data-dasar-design='on'])) .dasar-theme-wrapper {
+        transition-duration: var(--dasar-ds-duration-250);
+        --dasar-theme-text-secondary-color: var(--dasar-ds-text-secondary-color);
+        --dasar-theme-text-primary-accent-color: var(--dasar-ds-text-primary-accent-color);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :host .dasar-theme-wrapper {
+          transition: none;
+        }
+      }
     `,
   ],
   providers: [
@@ -141,6 +153,10 @@ export class DasarThemeProviderComponent implements OnChanges {
   private parentProvider = inject(DASAR_THEME_PROVIDER, { optional: true, skipSelf: true });
   public activeMode = signal<DasarThemeMode>('light');
   private previouslyInjectedVars: string[] = [];
+  private previouslyInjectedPaletteVars: string[] = [];
+
+  @Input('wrapper-class') wrapperClass = '';
+  @Input('wrapper-style') wrapperStyle: Record<string, string | number | null> | null = null;
 
   @Input() componentConfig?: DasarComponentConfig;
   @Input() tokenConfig?: DasarThemeConfig['tokens'];
@@ -189,8 +205,8 @@ export class DasarThemeProviderComponent implements OnChanges {
     if (changes['tokenConfig']) {
       this.applyTokenConfig(hostElement);
     }
-    if (changes['colorConfig'] && this.colorConfig) {
-      this.injectColors(hostElement, this.colorConfig);
+    if (changes['colorConfig']) {
+      this.applyColors(hostElement);
     }
   }
 
@@ -201,12 +217,21 @@ export class DasarThemeProviderComponent implements OnChanges {
   }
 
   private applyTokenConfig(hostElement: any) {
+    this.applyColors(hostElement);
     this.previouslyInjectedVars.forEach((cssVar) => {
       hostElement.style.removeProperty(cssVar);
     });
     this.previouslyInjectedVars = [];
 
     const currentMode = this.activeMode();
+    const designTokens = this.tokenConfig?.[currentMode]?.design;
+    if (designTokens) {
+      this.injectMappedTokens({
+        element: hostElement,
+        payload: designTokens,
+        dictionary: designMap,
+      });
+    }
 
     const baseCommonTokens = this.parentProvider
       ? this.parentProvider.getResolvedCommonTokens(currentMode)
@@ -215,6 +240,8 @@ export class DasarThemeProviderComponent implements OnChanges {
         : defaultDarkCommonTokens;
     const overrideCommonTokens = this.tokenConfig?.[currentMode]?.common || {};
     const commonTokens = { ...baseCommonTokens, ...overrideCommonTokens };
+    hostElement.style.setProperty('--dasar-theme-text-color', commonTokens.textPrimaryColor);
+    this.previouslyInjectedVars.push('--dasar-theme-text-color');
     if (commonTokens) {
       this.injectMappedTokens({
         element: hostElement,
@@ -223,6 +250,10 @@ export class DasarThemeProviderComponent implements OnChanges {
       });
     }
 
+    const iconTokens = this.tokenConfig?.[currentMode]?.icon || this.tokenConfig?.light?.icon;
+    if (iconTokens) {
+      this.injectMappedTokens({ element: hostElement, payload: iconTokens, dictionary: iconMap });
+    }
     const buttonTokens = this.tokenConfig?.[currentMode]?.button || this.tokenConfig?.light?.button;
     if (buttonTokens) {
       this.injectMappedTokens({
@@ -474,6 +505,12 @@ export class DasarThemeProviderComponent implements OnChanges {
     });
   }
 
+  private applyColors(element: HTMLElement) {
+    this.previouslyInjectedPaletteVars.forEach((cssVar) => element.style.removeProperty(cssVar));
+    this.previouslyInjectedPaletteVars = [];
+    if (this.colorConfig) this.injectColors(element, this.colorConfig);
+  }
+
   private injectColors(element: HTMLElement, colors: DasarThemeColors) {
     Object.entries(colors).forEach(([paletteName, shades]) => {
       if (shades && typeof shades === 'object') {
@@ -481,7 +518,7 @@ export class DasarThemeProviderComponent implements OnChanges {
           if (value !== undefined && value !== null) {
             const cssVar = `--dasar-${paletteName}-${shadeKey}`;
             element.style.setProperty(cssVar, String(value));
-            this.previouslyInjectedVars.push(cssVar);
+            this.previouslyInjectedPaletteVars.push(cssVar);
           }
         });
       }

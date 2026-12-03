@@ -55,6 +55,17 @@
 
   <doc-example-component
     [codes]="[
+      { label: 'HTML', lang: 'html', value: formInputsHtml },
+      { label: 'TypeScript', lang: 'typescript', value: formInputsTs },
+    ]"
+    title="Form with all inputs"
+    description="A card holding every form input, for checking that the inputs follow the size and spacing of the component."
+  >
+    <app-card-form-inputs-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
       { label: 'HTML', lang: 'html', value: radiusHtml },
       { label: 'TypeScript', lang: 'typescript', value: radiusTs },
     ]"
@@ -72,4 +83,76 @@
   >
     <app-card-custom-style-example />
   </doc-example-component>
+  <doc-note reference-slot title="Footer padding and gap" icon="layout-bottombar" scope="both">
+    <p lead>The footer is as roomy as the card, and its buttons are spaced like the header.</p>
+    <dl facts>
+      <dt>Design off</dt>
+      <dd>About 7px above and below, 14px at the sides</dd>
+      <dt>Design on, relaxed</dt>
+      <dd>16px on every side</dd>
+      <dt>Design on, compact</dt>
+      <dd>8px on every side</dd>
+      <dt>Gap between buttons</dt>
+      <dd>The same spacing, 8px with the design on</dd>
+      <dt>Change it</dt>
+      <dd>
+        <code>--dasar-card-normal-actions-padding</code> <code>--dasar-card-actions-gap</code>
+      </dd>
+    </dl>
+  </doc-note>
+
+  <doc-note reference-slot title="Close button corner" icon="corner-down-right" scope="both">
+    <p lead>
+      The close button corner follows a matching curve, so it stays parallel with the card corner.
+    </p>
+    <p>
+      The close corner is the card corner minus the gap minus the border width, and never below 0.
+      Size names mean the same corner as on a button.
+    </p>
+    <div callout kind="tip" label="Tip">
+      An app that changes the card radius moves both curves, so nothing else needs to change.
+    </div>
+    <div callout kind="compat" label="Radius name">
+      Components inside follow the radius name. With <code>none</code> the footer buttons are
+      square, unless a button sets its own radius.
+    </div>
+    <dl facts>
+      <dt>Bordered md card</dt>
+      <dd>8px card corner, 3px close corner</dd>
+      <dt>Borderless md card</dt>
+      <dd>8px card corner, 4px close corner</dd>
+      <dt>sm</dt>
+      <dd>4px</dd>
+      <dt>md</dt>
+      <dd>8px</dd>
+      <dt>lg</dt>
+      <dd>12px</dd>
+      <dt>xl</dt>
+      <dd>16px</dd>
+    </dl>
+  </doc-note>
+
+  <doc-note reference-slot title="Where slots go" icon="puzzle" scope="both">
+    <p lead>Place each slot directly inside <code>dasar-card</code>.</p>
+    <p>
+      This keeps the slots of a nested card, modal or drawer from opening an empty section in the
+      outer one.
+    </p>
+    <div callout kind="warning" label="Not detected">
+      A slot inside a plain wrapper element is not found, so its section does not open.
+    </div>
+    <dl facts>
+      <dt>Works</dt>
+      <dd>A slot element directly in the card</dd>
+      <dt>Works</dt>
+      <dd>A slot element inside <code>&#64;if</code></dd>
+      <dt>Works</dt>
+      <dd>
+        An <code>ng-container</code> that carries the slot attribute, such as
+        <code>&lt;ng-container action-slot&gt;</code>
+      </dd>
+      <dt>Not detected</dt>
+      <dd>A slot inside a plain wrapper element</dd>
+    </dl>
+  </doc-note>
 </docs-layout>

@@ -2,14 +2,15 @@
   ngpDialog
   class="dasar-modal-container appearance-{{ appearance }} size-{{ size }} radius-{{
     radius
-  }} spacing-{{ spacing }}"
+  }} spacing-{{ spacingBase }}"
+  [class.spacing-relaxed]="spacing === 'relaxed'"
   [class.full-width]="fullWidth"
   [style.width]="resolvedWidth"
   [ngClass]="containerClass"
   [ngStyle]="containerStyle"
   [attr.aria-label]="label || null"
 >
-  @if (label || hasHeader || closable || hasClose) {
+  @if (label || hasHeader || closable || hasClose || hasExtraHeader) {
     <div
       class="dasar-modal-header"
       [class.fluid]="headerFluid"
@@ -23,26 +24,54 @@
           <span class="dasar-modal-title">{{ label }}</span>
         }
       </div>
-      @if (hasClose || closable) {
-        <div class="dasar-modal-close" [ngClass]="closeClass" [ngStyle]="closeStyle">
-          @if (hasClose) {
-            <ng-content select="[close-slot]"></ng-content>
-          } @else {
-            <dasar-button variant="ghost" icon-only aria-label="Close" [size]="size" (click)="close()">
-              <dasar-icon name="x"></dasar-icon>
-            </dasar-button>
+      @if (hasClose || closable || hasExtraHeader) {
+        <div
+          class="dasar-modal-extra-header"
+          [ngClass]="extraHeaderClass"
+          [ngStyle]="extraHeaderStyle"
+        >
+          @if (hasExtraHeader) {
+            <ng-content select="[extra-header-slot]"></ng-content>
+          }
+          @if (hasClose || closable) {
+            <div
+              class="dasar-modal-close"
+              [class.built-in]="!hasClose"
+              [ngClass]="closeClass"
+              [ngStyle]="closeStyle"
+            >
+              @if (hasClose) {
+                <ng-content select="[close-slot]"></ng-content>
+              } @else {
+                <dasar-button
+                  variant="ghost"
+                  icon-only
+                  aria-label="Close"
+                  [size]="size"
+                  (click)="close()"
+                >
+                  <dasar-icon name="x"></dasar-icon>
+                </dasar-button>
+              }
+            </div>
           }
         </div>
       }
     </div>
   }
-  <div class="dasar-modal-body" [class.fluid]="bodyFluid" [ngClass]="bodyClass" [ngStyle]="bodyStyle">
+  <div
+    class="dasar-modal-body"
+    [class.fluid]="bodyFluid"
+    [ngClass]="bodyClass"
+    [ngStyle]="bodyStyle"
+  >
     <ng-content></ng-content>
   </div>
   @if (hasAction) {
     <div
       class="dasar-modal-actions"
       [class.fluid]="actionFluid"
+      [attr.data-align]="actionAlign || null"
       [ngClass]="actionClass"
       [ngStyle]="actionStyle"
     >
