@@ -11,6 +11,7 @@ import { ThemingLightDarkExample } from './examples/light-dark/theming-light-dar
 import { ThemingGlobalThemeExample } from './examples/global-theme/theming-global-theme.example';
 import { ThemingCssOverrideExample } from './examples/css-override/theming-css-override.example';
 import { DocNoteComponent } from '../../components/doc-note.component';
+import { DasarAlertComponent } from 'dasar-ui';
 
 // prettier-ignore
 const customTokensHtml = getDocsContent('projects/documentation/src/app/pages/theming/examples/custom-tokens/theming-custom-tokens.example.html');
@@ -41,6 +42,7 @@ const cssOverrideCss = getDocsContent('projects/documentation/src/app/pages/them
 
 @Component({
   imports: [
+    DasarAlertComponent,
     DocNoteComponent,
     CommonModule,
     DasarTableComponent,

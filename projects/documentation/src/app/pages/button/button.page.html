@@ -93,12 +93,12 @@
       The span is always present. With the new design off it is <code>display: contents</code>, so
       it makes no box and the current layout, gap, clipping and no wrap stay on the native button
     </p>
-    <div callout kind="warning" label="Heads up">
+    <dasar-alert callout [live]="false" variant="warning" appearance="outline" title="Heads up">
       A selector aimed at a direct child of the native button, such as
       <code>.dasar-button-native &gt; my-icon</code>, no longer matches in either mode because the
       content is one level deeper. Select the projected element itself, or use
       <code>button-class</code> and <code>button-style</code> for the native button
-    </div>
+    </dasar-alert>
     <p>
       With the new design on, the native button stops clipping and the content span takes over the
       centring, the gap, the hidden overflow and label wrapping. A <code>gap</code> set on

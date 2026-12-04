@@ -38,9 +38,11 @@ const radiusSpacingHtml = getDocsContent('projects/documentation/src/app/pages/d
 const radiusSpacingTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/radius-spacing/drawer-radius-spacing.example.ts');
 
 import { DocNoteComponent } from '../../components/doc-note.component';
+import { DasarAlertComponent } from 'dasar-ui';
 
 @Component({
   imports: [
+    DasarAlertComponent,
     DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
