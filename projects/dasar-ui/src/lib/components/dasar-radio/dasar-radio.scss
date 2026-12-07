@@ -49,6 +49,14 @@ button.dasar-radio-native {
   cursor: pointer;
 }
 
+.dasar-radio.fluid .dasar-radio-container {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
 .dasar-radio-circle {
   position: relative;
   display: inline-flex;
@@ -152,5 +160,27 @@ button.dasar-radio-native:focus-visible .dasar-radio-circle {
 
   &.disabled {
     opacity: var(--dasar-radio-disabled-opacity, 0.5);
+  }
+}
+
+.dasar-radio-circle.appearance-borderless {
+  border: 0;
+  box-shadow: none;
+  outline: none;
+
+  &:not(.checked) {
+    background: var(--dasar-theme-bg-hover-color);
+  }
+}
+
+:where([data-dasar-design='on']) {
+  .dasar-radio-circle::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: max(100%, var(--dasar-ds-target-min));
+    height: max(100%, var(--dasar-ds-target-min));
   }
 }
