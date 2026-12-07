@@ -974,7 +974,7 @@
     }
 
     .calendar-grid-wrapper {
-      padding: 0 var(--dasar-space-2);
+      padding: 0 var(--dasar-space-base);
     }
 
     .calendar-grid {
@@ -1008,7 +1008,7 @@
 
     .weekday-header.dashboard-mobile-weekday {
       box-sizing: border-box;
-      padding: 4px var(--dasar-space-2);
+      padding: 4px var(--dasar-space-base);
       justify-content: center;
       align-items: center;
       display: flex;

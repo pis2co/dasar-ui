@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.43.1](https://github.com/pis2co/dasar-ui/compare/v3.43.0...v3.43.1) (2026-12-05)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **calendar:** the grid wrapper and the compact row padding used a spacing variable that does not exist, so they rendered with no side padding; they now use `--dasar-space-base`
+
+#### Removed
+
+* none
+
 ### [3.43.0](https://github.com/pis2co/dasar-ui/compare/v3.42.0...v3.43.0) (2026-12-05)
 
 #### Added
