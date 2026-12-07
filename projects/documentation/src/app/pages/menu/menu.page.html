@@ -26,6 +26,16 @@
 
   <doc-example-component
     [codes]="[
+      { label: 'HTML', lang: 'html', value: fluidHtml },
+      { label: 'TypeScript', lang: 'typescript', value: fluidTs },
+    ]"
+    title="Fluid"
+  >
+    <app-menu-fluid-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
       { label: 'HTML', lang: 'html', value: placementHtml },
       { label: 'TypeScript', lang: 'typescript', value: placementTs },
     ]"
@@ -129,7 +139,7 @@
       <code>fluid</code> now also sets the panel padding to zero, in both modes. With the new design
       on, an item has a minimum height equal to the height of a button of the same size name, so
       32px at <code>sm</code>, 40px at <code>md</code> and 48px at <code>lg</code>. Items stack with
-      no gap and the list is a column of targets, so a stacked item is below the 44px target that a
+      no gap and the list is a column of targets, so a stacked item is below the 35px target that a
       button reaches with its centred hit area. The item text and padding stay as above
     </p>
     <dasar-alert callout [live]="false" variant="warning" appearance="outline" title="Partly fixed">

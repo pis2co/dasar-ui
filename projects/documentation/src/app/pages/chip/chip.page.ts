@@ -4,12 +4,18 @@ import { DocExampleComponent } from '../../components/doc-example.component';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 
+import { ChipFluidExample } from './examples/fluid/chip-fluid.example';
 import { ChipVariantExample } from './examples/variant/chip-variant.example';
 import { ChipAppearanceExample } from './examples/appearance/chip-appearance.example';
 import { ChipRadiusExample } from './examples/radius/chip-radius.example';
 import { ChipSizesExample } from './examples/sizes/chip-sizes.example';
 import { ChipMoreExample } from './examples/more/chip-more.example';
 import { ChipSlotsExample } from './examples/slots/chip-slots.example';
+
+// prettier-ignore
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/chip/examples/fluid/chip-fluid.example.html');
+// prettier-ignore
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/chip/examples/fluid/chip-fluid.example.ts');
 
 // prettier-ignore
 // @ts-ignore - raw example
@@ -58,6 +64,7 @@ import { DasarAlertComponent } from 'dasar-ui';
 
 @Component({
   imports: [
+    ChipFluidExample,
     DasarAlertComponent,
     DocNoteComponent,
     CommonModule,
@@ -75,6 +82,9 @@ import { DasarAlertComponent } from 'dasar-ui';
   standalone: true,
 })
 export class ChipDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
+
   protected variantHtml = variantHtml;
   protected variantTs = variantTs;
 

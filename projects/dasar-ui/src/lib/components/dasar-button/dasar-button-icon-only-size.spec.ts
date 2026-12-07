@@ -243,7 +243,7 @@ describe('DasarButton icon only size against the design rule', () => {
     expect(
       compact(minHeight?.value ?? ''),
       'contracts section 9.1 still applies to a labelled button',
-    ).toBe(compact('var(--dasar-btn-height-md, 0px)'));
+    ).toBe(compact('var(--dasar-btn-height-md, var(--dasar-ds-control-height-md))'));
   });
 
   it('leaves the fluid box alone, because A8 owns the fluid height in both modes', async () => {

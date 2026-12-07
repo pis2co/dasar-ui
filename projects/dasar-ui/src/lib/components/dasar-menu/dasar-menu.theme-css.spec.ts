@@ -216,8 +216,8 @@ describe('DasarMenu design CSS cascade', () => {
       .join(' ');
     expect(
       designBody,
-      'the panel padding must become the 4px design value with the component override first',
-    ).toContain('padding: var(--dasar-menu-panel-padding, var(--dasar-ds-space-4))');
+      'the panel padding keeps the old height with the component override first',
+    ).toContain('padding: var(--dasar-menu-panel-padding, var(--dasar-space-1))');
     expect(
       designBody,
       'the panel shadow must become the second elevation with the component override first',
@@ -540,7 +540,9 @@ describe('DasarMenu design CSS cascade', () => {
     const designGap = findDesignRule(
       rules,
       'the item gap rule',
-      (rule) => baseSelector(rule) === '.dasar-menu-item' && rule.body.includes('gap'),
+      (rule) =>
+        baseSelector(rule) === '.dasar-menu-item:not(:where(.dasar-menu-panel.fluid *))' &&
+        rule.body.includes('gap'),
     );
     expect(
       designGap.body,
@@ -571,8 +573,8 @@ describe('DasarMenu design CSS cascade', () => {
     );
     expect(
       designDivider.body,
-      'the divider vertical margin must become the 4px design value with the override first',
-    ).toContain('margin: var(--dasar-menu-divider-margin-vertical, var(--dasar-ds-space-4)) 0');
+      'the divider vertical margin keeps the old panel height with the override first',
+    ).toContain('margin: var(--dasar-menu-divider-margin-vertical, var(--dasar-space-1)) 0');
     expect(
       designDivider.index,
       'the design divider rule must come after the base divider rule',
@@ -740,8 +742,8 @@ describe('DasarMenu design CSS cascade', () => {
       },
       {
         size: 'md',
-        height: 'calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8))',
-        chain: /min-height:\s*calc\(var\(--dasar-ds-space-32\) \+ var\(--dasar-ds-space-8\)\)/,
+        height: 'var(--dasar-ds-control-height-md)',
+        chain: /min-height:\s*var\(--dasar-ds-control-height-md\)/,
       },
       {
         size: 'lg',
@@ -761,6 +763,11 @@ describe('DasarMenu design CSS cascade', () => {
         rule.body,
         `contracts section 0a, changed on 2026-12-01, gives a size-${row.size} item the button height ${row.height} as its minimum height`,
       ).toMatch(row.chain);
+      if (row.size === 'md') {
+        expect(rule.body).toContain(
+          'padding-block: var(--dasar-menu-item-padding-vertical, var(--dasar-space-base))',
+        );
+      }
     }
 
     const targetMinimum = rules.filter(
@@ -771,7 +778,7 @@ describe('DasarMenu design CSS cascade', () => {
     );
     expect(
       targetMinimum,
-      'contracts section 0a drops the 44px target as an item minimum height, because stacked items became far taller than a button',
+      'contracts section 0a drops the 35px target as an item minimum height, because stacked items became far taller than a button',
     ).toEqual([]);
 
     const borderBox = findDesignRule(

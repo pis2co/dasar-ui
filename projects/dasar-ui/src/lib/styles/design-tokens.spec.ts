@@ -68,7 +68,7 @@ Object.assign(shared, {
   '--dasar-ds-duration-150': '150ms',
   '--dasar-ds-duration-250': '250ms',
   '--dasar-ds-easing': 'cubic-bezier(0.2, 0, 0, 1)',
-  '--dasar-ds-target-min': 'max(2.75rem, 44px)',
+  '--dasar-ds-target-min': 'max(2.1875rem, 35px)',
   '--dasar-ds-focus-ring-width': '2px',
   '--dasar-ds-focus-ring-offset': '2px',
 });

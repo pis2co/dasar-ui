@@ -31,7 +31,7 @@
   --dasar-ds-duration-150: 150ms;
   --dasar-ds-duration-250: 250ms;
   --dasar-ds-easing: cubic-bezier(0.2, 0, 0, 1);
-  --dasar-ds-target-min: max(2.75rem, 44px);
+  --dasar-ds-target-min: max(2.1875rem, 35px);
   --dasar-ds-focus-ring-width: 2px;
   --dasar-ds-focus-ring-offset: 2px;
 }
@@ -321,22 +321,11 @@ $dasar-warning-800: #92400e;
   --dasar-theme-text-color: #{$dasar-neutral-900};
 }
 
-// Design on. One height per size for buttons, icon buttons, inputs, selects, number inputs,
-// datepickers and pins, so they sit level in a row. It is the height of a label button: padding
-// above and below (half of the side padding), the text line height and the 2px of border. xs is
-// 24px. Components read it as the fallback of their own height variable
+// A fixed height ladder keeps buttons and fields level when they share a row
 :where([data-dasar-design='on']) {
-  --dasar-ds-control-height-xs: var(--dasar-ds-space-24);
-  --dasar-ds-control-height-sm: calc(
-    var(--dasar-ds-space-4) * 2 + var(--dasar-ds-line-height-14) + 2px
-  );
-  --dasar-ds-control-height-md: calc(
-    var(--dasar-ds-space-8) * 2 + var(--dasar-ds-line-height-14) + 2px
-  );
-  --dasar-ds-control-height-lg: calc(
-    var(--dasar-ds-space-8) * 2 + var(--dasar-ds-line-height-16) + 2px
-  );
-  --dasar-ds-control-height-xl: calc(
-    (var(--dasar-ds-space-8) + var(--dasar-ds-space-4)) * 2 + var(--dasar-ds-line-height-20) + 2px
-  );
+  --dasar-ds-control-height-xs: 1.5rem;
+  --dasar-ds-control-height-sm: 1.75rem;
+  --dasar-ds-control-height-md: 2.1875rem;
+  --dasar-ds-control-height-lg: 2.625rem;
+  --dasar-ds-control-height-xl: 3.0625rem;
 }

@@ -15,6 +15,16 @@
 
   <doc-example-component
     [codes]="[
+      { label: 'HTML', lang: 'html', value: fluidHtml },
+      { label: 'TypeScript', lang: 'typescript', value: fluidTs },
+    ]"
+    title="Fluid"
+  >
+    <app-chip-fluid-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
       { label: 'HTML', lang: 'html', value: appearanceHtml },
       { label: 'TypeScript', lang: 'typescript', value: appearanceTs },
     ]"
@@ -145,7 +155,7 @@
       first time, at 2px with a 2px offset under the design and 3px without it
     </p>
     <p>
-      The chip gets the same 44px hit area as a button, and the remove control gets one too. The two
+      The chip gets the same 35px hit area as a button, and the remove control gets one too. The two
       may overlap on a small chip, and the remove control is painted later, so it wins there. A
       parent with clipped overflow cuts both
     </p>

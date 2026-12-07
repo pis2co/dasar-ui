@@ -4,6 +4,12 @@ import { DasarCardComponent, DasarIconComponent } from 'dasar-ui';
 import { CommonModule } from '@angular/common';
 import { IconSearchComponent } from './icon-search.component';
 import { Component } from '@angular/core';
+import { IconFluidExample } from './examples/fluid/icon-fluid.example';
+import { getDocsContent } from '../../docs-content.generated';
+
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/icon/examples/fluid/icon-fluid.example.html');
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/icon/examples/fluid/icon-fluid.example.ts');
+
 
 @Component({
   imports: [
@@ -13,12 +19,15 @@ import { Component } from '@angular/core';
     DasarIconComponent,
     DocExampleComponent,
     IconSearchComponent,
+    IconFluidExample,
   ],
   templateUrl: './icon.page.html',
   selector: 'app-icon-page',
   standalone: true,
 })
 export class IconDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
   protected readonly apiProps: DocApiProperty[] = [
     {
       name: 'name',

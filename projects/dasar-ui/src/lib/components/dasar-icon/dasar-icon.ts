@@ -106,7 +106,7 @@ export class DasarIcon implements OnInit {
     return `dasar-icon size-${this.size}`;
   }
   get computedSize(): string | number {
-    if (this.themeService?.newDesign()) {
+    if (this.themeService?.newDesign() && !this.fluid) {
       switch (this.size) {
         case 'xs':
           return 12;
@@ -162,7 +162,7 @@ export class DasarIcon implements OnInit {
       .filter(Boolean)
       .join(' ');
     const width = this.computedSize;
-    const height = this.themeService?.newDesign() ? width : +width - 4;
+    const height = this.themeService?.newDesign() && !this.fluid ? width : +width - 4;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${escapeSvgAttribute(width)}" height="${escapeSvgAttribute(height)}" ${themeMarkers} viewBox="0 0 24 24" fill="none" color="${escapeSvgAttribute(this.color)}" stroke="${escapeSvgAttribute(this.color)}" stroke-width="${escapeSvgAttribute(this.stroke)}" stroke-linecap="round" stroke-linejoin="round" focusable="false" ${accessibility}>${inner}</svg>`;
     return this.sanitizer.bypassSecurityTrustHtml(svg);
   }

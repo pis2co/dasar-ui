@@ -189,8 +189,8 @@ $dasar-menu-item-sizes: (sm 8 8 14, md 8 16 14, lg 8 16 16);
 
 :where([data-dasar-design='on']) {
   .dasar-menu-panel {
-    --dasar-menu-current-padding: var(--dasar-menu-panel-padding, var(--dasar-ds-space-4));
-    padding: var(--dasar-menu-panel-padding, var(--dasar-ds-space-4));
+    --dasar-menu-current-padding: var(--dasar-menu-panel-padding, var(--dasar-space-1));
+    padding: var(--dasar-menu-panel-padding, var(--dasar-space-1));
     box-shadow: var(--dasar-menu-panel-shadow, var(--dasar-ds-elevation-2));
     animation: fadeIn var(--dasar-ds-duration-150) var(--dasar-ds-easing) forwards;
   }
@@ -217,14 +217,17 @@ $dasar-menu-item-sizes: (sm 8 8 14, md 8 16 14, lg 8 16 16);
   }
 
   // Section 0a, approved on 2026-12-01: an item is as tall as the button of the
-  // same size name and not the 44px target, because a stacked target made every
+  // same size name and not the 35px target, because a stacked target made every
   // item far taller than a button. The border box makes the minimum height the
   // drawn height, which is what a button does with its own height
   .dasar-menu-item {
-    gap: var(--dasar-menu-item-gap, var(--dasar-ds-space-8));
     transition: background-color var(--dasar-ds-duration-150) var(--dasar-ds-easing);
     box-sizing: border-box;
     min-width: 0;
+  }
+
+  .dasar-menu-item:not(:where(.dasar-menu-panel.fluid *)) {
+    gap: var(--dasar-menu-item-gap, var(--dasar-ds-space-8));
   }
 
   // A7: the label clips to one line and can shrink, so the ellipsis renders
@@ -236,7 +239,7 @@ $dasar-menu-item-sizes: (sm 8 8 14, md 8 16 14, lg 8 16 16);
   }
 
   @each $name, $vertical, $horizontal, $font in $dasar-menu-item-sizes {
-    .dasar-menu-panel.size-#{$name} .dasar-menu-item {
+    .dasar-menu-panel.size-#{$name} .dasar-menu-item:not(:where(.dasar-menu-panel.fluid *)) {
       padding: var(--dasar-menu-item-padding-vertical, var(--dasar-ds-space-#{$vertical}))
         var(--dasar-menu-item-padding-horizontal, var(--dasar-ds-space-#{$horizontal}));
       font-size: var(--dasar-ds-font-size-#{$font});
@@ -245,21 +248,22 @@ $dasar-menu-item-sizes: (sm 8 8 14, md 8 16 14, lg 8 16 16);
   }
 
   // The button height of the same size name, from contracts section 4.1, is the
-  // item minimum height. Stacked items are therefore below the 44px target
-  .dasar-menu-panel.size-sm .dasar-menu-item {
+  // item minimum height. Stacked items are therefore below the 35px target
+  .dasar-menu-panel.size-sm .dasar-menu-item:not(:where(.dasar-menu-panel.fluid *)) {
     min-height: var(--dasar-ds-space-32);
   }
 
-  .dasar-menu-panel.size-md .dasar-menu-item {
-    min-height: calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8));
+  .dasar-menu-panel.size-md .dasar-menu-item:not(:where(.dasar-menu-panel.fluid *)) {
+    min-height: var(--dasar-ds-control-height-md);
+    padding-block: var(--dasar-menu-item-padding-vertical, var(--dasar-space-base));
   }
 
-  .dasar-menu-panel.size-lg .dasar-menu-item {
+  .dasar-menu-panel.size-lg .dasar-menu-item:not(:where(.dasar-menu-panel.fluid *)) {
     min-height: var(--dasar-ds-space-48);
   }
 
   .dasar-menu-divider {
-    margin: var(--dasar-menu-divider-margin-vertical, var(--dasar-ds-space-4)) 0;
+    margin: var(--dasar-menu-divider-margin-vertical, var(--dasar-space-1)) 0;
   }
 
   .dasar-menu-item:focus-visible:not(.disabled) {

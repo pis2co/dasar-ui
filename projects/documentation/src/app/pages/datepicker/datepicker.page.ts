@@ -14,6 +14,7 @@ import { DatepickerRangeExample } from './examples/range/datepicker-range.exampl
 import { DatepickerSlotsExample } from './examples/slots/datepicker-slots.example';
 import { DatepickerTimepickerExample } from './examples/timepicker/datepicker-timepicker.example';
 import { DatepickerDatetimeExample } from './examples/datetime/datepicker-datetime.example';
+import { DatepickerFluidExample } from './examples/fluid/datepicker-fluid.example';
 
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/basic/datepicker-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/basic/datepicker-basic.example.ts');
@@ -35,12 +36,15 @@ const timepickerHtml = getDocsContent('projects/documentation/src/app/pages/date
 const timepickerTs = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/timepicker/datepicker-timepicker.example.ts');
 const datetimeHtml = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/datetime/datepicker-datetime.example.html');
 const datetimeTs = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/datetime/datepicker-datetime.example.ts');
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/fluid/datepicker-fluid.example.html');
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/fluid/datepicker-fluid.example.ts');
 
 @Component({
   imports: [
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DatepickerFluidExample,
     DatepickerBasicExample,
     DatepickerRangeExample,
     DatepickerAppearanceExample,
@@ -57,6 +61,8 @@ const datetimeTs = getDocsContent('projects/documentation/src/app/pages/datepick
   standalone: true,
 })
 export class DatepickerDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
   public basicHtml = basicHtml;
   public basicTs = basicTs;
   public rangeHtml = rangeHtml;

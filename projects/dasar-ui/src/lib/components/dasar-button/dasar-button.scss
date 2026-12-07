@@ -503,12 +503,10 @@ $dasar-btn-corners: (
     gap: var(--dasar-btn-gap, var(--dasar-ds-space-8));
   }
 
-  // The vertical padding is half of the horizontal one, so a label button is wider than it is
-  // tall. The padding and the line height give the height, and `--dasar-btn-height-*` sets a minimum. xs keeps its 24px height. An icon only
-  // button resets the padding below and stays square
+  // A shared minimum keeps controls level while auto height lets wrapped labels grow
   .dasar-button-native.size-xs {
     height: auto;
-    min-height: var(--dasar-btn-height-xs, var(--dasar-ds-space-24));
+    min-height: var(--dasar-btn-height-xs, var(--dasar-ds-control-height-xs));
     padding: 0 var(--dasar-btn-padding-horizontal-xs, var(--dasar-ds-space-8));
     font-size: var(--dasar-ds-font-size-12);
     line-height: var(--dasar-ds-line-height-12);
@@ -516,11 +514,10 @@ $dasar-btn-corners: (
 
   .dasar-button-native.size-sm {
     height: auto;
-    min-height: var(--dasar-btn-height-sm, 0px);
-    padding: var(
-        --dasar-btn-padding-vertical-sm,
-        calc(var(--dasar-btn-padding-horizontal-sm, var(--dasar-ds-space-8)) * 0.5)
-      )
+    min-height: var(--dasar-btn-height-sm, var(--dasar-ds-control-height-sm));
+    // The 28px minimum is below a single line with 4px vertical padding
+    // A 2px default lets the minimum set the height while wrapped labels grow
+    padding: var(--dasar-btn-padding-vertical-sm, 0.125rem)
       var(--dasar-btn-padding-horizontal-sm, var(--dasar-ds-space-8));
     font-size: var(--dasar-ds-font-size-14);
     line-height: var(--dasar-ds-line-height-14);
@@ -528,11 +525,8 @@ $dasar-btn-corners: (
 
   .dasar-button-native.size-md {
     height: auto;
-    min-height: var(--dasar-btn-height-md, 0px);
-    padding: var(
-        --dasar-btn-padding-vertical-md,
-        calc(var(--dasar-btn-padding-horizontal-md, var(--dasar-ds-space-16)) * 0.5)
-      )
+    min-height: var(--dasar-btn-height-md, var(--dasar-ds-control-height-md));
+    padding: var(--dasar-btn-padding-vertical-md, var(--dasar-ds-space-4))
       var(--dasar-btn-padding-horizontal-md, var(--dasar-ds-space-16));
     font-size: var(--dasar-ds-font-size-14);
     line-height: var(--dasar-ds-line-height-14);
@@ -540,11 +534,8 @@ $dasar-btn-corners: (
 
   .dasar-button-native.size-lg {
     height: auto;
-    min-height: var(--dasar-btn-height-lg, 0px);
-    padding: var(
-        --dasar-btn-padding-vertical-lg,
-        calc(var(--dasar-btn-padding-horizontal-lg, var(--dasar-ds-space-16)) * 0.5)
-      )
+    min-height: var(--dasar-btn-height-lg, var(--dasar-ds-control-height-lg));
+    padding: var(--dasar-btn-padding-vertical-lg, var(--dasar-ds-space-4))
       var(--dasar-btn-padding-horizontal-lg, var(--dasar-ds-space-16));
     font-size: var(--dasar-ds-font-size-16);
     line-height: var(--dasar-ds-line-height-16);
@@ -552,11 +543,8 @@ $dasar-btn-corners: (
 
   .dasar-button-native.size-xl {
     height: auto;
-    min-height: var(--dasar-btn-height-xl, 0px);
-    padding: var(
-        --dasar-btn-padding-vertical-xl,
-        calc(var(--dasar-btn-padding-horizontal-xl, var(--dasar-ds-space-24)) * 0.5)
-      )
+    min-height: var(--dasar-btn-height-xl, var(--dasar-ds-control-height-xl));
+    padding: var(--dasar-btn-padding-vertical-xl, var(--dasar-ds-space-4))
       var(--dasar-btn-padding-horizontal-xl, var(--dasar-ds-space-24));
     font-size: var(--dasar-ds-font-size-20);
     line-height: var(--dasar-ds-line-height-20);

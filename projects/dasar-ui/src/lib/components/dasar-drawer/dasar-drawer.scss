@@ -1,5 +1,57 @@
 @use '../../styles/theme.scss' as *;
 
+:where([data-dasar-design='on']) {
+  // Fluid sections retain the control geometry that determines their old height
+  .dasar-drawer-header.fluid .dasar-drawer-close {
+    @each $size, $font, $height in (xs, xs, 6), (sm, sm, 8), (md, base, 10), (lg, lg, 12), (xl, xl, 16) {
+      .dasar-button-native.size-#{$size} {
+        font-size: var(--dasar-font-size-#{$font});
+      }
+
+      &:not(.built-in) .dasar-button-native.size-#{$size} {
+        height: var(--dasar-btn-height-#{$size}, var(--dasar-space-#{$height}));
+        min-height: 0;
+        padding-block: 0;
+      }
+    }
+  }
+
+  .dasar-drawer-actions.fluid dasar-button:not([size]) .dasar-button-native {
+    font-size: var(--dasar-font-size-base);
+    height: var(--dasar-btn-height-md, var(--dasar-space-10));
+    min-height: 0;
+    padding-block: 0;
+  }
+}
+
+:where([data-dasar-design='on']) {
+  // The body fills the space left by its siblings, so their geometry must stay stable
+  .dasar-drawer-container:has(> .dasar-drawer-body.fluid) {
+    &.spacing-normal > .dasar-drawer-header {
+      padding: var(--dasar-drawer-header-padding, var(--dasar-space-base) var(--dasar-space-4));
+    }
+
+    &.spacing-normal > .dasar-drawer-actions {
+      padding: var(--dasar-drawer-actions-padding, var(--dasar-space-base) var(--dasar-space-4));
+    }
+
+    .dasar-drawer-close:not(.built-in) .dasar-button-native.size-sm {
+      font-size: var(--dasar-font-size-sm);
+      height: var(--dasar-btn-height-sm, var(--dasar-space-8));
+      min-height: 0;
+      padding-block: 0;
+    }
+
+    .dasar-drawer-actions dasar-button:not([size]) .dasar-button-native {
+      font-size: var(--dasar-font-size-base);
+      height: var(--dasar-btn-height-md, var(--dasar-space-10));
+      min-height: 0;
+      padding-block: 0;
+    }
+  }
+}
+
+
 .dasar-drawer {
   display: contents;
 }

@@ -2,6 +2,44 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.35.1](https://github.com/pis2co/dasar-ui/compare/v3.35.0...v3.35.1) (2026-12-05)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **modal:** a borderless modal no longer draws the line above its action area, so it shows no border and no divider lines; the Appearance example now says so
+
+#### Removed
+
+* none
+
+### [3.35.0](https://github.com/pis2co/dasar-ui/compare/v3.34.1...v3.35.0) (2026-12-04)
+
+#### Added
+
+* **docs:** a Fluid example on the card, chip, datepicker, drawer, icon, menu, modal and table pages, each showing the fluid component beside a normal one
+
+#### Changed
+
+* **design:** the new design control heights are a fixed ladder of 24, 28, 35, 42 and 49px for xs to xl, shared by the button, input, select, number input, datepicker, pin and pagination. The minimum hit area is 35px, and default chips, toggles and menus keep their old drawn heights. The old design is unchanged
+* **button:** in the new design a label button reaches its height with a minimum height and 4px vertical padding, so a label that wraps still grows the button
+* **design:** fluid menu, tabs, icon, modal and drawer sections measure the same as the old design again; fluid buttons, chips and the card sections that hold ladder controls keep the ladder heights, and card and modal padding still differs from the old design
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.34.1](https://github.com/pis2co/dasar-ui/compare/v3.34.0...v3.34.1) (2026-12-03)
 
 #### Added

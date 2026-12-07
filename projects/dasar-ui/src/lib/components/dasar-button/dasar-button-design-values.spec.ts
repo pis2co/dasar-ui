@@ -305,7 +305,7 @@ const withDesign = async (on: boolean, body: () => Promise<void> | void): Promis
 const SIZE_ROWS = [
   {
     size: 'xs',
-    height: 'var(--dasar-btn-height-xs, var(--dasar-ds-space-24))',
+    height: 'var(--dasar-btn-height-xs, var(--dasar-ds-control-height-xs))',
     padding: 'var(--dasar-btn-padding-horizontal-xs, var(--dasar-ds-space-8))',
     gap: 'var(--dasar-btn-gap, var(--dasar-ds-space-4))',
     font: 'var(--dasar-ds-font-size-12)',
@@ -313,9 +313,8 @@ const SIZE_ROWS = [
   },
   {
     size: 'sm',
-    // sm to xl: the vertical padding is half the horizontal one and gives the height, so the
-    // height variable is only a minimum that an app can raise
-    height: 'var(--dasar-btn-height-sm, 0px)',
+    // The control height token supplies a minimum so wrapped labels can grow
+    height: 'var(--dasar-btn-height-sm, var(--dasar-ds-control-height-sm))',
     padding: 'var(--dasar-btn-padding-horizontal-sm, var(--dasar-ds-space-8))',
     gap: 'var(--dasar-btn-gap, var(--dasar-ds-space-4))',
     font: 'var(--dasar-ds-font-size-14)',
@@ -323,7 +322,7 @@ const SIZE_ROWS = [
   },
   {
     size: 'md',
-    height: 'var(--dasar-btn-height-md, 0px)',
+    height: 'var(--dasar-btn-height-md, var(--dasar-ds-control-height-md))',
     padding: 'var(--dasar-btn-padding-horizontal-md, var(--dasar-ds-space-16))',
     gap: 'var(--dasar-btn-gap, var(--dasar-ds-space-8))',
     font: 'var(--dasar-ds-font-size-14)',
@@ -331,7 +330,7 @@ const SIZE_ROWS = [
   },
   {
     size: 'lg',
-    height: 'var(--dasar-btn-height-lg, 0px)',
+    height: 'var(--dasar-btn-height-lg, var(--dasar-ds-control-height-lg))',
     padding: 'var(--dasar-btn-padding-horizontal-lg, var(--dasar-ds-space-16))',
     gap: 'var(--dasar-btn-gap, var(--dasar-ds-space-8))',
     font: 'var(--dasar-ds-font-size-16)',
@@ -339,7 +338,7 @@ const SIZE_ROWS = [
   },
   {
     size: 'xl',
-    height: 'var(--dasar-btn-height-xl, 0px)',
+    height: 'var(--dasar-btn-height-xl, var(--dasar-ds-control-height-xl))',
     padding: 'var(--dasar-btn-padding-horizontal-xl, var(--dasar-ds-space-24))',
     gap: 'var(--dasar-btn-gap, var(--dasar-ds-space-8))',
     font: 'var(--dasar-ds-font-size-20)',
