@@ -18,6 +18,9 @@ import { CheckboxGroupLayoutExample } from './examples/group-layout/checkbox-gro
 import { CheckboxGroupValueFieldExample } from './examples/group-value-field/checkbox-group-value-field.example';
 import { CheckboxAdvancedThemeExample } from './examples/advanced-theme/checkbox-advanced-theme.example';
 
+import { CheckboxFluidExample } from './examples/fluid/checkbox-fluid.example';
+import { CheckboxFluidBorderlessExample } from './examples/fluid-borderless/checkbox-fluid-borderless.example';
+
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/checkbox/examples/basic/checkbox-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/checkbox/examples/basic/checkbox-basic.example.ts');
 
@@ -57,11 +60,18 @@ const groupValueFieldTs = getDocsContent('projects/documentation/src/app/pages/c
 const advancedThemeHtml = getDocsContent('projects/documentation/src/app/pages/checkbox/examples/advanced-theme/checkbox-advanced-theme.example.html');
 const advancedThemeTs = getDocsContent('projects/documentation/src/app/pages/checkbox/examples/advanced-theme/checkbox-advanced-theme.example.ts');
 
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/checkbox/examples/fluid/checkbox-fluid.example.html');
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/checkbox/examples/fluid/checkbox-fluid.example.ts');
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/checkbox/examples/fluid-borderless/checkbox-fluid-borderless.example.html');
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/checkbox/examples/fluid-borderless/checkbox-fluid-borderless.example.ts');
+
 @Component({
   imports: [
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    CheckboxFluidExample,
+    CheckboxFluidBorderlessExample,
     CheckboxBasicExample,
     CheckboxAppearanceExample,
     CheckboxSizeExample,
@@ -81,6 +91,11 @@ const advancedThemeTs = getDocsContent('projects/documentation/src/app/pages/che
   standalone: true,
 })
 export class CheckboxDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
+
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
 

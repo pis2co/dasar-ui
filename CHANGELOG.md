@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.47.0](https://github.com/pis2co/dasar-ui/compare/v3.46.0...v3.47.0) (2026-12-07)
+
+#### Added
+
+* **checkbox:** with the new design on, the control has an invisible hit area of at least `--dasar-ds-target-min` (35px) and keeps its drawn size
+* **checkbox:** a `fluid` input that strips the control's own padding, margin, background and border so it sits flush inside another component
+* **checkbox:** `borderless` appearance: no border, shadow or outline, the fill is kept and the focus ring stays, and an unchecked borderless box gets a subtle fill so it stays visible
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.46.0](https://github.com/pis2co/dasar-ui/compare/v3.45.3...v3.46.0) (2026-12-07)
 
 #### Added
