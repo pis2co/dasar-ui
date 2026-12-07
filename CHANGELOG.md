@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.37.0](https://github.com/pis2co/dasar-ui/compare/v3.36.0...v3.37.0) (2026-12-05)
+
+#### Added
+
+* **pagination:** `appearance="borderless"` forwards `borderless` to the page buttons; a Fluid borderless example on the Pagination page
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.36.0](https://github.com/pis2co/dasar-ui/compare/v3.35.1...v3.36.0) (2026-12-05)
 
 #### Added

@@ -29,7 +29,7 @@ import { FormsModule } from '@angular/forms';
 
 export type DasarPaginationSizeType = Extract<ScaleAttributeType, 'xs' | 'sm' | 'md' | 'lg' | 'xl'>;
 export type DasarPaginationRadiusType = ScaleAttributeType;
-export type DasarPaginationAppearanceType = 'ghost' | 'solid' | 'subtle' | 'outline' | 'elevated';
+export type DasarPaginationAppearanceType = 'ghost' | 'solid' | 'subtle' | 'outline' | 'elevated' | 'borderless';
 export type DasarPaginationSpacingType = Extract<
   ScaleAttributeType,
   'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'
@@ -312,6 +312,7 @@ export class DasarPagination implements OnInit {
   }
 
   get itemAppearance(): DasarButtonAppearanceType {
+    if (this.appearance === 'borderless') return 'borderless';
     if (this.appearance === 'outline') return 'outline';
     if (this.appearance === 'elevated') return 'elevated';
     return 'solid';
@@ -322,6 +323,7 @@ export class DasarPagination implements OnInit {
   }
 
   get activeAppearance(): DasarButtonAppearanceType {
+    if (this.appearance === 'borderless') return 'borderless';
     if (this.appearance === 'solid') return 'solid';
     if (this.appearance === 'outline') return 'outline';
     if (this.appearance === 'elevated') return 'elevated';
