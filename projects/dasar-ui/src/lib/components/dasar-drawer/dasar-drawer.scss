@@ -171,6 +171,36 @@
         var(--dasar-drawer-elevated-border, var(--dasar-theme-border-strong-color));
     }
   }
+
+  // Same fill as the default appearance, with no edge line and no divider inside. Zero width
+  // is used because a none shorthand is not read back by every CSS parser
+  &.appearance-borderless {
+    box-shadow: none;
+
+    &.placement-right {
+      border-left: 0;
+    }
+
+    &.placement-left {
+      border-right: 0;
+    }
+
+    &.placement-top {
+      border-bottom: 0;
+    }
+
+    &.placement-bottom {
+      border-top: 0;
+    }
+
+    .dasar-drawer-header {
+      border-bottom: 0;
+    }
+
+    .dasar-drawer-actions {
+      border-top: 0;
+    }
+  }
 }
 
 .dasar-drawer-resize-handle {

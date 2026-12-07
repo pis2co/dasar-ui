@@ -35,7 +35,7 @@ import { resolveThemeDefault } from '../../utils/common';
 
 export type DasarDrawerPlacement = 'top' | 'right' | 'bottom' | 'left';
 export type DasarDrawerLength = string | number;
-export type DasarDrawerAppearanceType = 'outline' | 'elevated';
+export type DasarDrawerAppearanceType = 'outline' | 'elevated' | 'borderless';
 export type DasarDrawerSizeType = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
 
 export type DasarDrawerActionAlign = 'start' | 'center' | 'end' | 'between';

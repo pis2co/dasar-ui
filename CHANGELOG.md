@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.42.0](https://github.com/pis2co/dasar-ui/compare/v3.41.0...v3.42.0) (2026-12-05)
+
+#### Added
+
+* **drawer:** `appearance="borderless"` draws no border, shadow or divider line; a Fluid borderless example on the Drawer page
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.41.0](https://github.com/pis2co/dasar-ui/compare/v3.40.0...v3.41.0) (2026-12-05)
 
 #### Added
