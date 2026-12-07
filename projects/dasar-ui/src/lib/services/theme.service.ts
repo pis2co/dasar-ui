@@ -682,6 +682,11 @@ export const calendarMap: Record<keyof DasarThemeCalendar, string> = {
   agendaItemTimeFontWeight: '--dasar-calendar-agenda-item-time-font-weight',
   pickerCellButtonPadding: '--dasar-calendar-picker-cell-button-padding',
   cardRadius: '--dasar-calendar-card-radius',
+  eventDotColor: '--dasar-calendar-event-dot-color',
+  eventDotSize: '--dasar-calendar-event-dot-size',
+  eventDotGap: '--dasar-calendar-event-dot-gap',
+  eventMoreColor: '--dasar-calendar-event-more-color',
+  eventMoreFontSize: '--dasar-calendar-event-more-font-size',
 };
 export const datepickerMap: Record<keyof DasarThemeDatepicker, string> = {
   disabledOpacity: '--dasar-datepicker-disabled-opacity',

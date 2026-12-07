@@ -800,6 +800,11 @@ export interface DasarThemeCalendar {
   agendaItemTimeFontWeight?: string;
   pickerCellButtonPadding?: string;
   cardRadius?: string;
+  eventDotColor?: string;
+  eventDotSize?: string;
+  eventDotGap?: string;
+  eventMoreColor?: string;
+  eventMoreFontSize?: string;
 }
 export interface DasarThemeDatepicker {
   disabledOpacity?: string;

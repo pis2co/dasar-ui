@@ -1,5 +1,40 @@
 @use '../../styles/theme.scss' as *;
 
+.calendar-agenda-modal-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dasar-space-base);
+}
+
+.calendar-agenda-modal-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--dasar-space-4);
+  padding-block: var(--dasar-space-base);
+  border-bottom: 1px solid var(--dasar-theme-border-subtle-color);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.calendar-agenda-modal-item-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--dasar-calendar-agenda-modal-label-color, var(--dasar-theme-text-primary-color));
+}
+
+.calendar-agenda-modal-item-time {
+  flex: none;
+  white-space: nowrap;
+  font-size: var(--dasar-font-size-sm);
+  color: var(--dasar-calendar-agenda-modal-time-color, var(--dasar-theme-text-secondary-color));
+}
+
 .dasar-calendar {
   display: block;
   &.full-width {
@@ -450,6 +485,58 @@
     display: contents;
   }
 
+  .day-cell.has-events {
+    position: relative;
+  }
+
+  .calendar-event-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: auto;
+  }
+
+  .day-cell.has-events > .day-number,
+  .variant-dashboard & .day-cell.has-events > .cell-top {
+    position: relative;
+    pointer-events: none;
+  }
+
+  .day-cell.has-events > .calendar-event-dots {
+    position: absolute;
+    inset-inline: 0;
+    bottom: var(--dasar-space-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--dasar-calendar-event-dot-gap, var(--dasar-space-1));
+    white-space: nowrap;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .calendar-event-dot {
+    flex: none;
+    width: var(--dasar-calendar-event-dot-size, var(--dasar-space-1));
+    height: var(--dasar-calendar-event-dot-size, var(--dasar-space-1));
+    border-radius: var(--dasar-radius-full);
+    background: var(--dasar-calendar-event-dot-color, var(--dasar-theme-primary-color));
+  }
+
+  .variant-dropdown & .day-cell.selected .calendar-event-dot {
+    background: var(
+      --dasar-calendar-event-dot-color,
+      var(--dasar-calendar-dropdown-selected-color, var(--dasar-theme-text-inverse-color))
+    );
+  }
+
+  .calendar-event-more {
+    font-size: var(--dasar-calendar-event-more-font-size, var(--dasar-font-size-xs));
+    color: var(--dasar-calendar-event-more-color, var(--dasar-theme-text-secondary-color));
+    line-height: 1;
+    white-space: nowrap;
+  }
+
   .day-cell {
     background-color: var(--dasar-calendar-cell-bg, transparent);
     flex-direction: column;
@@ -498,6 +585,20 @@
       gap: var(--dasar-calendar-dashboard-cell-gap, --dasar-space-1);
       align-items: flex-start;
       text-align: left;
+
+      &.has-events {
+        padding-block-end: calc(
+          max(
+              var(--dasar-calendar-event-dot-size, var(--dasar-space-1)),
+              var(--dasar-calendar-event-more-font-size, var(--dasar-font-size-xs))
+            ) +
+            var(--dasar-space-3) + var(--dasar-space-base)
+        );
+
+        > .calendar-event-dots {
+          bottom: var(--dasar-space-base);
+        }
+      }
 
       &:hover {
         background-color: var(
@@ -915,6 +1016,15 @@
 
     .day-cell {
       height: 48px;
+
+      &.has-events {
+        padding-block-end: 0;
+
+        > .calendar-event-dots {
+          bottom: var(--dasar-space-1);
+        }
+      }
+
       min-width: 0;
       padding: 0;
       border: none;

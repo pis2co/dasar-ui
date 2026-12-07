@@ -204,12 +204,26 @@
               class="calendar-cell-host"
               (click)="onCellClick(date, dateBtn.disabled(), $event)"
             >
+              @let events = eventsFor(date);
               <button
                 type="button"
                 ngpDatePickerDateButton
                 #dateBtn="ngpDatePickerDateButton"
                 class="day-cell"
-                [attr.aria-label]="variant === 'dashboard' ? formatFullDate(date) : null"
+                [attr.aria-label]="
+                  events.length
+                    ? formatFullDate(date) +
+                      ', ' +
+                      events.length +
+                      (events.length === 1 ? ' event' : ' events')
+                    : variant === 'dashboard'
+                      ? formatFullDate(date)
+                      : null
+                "
+                [class.has-events]="events.length > 0"
+                (click)="onDayEventsClick(date, dateBtn.disabled())"
+                (keydown.enter)="onDayEventsKey($event, date, dateBtn.disabled())"
+                (keydown.space)="onDayEventsKey($event, date, dateBtn.disabled())"
                 [class.other-month]="!isCurrentMonthDate(date)"
                 [class.selected]="isSelectedDate(date)"
                 [class.in-range]="isInRangeDate(date)"
@@ -218,6 +232,9 @@
                 [class.disabled]="dateBtn.disabled()"
                 [disabled]="dateBtn.disabled()"
               >
+                @if (events.length > 0) {
+                  <span class="calendar-event-ripple" dasarRipple aria-hidden="true"></span>
+                }
                 @if (variant === 'dashboard') {
                   <div class="cell-top">
                     @if (isSelectedDate(date)) {
@@ -241,6 +258,17 @@
                   <div class="day-number" [class.today]="isTodayDate(date)">
                     {{ date.getDate() }}
                   </div>
+                }
+                @if (events.length > 0) {
+                  <span class="calendar-event-dots" aria-hidden="true">
+                    <span class="calendar-event-dot"></span>
+                    @if (events.length >= 2) {
+                      <span class="calendar-event-dot"></span>
+                    }
+                    @if (variant !== 'dropdown' && events.length >= 3) {
+                      <span class="calendar-event-more">{{ moreLabel }}</span>
+                    }
+                  </span>
                 }
               </button>
             </div>
@@ -292,12 +320,26 @@
               class="calendar-cell-host"
               (click)="onCellClick(date, dateBtn.disabled(), $event)"
             >
+              @let events = eventsFor(date);
               <button
                 type="button"
                 ngpDatePickerDateButton
                 #dateBtn="ngpDatePickerDateButton"
                 class="day-cell"
-                [attr.aria-label]="variant === 'dashboard' ? formatFullDate(date) : null"
+                [attr.aria-label]="
+                  events.length
+                    ? formatFullDate(date) +
+                      ', ' +
+                      events.length +
+                      (events.length === 1 ? ' event' : ' events')
+                    : variant === 'dashboard'
+                      ? formatFullDate(date)
+                      : null
+                "
+                [class.has-events]="events.length > 0"
+                (click)="onDayEventsClick(date, dateBtn.disabled())"
+                (keydown.enter)="onDayEventsKey($event, date, dateBtn.disabled())"
+                (keydown.space)="onDayEventsKey($event, date, dateBtn.disabled())"
                 [class.other-month]="!isCurrentMonthDate(date)"
                 [class.selected]="isSelectedDate(date)"
                 [class.in-range]="isInRangeDate(date)"
@@ -306,6 +348,9 @@
                 [class.disabled]="dateBtn.disabled()"
                 [disabled]="dateBtn.disabled()"
               >
+                @if (events.length > 0) {
+                  <span class="calendar-event-ripple" dasarRipple aria-hidden="true"></span>
+                }
                 @if (variant === 'dashboard') {
                   <div class="cell-top">
                     @if (isSelectedDate(date)) {
@@ -329,6 +374,17 @@
                   <div class="day-number" [class.today]="isTodayDate(date)">
                     {{ date.getDate() }}
                   </div>
+                }
+                @if (events.length > 0) {
+                  <span class="calendar-event-dots" aria-hidden="true">
+                    <span class="calendar-event-dot"></span>
+                    @if (events.length >= 2) {
+                      <span class="calendar-event-dot"></span>
+                    }
+                    @if (variant !== 'dropdown' && events.length >= 3) {
+                      <span class="calendar-event-more">{{ moreLabel }}</span>
+                    }
+                  </span>
                 }
               </button>
             </div>
@@ -450,3 +506,26 @@
     <ng-content select="[calendar-footer-slot]"></ng-content>
   }
 </div>
+<ng-template #agendaDialog let-close="close">
+  <dasar-modal [label]="formatFullDate(agendaDate)" closable>
+    @if (agendaTemplate) {
+      <ng-container
+        *ngTemplateOutlet="
+          agendaTemplate.templateRef;
+          context: { $implicit: eventsFor(agendaDate), date: agendaDate, close }
+        "
+      ></ng-container>
+    } @else {
+      <ul class="calendar-agenda-modal-list" role="list">
+        @for (event of eventsFor(agendaDate); track $index) {
+          <li class="calendar-agenda-modal-item">
+            <span class="calendar-agenda-modal-item-label">{{ event.label }}</span>
+            @if (event.time) {
+              <span class="calendar-agenda-modal-item-time">{{ event.time }}</span>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </dasar-modal>
+</ng-template>
