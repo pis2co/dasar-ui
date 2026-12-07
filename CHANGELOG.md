@@ -25,6 +25,7 @@ All notable changes to this project will be documented in this file. See [standa
 #### Added
 
 * **docs:** a Fluid example on the card, chip, datepicker, drawer, icon, menu, modal and table pages, each showing the fluid component beside a normal one
+* **docs:** the Drawer page has a Filter panel example and the Menu page has a Filter menu example, both with basic and advanced filters
 
 #### Changed
 
