@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.43.2](https://github.com/pis2co/dasar-ui/compare/v3.43.1...v3.43.2) (2026-12-05)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **tabs:** the tab slot and scroll buttons no longer log the hydration error `NG0501` on the Tabs page, because they skip hydration
+
+#### Removed
+
+* none
+
 ### [3.43.1](https://github.com/pis2co/dasar-ui/compare/v3.43.0...v3.43.1) (2026-12-05)
 
 #### Added
