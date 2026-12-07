@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.46.0](https://github.com/pis2co/dasar-ui/compare/v3.45.3...v3.46.0) (2026-12-07)
+
+#### Added
+
+* **textarea:** a `fluid` input that strips the control's own padding, margin, background and border so it sits flush inside another component
+* **textarea:** `borderless` appearance: no border, shadow or outline, the fill is kept and the focus ring stays
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.45.3](https://github.com/pis2co/dasar-ui/compare/v3.45.2...v3.45.3) (2026-12-07)
 
 #### Added

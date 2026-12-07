@@ -11,6 +11,9 @@ import { TextareaLabelHintExample } from './examples/label-hint/textarea-label-h
 import { TextareaErrorExample } from './examples/error/textarea-error.example';
 import { TextareaDisabledExample } from './examples/disabled/textarea-disabled.example';
 
+import { TextareaFluidExample } from './examples/fluid/textarea-fluid.example';
+import { TextareaFluidBorderlessExample } from './examples/fluid-borderless/textarea-fluid-borderless.example';
+
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/textarea/examples/basic/textarea-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/textarea/examples/basic/textarea-basic.example.ts');
 const sizesHtml = getDocsContent('projects/documentation/src/app/pages/textarea/examples/sizes/textarea-sizes.example.html');
@@ -24,6 +27,11 @@ const errorTs = getDocsContent('projects/documentation/src/app/pages/textarea/ex
 const disabledHtml = getDocsContent('projects/documentation/src/app/pages/textarea/examples/disabled/textarea-disabled.example.html');
 const disabledTs = getDocsContent('projects/documentation/src/app/pages/textarea/examples/disabled/textarea-disabled.example.ts');
 
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/textarea/examples/fluid/textarea-fluid.example.html');
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/textarea/examples/fluid/textarea-fluid.example.ts');
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/textarea/examples/fluid-borderless/textarea-fluid-borderless.example.html');
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/textarea/examples/fluid-borderless/textarea-fluid-borderless.example.ts');
+
 @Component({
   imports: [
     CommonModule,
@@ -35,12 +43,18 @@ const disabledTs = getDocsContent('projects/documentation/src/app/pages/textarea
     TextareaLabelHintExample,
     TextareaErrorExample,
     TextareaDisabledExample,
+    TextareaFluidExample,
+    TextareaFluidBorderlessExample,
   ],
   templateUrl: './textarea.page.html',
   selector: 'app-textarea-page',
   standalone: true,
 })
 export class TextareaDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
   protected sizesHtml = sizesHtml;
