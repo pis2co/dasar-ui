@@ -1,0 +1,15 @@
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+  <div style="display: flex; flex-direction: column; gap: 8px; width: 320px; max-width: 100%">
+    <div style="border: 1px solid var(--dasar-theme-border-subtle-color); padding: 12px">
+      <dasar-toggle variant="primary" [(selected)]="normalSelected">Notifications</dasar-toggle>
+    </div>
+    <p style="margin: 0; font-size: 12px; color: var(--dasar-theme-text-secondary-color)">Default appearance keeps its border</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; width: 320px; max-width: 100%">
+    <div style="border: 1px solid var(--dasar-theme-border-subtle-color); padding: 12px">
+      <dasar-toggle toggle-fluid variant="primary" appearance="borderless" [(selected)]="fluidSelected">Notifications</dasar-toggle>
+    </div>
+    <p style="margin: 0; font-size: 12px; color: var(--dasar-theme-text-secondary-color)">Fluid with borderless draws no border or line</p>
+  </div>
+</div>
