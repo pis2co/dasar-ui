@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.44.1](https://github.com/pis2co/dasar-ui/compare/v3.44.0...v3.44.1) (2026-12-05)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **chip:** with the new design on, a removable chip reserves room at the end of the label, so the close control no longer covers the last letters
+
+#### Removed
+
+* none
+
 ### [3.44.0](https://github.com/pis2co/dasar-ui/compare/v3.43.2...v3.44.0) (2026-12-05)
 
 #### Added

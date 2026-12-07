@@ -293,6 +293,13 @@ $dasar-chip-close-colors:
 // after the base rule it replaces. `:where` adds no weight, so the rule order in
 // this file decides between two rules of the same weight
 :where([data-dasar-design='on']) {
+  .dasar-chip .dasar-button-native.size-xs {
+    height: var(--dasar-btn-height-xs, var(--dasar-space-6));
+    min-height: 0;
+    font-size: var(--dasar-font-size-xs);
+    line-height: normal;
+  }
+
   // Section 9.2: the inner content and the label may shrink, so the ellipsis of
   // the label actually renders instead of overflowing
   .dasar-chip .chip-inner-content {
@@ -302,6 +309,19 @@ $dasar-chip-close-colors:
 
   .dasar-chip .chip-label-wrapper {
     min-width: 0;
+  }
+
+  // The remove control sits 4px from the end edge and the button keeps only its own size padding,
+  // so the end of the label ran under the control. The end padding reserves the inset, the drawn
+  // close icon, its padding and one gap, in place of the size padding the button had
+  .dasar-chip:has(> .chip-close-wrapper)
+    > .dasar-chip-container
+    > .dasar-button-native.dasar-button-native {
+    padding-inline-end: calc(
+      var(--dasar-chip-close-inset-inline-end, var(--dasar-ds-space-4)) +
+        #{$dasar-chip-close-icon-width} + var(--dasar-chip-close-padding, 0px) +
+        var(--dasar-chip-close-padding, 0px) + var(--dasar-ds-space-4)
+    );
   }
 
   // Section 5.2 and DR-42: the offset is logical, so it mirrors in a right to
