@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.39.0](https://github.com/pis2co/dasar-ui/compare/v3.38.0...v3.39.0) (2026-12-05)
+
+#### Added
+
+* **tabs:** `appearance="borderless"` draws no border or line around or between tabs; a Fluid borderless example on the Tabs page
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.38.0](https://github.com/pis2co/dasar-ui/compare/v3.37.0...v3.38.0) (2026-12-05)
 
 #### Added

@@ -22,6 +22,7 @@ import { TabsScrollIconExample } from './examples/scroll-icon/tabs-scroll-icon.e
 import { TabsScrollSlotExample } from './examples/scroll-slot/tabs-scroll-slot.example';
 
 import { TabsFormInputsExample } from './examples/form-inputs/tabs-form-inputs.example';
+import { TabsFluidBorderlessExample } from './examples/fluid-borderless/tabs-fluid-borderless.example';
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/tabs/examples/basic/tabs-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/tabs/examples/basic/tabs-basic.example.ts');
 const appearanceHtml = getDocsContent('projects/documentation/src/app/pages/tabs/examples/appearance/tabs-appearance.example.html');
@@ -57,6 +58,8 @@ const scrollSlotTs = getDocsContent('projects/documentation/src/app/pages/tabs/e
 
 const formInputsHtml = getDocsContent('projects/documentation/src/app/pages/tabs/examples/form-inputs/tabs-form-inputs.example.html');
 const formInputsTs = getDocsContent('projects/documentation/src/app/pages/tabs/examples/form-inputs/tabs-form-inputs.example.ts');
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/tabs/examples/fluid-borderless/tabs-fluid-borderless.example.html');
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/tabs/examples/fluid-borderless/tabs-fluid-borderless.example.ts');
 @Component({
   imports: [
     CommonModule,
@@ -79,12 +82,15 @@ const formInputsTs = getDocsContent('projects/documentation/src/app/pages/tabs/e
     TabsScrollExample,
     TabsScrollIconExample,
     TabsScrollSlotExample,
+    TabsFluidBorderlessExample,
   ],
   templateUrl: './tabs.page.html',
   selector: 'app-tabs-page',
   standalone: true,
 })
 export class TabsDocPage {
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
 
@@ -152,7 +158,7 @@ export class TabsDocPage {
     },
     {
       name: 'appearance',
-      type: "'solid' | 'subtle' | 'outline' | 'elevated'",
+      type: "'solid' | 'subtle' | 'outline' | 'elevated' | 'borderless'",
       defaultValue: "'subtle'",
       description:
         'Visual style of the tab strip. Outline removes the container and draws an underline instead.',

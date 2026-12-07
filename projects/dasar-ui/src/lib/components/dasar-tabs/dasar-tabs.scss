@@ -203,6 +203,25 @@
     border-color 0.3s ease;
 }
 
+// Borderless keeps the fill of the default subtle appearance and draws no line
+// on the bar, the active tab or the tab buttons. Focus rules are not touched
+.dasar-tabs-container.appearance-borderless .dasar-tabs-list-wrapper {
+  background-color: var(--dasar-theme-bg-hover-color);
+  border: none;
+  box-shadow: none;
+  transition: background-color 0.3s ease;
+}
+
+.dasar-tabs-container.appearance-borderless .dasar-tab-trigger-btn.active {
+  border: none;
+  box-shadow: none;
+}
+
+.dasar-tabs-container.appearance-borderless .dasar-tab-trigger-btn .dasar-button-native {
+  border: none;
+  box-shadow: none;
+}
+
 .dasar-tabs-container.appearance-outline {
   .dasar-tabs-list-wrapper {
     border-bottom: 1px solid var(--dasar-theme-border-subtle-color);
