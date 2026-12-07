@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.41.0](https://github.com/pis2co/dasar-ui/compare/v3.40.0...v3.41.0) (2026-12-05)
+
+#### Added
+
+* **datepicker:** `appearance="borderless"` draws no border or shadow on the field and no line in the dropdown (header, divider, navigation buttons and today ring), keeping the panel shadow and the focus ring; a Fluid borderless example on the Datepicker page
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.40.0](https://github.com/pis2co/dasar-ui/compare/v3.39.0...v3.40.0) (2026-12-05)
 
 #### Added

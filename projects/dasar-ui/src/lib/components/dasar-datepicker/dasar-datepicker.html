@@ -70,6 +70,7 @@
         class="dasar-datepicker-dropdown size-{{ size }} radius-{{ radius }} placement-{{
           currentPlacement
         }}"
+        [class.appearance-borderless]="appearance === 'borderless'"
         [ngClass]="dropdownClass"
         [ngStyle]="dropdownStyle"
       >

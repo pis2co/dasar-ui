@@ -1,6 +1,6 @@
 <docs-layout
   title="Datepicker"
-  description="A fully featured date selection component utilizing Dasar Calendar internally, supporting smart placement, localization, and rich custom templating."
+  description="A fully featured date selection component utilizing Dasar Calendar internally, supporting smart placement, localization, a borderless appearance that draws no border or line, and rich custom templating."
   [apiData]="apiProps"
 >
   <doc-example-component
@@ -61,6 +61,16 @@
     title="Fluid"
   >
     <app-datepicker-fluid-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: fluidBorderlessHtml },
+      { label: 'TypeScript', lang: 'typescript', value: fluidBorderlessTs },
+    ]"
+    title="Fluid borderless"
+  >
+    <app-datepicker-fluid-borderless-example />
   </doc-example-component>
 
   <doc-example-component
