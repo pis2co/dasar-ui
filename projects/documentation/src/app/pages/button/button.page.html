@@ -1,7 +1,7 @@
 <docs-layout
   builtOnPrimitive
   title="Button"
-  description="A clickable action button with color variants, solid, subtle, outline, elevated and pressed appearances, five sizes, configurable radius, icon support, disabled, full-width and fluid layouts, and accessible attributes forwarded to the native button."
+  description="A clickable action button with color variants, solid, subtle, outline, elevated and pressed appearances, five sizes, configurable radius, icon support, disabled, full-width and fluid layouts, and accessible attributes forwarded to the native button; borderless draws no border or line"
   [apiData]="apiProps"
 >
   <doc-example-component
@@ -22,6 +22,16 @@
     title="Appearance"
   >
     <app-button-appearance-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: fluidBorderlessHtml },
+      { label: 'TypeScript', lang: 'typescript', value: fluidBorderlessTs },
+    ]"
+    title="Fluid borderless"
+  >
+    <app-button-fluid-borderless-example />
   </doc-example-component>
 
   <doc-example-component
@@ -115,7 +125,7 @@
 
   <doc-note reference-slot title="Hit target" icon="target" scope="on">
     <p lead>
-      With the new design on, every button gets a hit area of at least 44 by 44px from
+      With the new design on, every button gets a hit area of at least 35 by 35px from
       <code>--dasar-ds-target-min</code>.
     </p>
     <p>

@@ -429,6 +429,12 @@
     );
   }
 
+  &.borderless {
+    border: none;
+    box-shadow: none;
+    outline: none;
+  }
+
   &.pressed:not(:disabled) {
     transition-property: background-color, transform, box-shadow;
     transition-duration: 300ms, 120ms, 120ms;

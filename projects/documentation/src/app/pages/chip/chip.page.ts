@@ -5,12 +5,16 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 
 import { ChipFluidExample } from './examples/fluid/chip-fluid.example';
+import { ChipFluidBorderlessExample } from './examples/fluid-borderless/chip-fluid-borderless.example';
 import { ChipVariantExample } from './examples/variant/chip-variant.example';
 import { ChipAppearanceExample } from './examples/appearance/chip-appearance.example';
 import { ChipRadiusExample } from './examples/radius/chip-radius.example';
 import { ChipSizesExample } from './examples/sizes/chip-sizes.example';
 import { ChipMoreExample } from './examples/more/chip-more.example';
 import { ChipSlotsExample } from './examples/slots/chip-slots.example';
+
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/chip/examples/fluid-borderless/chip-fluid-borderless.example.html');
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/chip/examples/fluid-borderless/chip-fluid-borderless.example.ts');
 
 // prettier-ignore
 const fluidHtml = getDocsContent('projects/documentation/src/app/pages/chip/examples/fluid/chip-fluid.example.html');
@@ -65,6 +69,7 @@ import { DasarAlertComponent } from 'dasar-ui';
 @Component({
   imports: [
     ChipFluidExample,
+    ChipFluidBorderlessExample,
     DasarAlertComponent,
     DocNoteComponent,
     CommonModule,
@@ -82,6 +87,9 @@ import { DasarAlertComponent } from 'dasar-ui';
   standalone: true,
 })
 export class ChipDocPage {
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
+
   protected fluidHtml = fluidHtml;
   protected fluidTs = fluidTs;
 
@@ -124,7 +132,7 @@ export class ChipDocPage {
     },
     {
       name: 'appearance',
-      type: "'solid' | 'subtle' | 'outline' | 'elevated'",
+      type: "'solid' | 'subtle' | 'outline' | 'elevated' | 'pressed' | 'borderless'",
       defaultValue: "'solid'",
       description: 'Defines the fill and border style of the chip.',
     },

@@ -1,6 +1,6 @@
 <docs-layout
   title="Chip"
-  description="A compact label for tags, statuses and filters, with color variants, appearances, sizes and radius, plus removable, clickable and disabled states."
+  description="A compact label for tags, statuses and filters, with color variants, appearances, sizes and radius, plus removable, clickable and disabled states; borderless draws no border or line"
   [apiData]="apiProps"
 >
   <doc-example-component
@@ -21,6 +21,16 @@
     title="Fluid"
   >
     <app-chip-fluid-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: fluidBorderlessHtml },
+      { label: 'TypeScript', lang: 'typescript', value: fluidBorderlessTs },
+    ]"
+    title="Fluid borderless"
+  >
+    <app-chip-fluid-borderless-example />
   </doc-example-component>
 
   <doc-example-component
