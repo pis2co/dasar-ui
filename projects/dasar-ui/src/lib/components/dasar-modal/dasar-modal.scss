@@ -1,5 +1,30 @@
 @use '../../styles/theme.scss' as *;
 
+:where([data-dasar-design='on']) {
+  // Fluid sections retain the control geometry that determines their old height
+  .dasar-modal-header.fluid .dasar-modal-close {
+    @each $size, $font, $height in (xs, xs, 6), (sm, sm, 8), (md, base, 10), (lg, lg, 12), (xl, xl, 16) {
+      .dasar-button-native.size-#{$size} {
+        font-size: var(--dasar-font-size-#{$font});
+      }
+
+      &:not(.built-in) .dasar-button-native.size-#{$size} {
+        height: var(--dasar-btn-height-#{$size}, var(--dasar-space-#{$height}));
+        min-height: 0;
+        padding-block: 0;
+      }
+    }
+  }
+
+  .dasar-modal-actions.fluid dasar-button:not([size]) .dasar-button-native {
+    font-size: var(--dasar-font-size-base);
+    height: var(--dasar-btn-height-md, var(--dasar-space-10));
+    min-height: 0;
+    padding-block: 0;
+  }
+}
+
+
 .dasar-modal {
   z-index: var(--dasar-modal-z-index, 1020);
   position: fixed;

@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 * **design:** the new design control heights are a fixed ladder of 24, 28, 35, 42 and 49px for xs to xl, shared by the button, input, select, number input, datepicker, pin and pagination. The minimum hit area is 35px, and default chips, toggles and menus keep their old drawn heights. The old design is unchanged
 * **button:** in the new design a label button reaches its height with a minimum height and 4px vertical padding, so a label that wraps still grows the button
+* **design:** fluid menu, tabs, icon, modal and drawer sections measure the same as the old design again; fluid buttons, chips and the card sections that hold ladder controls keep the ladder heights, and card and modal padding still differs from the old design
 
 #### Fixed
 

@@ -1,5 +1,18 @@
 @use '../../styles/theme.scss' as *;
 
+:where([data-dasar-design='on']) .dasar-tabs-container.fluid {
+  .dasar-button-native.fluid {
+    min-height: 0;
+    line-height: normal;
+  }
+
+  @each $size, $font in (xs: xs, sm: sm, md: base, lg: lg, xl: xl) {
+    .dasar-button-native.fluid.size-#{$size} {
+      font-size: var(--dasar-font-size-#{$font});
+    }
+  }
+}
+
 .dasar-tabs {
   display: block;
   width: 100%;
