@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.45.2](https://github.com/pis2co/dasar-ui/compare/v3.45.1...v3.45.2) (2026-12-07)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **radio:** a radio inside a radio group drew no circle, because the circle sat inside the visually hidden button. The hiding rule now applies to the standalone input only and the grouped button stays visible, with its own focus ring
+
+#### Removed
+
+* none
+
 ### [3.45.1](https://github.com/pis2co/dasar-ui/compare/v3.45.0...v3.45.1) (2026-12-07)
 
 #### Added
