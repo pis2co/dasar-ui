@@ -36,6 +36,16 @@
 
   <doc-example-component
     [codes]="[
+      { label: 'HTML', lang: 'html', value: fluidBorderlessHtml },
+      { label: 'TypeScript', lang: 'typescript', value: fluidBorderlessTs },
+    ]"
+    title="Fluid borderless"
+  >
+    <app-menu-fluid-borderless-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
       { label: 'HTML', lang: 'html', value: placementHtml },
       { label: 'TypeScript', lang: 'typescript', value: placementTs },
     ]"
@@ -113,7 +123,7 @@
       With the new design on, the panel padding is 4px from <code>--dasar-menu-panel-padding</code>,
       the item gap between icon and label is 8px, the divider takes a 4px vertical margin and keeps
       its 1px height, and the panel shadow is elevation 2, or elevation 3 for the elevated
-      appearance.
+      appearance, and the borderless appearance draws no border or line
     </p>
     <p>
       Item padding is 8px by 8px at <code>sm</code> and 8px by 16px at <code>md</code> and

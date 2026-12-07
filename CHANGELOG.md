@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.43.0](https://github.com/pis2co/dasar-ui/compare/v3.42.0...v3.43.0) (2026-12-05)
+
+#### Added
+
+* **menu:** `appearance="borderless"` draws no border, shadow or divider line and keeps the item focus ring; a Fluid borderless example on the Menu page
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.42.0](https://github.com/pis2co/dasar-ui/compare/v3.41.0...v3.42.0) (2026-12-05)
 
 #### Added
