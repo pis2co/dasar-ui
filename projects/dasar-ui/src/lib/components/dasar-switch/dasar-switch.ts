@@ -25,12 +25,13 @@ import { CommonModule } from '@angular/common';
 import { NgpSwitch, NgpSwitchThumb } from 'ng-primitives/switch';
 
 export type DasarSwitchSizeType = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
-export type DasarSwitchAppearanceType = 'outline' | 'filled' | 'elevated';
+export type DasarSwitchAppearanceType = 'outline' | 'filled' | 'elevated' | 'borderless';
 
 export interface DasarSwitchConfig {
   size?: DasarSwitchSizeType;
   appearance?: DasarSwitchAppearanceType;
   disabled?: boolean;
+  fluid?: boolean;
   error?: boolean;
   checkedValue?: any;
   uncheckedValue?: any;
@@ -101,6 +102,14 @@ export class DasarSwitch implements ControlValueAccessor, OnInit {
     'switch',
     'appearance',
     'outline',
+    this.themeProvider,
+    this.themeService,
+  );
+
+  @Input({ transform: booleanAttribute }) fluid = resolveThemeDefault(
+    'switch',
+    'fluid',
+    false,
     this.themeProvider,
     this.themeService,
   );
@@ -231,6 +240,7 @@ export class DasarSwitch implements ControlValueAccessor, OnInit {
     if (this.isChecked) classes.push('checked');
     if (this.isDisabled) classes.push('disabled');
     if (this.error) classes.push('error');
+    if (this.fluid) classes.push('fluid');
     return classes.join(' ');
   }
 

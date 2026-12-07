@@ -76,6 +76,12 @@
     }
   }
 
+  &.appearance-borderless {
+    border: 0;
+    box-shadow: none;
+    outline: none;
+  }
+
   &.checked {
     background-color: var(--dasar-switch-track-checked-bg, var(--dasar-theme-primary-color));
   }
@@ -168,5 +174,25 @@
 
   &.disabled {
     opacity: var(--dasar-switch-disabled-opacity, 0.5);
+  }
+}
+
+.dasar-switch.fluid .dasar-switch-container {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+:where([data-dasar-design='on']) {
+  .dasar-switch-track::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: max(100%, var(--dasar-ds-target-min));
+    height: max(100%, var(--dasar-ds-target-min));
   }
 }
