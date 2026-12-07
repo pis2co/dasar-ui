@@ -42,7 +42,7 @@ export const dasarDesignTokens = {
     easing: 'cubic-bezier(0.2, 0, 0, 1)',
   },
   target: {
-    min: 'max(2.75rem, 44px)',
+    min: 'max(2.1875rem, 35px)',
   },
   focus: {
     ringWidth: '2px',
