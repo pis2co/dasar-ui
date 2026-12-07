@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.44.0](https://github.com/pis2co/dasar-ui/compare/v3.43.2...v3.44.0) (2026-12-05)
+
+#### Added
+
+* **docs:** a Fluid borderless example on the Card, Modal and Table pages, and the Drawer Fluid borderless example uses a defined spacing variable for its caption gap
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.43.2](https://github.com/pis2co/dasar-ui/compare/v3.43.1...v3.43.2) (2026-12-05)
 
 #### Added

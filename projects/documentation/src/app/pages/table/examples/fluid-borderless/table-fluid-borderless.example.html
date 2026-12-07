@@ -1,0 +1,10 @@
+<div style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-4); border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+  <div style="display: flex; flex: 1 1 calc(var(--dasar-space-16) * 4); flex-direction: column; gap: var(--dasar-space-base); min-width: 0">
+    <dasar-table [columns]="columns" [data]="data()"></dasar-table>
+    <p style="margin: 0">Default appearance keeps its border</p>
+  </div>
+  <div style="display: flex; flex: 1 1 calc(var(--dasar-space-16) * 4); flex-direction: column; gap: var(--dasar-space-base); min-width: 0">
+    <dasar-table fluid appearance="borderless" [columns]="columns" [data]="data()"></dasar-table>
+    <p style="margin: 0">Fluid with borderless draws no border or line</p>
+  </div>
+</div>
