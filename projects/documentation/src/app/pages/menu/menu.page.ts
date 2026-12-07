@@ -10,6 +10,7 @@ import { MenuPlacementExample } from './examples/placement/menu-placement.exampl
 import { MenuAppearanceExample } from './examples/appearance/menu-appearance.example';
 import { MenuBasicExample } from './examples/basic/menu-basic.example';
 import { MenuLabelsExample } from './examples/labels/menu-labels.example';
+import { MenuFluidExample } from './examples/fluid/menu-fluid.example';
 
 // prettier-ignore
 // @ts-ignore - raw example
@@ -42,6 +43,8 @@ const labelsHtml = getDocsContent('projects/documentation/src/app/pages/menu/exa
 // @ts-ignore - raw example
 const labelsTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/labels/menu-labels.example.ts');
 
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/fluid/menu-fluid.example.html');
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/fluid/menu-fluid.example.ts');
 import { DocNoteComponent } from '../../components/doc-note.component';
 import { DasarAlertComponent } from 'dasar-ui';
 
@@ -53,6 +56,7 @@ import { DasarAlertComponent } from 'dasar-ui';
     MenuPlacementExample,
     MenuAppearanceExample,
     DocExampleComponent,
+    MenuFluidExample,
     DocsLayoutComponent,
     MenuBasicExample,
     MenuLabelsExample,
@@ -63,6 +67,8 @@ import { DasarAlertComponent } from 'dasar-ui';
   standalone: true,
 })
 export class MenuDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
   protected appearanceHtml = appearanceHtml;

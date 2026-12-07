@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
 
+import { CardFluidExample } from './examples/fluid/card-fluid.example';
 import { CardAppearanceExample } from './examples/appearance/card-appearance.example';
 import { CardSpacingExample } from './examples/spacing/card-spacing.example';
 import { CardSlotsExample } from './examples/slots/card-slots.example';
@@ -15,6 +16,11 @@ import { CardCustomStyleExample } from './examples/custom-style/card-custom-styl
 
 import { CardFormInputsExample } from './examples/form-inputs/card-form-inputs.example';
 import { DasarAlertComponent } from 'dasar-ui';
+// prettier-ignore
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/fluid/card-fluid.example.html');
+// prettier-ignore
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/card/examples/fluid/card-fluid.example.ts');
+
 const appearanceHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/appearance/card-appearance.example.html');
 const appearanceTs = getDocsContent('projects/documentation/src/app/pages/card/examples/appearance/card-appearance.example.ts');
 const spacingHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/spacing/card-spacing.example.html');
@@ -34,6 +40,7 @@ const formInputsHtml = getDocsContent('projects/documentation/src/app/pages/card
 const formInputsTs = getDocsContent('projects/documentation/src/app/pages/card/examples/form-inputs/card-form-inputs.example.ts');
 @Component({
   imports: [
+    CardFluidExample,
     DasarAlertComponent,
     CommonModule,
     DocsLayoutComponent,
@@ -53,6 +60,9 @@ const formInputsTs = getDocsContent('projects/documentation/src/app/pages/card/e
   standalone: true,
 })
 export class CardDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
+
   protected appearanceHtml = appearanceHtml;
   protected appearanceTs = appearanceTs;
 

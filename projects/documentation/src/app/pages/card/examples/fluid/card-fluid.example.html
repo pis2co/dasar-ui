@@ -1,0 +1,21 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-4)">
+  <div style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-4)">
+    <div style="flex: 1 1 calc(var(--dasar-space-16) * 4); min-width: 0; border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+      <dasar-card label="Normal card" full-width [caption-style]="{ padding: 'var(--dasar-space-3)' }">
+        <span caption-slot>Project details</span>
+        <div>The card supplies its section padding</div>
+      </dasar-card>
+    </div>
+    <div style="flex: 1 1 calc(var(--dasar-space-16) * 4); min-width: 0; border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+      <dasar-card fluid label="Fluid card" full-width>
+        <span caption-slot>Project details</span>
+        <div>The content sits flush against the card edges</div>
+      </dasar-card>
+    </div>
+  </div>
+  <p style="margin: 0">Fluid removes section padding and margins so the card content sits flush inside its container</p>
+  <dasar-card caption-fluid label="Fluid caption" full-width [caption-style]="{ padding: 'var(--dasar-space-3)' }">
+    <span caption-slot>Caption-fluid removes the custom padding shown on the normal card</span>
+    <div>The header and body keep their normal spacing</div>
+  </dasar-card>
+</div>

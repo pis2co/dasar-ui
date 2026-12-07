@@ -19,6 +19,7 @@ import { TableEmptyExample } from './examples/empty/table-empty.example';
 import { TableRadiusExample } from './examples/radius/table-radius.example';
 import { TableRadiusThemeExample } from './examples/radius-theme/table-radius-theme.example';
 import { TableAppearanceExample } from './examples/appearance/table-appearance.example';
+import { TableFluidExample } from './examples/fluid/table-fluid.example';
 
 const profileHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/cell-profile/table-cell-profile.example.html');
 const profileTs = getDocsContent('projects/documentation/src/app/pages/table/examples/cell-profile/table-cell-profile.example.ts');
@@ -50,12 +51,15 @@ const radiusThemeHtml = getDocsContent('projects/documentation/src/app/pages/tab
 const radiusThemeTs = getDocsContent('projects/documentation/src/app/pages/table/examples/radius-theme/table-radius-theme.example.ts');
 const appearanceHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/appearance/table-appearance.example.html');
 const appearanceTs = getDocsContent('projects/documentation/src/app/pages/table/examples/appearance/table-appearance.example.ts');
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/fluid/table-fluid.example.html');
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/table/examples/fluid/table-fluid.example.ts');
 
 @Component({
   imports: [
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    TableFluidExample,
     TableHeatmapExample,
     TableDynamicStyleExample,
     TableInlineEditExample,
@@ -77,6 +81,8 @@ const appearanceTs = getDocsContent('projects/documentation/src/app/pages/table/
   standalone: true,
 })
 export class TableDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
   protected badgeHtml = badgeHtml;
   protected badgeTs = badgeTs;
   protected profileHtml = profileHtml;

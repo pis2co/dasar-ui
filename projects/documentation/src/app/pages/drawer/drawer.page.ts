@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
 
+import { DrawerFluidExample } from './examples/fluid/drawer-fluid.example';
 import { DrawerBasicExample } from './examples/basic/drawer-basic.example';
 import { DrawerAppearanceExample } from './examples/appearance/drawer-appearance.example';
 import { DrawerPlacementExample } from './examples/placement/drawer-placement.example';
@@ -15,6 +16,11 @@ import { DrawerFormInputsExample } from './examples/form-inputs/drawer-form-inpu
 
 import { DrawerActionsExample } from './examples/actions/drawer-actions.example';
 import { DrawerRadiusSpacingExample } from './examples/radius-spacing/drawer-radius-spacing.example';
+
+// prettier-ignore
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/fluid/drawer-fluid.example.html');
+// prettier-ignore
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/fluid/drawer-fluid.example.ts');
 
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/basic/drawer-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/basic/drawer-basic.example.ts');
@@ -42,6 +48,7 @@ import { DasarAlertComponent } from 'dasar-ui';
 
 @Component({
   imports: [
+    DrawerFluidExample,
     DasarAlertComponent,
     DocNoteComponent,
     CommonModule,
@@ -63,6 +70,9 @@ import { DasarAlertComponent } from 'dasar-ui';
   standalone: true,
 })
 export class DrawerDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
+
   protected actionsHtml = actionsHtml;
   protected actionsTs = actionsTs;
 

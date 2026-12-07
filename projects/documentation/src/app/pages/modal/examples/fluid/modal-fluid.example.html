@@ -1,0 +1,21 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-4)">
+  <div style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-4); border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+    <dasar-button appearance="outline" variant="secondary" [dasarModalTrigger]="modalTpl" (click)="flush.set(false)">Open normal modal</dasar-button>
+    <dasar-button [dasarModalTrigger]="modalTpl" (click)="flush.set(true)">Open fluid modal</dasar-button>
+  </div>
+  <p style="margin: 0">Header-fluid and action-fluid remove section padding and margins so their content sits flush inside the modal</p>
+  <p style="margin: 0">The Custom style example already shows body-fluid</p>
+</div>
+
+<ng-template #modalTpl let-close="close">
+  <dasar-modal
+    [label]="flush() ? 'Fluid modal' : 'Normal modal'"
+    [header-fluid]="flush()"
+    [action-fluid]="flush()"
+  >
+    <div>The body keeps its normal padding while the header and actions sit flush</div>
+    <div action-slot>
+      <dasar-button (click)="close()">Close modal</dasar-button>
+    </div>
+  </dasar-modal>
+</ng-template>

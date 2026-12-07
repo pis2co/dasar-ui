@@ -5,6 +5,7 @@ import { DasarAlertComponent } from 'dasar-ui';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
 
+import { ModalFluidExample } from './examples/fluid/modal-fluid.example';
 import { ModalBasicExample } from './examples/basic/modal-basic.example';
 import { ModalSizeExample } from './examples/size/modal-size.example';
 import { ModalAppearanceExample } from './examples/appearance/modal-appearance.example';
@@ -18,6 +19,11 @@ import { ModalCustomStyleExample } from './examples/custom-style/modal-custom-st
 import { ModalFormInputsExample } from './examples/form-inputs/modal-form-inputs.example';
 
 import { ModalActionsExample } from './examples/actions/modal-actions.example';
+
+// prettier-ignore
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/modal/examples/fluid/modal-fluid.example.html');
+// prettier-ignore
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/modal/examples/fluid/modal-fluid.example.ts');
 
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/modal/examples/basic/modal-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/modal/examples/basic/modal-basic.example.ts');
@@ -48,6 +54,7 @@ import { DocNoteComponent } from '../../components/doc-note.component';
 
 @Component({
   imports: [
+    ModalFluidExample,
     DocNoteComponent,
     CommonModule,
     DasarAlertComponent,
@@ -71,6 +78,9 @@ import { DocNoteComponent } from '../../components/doc-note.component';
   standalone: true,
 })
 export class ModalDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
+
   protected actionsHtml = actionsHtml;
   protected actionsTs = actionsTs;
 

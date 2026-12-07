@@ -1,0 +1,20 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-4)">
+  <div style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-4); border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+    <dasar-button appearance="outline" variant="secondary" (click)="flush.set(false); show.set(true)">Open normal drawer</dasar-button>
+    <dasar-button (click)="flush.set(true); show.set(true)">Open fluid drawer</dasar-button>
+  </div>
+  <p style="margin: 0">Header-fluid, body-fluid and action-fluid remove section padding and margins so their content sits flush inside the drawer</p>
+</div>
+
+<dasar-drawer
+  [(show)]="show"
+  [label]="flush() ? 'Fluid drawer' : 'Normal drawer'"
+  [header-fluid]="flush()"
+  [body-fluid]="flush()"
+  [action-fluid]="flush()"
+>
+  <div>The body reaches the drawer edges when body-fluid is enabled</div>
+  <div action-slot>
+    <dasar-button (click)="show.set(false)">Close drawer</dasar-button>
+  </div>
+</dasar-drawer>

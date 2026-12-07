@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 #### Added
 
-* none
+* **docs:** a Fluid example on the card, chip, datepicker, drawer, icon, menu, modal and table pages, each showing the fluid component beside a normal one
 
 #### Changed
 
