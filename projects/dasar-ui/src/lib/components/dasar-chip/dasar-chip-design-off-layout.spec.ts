@@ -426,16 +426,21 @@ describe('DasarChip design off layout: the main button reserves the close space,
     ).toBe(0);
   });
 
-  it('reserves nothing with the design on, where section 5.2 keeps the button size padding', async () => {
+  it('reserves the close inset, icon and one gap with the design on, and none of the size padding', async () => {
     designOn();
     fixture = await createChip({ removable: true, size: 'md', label: 'A removable chip' });
     const candidates = candidatesFor(nativeMainButton(fixture), 'padding-inline-end');
     expect(
       candidates.length,
-      `contracts section 5.2 puts the close control 4px from the end edge under the design and keeps the button size padding, so the design off reservation must not apply. The rules that match read ${describeCandidates(
+      `the close control sits 4px from the end edge under the design, so the label end needs its own room. The rules that match read ${describeCandidates(
         candidates,
       )}`,
-    ).toBe(0);
+    ).toBe(1);
+    expect(
+      candidates[0]?.value,
+      'the design reservation is the inset, the icon and a gap, not the design off size padding chain',
+    ).not.toContain('--dasar-btn-padding-horizontal');
+    expect(candidates[0]?.value).toContain('--dasar-chip-close-inset-inline-end');
   });
 
   for (const size of ['xs', 'xl'] as const) {
