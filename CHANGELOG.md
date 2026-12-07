@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.45.3](https://github.com/pis2co/dasar-ui/compare/v3.45.2...v3.45.3) (2026-12-07)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **docs:** ten examples imported no component and used a custom elements schema, so their tags drew nothing: checkbox and radio Appearance and Group appearance, drawer Appearance and the toggle Appearance, Basic, Disabled, Sizes and Variants. They now import the real component. The radio group examples also use `checked-value` on their options
+
+#### Removed
+
+* none
+
 ### [3.45.2](https://github.com/pis2co/dasar-ui/compare/v3.45.1...v3.45.2) (2026-12-07)
 
 #### Added
