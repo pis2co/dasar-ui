@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.45.0](https://github.com/pis2co/dasar-ui/compare/v3.44.1...v3.45.0) (2026-12-05)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **chip:** a chip with no click handler and no remove control shows no hover, no pressed look and no pointer. It turns interactive when it is removable or when something listens to `onClick`
+* **docs:** the Tabs Fluid and Fluid borderless examples change their content when a tab is clicked, and the Modal Fluid borderless example also sets `body-fluid` so the body padding is removed too
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.44.1](https://github.com/pis2co/dasar-ui/compare/v3.44.0...v3.44.1) (2026-12-05)
 
 #### Added

@@ -246,6 +246,14 @@ export class DasarChip {
     return this.themeService?.newDesign() ? (this.label ?? null) : null;
   }
 
+  /**
+   * A chip with no click handler and no remove control has nothing to act on, so it renders as a
+   * label with no hover. It turns interactive as soon as it is removable or something listens to onClick
+   */
+  get isPassive(): boolean {
+    return !this.removable && !this.onClick.observed;
+  }
+
   click(event: Event) {
     if (this.disabled || this.isStatic) return;
     this.onClick.emit(event);

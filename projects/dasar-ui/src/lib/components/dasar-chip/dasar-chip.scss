@@ -395,3 +395,19 @@ $dasar-chip-close-colors:
   > .chip-close-wrapper:hover {
   background-color: var(--dasar-chip-close-hover-bg, rgba(255, 255, 255, 0.2));
 }
+
+// A chip with no click handler and no remove control shows no hover, no pressed look and no pointer.
+// The button keeps its place in the page, only the pointer passes through it. A label that carries
+// its full text as a title can still be hovered
+.dasar-chip-container.passive .dasar-button-native {
+  cursor: default;
+  pointer-events: none;
+
+  &::after {
+    content: none;
+  }
+
+  [title] {
+    pointer-events: auto;
+  }
+}
