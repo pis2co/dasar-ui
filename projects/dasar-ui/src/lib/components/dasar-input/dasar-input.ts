@@ -25,7 +25,7 @@ import { NgpInput } from 'ng-primitives/input';
 export type DasarInputType = 'text' | 'password' | 'email' | 'number' | 'search' | 'url' | 'tel';
 export type DasarInputMaskType = 'thousand' | 'date' | 'decimal' | ((val: string) => string);
 export type DasarInputSizeType = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
-export type DasarInputAppearanceType = 'outline' | 'filled' | 'elevated';
+export type DasarInputAppearanceType = 'outline' | 'filled' | 'elevated' | 'borderless';
 export type DasarInputRadiusType = ScaleAttributeType;
 
 export interface DasarInputConfig {
