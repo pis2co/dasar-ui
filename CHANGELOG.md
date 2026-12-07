@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.50.0](https://github.com/pis2co/dasar-ui/compare/v3.49.0...v3.50.0) (2026-12-07)
+
+#### Added
+
+* **slider:** the thumb has an invisible hit area of at least `--dasar-ds-target-min` (35px) with the new design on, and keeps its drawn size
+* **slider:** a `fluid` input that strips the control's own padding, margin, background and border so it sits flush inside another component
+* **slider:** `borderless` appearance: no border, shadow or outline, the fill is kept and the focus ring stays
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.49.0](https://github.com/pis2co/dasar-ui/compare/v3.48.0...v3.49.0) (2026-12-07)
 
 #### Added

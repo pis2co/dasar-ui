@@ -10,6 +10,9 @@ import { SliderAppearanceExample } from './examples/appearance/slider-appearance
 import { SliderDisabledExample } from './examples/disabled/slider-disabled.example';
 import { SliderErrorExample } from './examples/error/slider-error.example';
 
+import { SliderFluidExample } from './examples/fluid/slider-fluid.example';
+import { SliderFluidBorderlessExample } from './examples/fluid-borderless/slider-fluid-borderless.example';
+
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/slider/examples/basic/slider-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/slider/examples/basic/slider-basic.example.ts');
 const sizesHtml = getDocsContent('projects/documentation/src/app/pages/slider/examples/sizes/slider-sizes.example.html');
@@ -21,6 +24,11 @@ const disabledTs = getDocsContent('projects/documentation/src/app/pages/slider/e
 const errorHtml = getDocsContent('projects/documentation/src/app/pages/slider/examples/error/slider-error.example.html');
 const errorTs = getDocsContent('projects/documentation/src/app/pages/slider/examples/error/slider-error.example.ts');
 
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/slider/examples/fluid/slider-fluid.example.html');
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/slider/examples/fluid/slider-fluid.example.ts');
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/slider/examples/fluid-borderless/slider-fluid-borderless.example.html');
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/slider/examples/fluid-borderless/slider-fluid-borderless.example.ts');
+
 @Component({
   imports: [
     CommonModule,
@@ -31,12 +39,18 @@ const errorTs = getDocsContent('projects/documentation/src/app/pages/slider/exam
     SliderAppearanceExample,
     SliderDisabledExample,
     SliderErrorExample,
+    SliderFluidExample,
+    SliderFluidBorderlessExample,
   ],
   templateUrl: './slider.page.html',
   selector: 'app-slider-page',
   standalone: true,
 })
 export class SliderDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
   protected sizesHtml = sizesHtml;
