@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.45.1](https://github.com/pis2co/dasar-ui/compare/v3.45.0...v3.45.1) (2026-12-07)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **datepicker, pin, slider, toast, tooltip:** the padding and gap rules used `--dasar-space-2`, which is not defined, so the whole declaration was dropped and the space rendered as 0. They now use `--dasar-space-base`
+* **docs:** the Calendar events example uses `--dasar-space-base` for its gaps
+
+#### Removed
+
+* none
+
 ### [3.45.0](https://github.com/pis2co/dasar-ui/compare/v3.44.1...v3.45.0) (2026-12-05)
 
 #### Added

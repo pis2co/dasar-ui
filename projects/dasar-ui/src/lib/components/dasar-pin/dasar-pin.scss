@@ -19,7 +19,7 @@
 .dasar-pin-slots {
   display: inline-flex;
   align-items: center;
-  gap: var(--dasar-pin-gap, var(--dasar-space-2));
+  gap: var(--dasar-pin-gap, var(--dasar-space-base));
 }
 
 .dasar-pin-slot {

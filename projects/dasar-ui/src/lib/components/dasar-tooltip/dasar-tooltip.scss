@@ -6,7 +6,7 @@
   font-family: inherit;
   font-size: var(--dasar-tooltip-font-size, var(--dasar-font-size-xs));
   line-height: var(--dasar-tooltip-line-height, var(--dasar-line-height-tight));
-  padding: var(--dasar-tooltip-padding, var(--dasar-space-1) var(--dasar-space-2));
+  padding: var(--dasar-tooltip-padding, var(--dasar-space-1) var(--dasar-space-base));
   border-radius: var(--dasar-tooltip-radius, var(--dasar-radius-sm));
   max-width: var(--dasar-tooltip-max-width, 240px);
   z-index: var(--dasar-tooltip-z-index, 1070);

@@ -1,10 +1,10 @@
 <div style="display: flex; flex-direction: column; gap: var(--dasar-space-4); width: 100%">
-  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-2)">
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
     <strong style="font-weight: var(--dasar-font-weight-semibold)">Dashboard variant, default agenda</strong>
     <dasar-calendar [events]="events" more-label="more events" appearance="outline" full-width />
   </div>
 
-  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-2)">
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
     <strong style="font-weight: var(--dasar-font-weight-semibold)">Dashboard variant, custom modal body</strong>
     <dasar-calendar [events]="events" appearance="outline" full-width>
       <ng-template calendar-agenda-template let-events let-date="date" let-close="close">
@@ -33,7 +33,7 @@
     </dasar-calendar>
   </div>
 
-  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-2)">
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
     <strong style="font-weight: var(--dasar-font-weight-semibold)">Dashboard variant, own page</strong>
     <dasar-calendar
       [events]="events"
@@ -47,7 +47,7 @@
       style="
         display: flex;
         flex-direction: column;
-        gap: var(--dasar-space-2);
+        gap: var(--dasar-space-base);
         padding: var(--dasar-space-4);
         font-size: var(--dasar-font-size-base);
         color: var(--dasar-theme-text-color);
@@ -68,7 +68,7 @@
     </div>
   </div>
 
-  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-2)">
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
     <strong style="font-weight: var(--dasar-font-weight-semibold)">Dropdown variant, default agenda</strong>
     <dasar-calendar variant="dropdown" [events]="events" appearance="outline" />
   </div>
