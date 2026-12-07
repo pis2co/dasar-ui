@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.35.1](https://github.com/pis2co/dasar-ui/compare/v3.35.0...v3.35.1) (2026-12-05)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **modal:** a borderless modal no longer draws the line above its action area, so it shows no border and no divider lines; the Appearance example now says so
+
+#### Removed
+
+* none
+
 ### [3.35.0](https://github.com/pis2co/dasar-ui/compare/v3.34.1...v3.35.0) (2026-12-04)
 
 #### Added

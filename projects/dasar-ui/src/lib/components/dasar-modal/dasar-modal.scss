@@ -229,6 +229,11 @@
   flex-shrink: 0;
   gap: var(--dasar-modal-actions-gap, var(--dasar-space-base));
 
+  // The action area keeps its divider in outline and elevated modals
+  .appearance-borderless & {
+    border: none;
+  }
+
   &.fluid {
     padding: 0 !important;
     margin: 0 !important;
