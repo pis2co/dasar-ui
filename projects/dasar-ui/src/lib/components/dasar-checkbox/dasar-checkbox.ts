@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
 import { NgpCheckbox } from 'ng-primitives/checkbox';
 
 export type DasarCheckboxSizeType = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
-export type DasarCheckboxAppearanceType = 'outline' | 'filled' | 'elevated';
+export type DasarCheckboxAppearanceType = 'outline' | 'filled' | 'elevated' | 'borderless';
 
 export interface DasarCheckboxGroupState {
   checked: boolean;
@@ -33,6 +33,7 @@ export interface DasarCheckboxGroupState {
 }
 
 export interface DasarCheckboxConfig {
+  fluid?: boolean;
   size?: DasarCheckboxSizeType;
   appearance?: DasarCheckboxAppearanceType;
   disabled?: boolean;
@@ -104,6 +105,14 @@ export class DasarCheckbox implements ControlValueAccessor {
     'checkbox',
     'appearance',
     'outline',
+    this.themeProvider,
+    this.themeService,
+  );
+
+  @Input({ transform: booleanAttribute }) fluid = resolveThemeDefault(
+    'checkbox',
+    'fluid',
+    false,
     this.themeProvider,
     this.themeService,
   );
@@ -243,6 +252,7 @@ export class DasarCheckbox implements ControlValueAccessor {
     const classes = ['dasar-checkbox', this.currentSize];
     if (this.isDisabled) classes.push('disabled');
     if (this.hasError) classes.push('error');
+    if (this.fluid) classes.push('fluid');
     return classes.join(' ');
   }
 

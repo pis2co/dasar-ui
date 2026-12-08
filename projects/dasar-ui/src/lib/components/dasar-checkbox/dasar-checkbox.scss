@@ -22,6 +22,14 @@
   }
 }
 
+.dasar-checkbox.fluid .dasar-checkbox-container {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
 .dasar-checkbox-native {
   position: absolute;
   top: 0;
@@ -80,6 +88,13 @@
       border-color: var(--dasar-checkbox-elevated-hover-border, var(--dasar-theme-primary-color));
     }
   }
+
+  &.appearance-borderless {
+    border: 0;
+    box-shadow: none;
+    outline: none;
+    background: var(--dasar-theme-bg-hover-color);
+  }
 }
 
 .dasar-checkbox-box.checked,
@@ -130,5 +145,21 @@
 
   &.disabled {
     opacity: var(--dasar-checkbox-disabled-opacity, 0.5);
+  }
+}
+
+:where([data-dasar-design='on']) {
+  .dasar-checkbox-box {
+    position: relative;
+  }
+
+  .dasar-checkbox-box::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: max(100%, var(--dasar-ds-target-min));
+    height: max(100%, var(--dasar-ds-target-min));
   }
 }

@@ -24,7 +24,7 @@ import { DasarThemeService } from '../../services/theme.service';
 import { resolveThemeDefault } from '../../utils/common';
 
 export type DasarTextareaSizeType = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
-export type DasarTextareaAppearanceType = 'outline' | 'filled' | 'elevated';
+export type DasarTextareaAppearanceType = 'outline' | 'filled' | 'elevated' | 'borderless';
 export type DasarTextareaRadiusType = ScaleAttributeType;
 
 export interface DasarTextareaConfig {
@@ -38,6 +38,7 @@ export interface DasarTextareaConfig {
   rows?: number;
   cols?: number;
   fullWidth?: boolean;
+  fluid?: boolean;
   disabled?: boolean;
   readonly?: boolean;
   error?: boolean;
@@ -137,6 +138,14 @@ export class DasarTextarea implements ControlValueAccessor {
   );
   @Input({ alias: 'full-width', transform: booleanAttribute }) fullWidth: boolean =
     resolveThemeDefault('textarea', 'fullWidth', false, this.themeProvider, this.themeService);
+  @HostBinding('class.fluid')
+  @Input({ transform: booleanAttribute }) fluid = resolveThemeDefault(
+    'textarea',
+    'fluid',
+    false,
+    this.themeProvider,
+    this.themeService,
+  );
   @Input({ transform: booleanAttribute }) disabled: boolean = resolveThemeDefault(
     'textarea',
     'disabled',
