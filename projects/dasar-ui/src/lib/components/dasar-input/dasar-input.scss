@@ -201,6 +201,24 @@
     }
   }
 
+  // Borderless keeps the fill of the default outline appearance and draws no
+  // line or shadow at rest. The focus ring stays on the focus state
+  &.appearance-borderless {
+    background-color: var(--dasar-input-outline-bg, transparent);
+    border: none;
+    box-shadow: none;
+
+    &:focus-within {
+      box-shadow: 0 0 0 3px
+        var(--dasar-input-outline-focus-ring, var(--dasar-theme-primary-surface-color));
+    }
+
+    &.error,
+    &.disabled {
+      border: none;
+    }
+  }
+
   &.error {
     border-color: var(--dasar-input-error-border, var(--dasar-theme-danger-color)) !important;
 

@@ -1,7 +1,7 @@
 <docs-layout
   builtOnPrimitive
   title="Input"
-  description="A foundational text input component that supports theming, custom masking, validation states, and rich content slots."
+  description="A foundational text input component that supports theming, custom masking, validation states, a borderless appearance that draws no border or line, and rich content slots."
   [apiData]="apiProps"
 >
   <doc-example-component
@@ -22,6 +22,16 @@
     title="Appearance & Sizes"
   >
     <app-input-appearance-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: fluidBorderlessHtml },
+      { label: 'TypeScript', lang: 'typescript', value: fluidBorderlessTs },
+    ]"
+    title="Fluid borderless"
+  >
+    <app-input-fluid-borderless-example />
   </doc-example-component>
 
   <doc-example-component

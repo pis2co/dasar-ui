@@ -12,6 +12,7 @@ import { InputSlotsExample } from './examples/slots/input-slots.example';
 import { InputMoreExample } from './examples/more/input-more.example';
 import { InputDecimalExample } from './examples/decimal/input-decimal.example';
 import { InputDecimalCursorExample } from './examples/decimal-cursor/input-decimal-cursor.example';
+import { InputFluidBorderlessExample } from './examples/fluid-borderless/input-fluid-borderless.example';
 
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/input/examples/basic/input-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/input/examples/basic/input-basic.example.ts');
@@ -29,6 +30,8 @@ const decimalHtml = getDocsContent('projects/documentation/src/app/pages/input/e
 const decimalTs = getDocsContent('projects/documentation/src/app/pages/input/examples/decimal/input-decimal.example.ts');
 const decimalCursorHtml = getDocsContent('projects/documentation/src/app/pages/input/examples/decimal-cursor/input-decimal-cursor.example.html');
 const decimalCursorTs = getDocsContent('projects/documentation/src/app/pages/input/examples/decimal-cursor/input-decimal-cursor.example.ts');
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/input/examples/fluid-borderless/input-fluid-borderless.example.html');
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/input/examples/fluid-borderless/input-fluid-borderless.example.ts');
 
 @Component({
   imports: [
@@ -43,12 +46,15 @@ const decimalCursorTs = getDocsContent('projects/documentation/src/app/pages/inp
     InputMoreExample,
     InputDecimalExample,
     InputDecimalCursorExample,
+    InputFluidBorderlessExample,
   ],
   templateUrl: './input.page.html',
   selector: 'app-input-page',
   standalone: true,
 })
 export class InputDocPage {
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
   protected appearanceHtml = appearanceHtml;
@@ -115,7 +121,7 @@ export class InputDocPage {
     },
     {
       name: 'appearance',
-      type: "'outline' | 'filled' | 'elevated'",
+      type: "'outline' | 'filled' | 'elevated' | 'borderless'",
       defaultValue: "'outline'",
       description: 'Visual style of the input container.',
     },

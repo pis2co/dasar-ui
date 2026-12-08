@@ -38,7 +38,8 @@ import { fieldIconSize } from '../../utils/icon-size';
 import { CommonModule } from '@angular/common';
 
 export type DasarDatepickerSize = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
-export type DasarDatepickerAppearance = 'outline' | 'filled' | 'subtle' | 'elevated';
+export type DasarDatepickerAppearance =
+  'outline' | 'filled' | 'subtle' | 'elevated' | 'borderless';
 export type DasarDatepickerType = 'date' | 'datetime' | 'time';
 export type DasarDatepickerPlacement = DasarPanelPlacement;
 export type DasarDatepickerRadius = ScaleAttributeType;
