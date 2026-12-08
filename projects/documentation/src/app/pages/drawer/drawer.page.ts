@@ -14,6 +14,7 @@ import { DrawerSlotsExample } from './examples/slots/drawer-slots.example';
 import { DrawerNgModelExample } from './examples/ng-model/drawer-ng-model.example';
 import { DrawerCallbacksExample } from './examples/callbacks/drawer-callbacks.example';
 import { DrawerFormInputsExample } from './examples/form-inputs/drawer-form-inputs.example';
+import { DrawerFilterExample } from './examples/filter/drawer-filter.example';
 
 import { DrawerActionsExample } from './examples/actions/drawer-actions.example';
 import { DrawerRadiusSpacingExample } from './examples/radius-spacing/drawer-radius-spacing.example';
@@ -43,6 +44,10 @@ const callbacksHtml = getDocsContent('projects/documentation/src/app/pages/drawe
 const callbacksTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/callbacks/drawer-callbacks.example.ts');
 const formInputsHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/form-inputs/drawer-form-inputs.example.html');
 const formInputsTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/form-inputs/drawer-form-inputs.example.ts');
+// prettier-ignore
+const filterHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/filter/drawer-filter.example.html');
+// prettier-ignore
+const filterTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/filter/drawer-filter.example.ts');
 const actionsHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/actions/drawer-actions.example.html');
 const actionsTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/actions/drawer-actions.example.ts');
 const radiusSpacingHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/radius-spacing/drawer-radius-spacing.example.html');
@@ -68,6 +73,7 @@ import { DasarAlertComponent } from 'dasar-ui';
     DrawerNgModelExample,
     DrawerCallbacksExample,
     DrawerFormInputsExample,
+    DrawerFilterExample,
     DrawerActionsExample,
     DrawerRadiusSpacingExample,
   ],
@@ -80,6 +86,8 @@ export class DrawerDocPage {
   protected fluidTs = fluidTs;
   protected fluidBorderlessHtml = fluidBorderlessHtml;
   protected fluidBorderlessTs = fluidBorderlessTs;
+  protected filterHtml = filterHtml;
+  protected filterTs = filterTs;
 
   protected actionsHtml = actionsHtml;
   protected actionsTs = actionsTs;
