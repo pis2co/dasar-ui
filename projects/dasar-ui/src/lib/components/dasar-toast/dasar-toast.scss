@@ -74,7 +74,7 @@ dasar-toast {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--dasar-toast-gap, var(--dasar-space-2));
+  gap: var(--dasar-toast-gap, var(--dasar-space-base));
 }
 
 .dasar-toast-head {
@@ -157,7 +157,7 @@ dasar-toast {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--dasar-space-2);
+  gap: var(--dasar-space-base);
 }
 
 @keyframes dasar-toast-enter {

@@ -1,10 +1,10 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component } from '@angular/core';
+import { DasarCheckboxComponent } from 'dasar-ui';
 
 @Component({
   templateUrl: './checkbox-appearance.example.html',
   selector: 'app-checkbox-appearance-example',
-  imports: [],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [DasarCheckboxComponent],
   standalone: true,
 })
 export class CheckboxAppearanceExample {}
