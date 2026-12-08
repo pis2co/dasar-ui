@@ -18,6 +18,9 @@ import { RadioGroupLayoutExample } from './examples/group-layout/radio-group-lay
 import { RadioGroupValueFieldExample } from './examples/group-value-field/radio-group-value-field.example';
 import { RadioAdvancedThemeExample } from './examples/advanced-theme/radio-advanced-theme.example';
 
+import { RadioFluidExample } from './examples/fluid/radio-fluid.example';
+import { RadioFluidBorderlessExample } from './examples/fluid-borderless/radio-fluid-borderless.example';
+
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/radio/examples/basic/radio-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/radio/examples/basic/radio-basic.example.ts');
 
@@ -57,11 +60,18 @@ const groupValueFieldTs = getDocsContent('projects/documentation/src/app/pages/r
 const advancedThemeHtml = getDocsContent('projects/documentation/src/app/pages/radio/examples/advanced-theme/radio-advanced-theme.example.html');
 const advancedThemeTs = getDocsContent('projects/documentation/src/app/pages/radio/examples/advanced-theme/radio-advanced-theme.example.ts');
 
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/radio/examples/fluid/radio-fluid.example.html');
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/radio/examples/fluid/radio-fluid.example.ts');
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/radio/examples/fluid-borderless/radio-fluid-borderless.example.html');
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/radio/examples/fluid-borderless/radio-fluid-borderless.example.ts');
+
 @Component({
   imports: [
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    RadioFluidExample,
+    RadioFluidBorderlessExample,
     RadioBasicExample,
     RadioAppearanceExample,
     RadioSizeExample,
@@ -81,6 +91,11 @@ const advancedThemeTs = getDocsContent('projects/documentation/src/app/pages/rad
   standalone: true,
 })
 export class RadioDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
+
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
 
