@@ -1,0 +1,26 @@
+<div style="display: flex; flex-wrap: wrap; align-items: start; gap: var(--dasar-space-4)">
+  <div style="display: flex; flex-direction: column; flex: 1 1 var(--dasar-space-64); min-width: 0; gap: var(--dasar-space-3)">
+    <p style="margin: 0">Default appearance keeps its border</p>
+    <div style="border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+      <dasar-pagination
+        [page-count]="5"
+        [page]="page()"
+        (onUpdatePage)="page.set($event)"
+        [display-order]="['pages']"
+      />
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; flex: 1 1 var(--dasar-space-64); min-width: 0; gap: var(--dasar-space-3)">
+    <p style="margin: 0">Fluid with borderless draws no border or line</p>
+    <div style="border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+      <dasar-pagination
+        [page-count]="5"
+        [page]="page()"
+        (onUpdatePage)="page.set($event)"
+        [display-order]="['pages']"
+        fluid
+        appearance="borderless"
+      />
+    </div>
+  </div>
+</div>

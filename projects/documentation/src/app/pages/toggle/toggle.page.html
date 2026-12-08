@@ -1,7 +1,7 @@
 <docs-layout
   builtOnPrimitive
   title="Toggle"
-  description="A two-state button component that can be toggled on or off, supporting appearance styles, color variants, size scales, and full ControlValueAccessor integration."
+  description="A two-state button component that can be toggled on or off, supporting appearance styles (borderless draws no border or line), color variants, size scales, and full ControlValueAccessor integration."
   [apiData]="apiProps"
 >
   <p>
@@ -27,6 +27,16 @@
     title="Appearance"
   >
     <app-toggle-appearance-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: fluidBorderlessHtml },
+      { label: 'TypeScript', lang: 'typescript', value: fluidBorderlessTs },
+    ]"
+    title="Fluid borderless"
+  >
+    <app-toggle-fluid-borderless-example />
   </doc-example-component>
 
   <doc-example-component
@@ -139,7 +149,7 @@
       aimed at a direct child of <code>.dasar-toggle-native</code> no longer matches
     </dasar-alert>
     <p>
-      With the new design on, the toggle gets the same 44px hit area as a button. The variable
+      With the new design on, the toggle gets the same 35px hit area as a button. The variable
       <code>--dasar-toggle-target-min</code> with theme key <code>targetMin</code> sets it, and
       <code>0px</code> removes the enlargement. The spacing limits are the button limits, and a
       toggle with the same font settings differs in width, so check the clear space around it

@@ -25,7 +25,8 @@ import { DasarThemeService } from '../../services/theme.service';
 export type DasarToggleSizeType = Extract<ScaleAttributeType, 'xs' | 'sm' | 'md' | 'lg' | 'xl'>;
 export type DasarToggleVariantType =
   'primary' | 'success' | 'warning' | 'danger' | 'secondary' | 'ghost';
-export type DasarToggleAppearanceType = 'solid' | 'subtle' | 'outline' | 'elevated';
+export type DasarToggleAppearanceType =
+  'solid' | 'subtle' | 'outline' | 'elevated' | 'borderless';
 export type DasarToggleType = 'button' | 'submit' | 'reset';
 export type DasarToggleRadiusType = ScaleAttributeType;
 

@@ -2,6 +2,60 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.38.0](https://github.com/pis2co/dasar-ui/compare/v3.37.0...v3.38.0) (2026-12-05)
+
+#### Added
+
+* **toggle:** `appearance="borderless"` keeps the fill and draws no border or shadow, including the selected and pressed states; a Fluid borderless example on the Toggle page
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.37.0](https://github.com/pis2co/dasar-ui/compare/v3.36.0...v3.37.0) (2026-12-05)
+
+#### Added
+
+* **pagination:** `appearance="borderless"` forwards `borderless` to the page buttons; a Fluid borderless example on the Pagination page
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.36.0](https://github.com/pis2co/dasar-ui/compare/v3.35.1...v3.36.0) (2026-12-05)
+
+#### Added
+
+* **button:** `appearance="borderless"` keeps the fill and draws no border, shadow or outline, and chip gets it through its button; a Fluid borderless example on the Button and Chip pages
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.35.1](https://github.com/pis2co/dasar-ui/compare/v3.35.0...v3.35.1) (2026-12-05)
 
 #### Added

@@ -10,6 +10,7 @@ import { ToggleVariantsExample } from './examples/variants/toggle-variants.examp
 import { ToggleSizesExample } from './examples/sizes/toggle-sizes.example';
 import { ToggleDisabledExample } from './examples/disabled/toggle-disabled.example';
 import { ToggleHostExample } from './examples/host/toggle-host.example';
+import { ToggleFluidBorderlessExample } from './examples/fluid-borderless/toggle-fluid-borderless.example';
 
 // prettier-ignore
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/toggle/examples/basic/toggle-basic.example.html');
@@ -35,6 +36,10 @@ const disabledTs = getDocsContent('projects/documentation/src/app/pages/toggle/e
 const hostHtml = getDocsContent('projects/documentation/src/app/pages/toggle/examples/host/toggle-host.example.html');
 // prettier-ignore
 const hostTs = getDocsContent('projects/documentation/src/app/pages/toggle/examples/host/toggle-host.example.ts');
+// prettier-ignore
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/toggle/examples/fluid-borderless/toggle-fluid-borderless.example.html');
+// prettier-ignore
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/toggle/examples/fluid-borderless/toggle-fluid-borderless.example.ts');
 
 import { DocNoteComponent } from '../../components/doc-note.component';
 import { DasarAlertComponent } from 'dasar-ui';
@@ -52,12 +57,15 @@ import { DasarAlertComponent } from 'dasar-ui';
     ToggleSizesExample,
     ToggleDisabledExample,
     ToggleHostExample,
+    ToggleFluidBorderlessExample,
   ],
   templateUrl: './toggle.page.html',
   selector: 'app-toggle-page',
   standalone: true,
 })
 export class ToggleDocPage {
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
   protected appearanceHtml = appearanceHtml;
@@ -93,7 +101,7 @@ export class ToggleDocPage {
     },
     {
       name: 'appearance',
-      type: "'solid' | 'subtle' | 'outline' | 'elevated'",
+      type: "'solid' | 'subtle' | 'outline' | 'elevated' | 'borderless'",
       defaultValue: "'solid'",
       description: 'Visual appearance style of the toggle button.',
     },

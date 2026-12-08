@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 
 import { ButtonAppearanceExample } from './examples/appearance/button-appearance.example';
+import { ButtonFluidBorderlessExample } from './examples/fluid-borderless/button-fluid-borderless.example';
 import { ButtonVariantExample } from './examples/variant/button-variant.example';
 import { ButtonRadiusExample } from './examples/radius/button-radius.example';
 import { ButtonSizesExample } from './examples/sizes/button-sizes.example';
@@ -12,6 +13,9 @@ import { ButtonStateExample } from './examples/state/button-state.example';
 import { ButtonIconExample } from './examples/icon/button-icon.example';
 import { ButtonPressedExample } from './examples/pressed/button-pressed.example';
 import { ButtonAriaExample } from './examples/aria/button-aria.example';
+
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/button/examples/fluid-borderless/button-fluid-borderless.example.html');
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/button/examples/fluid-borderless/button-fluid-borderless.example.ts');
 
 // prettier-ignore
 // @ts-ignore - raw example
@@ -74,6 +78,7 @@ import { DasarAlertComponent } from 'dasar-ui';
     DocExampleComponent,
     ButtonVariantExample,
     ButtonAppearanceExample,
+    ButtonFluidBorderlessExample,
     ButtonSizesExample,
     ButtonRadiusExample,
     ButtonIconExample,
@@ -86,6 +91,9 @@ import { DasarAlertComponent } from 'dasar-ui';
   standalone: true,
 })
 export class ButtonDocPage {
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
+
   protected variantHtml = variantHtml;
   protected variantTs = variantTs;
   protected appearanceHtml = appearanceHtml;
@@ -125,7 +133,7 @@ export class ButtonDocPage {
     },
     {
       name: 'appearance',
-      type: "'solid' | 'subtle' | 'outline' | 'elevated' | 'pressed'",
+      type: "'solid' | 'subtle' | 'outline' | 'elevated' | 'pressed' | 'borderless'",
       defaultValue: "'solid'",
       description: 'Defines the fill, border, elevation, or animated pressed interaction style.',
     },

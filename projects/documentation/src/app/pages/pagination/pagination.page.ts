@@ -13,11 +13,15 @@ import { PaginationSizesExample } from './examples/sizes/pagination-sizes.exampl
 import { PaginationAppearanceExample } from './examples/appearance/pagination-appearance.example';
 import { PaginationRadiusExample } from './examples/radius/pagination-radius.example';
 import { PaginationSpacingFluidExample } from './examples/spacing-fluid/pagination-spacing-fluid.example';
+import { PaginationFluidBorderlessExample } from './examples/fluid-borderless/pagination-fluid-borderless.example';
 import { PaginationIconsExample } from './examples/icons/pagination-icons.example';
 import { PaginationSlotsExample } from './examples/slots/pagination-slots.example';
 import { PaginationSummaryExample } from './examples/summary/pagination-summary.example';
 import { PaginationDisabledExample } from './examples/disabled/pagination-disabled.example';
 import { PaginationThemeExample } from './examples/theme/pagination-theme.example';
+
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/pagination/examples/fluid-borderless/pagination-fluid-borderless.example.html');
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/pagination/examples/fluid-borderless/pagination-fluid-borderless.example.ts');
 
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/pagination/examples/basic/pagination-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/pagination/examples/basic/pagination-basic.example.ts');
@@ -75,6 +79,7 @@ const themeTs = getDocsContent('projects/documentation/src/app/pages/pagination/
     PaginationAppearanceExample,
     PaginationRadiusExample,
     PaginationSpacingFluidExample,
+    PaginationFluidBorderlessExample,
     PaginationIconsExample,
     PaginationSlotsExample,
     PaginationSummaryExample,
@@ -86,6 +91,9 @@ const themeTs = getDocsContent('projects/documentation/src/app/pages/pagination/
   standalone: true,
 })
 export class PaginationDocPage {
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
+
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
 
@@ -196,7 +204,7 @@ export class PaginationDocPage {
     },
     {
       name: 'appearance',
-      type: "'ghost' | 'solid' | 'subtle' | 'outline' | 'elevated'",
+      type: "'ghost' | 'solid' | 'subtle' | 'outline' | 'elevated' | 'borderless'",
       defaultValue: "'ghost'",
       description:
         'Look of the page buttons. Inactive buttons are ghost (bordered for outline); the active page uses primary.',

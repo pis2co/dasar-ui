@@ -1,6 +1,6 @@
 <docs-layout
   title="Pagination"
-  description="Page navigation with a sliding window of pages, an items-per-page picker, an ellipsis dropdown of hidden pages and a page summary."
+  description="Page navigation with a sliding window of pages, an items-per-page picker, an ellipsis dropdown of hidden pages and a page summary; borderless draws no border or line"
   [apiData]="apiProps"
 >
   <doc-example-component
@@ -111,6 +111,16 @@
     title="Spacing & Fluid"
   >
     <app-pagination-spacing-fluid-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: fluidBorderlessHtml },
+      { label: 'TypeScript', lang: 'typescript', value: fluidBorderlessTs },
+    ]"
+    title="Fluid borderless"
+  >
+    <app-pagination-fluid-borderless-example />
   </doc-example-component>
 
   <doc-example-component
