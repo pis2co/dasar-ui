@@ -134,6 +134,12 @@
     }
   }
 
+  &.appearance-borderless {
+    border: 0;
+    box-shadow: none;
+    outline: none;
+  }
+
   &.error {
     border-color: var(--dasar-slider-error-border, var(--dasar-theme-danger-color)) !important;
 
@@ -213,5 +219,25 @@
   &.disabled {
     opacity: var(--dasar-slider-disabled-opacity, 0.6);
     cursor: not-allowed;
+  }
+}
+
+.dasar-slider.fluid .dasar-slider-container {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+:where([data-dasar-design='on']) {
+  .dasar-slider-thumb::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: max(100%, var(--dasar-ds-target-min));
+    height: max(100%, var(--dasar-ds-target-min));
   }
 }

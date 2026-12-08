@@ -18,6 +18,9 @@ import { SwitchContentSlotsExample } from './examples/content-slots/switch-conte
 import { SwitchIconSlotsExample } from './examples/icon-slots/switch-icon-slots.example';
 import { SwitchThemeExample } from './examples/theme/switch-theme.example';
 
+import { SwitchFluidExample } from './examples/fluid/switch-fluid.example';
+import { SwitchFluidBorderlessExample } from './examples/fluid-borderless/switch-fluid-borderless.example';
+
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/switch/examples/basic/switch-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/switch/examples/basic/switch-basic.example.ts');
 
@@ -57,11 +60,18 @@ const iconSlotsTs = getDocsContent('projects/documentation/src/app/pages/switch/
 const themeHtml = getDocsContent('projects/documentation/src/app/pages/switch/examples/theme/switch-theme.example.html');
 const themeTs = getDocsContent('projects/documentation/src/app/pages/switch/examples/theme/switch-theme.example.ts');
 
+const fluidHtml = getDocsContent('projects/documentation/src/app/pages/switch/examples/fluid/switch-fluid.example.html');
+const fluidTs = getDocsContent('projects/documentation/src/app/pages/switch/examples/fluid/switch-fluid.example.ts');
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/switch/examples/fluid-borderless/switch-fluid-borderless.example.html');
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/switch/examples/fluid-borderless/switch-fluid-borderless.example.ts');
+
 @Component({
   imports: [
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    SwitchFluidExample,
+    SwitchFluidBorderlessExample,
     SwitchBasicExample,
     SwitchAppearanceExample,
     SwitchSizeExample,
@@ -81,6 +91,11 @@ const themeTs = getDocsContent('projects/documentation/src/app/pages/switch/exam
   standalone: true,
 })
 export class SwitchDocPage {
+  protected fluidHtml = fluidHtml;
+  protected fluidTs = fluidTs;
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
+
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
 
