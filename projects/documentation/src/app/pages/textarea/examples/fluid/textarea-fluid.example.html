@@ -1,0 +1,15 @@
+<div style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-4)">
+  <div style="display: flex; flex-direction: column; flex: 1 1 0; min-width: min(100%, calc(var(--dasar-space-4) * 16)); gap: var(--dasar-space-base)">
+    <div style="border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+      <dasar-textarea label="Meeting notes" full-width [value]="value()" (valueChange)="value.set($event)"></dasar-textarea>
+    </div>
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color)">Default control keeps its padding and paint</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; flex: 1 1 0; min-width: min(100%, calc(var(--dasar-space-4) * 16)); gap: var(--dasar-space-base)">
+    <div style="border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+      <dasar-textarea fluid label="Meeting notes" full-width [value]="value()" (valueChange)="value.set($event)"></dasar-textarea>
+    </div>
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color)">Fluid removes its own padding, margin and paint</p>
+  </div>
+</div>
