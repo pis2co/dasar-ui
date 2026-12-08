@@ -1,0 +1,100 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-ds-space-16); width: 100%">
+  <dasar-button (click)="show.set(true)">Filter rows</dasar-button>
+  <p aria-live="polite" style="margin: 0">{{ filtered().length }} of {{ rows.length }} shown</p>
+  <div
+    aria-label="Active filters"
+    style="display: flex; flex-wrap: wrap; gap: var(--dasar-ds-space-8)"
+  >
+    @for (chip of chips(); track chip.label) {
+      <dasar-chip
+        [label]="chip.label"
+        size="lg"
+        appearance="subtle"
+        removable
+        [aria-label]="'Remove ' + chip.label"
+        (onClick)="removeFilter(chip.key, chip.tag)"
+        (onRemove)="removeFilter(chip.key, chip.tag)"
+      />
+    }
+  </div>
+  <ul
+    style="
+      display: flex;
+      flex-direction: column;
+      gap: var(--dasar-ds-space-8);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    "
+  >
+    @for (row of filtered(); track row.name) {
+      <li style="display: flex; flex-wrap: wrap; gap: var(--dasar-ds-space-8)">
+        <span>{{ row.name }}</span>
+        <span>{{ row.status }}</span>
+        <span>{{ row.tag }}</span>
+        <span>{{ row.priority }} priority</span>
+        <span>Amount: {{ row.amount }}</span>
+        <span>{{ row.created }}</span>
+        <span>{{ row.attachment ? 'Has attachment' : 'No attachment' }}</span>
+      </li>
+    } @empty {
+      <li>No rows match these filters</li>
+    }
+  </ul>
+</div>
+
+<dasar-drawer [(show)]="show" label="Filter panel" placement="right" width="420px">
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-ds-space-16); width: 100%">
+    <label
+      style="font-size: var(--dasar-font-size-base); color: var(--dasar-theme-text-primary-color)"
+      >Basic</label
+    >
+    <dasar-input label="Search" placeholder="Search names" [(value)]="search" full-width />
+    <dasar-select label="Status" [options]="options" [(value)]="status" full-width />
+    <fieldset
+      style="
+        display: flex;
+        flex-direction: column;
+        gap: var(--dasar-ds-space-8);
+        border: 0;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+      "
+    >
+      <legend>Tags</legend>
+      <dasar-checkbox-group [(value)]="tags">
+        <dasar-checkbox label="Design" checked-value="Design" />
+        <dasar-checkbox label="Docs" checked-value="Docs" />
+        <dasar-checkbox label="Code" checked-value="Code" />
+      </dasar-checkbox-group>
+    </fieldset>
+    <dasar-datepicker
+      label="Created after"
+      value-format="yyyy-MM-dd"
+      [(value)]="createdAfter"
+      full-width
+    />
+    <label
+      style="font-size: var(--dasar-font-size-base); color: var(--dasar-theme-text-primary-color)"
+      >Advanced</label
+    >
+    <dasar-select label="Priority" [options]="priorityOptions" [(value)]="priority" full-width />
+    <div
+      style="
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--dasar-ds-space-16);
+      "
+    >
+      <dasar-number-input label="Min amount" [(value)]="minAmount" full-width />
+      <dasar-number-input label="Max amount" [(value)]="maxAmount" full-width />
+    </div>
+    <dasar-switch label="Only with attachments" [(value)]="attachments" />
+    <dasar-select label="Sort by" [options]="sortOptions" [(value)]="sort" full-width />
+  </div>
+  <div action-slot>
+    <dasar-button appearance="outline" variant="secondary" (click)="reset()">Reset</dasar-button>
+    <dasar-button (click)="apply()">Apply</dasar-button>
+  </div>
+</dasar-drawer>

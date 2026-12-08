@@ -1,0 +1,51 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-ds-space-16)">
+  <dasar-button [dasarMenuTrigger]="filterTemplate">Filter results</dasar-button>
+  <p aria-live="polite" style="margin: 0">{{ result() }}</p>
+</div>
+
+<ng-template #filterTemplate>
+  <form
+    ngpMenu
+    aria-label="Filter results"
+    (submit)="apply($event)"
+    style="
+      position: fixed;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: var(--dasar-ds-space-16);
+      padding: var(--dasar-ds-space-16);
+      border-radius: var(--dasar-ds-radius-16);
+      background: var(--dasar-menu-panel-background, var(--dasar-theme-bg-surface-color));
+      color: var(--dasar-theme-text-primary-color);
+      font-size: var(--dasar-font-size-base);
+      box-shadow: var(--dasar-menu-panel-shadow, var(--dasar-ds-elevation-2));
+      width: min(480px, calc(100vw - var(--dasar-ds-space-32)));
+    "
+  >
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: var(--dasar-ds-space-16);
+      "
+    >
+      <dasar-select label="Status" [options]="options" [(value)]="status" full-width />
+      <dasar-select label="Priority" [options]="priorityOptions" [(value)]="priority" full-width />
+      <dasar-datepicker
+        label="From date"
+        value-format="yyyy-MM-dd"
+        [(value)]="fromDate"
+        full-width
+      />
+      <dasar-datepicker label="To date" value-format="yyyy-MM-dd" [(value)]="toDate" full-width />
+    </div>
+    <dasar-checkbox label="Only mine" [(value)]="onlyMine" />
+    <div style="display: flex; gap: var(--dasar-ds-space-8)">
+      <dasar-button type="button" appearance="outline" variant="secondary" (click)="reset()"
+        >Reset</dasar-button
+      >
+      <dasar-button type="submit">Apply</dasar-button>
+    </div>
+  </form>
+</ng-template>
