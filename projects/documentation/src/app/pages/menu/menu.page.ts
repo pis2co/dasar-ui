@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 
 import { MenuCustomTemplateExample } from './examples/custom-template/menu-custom-template.example';
+import { MenuFilterExample } from './examples/filter/menu-filter.example';
 import { MenuPlacementExample } from './examples/placement/menu-placement.example';
 import { MenuAppearanceExample } from './examples/appearance/menu-appearance.example';
 import { MenuBasicExample } from './examples/basic/menu-basic.example';
@@ -37,6 +38,9 @@ const templateHtml = getDocsContent('projects/documentation/src/app/pages/menu/e
 // @ts-ignore - raw example
 const templateTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/custom-template/menu-custom-template.example.ts');
 // prettier-ignore
+const filterHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/filter/menu-filter.example.html');
+// prettier-ignore
+const filterTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/filter/menu-filter.example.ts');
 // @ts-ignore - raw example
 const labelsHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/labels/menu-labels.example.html');
 // prettier-ignore
@@ -53,6 +57,7 @@ import { DasarAlertComponent } from 'dasar-ui';
     DasarAlertComponent,
     DocNoteComponent,
     MenuCustomTemplateExample,
+    MenuFilterExample,
     MenuPlacementExample,
     MenuAppearanceExample,
     DocExampleComponent,
@@ -69,6 +74,8 @@ import { DasarAlertComponent } from 'dasar-ui';
 export class MenuDocPage {
   protected fluidHtml = fluidHtml;
   protected fluidTs = fluidTs;
+  protected filterHtml = filterHtml;
+  protected filterTs = filterTs;
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
   protected appearanceHtml = appearanceHtml;
