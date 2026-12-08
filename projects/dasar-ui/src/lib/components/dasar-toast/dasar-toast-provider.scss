@@ -82,7 +82,7 @@ dasar-toast-provider {
   &.expanded {
     display: flex;
     flex-direction: column-reverse;
-    gap: var(--dasar-toast-stack-gap, var(--dasar-space-2));
+    gap: var(--dasar-toast-stack-gap, var(--dasar-space-base));
 
     dasar-toast {
       transform: none;

@@ -2,6 +2,98 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.45.3](https://github.com/pis2co/dasar-ui/compare/v3.45.2...v3.45.3) (2026-12-07)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **docs:** ten examples imported no component and used a custom elements schema, so their tags drew nothing: checkbox and radio Appearance and Group appearance, drawer Appearance and the toggle Appearance, Basic, Disabled, Sizes and Variants. They now import the real component. The radio group examples also use `checked-value` on their options
+
+#### Removed
+
+* none
+
+### [3.45.2](https://github.com/pis2co/dasar-ui/compare/v3.45.1...v3.45.2) (2026-12-07)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **radio:** a radio inside a radio group drew no circle, because the circle sat inside the visually hidden button. The hiding rule now applies to the standalone input only and the grouped button stays visible, with its own focus ring
+
+#### Removed
+
+* none
+
+### [3.45.1](https://github.com/pis2co/dasar-ui/compare/v3.45.0...v3.45.1) (2026-12-07)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **datepicker, pin, slider, toast, tooltip:** the padding and gap rules used `--dasar-space-2`, which is not defined, so the whole declaration was dropped and the space rendered as 0. They now use `--dasar-space-base`
+* **docs:** the Calendar events example uses `--dasar-space-base` for its gaps
+
+#### Removed
+
+* none
+
+### [3.45.0](https://github.com/pis2co/dasar-ui/compare/v3.44.1...v3.45.0) (2026-12-05)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **chip:** a chip with no click handler and no remove control shows no hover, no pressed look and no pointer. It turns interactive when it is removable or when something listens to `onClick`
+* **docs:** the Tabs Fluid and Fluid borderless examples change their content when a tab is clicked, and the Modal Fluid borderless example also sets `body-fluid` so the body padding is removed too
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.44.1](https://github.com/pis2co/dasar-ui/compare/v3.44.0...v3.44.1) (2026-12-05)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **chip:** with the new design on, a removable chip reserves room at the end of the label, so the close control no longer covers the last letters
+
+#### Removed
+
+* none
+
 ### [3.44.0](https://github.com/pis2co/dasar-ui/compare/v3.43.2...v3.44.0) (2026-12-05)
 
 #### Added

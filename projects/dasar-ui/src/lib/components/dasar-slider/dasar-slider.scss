@@ -43,7 +43,7 @@
 
   &.size-sm {
     min-height: var(--dasar-slider-height-sm, 20px);
-    padding: 0 var(--dasar-slider-padding-horizontal-sm, var(--dasar-space-2));
+    padding: 0 var(--dasar-slider-padding-horizontal-sm, var(--dasar-space-base));
 
     .dasar-slider-track {
       height: var(--dasar-slider-track-height-sm, 4px);

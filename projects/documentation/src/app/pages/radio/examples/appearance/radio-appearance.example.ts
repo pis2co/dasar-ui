@@ -1,10 +1,10 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component } from '@angular/core';
+import { DasarRadioComponent } from 'dasar-ui';
 
 @Component({
   templateUrl: './radio-appearance.example.html',
   selector: 'app-radio-appearance-example',
-  imports: [],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [DasarRadioComponent],
   standalone: true,
 })
 export class RadioAppearanceExample {}

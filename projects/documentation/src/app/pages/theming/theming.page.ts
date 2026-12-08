@@ -298,8 +298,8 @@ this.theme.setGlobalTheme(themeConfig);`;
     },
     {
       name: '--dasar-ds-target-min',
-      light: 'max(2.75rem, 44px)',
-      dark: 'max(2.75rem, 44px)',
+      light: 'max(2.1875rem, 35px)',
+      dark: 'max(2.1875rem, 35px)',
     },
     {
       name: '--dasar-ds-focus-ring-width',
@@ -389,7 +389,7 @@ this.theme.setGlobalTheme(themeConfig);`;
     },
     {
       part: 'button and toggle, hit target',
-      value: '44px minimum from --dasar-ds-target-min, with a per component override',
+      value: '35px minimum from --dasar-ds-target-min, with a per component override',
     },
     {
       part: 'button group, gap and corners',

@@ -22,7 +22,7 @@
   }
 }
 
-.dasar-radio-native {
+input.dasar-radio-native {
   position: absolute;
   top: 0;
   left: 0;
@@ -34,6 +34,19 @@
   overflow: hidden;
   clip-path: inset(50%);
   pointer-events: none;
+}
+
+button.dasar-radio-native {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
 .dasar-radio-circle {
@@ -96,7 +109,8 @@
   background: var(--dasar-radio-checked-color, var(--dasar-primary-base));
 }
 
-.dasar-radio-native:focus-visible + .dasar-radio-circle {
+.dasar-radio-native:focus-visible + .dasar-radio-circle,
+button.dasar-radio-native:focus-visible .dasar-radio-circle {
   outline: 2px solid var(--dasar-radio-focus-color, var(--dasar-primary-200));
   outline-offset: 1px;
 }
