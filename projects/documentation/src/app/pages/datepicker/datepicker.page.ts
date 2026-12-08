@@ -15,6 +15,7 @@ import { DatepickerSlotsExample } from './examples/slots/datepicker-slots.exampl
 import { DatepickerTimepickerExample } from './examples/timepicker/datepicker-timepicker.example';
 import { DatepickerDatetimeExample } from './examples/datetime/datepicker-datetime.example';
 import { DatepickerFluidExample } from './examples/fluid/datepicker-fluid.example';
+import { DatepickerFluidBorderlessExample } from './examples/fluid-borderless/datepicker-fluid-borderless.example';
 
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/basic/datepicker-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/basic/datepicker-basic.example.ts');
@@ -38,6 +39,8 @@ const datetimeHtml = getDocsContent('projects/documentation/src/app/pages/datepi
 const datetimeTs = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/datetime/datepicker-datetime.example.ts');
 const fluidHtml = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/fluid/datepicker-fluid.example.html');
 const fluidTs = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/fluid/datepicker-fluid.example.ts');
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/fluid-borderless/datepicker-fluid-borderless.example.html');
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/datepicker/examples/fluid-borderless/datepicker-fluid-borderless.example.ts');
 
 @Component({
   imports: [
@@ -55,12 +58,15 @@ const fluidTs = getDocsContent('projects/documentation/src/app/pages/datepicker/
     DatepickerFooterExample,
     DatepickerTimepickerExample,
     DatepickerDatetimeExample,
+    DatepickerFluidBorderlessExample,
   ],
   templateUrl: './datepicker.page.html',
   selector: 'app-datepicker-page',
   standalone: true,
 })
 export class DatepickerDocPage {
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
   protected fluidHtml = fluidHtml;
   protected fluidTs = fluidTs;
   public basicHtml = basicHtml;
@@ -141,7 +147,7 @@ export class DatepickerDocPage {
     },
     {
       name: 'appearance',
-      type: "'outline' | 'filled' | 'subtle' | 'elevated'",
+      type: "'outline' | 'filled' | 'subtle' | 'elevated' | 'borderless'",
       defaultValue: "'outline'",
       description: 'The visual style of the trigger input.',
     },

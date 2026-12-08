@@ -35,7 +35,8 @@ import { DasarIconComponent } from '../dasar-icon/dasar-icon';
 import { resolveThemeDefault } from '../../utils/common';
 
 export type DasarTabsRadiusType = ScaleAttributeType;
-export type DasarTabsAppearanceType = 'solid' | 'subtle' | 'outline' | 'elevated';
+export type DasarTabsAppearanceType =
+  'solid' | 'subtle' | 'outline' | 'elevated' | 'borderless';
 export type DasarTabsSizeType = ScaleAttributeType;
 export type DasarTabsSpacingType = 'compact' | 'normal' | 'relaxed';
 

@@ -282,6 +282,66 @@
         var(--dasar-datepicker-elevated-focus-ring, var(--dasar-theme-primary-surface-color));
     }
   }
+
+  // Borderless keeps the fill of the default outline appearance and draws no
+  // line or shadow at rest. The focus ring stays on the active and focus states
+  &.appearance-borderless {
+    background-color: var(--dasar-datepicker-outline-bg, transparent);
+    border: none;
+    box-shadow: none;
+
+    &.active,
+    &:focus,
+    &.open {
+      border: none;
+      box-shadow: 0 0 0 3px
+        var(--dasar-datepicker-outline-focus-ring, var(--dasar-theme-primary-surface-color));
+    }
+  }
+}
+
+.dasar-datepicker-container.error .dasar-datepicker-trigger.appearance-borderless {
+  border: none;
+}
+
+// The dropdown is a sibling of the trigger. Under borderless it draws no panel
+// border and no divider between the header, calendar, time row and footer
+.dasar-datepicker-trigger.appearance-borderless ~ .dasar-datepicker-dropdown,
+.dasar-datepicker-dropdown.appearance-borderless {
+  border: none;
+
+  .dropdown-header-slot,
+  .dropdown-footer-slot,
+  .time-row,
+  .dasar-datepicker-footer {
+    border: none;
+  }
+
+  // The calendar draws its own header line, divider, nav button box and today ring.
+  // The container chain outweighs those rules so no important flag is needed
+  dasar-calendar .dasar-calendar-container.variant-dropdown {
+    .dropdown-day-nav-row,
+    .dropdown-grid-nav-row {
+      border: none;
+
+      .dasar-button-native {
+        border: none;
+      }
+    }
+
+    .calendar-footer-divider {
+      background-color: transparent;
+      height: 0;
+
+      .dasar-divider-line {
+        border: none;
+      }
+    }
+
+    .day-cell .day-number.today {
+      box-shadow: none;
+    }
+  }
 }
 
 .dasar-datepicker-dropdown {
