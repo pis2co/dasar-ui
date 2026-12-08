@@ -373,7 +373,7 @@ const SIZE_TABLE = [
   {
     size: 'md',
     minHeight:
-      'var(--dasar-toggle-height-md, calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8)))',
+      'var(--dasar-toggle-height-md, var(--dasar-ds-control-height-md))',
     padding: 'var(--dasar-toggle-padding-horizontal-md, var(--dasar-ds-space-16))',
     fontSize: 'var(--dasar-ds-font-size-14)',
     lineHeight: 'var(--dasar-ds-line-height-14)',
@@ -1041,7 +1041,7 @@ describe('DasarToggle styles with the design on', () => {
     const design = candidatesFor(button, 'min-height').find(
       (candidate) =>
         candidate.value ===
-        'var(--dasar-toggle-height-md, calc(var(--dasar-ds-space-32) + var(--dasar-ds-space-8)))',
+        'var(--dasar-toggle-height-md, var(--dasar-ds-control-height-md))',
     );
     expect(base, 'the current md height rule is missing').toBeDefined();
     expect(design, 'the design md height rule is missing').toBeDefined();
