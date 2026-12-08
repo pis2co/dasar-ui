@@ -1,0 +1,15 @@
+<div style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-4)">
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base); flex: 1 1 calc(var(--dasar-space-4) * 16); min-width: 0">
+    <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+      <dasar-switch label="Notifications" [(value)]="defaultValue" />
+    </div>
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color)">Default appearance keeps its border</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base); flex: 1 1 calc(var(--dasar-space-4) * 16); min-width: 0">
+    <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+      <dasar-switch fluid appearance="borderless" label="Notifications" [(value)]="fluidValue" />
+    </div>
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color)">Fluid with borderless draws no border or line</p>
+  </div>
+</div>

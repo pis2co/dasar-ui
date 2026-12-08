@@ -23,7 +23,7 @@ import { ClassType, ScaleAttributeType, StyleType } from '../../models/type.mode
 import { resolveThemeDefault } from '../../utils/common';
 
 export type DasarSliderSizeType = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
-export type DasarSliderAppearanceType = 'outline' | 'filled' | 'elevated';
+export type DasarSliderAppearanceType = 'outline' | 'filled' | 'elevated' | 'borderless';
 
 export interface DasarSliderConfig {
   value?: number;
@@ -37,6 +37,7 @@ export interface DasarSliderConfig {
   hint?: string;
   error?: boolean;
   fullWidth?: boolean;
+  fluid?: boolean;
   containerClass?: ClassType;
   containerStyle?: StyleType;
   trackClass?: ClassType;
@@ -152,6 +153,14 @@ export class DasarSlider implements ControlValueAccessor, AfterViewInit {
   @Input({ transform: booleanAttribute }) fullWidth: boolean = resolveThemeDefault(
     'slider',
     'fullWidth',
+    false,
+    this.themeProvider,
+    this.themeService,
+  );
+  @HostBinding('class.fluid')
+  @Input({ transform: booleanAttribute }) fluid = resolveThemeDefault(
+    'slider',
+    'fluid',
     false,
     this.themeProvider,
     this.themeService,
