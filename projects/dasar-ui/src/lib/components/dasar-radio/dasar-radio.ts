@@ -23,7 +23,7 @@ import { NgpRadioIndicator, NgpRadioItem } from 'ng-primitives/radio';
 let nextDasarRadioId = 0;
 
 export type DasarRadioSizeType = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
-export type DasarRadioAppearanceType = 'outline' | 'filled' | 'elevated';
+export type DasarRadioAppearanceType = 'outline' | 'filled' | 'elevated' | 'borderless';
 
 export interface DasarRadioGroupState {
   checked: boolean;
@@ -35,6 +35,7 @@ export interface DasarRadioGroupState {
 }
 
 export interface DasarRadioConfig {
+  fluid?: boolean;
   size?: DasarRadioSizeType;
   appearance?: DasarRadioAppearanceType;
   disabled?: boolean;
@@ -91,6 +92,13 @@ export class DasarRadio implements ControlValueAccessor {
     'radio',
     'size',
     'md' as DasarRadioSizeType,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ transform: booleanAttribute }) fluid = resolveThemeDefault(
+    'radio',
+    'fluid',
+    false,
     this.themeProvider,
     this.themeService,
   );
@@ -184,6 +192,7 @@ export class DasarRadio implements ControlValueAccessor {
   @HostBinding('class')
   get hostClasses(): string {
     const classes = ['dasar-radio', this.currentSize];
+    if (this.fluid) classes.push('fluid');
     if (this.isDisabled) classes.push('disabled');
     if (this.hasError) classes.push('error');
     return classes.join(' ');
