@@ -2,6 +2,60 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.53.0](https://github.com/pis2co/dasar-ui/compare/v3.52.0...v3.53.0) (2026-12-07)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **radio:** the circle's border is 2px thick instead of 1px, drawn in the strong theme border color, in the outline, filled and elevated appearances; `--dasar-radio-border-width` still overrides it. The drawn size is unchanged, so the border grows inward
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.52.0](https://github.com/pis2co/dasar-ui/compare/v3.51.0...v3.52.0) (2026-12-07)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **checkbox:** the box's border is 2px thick instead of 1px, drawn in the strong theme border color, in the outline, filled and elevated appearances; `--dasar-checkbox-border-width` still overrides it. The drawn size is unchanged, so the border grows inward
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.51.0](https://github.com/pis2co/dasar-ui/compare/v3.50.0...v3.51.0) (2026-12-07)
+
+#### Added
+
+* **docs:** Fluid and Fluid borderless examples on the Textarea, Checkbox, Radio, Switch and Slider pages
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.50.0](https://github.com/pis2co/dasar-ui/compare/v3.49.0...v3.50.0) (2026-12-07)
 
 #### Added
