@@ -2,6 +2,96 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.44.0](https://github.com/pis2co/dasar-ui/compare/v3.43.2...v3.44.0) (2026-12-05)
+
+#### Added
+
+* **docs:** a Fluid borderless example on the Card, Modal and Table pages, and the Drawer Fluid borderless example uses a defined spacing variable for its caption gap
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.43.2](https://github.com/pis2co/dasar-ui/compare/v3.43.1...v3.43.2) (2026-12-05)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **tabs:** the tab slot and scroll buttons no longer log the hydration error `NG0501` on the Tabs page, because they skip hydration
+
+#### Removed
+
+* none
+
+### [3.43.1](https://github.com/pis2co/dasar-ui/compare/v3.43.0...v3.43.1) (2026-12-05)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **calendar:** the grid wrapper and the compact row padding used a spacing variable that does not exist, so they rendered with no side padding; they now use `--dasar-space-base`
+
+#### Removed
+
+* none
+
+### [3.43.0](https://github.com/pis2co/dasar-ui/compare/v3.42.0...v3.43.0) (2026-12-05)
+
+#### Added
+
+* **menu:** `appearance="borderless"` draws no border, shadow or divider line and keeps the item focus ring; a Fluid borderless example on the Menu page
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
+### [3.42.0](https://github.com/pis2co/dasar-ui/compare/v3.41.0...v3.42.0) (2026-12-05)
+
+#### Added
+
+* **drawer:** `appearance="borderless"` draws no border, shadow or divider line; a Fluid borderless example on the Drawer page
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.41.0](https://github.com/pis2co/dasar-ui/compare/v3.40.0...v3.41.0) (2026-12-05)
 
 #### Added

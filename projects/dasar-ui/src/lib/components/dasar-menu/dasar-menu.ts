@@ -31,7 +31,7 @@ import { fieldIconSize } from '../../utils/icon-size';
 
 export type DasarMenuPlacementType = NgpMenuPlacement;
 export type DasarMenuSizeType = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
-export type DasarMenuAppearanceType = 'none' | 'outline' | 'filled' | 'elevated';
+export type DasarMenuAppearanceType = 'none' | 'outline' | 'filled' | 'elevated' | 'borderless';
 export type DasarMenuRadiusType = ScaleAttributeType;
 
 export interface DasarMenuItem {

@@ -1,0 +1,26 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-4)">
+  <div style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-4); border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+    <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
+      <dasar-button appearance="outline" variant="secondary" (click)="borderless.set(false); show.set(true)">Open normal drawer</dasar-button>
+      <p style="margin: 0">Default appearance keeps its border</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
+      <dasar-button (click)="borderless.set(true); show.set(true)">Open fluid borderless drawer</dasar-button>
+      <p style="margin: 0">Fluid with borderless draws no border or line</p>
+    </div>
+  </div>
+</div>
+
+<dasar-drawer
+  [(show)]="show"
+  [label]="borderless() ? 'Fluid borderless drawer' : 'Normal drawer'"
+  [appearance]="borderless() ? 'borderless' : 'outline'"
+  [header-fluid]="borderless()"
+  [body-fluid]="borderless()"
+  [action-fluid]="borderless()"
+>
+  <div>The same content sits in both drawers</div>
+  <div action-slot>
+    <dasar-button (click)="show.set(false)">Close drawer</dasar-button>
+  </div>
+</dasar-drawer>

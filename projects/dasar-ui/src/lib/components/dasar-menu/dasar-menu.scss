@@ -49,6 +49,18 @@
     background: transparent;
   }
 
+  // Same fill as the default panel, with no line around it and no divider inside.
+  // The divider keeps its height and margin, so the panel height does not change
+  &.appearance-borderless {
+    --dasar-menu-current-border: 0px;
+    border: 0;
+    box-shadow: none;
+
+    .dasar-menu-divider {
+      background-color: transparent;
+    }
+  }
+
   &.radius-none {
     --dasar-menu-current-radius: var(--dasar-menu-panel-radius-none, var(--dasar-radius-none));
     border-radius: var(--dasar-menu-panel-radius-none, var(--dasar-radius-none));
@@ -157,6 +169,12 @@
 // off it stays 2px with no offset
 .dasar-menu-item:focus-visible:not(.disabled),
 .dasar-menu-item[data-focus-visible]:not(.disabled) {
+  outline: 2px solid var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
+}
+
+// Borderless removes lines, never the focus ring, so the ring is stated again for it
+.dasar-menu-panel.appearance-borderless .dasar-menu-item:focus-visible:not(.disabled),
+.dasar-menu-panel.appearance-borderless .dasar-menu-item[data-focus-visible]:not(.disabled) {
   outline: 2px solid var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
 }
 
@@ -273,6 +291,18 @@ $dasar-menu-item-sizes: (sm 8 8 14, md 8 16 14, lg 8 16 16);
   }
 
   .dasar-menu-item[data-focus-visible]:not(.disabled) {
+    outline: var(--dasar-ds-focus-ring-width) solid
+      var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
+    outline-offset: var(--dasar-ds-focus-ring-offset);
+  }
+
+  .dasar-menu-panel.appearance-borderless .dasar-menu-item:focus-visible:not(.disabled) {
+    outline: var(--dasar-ds-focus-ring-width) solid
+      var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
+    outline-offset: var(--dasar-ds-focus-ring-offset);
+  }
+
+  .dasar-menu-panel.appearance-borderless .dasar-menu-item[data-focus-visible]:not(.disabled) {
     outline: var(--dasar-ds-focus-ring-width) solid
       var(--dasar-menu-item-focus-ring, var(--dasar-ds-focus-ring-color));
     outline-offset: var(--dasar-ds-focus-ring-offset);

@@ -1,0 +1,25 @@
+<div style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-4); border: 1px solid var(--dasar-theme-border-subtle-color); padding: var(--dasar-space-3)">
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
+    <dasar-button appearance="outline" variant="secondary" [dasarModalTrigger]="modalTpl" (click)="borderless.set(false)">Open normal modal</dasar-button>
+    <p style="margin: 0">Default appearance keeps its border</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
+    <dasar-button [dasarModalTrigger]="modalTpl" (click)="borderless.set(true)">Open fluid borderless modal</dasar-button>
+    <p style="margin: 0">Fluid with borderless draws no border or line</p>
+  </div>
+</div>
+
+<ng-template #modalTpl let-close="close">
+  <dasar-modal
+    [label]="borderless() ? 'Fluid borderless modal' : 'Normal modal'"
+    [appearance]="borderless() ? 'borderless' : 'outline'"
+    [header-fluid]="borderless()"
+    [body-fluid]="borderless()"
+    [action-fluid]="borderless()"
+  >
+    <div>The same content sits in both modals</div>
+    <div action-slot>
+      <dasar-button (click)="close()">Close modal</dasar-button>
+    </div>
+  </dasar-modal>
+</ng-template>
