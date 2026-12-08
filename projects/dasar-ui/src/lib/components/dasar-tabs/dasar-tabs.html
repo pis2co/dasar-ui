@@ -24,6 +24,7 @@
         [disabled]="!canScrollLeft()"
         [ngClass]="scrollButtonClass"
         [ngStyle]="scrollButtonStyle"
+        ngSkipHydration
         aria-label="Scroll tabs left"
         (click)="scrollBy(-1)"
       >
@@ -77,6 +78,7 @@
             (click)="selectTab(i)"
             [fluid]="fluid"
             class="dasar-tab-trigger-btn"
+            ngSkipHydration
           >
             <ng-container *ngTemplateOutlet="tabSlotDirective.templateRef"></ng-container>
           </dasar-button>
@@ -93,6 +95,7 @@
         [disabled]="!canScrollRight()"
         [ngClass]="scrollButtonClass"
         [ngStyle]="scrollButtonStyle"
+        ngSkipHydration
         aria-label="Scroll tabs right"
         (click)="scrollBy(1)"
       >

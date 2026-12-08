@@ -6,6 +6,7 @@ import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
 
 import { ModalFluidExample } from './examples/fluid/modal-fluid.example';
+import { ModalFluidBorderlessExample } from './examples/fluid-borderless/modal-fluid-borderless.example';
 import { ModalBasicExample } from './examples/basic/modal-basic.example';
 import { ModalSizeExample } from './examples/size/modal-size.example';
 import { ModalAppearanceExample } from './examples/appearance/modal-appearance.example';
@@ -24,6 +25,10 @@ import { ModalActionsExample } from './examples/actions/modal-actions.example';
 const fluidHtml = getDocsContent('projects/documentation/src/app/pages/modal/examples/fluid/modal-fluid.example.html');
 // prettier-ignore
 const fluidTs = getDocsContent('projects/documentation/src/app/pages/modal/examples/fluid/modal-fluid.example.ts');
+// prettier-ignore
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/modal/examples/fluid-borderless/modal-fluid-borderless.example.html');
+// prettier-ignore
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/modal/examples/fluid-borderless/modal-fluid-borderless.example.ts');
 
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/modal/examples/basic/modal-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/modal/examples/basic/modal-basic.example.ts');
@@ -55,6 +60,7 @@ import { DocNoteComponent } from '../../components/doc-note.component';
 @Component({
   imports: [
     ModalFluidExample,
+    ModalFluidBorderlessExample,
     DocNoteComponent,
     CommonModule,
     DasarAlertComponent,
@@ -80,6 +86,8 @@ import { DocNoteComponent } from '../../components/doc-note.component';
 export class ModalDocPage {
   protected fluidHtml = fluidHtml;
   protected fluidTs = fluidTs;
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
 
   protected actionsHtml = actionsHtml;
   protected actionsTs = actionsTs;

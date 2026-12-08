@@ -25,11 +25,21 @@
 
   <doc-example-component
     [codes]="[
+      { label: 'HTML', lang: 'html', value: fluidBorderlessHtml },
+      { label: 'TypeScript', lang: 'typescript', value: fluidBorderlessTs },
+    ]"
+    title="Fluid borderless"
+  >
+    <app-drawer-fluid-borderless-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
       { label: 'HTML', lang: 'html', value: appearanceHtml },
       { label: 'TypeScript', lang: 'typescript', value: appearanceTs },
     ]"
     title="Appearance"
-    description="Drawers support outline (default) and elevated appearance styles."
+    description="Drawers support outline (default), elevated and borderless appearance styles, and borderless draws no border or line"
   >
     <app-drawer-appearance-example />
   </doc-example-component>

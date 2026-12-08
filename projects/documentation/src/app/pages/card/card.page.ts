@@ -5,6 +5,7 @@ import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
 
 import { CardFluidExample } from './examples/fluid/card-fluid.example';
+import { CardFluidBorderlessExample } from './examples/fluid-borderless/card-fluid-borderless.example';
 import { CardAppearanceExample } from './examples/appearance/card-appearance.example';
 import { CardSpacingExample } from './examples/spacing/card-spacing.example';
 import { CardSlotsExample } from './examples/slots/card-slots.example';
@@ -20,6 +21,10 @@ import { DasarAlertComponent } from 'dasar-ui';
 const fluidHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/fluid/card-fluid.example.html');
 // prettier-ignore
 const fluidTs = getDocsContent('projects/documentation/src/app/pages/card/examples/fluid/card-fluid.example.ts');
+// prettier-ignore
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/fluid-borderless/card-fluid-borderless.example.html');
+// prettier-ignore
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/card/examples/fluid-borderless/card-fluid-borderless.example.ts');
 
 const appearanceHtml = getDocsContent('projects/documentation/src/app/pages/card/examples/appearance/card-appearance.example.html');
 const appearanceTs = getDocsContent('projects/documentation/src/app/pages/card/examples/appearance/card-appearance.example.ts');
@@ -41,6 +46,7 @@ const formInputsTs = getDocsContent('projects/documentation/src/app/pages/card/e
 @Component({
   imports: [
     CardFluidExample,
+    CardFluidBorderlessExample,
     DasarAlertComponent,
     CommonModule,
     DocsLayoutComponent,
@@ -62,6 +68,8 @@ const formInputsTs = getDocsContent('projects/documentation/src/app/pages/card/e
 export class CardDocPage {
   protected fluidHtml = fluidHtml;
   protected fluidTs = fluidTs;
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
 
   protected appearanceHtml = appearanceHtml;
   protected appearanceTs = appearanceTs;

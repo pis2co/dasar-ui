@@ -5,6 +5,7 @@ import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
 
 import { DrawerFluidExample } from './examples/fluid/drawer-fluid.example';
+import { DrawerFluidBorderlessExample } from './examples/fluid-borderless/drawer-fluid-borderless.example';
 import { DrawerBasicExample } from './examples/basic/drawer-basic.example';
 import { DrawerAppearanceExample } from './examples/appearance/drawer-appearance.example';
 import { DrawerPlacementExample } from './examples/placement/drawer-placement.example';
@@ -22,6 +23,10 @@ import { DrawerRadiusSpacingExample } from './examples/radius-spacing/drawer-rad
 const fluidHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/fluid/drawer-fluid.example.html');
 // prettier-ignore
 const fluidTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/fluid/drawer-fluid.example.ts');
+// prettier-ignore
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/fluid-borderless/drawer-fluid-borderless.example.html');
+// prettier-ignore
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/fluid-borderless/drawer-fluid-borderless.example.ts');
 
 const basicHtml = getDocsContent('projects/documentation/src/app/pages/drawer/examples/basic/drawer-basic.example.html');
 const basicTs = getDocsContent('projects/documentation/src/app/pages/drawer/examples/basic/drawer-basic.example.ts');
@@ -54,6 +59,7 @@ import { DasarAlertComponent } from 'dasar-ui';
 @Component({
   imports: [
     DrawerFluidExample,
+    DrawerFluidBorderlessExample,
     DasarAlertComponent,
     DocNoteComponent,
     CommonModule,
@@ -78,6 +84,8 @@ import { DasarAlertComponent } from 'dasar-ui';
 export class DrawerDocPage {
   protected fluidHtml = fluidHtml;
   protected fluidTs = fluidTs;
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
   protected filterHtml = filterHtml;
   protected filterTs = filterTs;
 
@@ -133,7 +141,7 @@ export class DrawerDocPage {
     },
     {
       name: 'appearance',
-      type: "'outline' | 'elevated'",
+      type: "'outline' | 'elevated' | 'borderless'",
       defaultValue: "'outline'",
       description:
         'Visual appearance style of the drawer container. Elevated mode provides deeper shadow styling.',

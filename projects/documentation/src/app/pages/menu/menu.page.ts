@@ -12,6 +12,7 @@ import { MenuAppearanceExample } from './examples/appearance/menu-appearance.exa
 import { MenuBasicExample } from './examples/basic/menu-basic.example';
 import { MenuLabelsExample } from './examples/labels/menu-labels.example';
 import { MenuFluidExample } from './examples/fluid/menu-fluid.example';
+import { MenuFluidBorderlessExample } from './examples/fluid-borderless/menu-fluid-borderless.example';
 
 // prettier-ignore
 // @ts-ignore - raw example
@@ -49,6 +50,10 @@ const labelsTs = getDocsContent('projects/documentation/src/app/pages/menu/examp
 
 const fluidHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/fluid/menu-fluid.example.html');
 const fluidTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/fluid/menu-fluid.example.ts');
+// prettier-ignore
+const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/fluid-borderless/menu-fluid-borderless.example.html');
+// prettier-ignore
+const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/fluid-borderless/menu-fluid-borderless.example.ts');
 import { DocNoteComponent } from '../../components/doc-note.component';
 import { DasarAlertComponent } from 'dasar-ui';
 
@@ -62,6 +67,7 @@ import { DasarAlertComponent } from 'dasar-ui';
     MenuAppearanceExample,
     DocExampleComponent,
     MenuFluidExample,
+    MenuFluidBorderlessExample,
     DocsLayoutComponent,
     MenuBasicExample,
     MenuLabelsExample,
@@ -74,6 +80,8 @@ import { DasarAlertComponent } from 'dasar-ui';
 export class MenuDocPage {
   protected fluidHtml = fluidHtml;
   protected fluidTs = fluidTs;
+  protected fluidBorderlessHtml = fluidBorderlessHtml;
+  protected fluidBorderlessTs = fluidBorderlessTs;
   protected filterHtml = filterHtml;
   protected filterTs = filterTs;
   protected basicHtml = basicHtml;
@@ -129,7 +137,7 @@ export class MenuDocPage {
     },
     {
       name: 'appearance',
-      type: "'none' | 'outline' | 'filled' | 'elevated'",
+      type: "'none' | 'outline' | 'filled' | 'elevated' | 'borderless'",
       defaultValue: "'outline'",
       description: 'Defines the visual appearance style of the menu panel.',
     },
