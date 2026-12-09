@@ -356,6 +356,7 @@
   visibility: hidden;
   overflow: hidden;
   position: fixed;
+  min-width: var(--dasar-calendar-dropdown-width, 320px);
 
   &.radius-none {
     border-radius: var(--dasar-datepicker-dropdown-radius-none, var(--dasar-radius-none));
@@ -440,6 +441,16 @@
   flex-direction: column;
   align-items: stretch;
   width: 100%;
+
+  dasar-calendar {
+    display: block;
+    width: 100%;
+
+    .dasar-calendar-container.dropdown-day-view,
+    .dasar-calendar-container.picker-view-active {
+      width: 100%;
+    }
+  }
 
   &.has-time-section dasar-calendar .calendar-footer-divider,
   &.has-time-section dasar-calendar .calendar-footer-bar {

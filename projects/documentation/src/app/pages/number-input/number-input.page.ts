@@ -63,9 +63,15 @@ export class NumberInputDocPage {
     },
     {
       name: 'appearance',
-      type: "'outline' | 'filled' | 'elevated'",
+      type: "'outline' | 'filled' | 'elevated' | 'borderless'",
       defaultValue: "'outline'",
       description: 'Visual container style.',
+    },
+    {
+      name: 'fluid',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Removes the inner padding of the input container.',
     },
     {
       name: 'size',

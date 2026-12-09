@@ -23,7 +23,7 @@ import { resolveThemeDefault } from '../../utils/common';
 import { CommonModule } from '@angular/common';
 
 export type DasarNumberInputSize = Extract<ScaleAttributeType, 'xs' | 'sm' | 'md' | 'lg' | 'xl'>;
-export type DasarNumberInputAppearanceType = 'outline' | 'filled' | 'elevated';
+export type DasarNumberInputAppearanceType = 'outline' | 'filled' | 'elevated' | 'borderless';
 export type DasarNumberInputRadiusType = ScaleAttributeType;
 
 export interface DasarNumberInputConfig {
@@ -39,6 +39,7 @@ export interface DasarNumberInputConfig {
   max?: number;
   disabled?: boolean;
   fullWidth?: boolean;
+  fluid?: boolean;
   error?: boolean;
   containerClass?: ClassType;
   inputClass?: ClassType;
@@ -168,6 +169,13 @@ export class DasarNumberInput implements ControlValueAccessor {
   @Input({ transform: booleanAttribute, alias: 'full-width' }) fullWidth = resolveThemeDefault(
     'numberInput',
     'fullWidth',
+    false,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ transform: booleanAttribute }) fluid = resolveThemeDefault(
+    'numberInput',
+    'fluid',
     false,
     this.themeProvider,
     this.themeService,

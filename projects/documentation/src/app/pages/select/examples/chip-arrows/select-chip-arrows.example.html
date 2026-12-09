@@ -1,0 +1,13 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-base); width: 100%">
+  <p>Overflowing chip rows show left and right scroll arrows</p>
+  <div style="max-width: 280px; width: 100%">
+    <dasar-select
+      label="Team Roles"
+      multiple-type="chip"
+      placeholder="Select roles"
+      [options]="options"
+      [(ngModel)]="selected"
+      full-width
+    ></dasar-select>
+  </div>
+</div>

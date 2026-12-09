@@ -18,6 +18,8 @@
     class="dasar-select-container appearance-{{ appearance }} size-{{ size }} radius-{{ radius }}"
     [class.hide-overflow]="hideOverflow"
     [class.full-width]="fullWidth"
+    [class.fluid]="fluid"
+    [class.chip-wrap]="wrapsChips"
     [class.disabled]="disabled"
     [class.error]="error"
     [class.open]="isOpen"
@@ -28,10 +30,25 @@
     (click)="toggleDropdown()"
   >
     <ng-content select="[prefix-slot]"></ng-content>
+    @if (showArrows) {
+      <button
+        type="button"
+        class="dasar-select-chip-arrow dasar-select-chip-arrow-left"
+        aria-label="Scroll chips left"
+        tabindex="-1"
+        [disabled]="!canScrollLeft"
+        (click)="scrollChips(-1, $event)"
+      >
+        <dasar-icon name="chevron-left" size="xs" />
+      </button>
+    }
     <div
+      #valueDisplayEl
       class="dasar-select-value-display"
       [class.is-multiple]="isMultiple"
       [class.display-chip]="isMultiple && multipleType === 'chip'"
+      [class.chip-wrap]="wrapsChips"
+      (scroll)="updateArrows()"
     >
       @if (isMultiple) {
         @if (multipleType === 'chip') {
@@ -101,6 +118,18 @@
         />
       }
     </div>
+    @if (showArrows) {
+      <button
+        type="button"
+        class="dasar-select-chip-arrow dasar-select-chip-arrow-right"
+        aria-label="Scroll chips right"
+        tabindex="-1"
+        [disabled]="!canScrollRight"
+        (click)="scrollChips(1, $event)"
+      >
+        <dasar-icon name="chevron-right" size="xs" />
+      </button>
+    }
     @if (loading) {
       <div class="dasar-select-loader-wrapper">
         <dasar-icon name="loader" [size]="iconSize" class="spinning-icon"></dasar-icon>

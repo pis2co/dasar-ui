@@ -2,6 +2,112 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.57.0](https://github.com/pis2co/dasar-ui/compare/v3.56.1...v3.57.0) (2026-12-09)
+
+#### Added
+
+* **select:** a `borderless` appearance, a `fluid` option, a `chip-wrap` option that lets the chips wrap onto new lines and grow the field height, and left and right arrow buttons that scroll an overflowing chip row
+* **docs:** Select examples for the chip scroll arrows and the chip wrap
+
+#### Changed
+
+* **docs:** refresh the Introduction hero, constrain its title and description to 80% width, use buttons for component links, and add a scoped theme demo
+
+#### Fixed
+
+* **chip:** the remove control has a square box, so its hover circle is even on every side
+* **datepicker:** the calendar fills the whole panel width at the larger sizes
+* **select:** the chip row scrolls horizontally only and shows no scrollbar, and a full-width select no longer widens its parent as chips are added
+* **pagination:** the panel behind the ellipsis has a solid surface, border and shadow
+
+#### Removed
+
+* **docs:** the "New design, opt in" card and the "Quick start" section on the Introduction page
+
+### [3.56.1](https://github.com/pis2co/dasar-ui/compare/v3.56.0...v3.56.1) (2026-12-08)
+
+#### Added
+
+* **docs:** a shared code block component with syntax highlighting and a copy button, used by the examples, guides, markdown and notes
+* **docs:** four Toast examples: provider setup, provider settings, service notification and several providers
+* **select:** a `borderless` appearance, a `fluid` option, a `chip-wrap` option that lets the chips wrap onto new lines and grow the field height, and left and right arrow buttons that scroll an overflowing chip row
+* **number-input:** a `borderless` appearance and a `fluid` option
+* **docs:** Select examples for the chip scroll arrows and the chip wrap, and Borderless and Fluid variants on the Select and Number Input appearance examples
+
+#### Changed
+
+* **docs:** the Toast page and its Appearance, Placement and Scrollable examples are updated to describe the provider setup
+* **docs:** each block title on the Changelog page is one chip that shows the kind icon, the kind name and the count, in the colour of the kind
+* **docs:** refresh the Introduction hero, constrain its title and description to 80% width, use buttons for component links, and add a scoped theme demo
+* **docs:** example text spacing uses `--dasar-space-base` in place of fixed pixel margins across the example pages
+
+#### Fixed
+
+* **chip:** the remove control has a square box, so its hover circle is even on every side
+* **datepicker:** the calendar fills the whole panel width at the larger sizes
+* **select:** the chip row scrolls horizontally only and shows no scrollbar, and a full-width select no longer widens its parent as chips are added
+* **pagination:** the panel behind the ellipsis has a solid surface, border and shadow
+* **drawer:** the resizing state no longer sets `animation: none`, so the drawer keeps its animation while it is dragged to a new size
+
+#### Removed
+
+* **docs:** the "New design, opt in" card and the "Quick start" section on the Introduction page
+
+### [3.56.0](https://github.com/pis2co/dasar-ui/compare/v3.55.0...v3.56.0) (2026-12-08)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **docs:** the icon sizes table on the Theming page shows one column of sizes for the new design
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* **docs:** the "Turn the design on" example and note, and the "Design off" row, on the Theming page
+
+### [3.55.0](https://github.com/pis2co/dasar-ui/compare/v3.54.0...v3.55.0) (2026-12-07)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* **docs:** the header button that turned the new design on and off. The docs always show the new design
+* **docs:** the "Design on" and "Both designs" scope chips on the reference notes, and the unused "Design off" chip. The note text stays
+
+### [3.54.0](https://github.com/pis2co/dasar-ui/compare/v3.53.0...v3.54.0) (2026-12-07)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **chip:** the default radius and the default size are both `sm` instead of `md` and `xs`, so chips are less round and a little larger; set `radius="full"` for a pill or `size="xs"` for the old size
+
+#### Fixed
+
+* **docs:** the chip radius input no longer says it defaults to a pill
+
+#### Removed
+
+* none
+
 ### [3.53.0](https://github.com/pis2co/dasar-ui/compare/v3.52.0...v3.53.0) (2026-12-07)
 
 #### Added
@@ -468,7 +574,6 @@ All notable changes to this project will be documented in this file. See [standa
 #### Added
 
 * **docs:** a Fluid example on the card, chip, datepicker, drawer, icon, menu, modal and table pages, each showing the fluid component beside a normal one
-* **docs:** the Drawer page has a Filter panel example and the Menu page has a Filter menu example, both with basic and advanced filters
 
 #### Changed
 
@@ -495,6 +600,7 @@ All notable changes to this project will be documented in this file. See [standa
 * **calendar:** in the dashboard variant a day with events reserves its own row for the dots, with more space between the date and the dots
 * **calendar:** the dropdown variant never shows the more text, only up to two dots
 * **docs:** the Theming page has a Surface and color tokens example with scoped providers that change background, text, border and primary colors
+* **docs:** the Drawer page has a Filter panel example and the Menu page has a Filter menu example, both with basic and advanced filters
 
 #### Fixed
 

@@ -1,0 +1,28 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-base); width: 100%">
+  <p>Chip wrap lets selected chips flow onto new lines and grow the field height</p>
+  <div style="display: flex; gap: var(--dasar-space-6); align-items: flex-start; flex-wrap: wrap">
+    <div style="flex: 1; min-width: 240px; max-width: 320px">
+      <dasar-select
+        label="Wrapped Chips"
+        multiple-type="chip"
+        chip-wrap
+        placeholder="Select roles"
+        [options]="options"
+        [(ngModel)]="selected"
+        full-width
+      ></dasar-select>
+    </div>
+    <div style="flex: 1; min-width: 240px; max-width: 320px">
+      <dasar-select
+        label="Borderless Wrapped Chips"
+        appearance="borderless"
+        multiple-type="chip"
+        chip-wrap
+        placeholder="Select roles"
+        [options]="options"
+        [(ngModel)]="selectedBorderless"
+        full-width
+      ></dasar-select>
+    </div>
+  </div>
+</div>
