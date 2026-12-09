@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DasarThemeService } from '../../services/theme.service';
@@ -7,28 +7,28 @@ import { DasarSelect, DasarSelectAppearanceType } from './dasar-select';
 @Component({
   imports: [DasarSelect],
   template: `<dasar-select
-    [appearance]="appearance"
-    [error]="error"
-    [disabled]="disabled"
-    [fluid]="fluid"
-    [chip-wrap]="chipWrap"
-    [multiple-type]="multipleType"
+    [appearance]="appearance()"
+    [error]="error()"
+    [disabled]="disabled()"
+    [fluid]="fluid()"
+    [chip-wrap]="chipWrap()"
+    [multiple-type]="multipleType()"
     [options]="options"
-    [value]="value"
+    [value]="value()"
   />`,
 })
 class Host {
-  appearance: DasarSelectAppearanceType = 'borderless';
-  error = false;
-  disabled = false;
-  fluid = false;
-  chipWrap = false;
-  multipleType: 'chip' | 'text' | null = null;
+  appearance = signal<DasarSelectAppearanceType>('borderless');
+  error = signal(false);
+  disabled = signal(false);
+  fluid = signal(false);
+  chipWrap = signal(false);
+  multipleType = signal<'chip' | 'text' | null>(null);
   options = [
     { label: 'One', value: 1 },
     { label: 'Two', value: 2 },
   ];
-  value: number | number[] = 1;
+  value = signal<number | number[]>(1);
 }
 
 const settle = async (f: ComponentFixture<unknown>) => {
@@ -52,7 +52,7 @@ describe('dasar-select borderless states', () => {
 
   it('keeps error and appearance-borderless classes together without conflict', async () => {
     const { f, container } = await render();
-    f.componentInstance.error = true;
+    f.componentInstance.error.set(true);
     await settle(f);
     expect(container.classList.contains('appearance-borderless')).toBe(true);
     expect(container.classList.contains('error')).toBe(true);
@@ -60,7 +60,7 @@ describe('dasar-select borderless states', () => {
 
   it('keeps disabled and appearance-borderless classes together', async () => {
     const { f, container } = await render();
-    f.componentInstance.disabled = true;
+    f.componentInstance.disabled.set(true);
     await settle(f);
     expect(container.classList.contains('appearance-borderless')).toBe(true);
     expect(container.classList.contains('disabled')).toBe(true);
@@ -68,10 +68,10 @@ describe('dasar-select borderless states', () => {
 
   it('applies fluid, chip-wrap and appearance-borderless classes together', async () => {
     const { f, container } = await render();
-    f.componentInstance.fluid = true;
-    f.componentInstance.chipWrap = true;
-    f.componentInstance.multipleType = 'chip';
-    f.componentInstance.value = [1, 2];
+    f.componentInstance.fluid.set(true);
+    f.componentInstance.chipWrap.set(true);
+    f.componentInstance.multipleType.set('chip');
+    f.componentInstance.value.set([1, 2]);
     await settle(f);
     expect(container.classList.contains('appearance-borderless')).toBe(true);
     expect(container.classList.contains('fluid')).toBe(true);
@@ -81,7 +81,7 @@ describe('dasar-select borderless states', () => {
   it('swaps the appearance class when appearance changes at runtime', async () => {
     const { f, container } = await render();
     expect(container.classList.contains('appearance-borderless')).toBe(true);
-    f.componentInstance.appearance = 'outline';
+    f.componentInstance.appearance.set('outline');
     await settle(f);
     expect(container.classList.contains('appearance-borderless')).toBe(false);
     expect(container.classList.contains('appearance-outline')).toBe(true);

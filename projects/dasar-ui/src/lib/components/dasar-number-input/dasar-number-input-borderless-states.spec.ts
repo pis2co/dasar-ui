@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DasarNumberInput, DasarNumberInputAppearanceType } from './dasar-number-input';
@@ -7,17 +7,17 @@ import { DasarNumberInput, DasarNumberInputAppearanceType } from './dasar-number
   standalone: true,
   imports: [DasarNumberInput],
   template: `<dasar-number-input
-    [appearance]="appearance"
-    [error]="error"
-    [disabled]="disabled"
-    [fluid]="fluid"
+    [appearance]="appearance()"
+    [error]="error()"
+    [disabled]="disabled()"
+    [fluid]="fluid()"
   />`,
 })
 class Host {
-  appearance: DasarNumberInputAppearanceType = 'borderless';
-  error = false;
-  disabled = false;
-  fluid = false;
+  appearance = signal<DasarNumberInputAppearanceType>('borderless');
+  error = signal(false);
+  disabled = signal(false);
+  fluid = signal(false);
 }
 
 const settle = async (f: ComponentFixture<unknown>) => {
@@ -41,7 +41,7 @@ describe('dasar-number-input borderless states', () => {
 
   it('applies error and appearance-borderless classes together', async () => {
     const { f, container } = await render();
-    f.componentInstance.error = true;
+    f.componentInstance.error.set(true);
     await settle(f);
     expect(container.classList.contains('appearance-borderless')).toBe(true);
     expect(container.classList.contains('error')).toBe(true);
@@ -49,7 +49,7 @@ describe('dasar-number-input borderless states', () => {
 
   it('applies disabled and appearance-borderless classes together', async () => {
     const { f, container } = await render();
-    f.componentInstance.disabled = true;
+    f.componentInstance.disabled.set(true);
     await settle(f);
     expect(container.classList.contains('appearance-borderless')).toBe(true);
     expect(container.classList.contains('disabled')).toBe(true);
@@ -57,7 +57,7 @@ describe('dasar-number-input borderless states', () => {
 
   it('applies fluid and appearance-borderless classes together', async () => {
     const { f, container } = await render();
-    f.componentInstance.fluid = true;
+    f.componentInstance.fluid.set(true);
     await settle(f);
     expect(container.classList.contains('appearance-borderless')).toBe(true);
     expect(container.classList.contains('fluid')).toBe(true);
@@ -66,7 +66,7 @@ describe('dasar-number-input borderless states', () => {
   it('swaps the appearance class when appearance changes at runtime', async () => {
     const { f, container } = await render();
     expect(container.classList.contains('appearance-borderless')).toBe(true);
-    f.componentInstance.appearance = 'outline';
+    f.componentInstance.appearance.set('outline');
     await settle(f);
     expect(container.classList.contains('appearance-borderless')).toBe(false);
     expect(container.classList.contains('appearance-outline')).toBe(true);
