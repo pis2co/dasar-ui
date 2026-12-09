@@ -81,14 +81,18 @@
         } @else {
           @if (!searchable || !isOpen) {
             @if (selectedOptions.length > 0) {
-              <span class="dasar-select-selected-text">{{ getMultipleDisplayText() }}</span>
+              <span class="dasar-select-selected-text" [attr.title]="getMultipleDisplayText()">{{
+                getMultipleDisplayText()
+              }}</span>
             }
           }
         }
       }
       @if (!isMultiple && (!searchable || !isOpen)) {
         @if (selectedOption) {
-          <span class="dasar-select-selected-text">{{ selectedOption.label }}</span>
+          <span class="dasar-select-selected-text" [attr.title]="selectedOption.label">{{
+            selectedOption.label
+          }}</span>
         }
       }
       @if (!hasValue && (!searchable || !isOpen)) {

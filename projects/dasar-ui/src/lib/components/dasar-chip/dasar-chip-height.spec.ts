@@ -23,7 +23,7 @@ describe('default chip height with the design on', () => {
       'the default chip needs its own height instead of the button ladder',
     ).toBeDefined();
     const body = rule?.[2].replace(/\s+/g, ' ');
-    expect(body).toContain('height: var(--dasar-btn-height-xs, var(--dasar-space-6))');
+    expect(body).toContain('height: var(--dasar-btn-height-xs, calc(var(--dasar-space-6) + 4px))');
     expect(body).toContain('min-height: 0');
     expect(body).toContain('font-size: var(--dasar-font-size-xs)');
     expect(body).toContain('line-height: normal');

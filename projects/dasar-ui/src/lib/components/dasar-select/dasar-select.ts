@@ -25,7 +25,6 @@ import {
   computeSmartPlacement,
   DasarPanelPlacement,
   listenViewportChanges,
-  matchTriggerWidth,
   watchPanel,
 } from '../../utils/panel-placement';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
@@ -550,7 +549,7 @@ export class DasarSelect implements ControlValueAccessor, AfterViewInit {
 
   private recalculatePlacement(): void {
     if (!this.triggerEl?.nativeElement || !this.panelEl?.nativeElement) return;
-    matchTriggerWidth(this.triggerEl.nativeElement, this.panelEl.nativeElement);
+    this.sizePanel();
     const next = computeSmartPlacement(
       this.triggerEl.nativeElement,
       this.panelEl.nativeElement,
@@ -562,9 +561,20 @@ export class DasarSelect implements ControlValueAccessor, AfterViewInit {
     }
     applyFixedPanelPosition(this.triggerEl.nativeElement, this.panelEl.nativeElement, next, {
       offset: 4,
-      matchWidth: true,
+      matchWidth: false,
     });
   }
+
+  // The panel is measured at its final width so placement sees the real size
+  private sizePanel(): void {
+    if (!this.panelEl?.nativeElement || !this.triggerEl?.nativeElement) return;
+    const panel = this.panelEl.nativeElement as HTMLElement;
+    const trigger = this.triggerEl.nativeElement as HTMLElement;
+    panel.style.minWidth = trigger.getBoundingClientRect().width + 'px';
+    panel.style.width = 'max-content';
+    panel.style.maxWidth = 'var(--dasar-select-dropdown-max-width, 28rem)';
+  }
+
   closePanel(): void {
     if (!this.isOpen) return;
     this.isOpen = false;

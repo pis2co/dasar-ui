@@ -4,10 +4,13 @@
   display: inline-flex;
   flex-direction: column;
   position: relative;
-  width: fit-content;
+  width: var(--dasar-select-width, 14rem);
+  min-width: var(--dasar-select-min-width, 0);
+  max-width: var(--dasar-select-max-width, 100%);
 
   &.full-width {
     width: 100%;
+    max-width: none;
     // The width comes from the parent, so the chip row must not push the parent wider
     contain: inline-size;
   }
@@ -22,6 +25,8 @@
   flex-direction: column;
   gap: var(--dasar-select-wrapper-gap, var(--dasar-space-1));
   position: relative;
+  min-width: 0;
+  width: 100%;
 }
 
 .dasar-select-label-row {
@@ -57,7 +62,8 @@
   align-items: center;
   user-select: none;
   cursor: pointer;
-  width: auto;
+  width: 100%;
+  min-width: 0;
 
   &.hide-overflow {
     overflow: hidden;
@@ -273,6 +279,7 @@
   gap: var(--dasar-space-1);
   overflow: hidden;
   min-height: 24px;
+  min-width: 0;
   flex-wrap: wrap;
   display: flex;
   flex: 1;
@@ -332,8 +339,14 @@
   }
 }
 
-.dasar-select-selected-text {
-  text-wrap: nowrap;
+// Single line with an ellipsis keeps the trigger width stable for any label
+.dasar-select-selected-text,
+.dasar-select-placeholder {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dasar-select-placeholder {
@@ -359,7 +372,12 @@
 .dasar-select-loader-wrapper {
   display: inline-flex;
   align-items: center;
+  flex: none;
   color: var(--dasar-select-loader-color, var(--dasar-theme-text-secondary-color));
+}
+
+.dasar-select-clear-btn {
+  flex: none;
 }
 
 .dasar-select-arrow-btn {
@@ -431,6 +449,13 @@
   align-items: center;
   cursor: pointer;
   display: flex;
+
+  .option-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
   .dasar-select-dropdown-panel.size-xs & {
     font-size: var(--dasar-font-size-xs);
