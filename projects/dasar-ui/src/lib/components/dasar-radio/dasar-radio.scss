@@ -66,7 +66,7 @@ button.dasar-radio-native {
   width: var(--dasar-radio-size-md, 18px);
   height: var(--dasar-radio-size-md, 18px);
   box-sizing: border-box;
-  border: var(--dasar-radio-border-width, 2px) solid
+  border: var(--dasar-radio-border-width, 1px) solid
     var(--dasar-radio-border-color, var(--dasar-theme-border-strong-color));
   border-radius: 50%;
   background: var(--dasar-radio-bg, transparent);
@@ -90,7 +90,7 @@ button.dasar-radio-native {
 
   &.appearance-elevated {
     background: var(--dasar-radio-elevated-bg, var(--dasar-theme-bg-surface-color));
-    border: 2px solid var(--dasar-radio-elevated-border, var(--dasar-theme-border-strong-color));
+    border: 1px solid var(--dasar-radio-elevated-border, var(--dasar-theme-border-strong-color));
     box-shadow: var(
       --dasar-radio-elevated-shadow,
       0 10px 15px -3px rgba(0, 0, 0, 0.05),

@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.57.2](https://github.com/pis2co/dasar-ui/compare/v3.57.1...v3.57.2) (2026-12-09)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **checkbox, radio:** update borderless/style rules in `dasar-checkbox.scss` and `dasar-radio.scss`
+
+#### Removed
+
+* none
+
 ### [3.57.1](https://github.com/pis2co/dasar-ui/compare/v3.57.0...v3.57.1) (2026-12-09)
 
 #### Added
