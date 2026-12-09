@@ -1,6 +1,6 @@
 # Dasar UI
 
-Angular UI component library based on danarakca design system. Standalone components, SSR-safe, themeable with light and dark mode.
+Standalone, SSR safe Angular components with light and dark mode. Based on Danarakca design system but you can override it. Start from tokens for the whole app, to component config for defaults and inputs on a single instance.
 
 [![npm version](https://img.shields.io/npm/v/dasar-ui.svg)](https://www.npmjs.com/package/dasar-ui)
 [![license](https://img.shields.io/npm/l/dasar-ui.svg)](https://github.com/pis2co/dasar-ui/blob/main/package.json)

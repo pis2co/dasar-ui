@@ -139,7 +139,7 @@ const SIZE_NAMES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
 /** The inline padding chain the native button reads for each size. */
 const SIZE_PADDING: Record<(typeof SIZE_NAMES)[number], string> = {
-  xs: 'var(--dasar-btn-padding-horizontal-xs, var(--dasar-space-base))',
+  xs: 'var(--dasar-btn-padding-horizontal-xs, calc(var(--dasar-space-base) + 2px))',
   sm: 'var(--dasar-btn-padding-horizontal-sm, var(--dasar-space-3))',
   md: 'var(--dasar-btn-padding-horizontal-md, var(--dasar-space-4))',
   lg: 'var(--dasar-btn-padding-horizontal-lg, var(--dasar-space-5))',

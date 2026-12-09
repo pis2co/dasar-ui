@@ -89,7 +89,7 @@ $dasar-chip-native-border-width: 1px;
 // that chain resolves its em fallback against
 $dasar-chip-size-chains: (
   xs: (
-    var(--dasar-btn-padding-horizontal-xs, var(--dasar-space-base)),
+    var(--dasar-btn-padding-horizontal-xs, calc(var(--dasar-space-base) + 2px)),
     var(--dasar-font-size-xs),
   ),
   sm: (
@@ -307,7 +307,7 @@ $dasar-chip-close-colors:
 // this file decides between two rules of the same weight
 :where([data-dasar-design='on']) {
   .dasar-chip .dasar-button-native.size-xs {
-    height: var(--dasar-btn-height-xs, var(--dasar-space-6));
+    height: var(--dasar-btn-height-xs, calc(var(--dasar-space-6) + 4px));
     min-height: 0;
     font-size: var(--dasar-font-size-xs);
     line-height: normal;

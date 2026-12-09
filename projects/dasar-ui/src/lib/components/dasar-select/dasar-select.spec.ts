@@ -104,7 +104,7 @@ describe('DasarSelect', () => {
       .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
       .mockImplementation(function (this: HTMLElement) {
         if (this.classList.contains('dasar-select-dropdown-panel')) {
-          const width = parseFloat(this.style.width) || 1024;
+          const width = parseFloat(this.style.minWidth) || 1024;
           return { left: 0, top: 0, right: width, bottom: 86, width, height: 86 } as DOMRect;
         }
         return triggerRect as DOMRect;
@@ -113,7 +113,7 @@ describe('DasarSelect', () => {
     await open();
     await fixture.whenStable();
 
-    expect(panel().style.width).toBe('389px');
+    expect(panel().style.minWidth).toBe('389px');
     expect(panel().style.left).toBe('600px');
     expect(panel().style.top).toBe('439px');
     expect(panel().style.visibility).toBe('visible');
@@ -125,7 +125,7 @@ describe('DasarSelect', () => {
       .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
       .mockImplementation(function (this: HTMLElement) {
         if (this.classList.contains('dasar-select-dropdown-panel')) {
-          const width = parseFloat(this.style.width) || 1024;
+          const width = parseFloat(this.style.minWidth) || 1024;
           return { left: 0, top: 0, right: width, bottom: 86, width, height: 86 } as DOMRect;
         }
         return { left: 600, top: 300, width: 389, height: 35, right: 989, bottom: 335 } as DOMRect;

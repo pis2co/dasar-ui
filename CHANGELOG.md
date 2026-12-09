@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.57.1](https://github.com/pis2co/dasar-ui/compare/v3.57.0...v3.57.1) (2026-12-09)
+
+#### Added
+
+* none
+
+#### Changed
+
+* **docs:** update `README.md`
+
+#### Fixed
+
+* **select:** keep the trigger width stable with a default width variable, truncate long labels with an ellipsis and title tooltip, and allow the panel to grow for long options
+* **chip:** update chip layout and height styles and specs
+
+#### Removed
+
+* none
+
 ### [3.57.0](https://github.com/pis2co/dasar-ui/compare/v3.56.1...v3.57.0) (2026-12-09)
 
 #### Added
