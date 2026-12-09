@@ -1,6 +1,9 @@
 @use 'sass:list';
 @use '../../styles/theme.scss' as *;
 
+// The fluid xs close icon has the same drawn size for every chip size
+$dasar-chip-close-icon-width: 16px;
+
 // A1: the remove control is a sibling of the main button, so it is placed
 // against the chip host, which owns the positioning context
 .dasar-chip {
@@ -32,6 +35,16 @@
     margin-left: var(--dasar-chip-close-margin-left, 2px);
     transition: background-color 0.15s ease;
     padding: var(--dasar-chip-close-padding, 0);
+    // Keep the icon and both state backgrounds in the same square box
+    box-sizing: border-box;
+    inline-size: calc(
+      #{$dasar-chip-close-icon-width} + var(--dasar-chip-close-padding, 0px) +
+        var(--dasar-chip-close-padding, 0px)
+    );
+    block-size: calc(
+      #{$dasar-chip-close-icon-width} + var(--dasar-chip-close-padding, 0px) +
+        var(--dasar-chip-close-padding, 0px)
+    );
     border-radius: var(--dasar-radius-full);
     justify-content: center;
     display: inline-flex;
@@ -48,16 +61,19 @@
     font: inherit;
     border: 0;
 
+    &:hover:not(:disabled) {
+      background-color: var(--dasar-chip-close-hover-bg, rgba(0, 0, 0, 0.08));
+    }
+
+    &:active:not(:disabled) {
+      background-color: var(--dasar-chip-close-active-bg, rgba(0, 0, 0, 0.12));
+    }
+
     &:disabled {
       cursor: not-allowed;
     }
   }
 }
-
-// The drawn close icon is 16px wide with the design off, from the DasarIcon
-// computed size of the xs icon, and the space it takes is that width plus its
-// padding, its margins and the gap that used to sit before it
-$dasar-chip-close-icon-width: 16px;
 
 // The native main button paints one transparent border on every side, from
 // `border: 1px solid transparent` in the button sheet. The close control is now a
@@ -150,10 +166,7 @@ $dasar-chip-size-chains: (
   );
 }
 
-// F1: the same fluid chip, for the close control itself. A fluid button has no
-// inline padding, so the offset the space above was reserved against is the
-// button border alone, and the clearance to the label is the design off value of a
-// non fluid chip instead of the size padding shorter than it
+// A fluid button has no inline padding, so keep the close box inside its end edge
 .dasar-chip:where(:has(> .dasar-chip-container > .dasar-button-native.fluid))
   > .chip-close-wrapper:not([data-dasar-design='on'] *) {
   inset-inline-end: $dasar-chip-native-border-width;
@@ -387,13 +400,22 @@ $dasar-chip-close-colors:
 // read. Subtle, outline, ghost and fluid buttons paint no variant background under
 // the close control, because a ghost button keeps a transparent background, so
 // they keep the plain hover
-.appearance-filled .chip-close-wrapper:hover,
+.appearance-filled .chip-close-wrapper:hover:not(:disabled),
 .dasar-chip:has(
     > .dasar-chip-container
       > .dasar-button-native:not(.fluid):not(.subtle):not(.outline):not(.ghost)
   )
-  > .chip-close-wrapper:hover {
+  > .chip-close-wrapper:hover:not(:disabled) {
   background-color: var(--dasar-chip-close-hover-bg, rgba(255, 255, 255, 0.2));
+}
+
+.appearance-filled .chip-close-wrapper:active:not(:disabled),
+.dasar-chip:has(
+    > .dasar-chip-container
+      > .dasar-button-native:not(.fluid):not(.subtle):not(.outline):not(.ghost)
+  )
+  > .chip-close-wrapper:active:not(:disabled) {
+  background-color: var(--dasar-chip-close-active-bg, rgba(255, 255, 255, 0.3));
 }
 
 // A chip with no click handler and no remove control shows no hover, no pressed look and no pointer.

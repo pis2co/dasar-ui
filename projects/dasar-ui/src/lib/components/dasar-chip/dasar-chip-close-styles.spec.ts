@@ -343,24 +343,30 @@ describe('DasarChip close hover background, finding F7', () => {
     ).toContain('.chip-close-wrapper:hover');
   });
 
+  const plainHoverBackground = 'var(--dasar-chip-close-hover-bg,rgba(0,0,0,0.08))';
+
   for (const appearance of ['subtle', 'outline'] as const) {
-    it(`leaves the ${appearance} chip close hover plain, because its main button paints no variant background under it`, async () => {
+    it(`gives the ${appearance} chip close the plain dark hover circle, because its main button paints no variant background under it`, async () => {
       fixture = await createChip({ removable: true, variant: 'primary', appearance });
+      const rules = hoverRulesOf(closeControl(fixture));
       expect(
-        hoverRulesOf(closeControl(fixture)).length,
-        `the white overlay is for a chip with a painted variant background, and a ${appearance} chip paints none under the close control, so no hover rule may set its background`,
-      ).toBe(0);
+        rules[0]?.value,
+        `the white overlay is for a chip with a painted variant background, and a ${appearance} chip paints none under the close control, so its hover takes the plain dark circle. The rules that match read ${describeCandidates(
+          rules,
+        )}`,
+      ).toBe(plainHoverBackground);
     });
   }
 
-  it('leaves the ghost chip close hover plain, because a ghost button paints no background', async () => {
+  it('gives the ghost chip close the plain dark hover circle, because a ghost button paints no background', async () => {
     fixture = await createChip({ removable: true, variant: 'ghost' });
+    const rules = hoverRulesOf(closeControl(fixture));
     expect(
-      hoverRulesOf(closeControl(fixture)).length,
-      `the white overlay is for a chip whose main button paints a variant background, and a ghost button keeps a transparent background, so the replacement rule must exclude it like the subtle and outline appearances. The rules that match read ${describeCandidates(
-        hoverRulesOf(closeControl(fixture)),
+      rules[0]?.value,
+      `a ghost button keeps a transparent background, so the white overlay would not show and the plain dark circle is the winning hover. The rules that match read ${describeCandidates(
+        rules,
       )}`,
-    ).toBe(0);
+    ).toBe(plainHoverBackground);
   });
 
   it('keeps the white close hover inside a filled container, which is what the host context selector meant', async () => {

@@ -132,6 +132,22 @@
     }
   }
 
+  &.appearance-borderless {
+    background-color: var(--dasar-number-input-outline-bg, transparent);
+    border: none;
+    box-shadow: none;
+
+    &:focus-within {
+      box-shadow: 0 0 0 3px
+        var(--dasar-number-input-outline-focus-ring, var(--dasar-theme-primary-surface-color));
+    }
+
+    &.error,
+    &.disabled {
+      border: none;
+    }
+  }
+
   &.error {
     border-color: var(
       --dasar-number-input-error-border,
@@ -321,6 +337,10 @@
         padding-left: var(--dasar-number-input-padding-horizontal-xl, var(--dasar-space-6));
       }
     }
+  }
+
+  &.fluid {
+    padding: 0;
   }
 
   &.radius-none {

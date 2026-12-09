@@ -8,6 +8,8 @@ import { SelectBasicExample } from './examples/basic/select-basic.example';
 import { SelectAppearanceExample } from './examples/appearance/select-appearance.example';
 import { SelectSearchExample } from './examples/search/select-search.example';
 import { SelectMultipleExample } from './examples/multiple/select-multiple.example';
+import { SelectChipArrowsExample } from './examples/chip-arrows/select-chip-arrows.example';
+import { SelectChipWrapExample } from './examples/chip-wrap/select-chip-wrap.example';
 import { SelectStatesExample } from './examples/states/select-states.example';
 import { SelectSlotsExample } from './examples/slots/select-slots.example';
 import { SelectPlacementExample } from './examples/placement/select-placement.example';
@@ -23,6 +25,12 @@ const searchTs = getDocsContent('projects/documentation/src/app/pages/select/exa
 
 const multipleHtml = getDocsContent('projects/documentation/src/app/pages/select/examples/multiple/select-multiple.example.html');
 const multipleTs = getDocsContent('projects/documentation/src/app/pages/select/examples/multiple/select-multiple.example.ts');
+
+const chipArrowsHtml = getDocsContent('projects/documentation/src/app/pages/select/examples/chip-arrows/select-chip-arrows.example.html');
+const chipArrowsTs = getDocsContent('projects/documentation/src/app/pages/select/examples/chip-arrows/select-chip-arrows.example.ts');
+
+const chipWrapHtml = getDocsContent('projects/documentation/src/app/pages/select/examples/chip-wrap/select-chip-wrap.example.html');
+const chipWrapTs = getDocsContent('projects/documentation/src/app/pages/select/examples/chip-wrap/select-chip-wrap.example.ts');
 
 const statesHtml = getDocsContent('projects/documentation/src/app/pages/select/examples/states/select-states.example.html');
 const statesTs = getDocsContent('projects/documentation/src/app/pages/select/examples/states/select-states.example.ts');
@@ -41,6 +49,8 @@ const placementTs = getDocsContent('projects/documentation/src/app/pages/select/
     SelectAppearanceExample,
     SelectSearchExample,
     SelectMultipleExample,
+    SelectChipArrowsExample,
+    SelectChipWrapExample,
     SelectStatesExample,
     SelectSlotsExample,
     SelectPlacementExample,
@@ -58,6 +68,10 @@ export class SelectDocPage {
   protected searchTs = searchTs;
   protected multipleHtml = multipleHtml;
   protected multipleTs = multipleTs;
+  protected chipArrowsHtml = chipArrowsHtml;
+  protected chipArrowsTs = chipArrowsTs;
+  protected chipWrapHtml = chipWrapHtml;
+  protected chipWrapTs = chipWrapTs;
   protected statesHtml = statesHtml;
   protected statesTs = statesTs;
   protected slotsHtml = slotsHtml;
@@ -106,9 +120,21 @@ export class SelectDocPage {
     },
     {
       name: 'appearance',
-      type: "'outline' | 'filled' | 'elevated'",
+      type: "'outline' | 'filled' | 'elevated' | 'borderless'",
       defaultValue: "'outline'",
       description: 'Visual style of the main trigger container.',
+    },
+    {
+      name: 'chip-wrap',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Wrap chips onto new lines and grow the field height. Only for multiple-type chip.',
+    },
+    {
+      name: 'fluid',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Removes the inner padding of the trigger container.',
     },
     {
       name: 'placement',

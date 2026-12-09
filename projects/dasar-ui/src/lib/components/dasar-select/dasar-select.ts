@@ -50,7 +50,7 @@ export type DasarSelectSizeType = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'
 export type DasarSelectPlacementType = DasarPanelPlacement;
 export type DasarSelectChipSizeType = Extract<ScaleAttributeType, 'xs' | 'sm' | 'md' | 'lg' | 'xl'>;
 export type DasarSelectMultipleDisplayType = 'text' | 'chip' | null;
-export type DasarSelectAppearanceType = 'outline' | 'filled' | 'elevated';
+export type DasarSelectAppearanceType = 'outline' | 'filled' | 'elevated' | 'borderless';
 export type DasarSelectRadiusType = ScaleAttributeType;
 
 export interface DasarSelectConfig {
@@ -75,6 +75,8 @@ export interface DasarSelectConfig {
   hintClass?: ClassType;
   hintStyle?: StyleType;
   fullWidth?: boolean;
+  fluid?: boolean;
+  chipWrap?: boolean;
   clearable?: boolean;
   searchable?: boolean;
   disabled?: boolean;
@@ -141,9 +143,19 @@ export interface DasarSelectOption {
   selector: 'dasar-select',
   standalone: true,
 })
-export class DasarSelect implements ControlValueAccessor {
+export class DasarSelect implements ControlValueAccessor, AfterViewInit {
   @ViewChild('searchInput') searchInput?: ElementRef<HTMLInputElement>;
   @ViewChild('triggerEl') triggerEl?: ElementRef<HTMLElement>;
+  @ViewChild('valueDisplayEl') valueDisplayEl?: ElementRef<HTMLElement>;
+  canScrollLeft = false;
+  canScrollRight = false;
+  private hasChipOverflow = false;
+  private chipRowObserver: ResizeObserver | null = null;
+  private chipRowMutationObserver: MutationObserver | null = null;
+  private readonly chipRowCleanup = inject(DestroyRef).onDestroy(() => {
+    this.chipRowObserver?.disconnect();
+    this.chipRowMutationObserver?.disconnect();
+  });
   panelEl?: ElementRef<HTMLElement>;
   private stopWatchingPanel: (() => void) | null = null;
   private readonly watchPanelCleanup = inject(DestroyRef).onDestroy(() =>
@@ -337,6 +349,20 @@ export class DasarSelect implements ControlValueAccessor {
     this.themeProvider,
     this.themeService,
   );
+  @Input({ transform: booleanAttribute }) fluid = resolveThemeDefault(
+    'select',
+    'fluid',
+    false,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'chip-wrap', transform: booleanAttribute }) chipWrap = resolveThemeDefault(
+    'select',
+    'chipWrap',
+    false,
+    this.themeProvider,
+    this.themeService,
+  );
   @Input({ transform: booleanAttribute }) clearable = resolveThemeDefault(
     'select',
     'clearable',
@@ -437,6 +463,12 @@ export class DasarSelect implements ControlValueAccessor {
   }
   get isMultiple(): boolean {
     return this.multipleType != null;
+  }
+  get wrapsChips(): boolean {
+    return this.chipWrap && this.isMultiple && this.multipleType === 'chip';
+  }
+  get showArrows(): boolean {
+    return this.isMultiple && this.multipleType === 'chip' && !this.chipWrap && this.hasChipOverflow;
   }
   get selectedOption(): DasarSelectOption | undefined {
     return this.options.find((opt) => opt.value === this._value);
@@ -591,6 +623,51 @@ export class DasarSelect implements ControlValueAccessor {
   }
   onInputBlur(event?: FocusEvent): void {
     if (event) this.onBlurEvent.emit(event);
+  }
+
+  ngAfterViewInit(): void {
+    const row = this.valueDisplayEl?.nativeElement;
+    if (row && typeof ResizeObserver !== 'undefined') {
+      this.chipRowObserver = new ResizeObserver(() => this.updateArrows());
+      this.chipRowObserver.observe(row);
+    }
+    if (row && typeof MutationObserver !== 'undefined') {
+      this.chipRowMutationObserver = new MutationObserver(() => this.updateArrows());
+      this.chipRowMutationObserver.observe(row, { childList: true, subtree: true });
+    }
+    queueMicrotask(() => this.updateArrows());
+  }
+
+  updateArrows(): void {
+    const row = this.valueDisplayEl?.nativeElement;
+    const overflow = row ? row.scrollWidth > row.clientWidth : false;
+    const left = row ? row.scrollLeft > 0 : false;
+    const right = row ? row.scrollLeft + row.clientWidth < row.scrollWidth - 1 : false;
+
+    if (
+      overflow === this.hasChipOverflow &&
+      left === this.canScrollLeft &&
+      right === this.canScrollRight
+    ) {
+      return;
+    }
+
+    this.hasChipOverflow = overflow;
+    this.canScrollLeft = left;
+    this.canScrollRight = right;
+    this.cdr.markForCheck();
+  }
+
+  scrollChips(direction: -1 | 1, event: Event): void {
+    event.stopPropagation();
+    event.preventDefault();
+    const row = this.valueDisplayEl?.nativeElement;
+    if (!row) return;
+    const left = row.scrollLeft + direction * Math.round(row.clientWidth * 0.75);
+    const behavior = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth';
+    row.scrollTo({ left, behavior });
   }
 
   protected readonly parentStyle = followParentStyle(this, 'select', ['radius', 'size']);
