@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.58.0](https://github.com/pis2co/dasar-ui/compare/v3.57.2...v3.58.0) (2026-12-10)
+
+#### Added
+
+* **alert:** make the alert title optional ([#74](https://github.com/pis2co/dasar-ui/issues/74))
+* **docs:** add title-less alert examples for closeable and icon alerts
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.57.2](https://github.com/pis2co/dasar-ui/compare/v3.57.1...v3.57.2) (2026-12-09)
 
 #### Added

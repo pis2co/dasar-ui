@@ -13,4 +13,15 @@
   <dasar-button size="sm" (click)="reset()">Show again</dasar-button>
 }
 
+<p style="font-size: 12px; margin: 12px 0 4px; color: gray">icon and close, no title</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+  <dasar-alert closeable variant="success" icon-name="circle-check"
+    >Payment received.</dasar-alert
+  >
+  <dasar-alert closeable variant="danger" icon-name="alert-circle"
+    >Something went wrong while saving your changes. Check your connection and try again; the close
+    button stays level with the first line.</dasar-alert
+  >
+</div>
+
 <p style="font-size: 12px; margin-top: 8px; color: gray">Events: {{ log().join(' → ') }}</p>
