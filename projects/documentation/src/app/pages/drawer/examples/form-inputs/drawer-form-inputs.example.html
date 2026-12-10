@@ -26,7 +26,7 @@
       <dasar-pin [length]="4"></dasar-pin>
     </div>
   </div>
-  <div action-slot>
+  <div action-slot style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--dasar-space-base)">
     <dasar-button appearance="outline" variant="secondary" (click)="show.set(false)">Cancel</dasar-button>
     <dasar-button (click)="show.set(false)">Save</dasar-button>
   </div>

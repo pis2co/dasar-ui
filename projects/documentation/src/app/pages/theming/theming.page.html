@@ -64,19 +64,6 @@
     <app-theming-css-override-example />
   </doc-example-component>
   <doc-example-component
-    title="Turn the design on"
-    [codes]="[
-      { label: 'Startup', lang: 'typescript', value: startupCode },
-      { label: 'Runtime', lang: 'typescript', value: runtimeCode },
-    ]"
-  >
-    <p>
-      This docs app opens with the new design on. Use the New design button in the top bar to
-      compare it with the current look.
-    </p>
-  </doc-example-component>
-
-  <doc-example-component
     title="Configure design and icon tokens"
     [codes]="[
       { label: 'Theme config', lang: 'typescript', value: designConfigCode },
@@ -90,44 +77,7 @@
     </p>
   </doc-example-component>
 
-  <doc-note reference-slot title="Turn the new design on" icon="wand" scope="both">
-    <p lead>
-      The docs open with the new design on. Your own app opens with it off until you turn it on.
-    </p>
-    <p>
-      The setting is one switch for the whole app, even when a theme config has a target element.
-      The theme provider has no local design setting.
-    </p>
-    <dasar-alert callout [live]="false" variant="primary" appearance="outline" title="Use the service">
-      Use the service and not the marker yourself, because icon sizing reads the
-      <code>newDesign()</code> signal.
-    </dasar-alert>
-    <dl facts>
-      <dt>At startup</dt>
-      <dd>
-        <code>provideDasarDesign()</code> in the application providers. It applies before the first
-        render, on the server and in the browser
-      </dd>
-      <dt>At run time</dt>
-      <dd>
-        <code>DasarThemeService.setNewDesign(true)</code>, and <code>false</code> to turn it off
-      </dd>
-      <dt>Read it</dt>
-      <dd>The read only <code>newDesign()</code> signal</dd>
-      <dt>Theme config</dt>
-      <dd>
-        <code>setGlobalTheme</code> takes an optional <code>newDesign</code> boolean. Leaving it out
-        keeps the current setting
-      </dd>
-      <dt>Marker</dt>
-      <dd>
-        <code>data-dasar-design="on"</code> on the document element, also for popups attached to the
-        body
-      </dd>
-    </dl>
-  </doc-note>
-
-  <doc-note reference-slot title="What reacts to the setting" icon="sparkles" scope="on">
+  <doc-note reference-slot title="What reacts to the setting" icon="sparkles">
     <p lead>
       The icon, the theme provider colors and motion, the shared tokens and many components react.
     </p>
@@ -137,12 +87,11 @@
       design values. Other components change in later releases.
     </p>
     <dasar-alert callout [live]="false" variant="success" appearance="outline" title="Compatible">
-      The tokens exist in both modes, but defining a token changes nothing until a component reads
-      it. With the design off every component keeps its current look.
+      Defining a token changes nothing until a component reads it.
     </dasar-alert>
   </doc-note>
 
-  <doc-note reference-slot title="Which value wins" icon="adjustments-horizontal" scope="on">
+  <doc-note reference-slot title="Which value wins" icon="adjustments-horizontal">
     <p lead>
       A component override wins, then the new design value, then the current shared variable.
     </p>
@@ -157,12 +106,10 @@
       <dd>The design value, such as <code>--dasar-ds-space-8</code></dd>
       <dt>3 Current</dt>
       <dd>The current shared variable, where no design value exists</dd>
-      <dt>Design off</dt>
-      <dd>Components keep their current values</dd>
     </dl>
   </doc-note>
 
-  <doc-note reference-slot title="Shared tokens" icon="palette" scope="on">
+  <doc-note reference-slot title="Shared tokens" icon="palette">
     <p lead>These CSS variables are defined at the root, with a dark and a light value.</p>
     <p>
       Dark values apply under <code>data-theme="dark"</code> and light values reset under
@@ -198,7 +145,7 @@
     </div>
   </doc-note>
 
-  <doc-note reference-slot title="Design and icon tokens" icon="settings" scope="both">
+  <doc-note reference-slot title="Design and icon tokens" icon="settings">
     <p lead>
       Set the <code>design</code> group in <code>tokens.light</code> and <code>tokens.dark</code>.
     </p>
@@ -229,7 +176,7 @@
     </dl>
   </doc-note>
 
-  <doc-note reference-slot title="Actions" icon="target" scope="on">
+  <doc-note reference-slot title="Actions" icon="target">
     <p lead>These values apply with the design on, and each keeps the component variable first.</p>
     <p>
       An app override still wins, and the current shared variable is no longer read where a design
@@ -270,7 +217,7 @@
     </div>
   </doc-note>
 
-  <doc-note reference-slot title="Icon sizes" icon="puzzle" scope="both">
+  <doc-note reference-slot title="Icon sizes" icon="puzzle">
     <p lead>Icons inside fields keep the sizes passed by those fields.</p>
     <dl facts>
       <dt>Style inputs</dt>
@@ -299,7 +246,6 @@
     reference-slot
     title="Theme provider and breakpoint"
     icon="layers-intersect"
-    scope="both"
   >
     <p lead>The provider and the breakpoint each take class and style inputs for their element.</p>
     <p>

@@ -93,7 +93,7 @@
     <dasar-switch label="Only with attachments" [(value)]="attachments" />
     <dasar-select label="Sort by" [options]="sortOptions" [(value)]="sort" full-width />
   </div>
-  <div action-slot>
+  <div action-slot style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--dasar-space-base)">
     <dasar-button appearance="outline" variant="secondary" (click)="reset()">Reset</dasar-button>
     <dasar-button (click)="apply()">Apply</dasar-button>
   </div>

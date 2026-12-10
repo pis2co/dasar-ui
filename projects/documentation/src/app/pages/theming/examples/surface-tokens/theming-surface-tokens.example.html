@@ -1,5 +1,5 @@
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-  <div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--dasar-space-4); align-items: start">
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base); padding: var(--dasar-space-4); box-sizing: border-box; min-width: 0">
     <span style="font-size: var(--dasar-font-size-sm); color: var(--dasar-ds-text-secondary-color)">Default</span>
     <dasar-card label="Scoped theme">
       <div style="display: flex; flex-direction: column; gap: 12px">
@@ -12,8 +12,12 @@
     </dasar-card>
   </div>
 
-  <dasar-theme-provider [tokenConfig]="violet">
-    <div style="display: flex; flex-direction: column; gap: 8px">
+  <dasar-theme-provider
+    style="height: auto; min-width: 0"
+    [tokenConfig]="violet"
+    [wrapper-style]="{ height: 'auto', padding: 'var(--dasar-space-4)', 'box-sizing': 'border-box' }"
+  >
+    <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
       <span style="font-size: var(--dasar-font-size-sm); color: var(--dasar-ds-text-secondary-color)">Violet</span>
       <dasar-card label="Scoped theme">
         <div style="display: flex; flex-direction: column; gap: 12px">
@@ -27,8 +31,12 @@
     </div>
   </dasar-theme-provider>
 
-  <dasar-theme-provider [tokenConfig]="sand">
-    <div style="display: flex; flex-direction: column; gap: 8px">
+  <dasar-theme-provider
+    style="height: auto; min-width: 0"
+    [tokenConfig]="sand"
+    [wrapper-style]="{ height: 'auto', padding: 'var(--dasar-space-4)', 'box-sizing': 'border-box' }"
+  >
+    <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
       <span style="font-size: var(--dasar-font-size-sm); color: var(--dasar-ds-text-secondary-color)">Sand</span>
       <dasar-card label="Scoped theme">
         <div style="display: flex; flex-direction: column; gap: 12px">
@@ -43,7 +51,7 @@
   </dasar-theme-provider>
 </div>
 
-<p style="font-size: var(--dasar-font-size-sm); margin-top: 8px; color: var(--dasar-ds-text-secondary-color)">
+<p style="font-size: var(--dasar-font-size-sm); margin: var(--dasar-space-4) 0 0; color: var(--dasar-ds-text-secondary-color)">
   tokens.light.common sets the background, text, border and primary colors, tokens.dark.common does
   the same in dark mode. Only content inside each provider changes
 </p>

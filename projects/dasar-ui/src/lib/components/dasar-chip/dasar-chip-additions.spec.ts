@@ -321,16 +321,16 @@ describe('DasarChip surface guards', () => {
 
   it('keeps the radius passthrough to the main native button', async () => {
     fixture = await createChip();
-    expect(nativeMainButton(fixture).classList).toContain('radius-md');
+    expect(nativeMainButton(fixture).classList).toContain('radius-sm');
     setChipInput(fixture, 'radius', 'lg');
     expect(nativeMainButton(fixture).classList).toContain('radius-lg');
   });
 
   it('keeps the size passthrough to the main native button', async () => {
     fixture = await createChip();
-    expect(nativeMainButton(fixture).classList).toContain('size-xs');
-    setChipInput(fixture, 'size', 'sm');
     expect(nativeMainButton(fixture).classList).toContain('size-sm');
+    setChipInput(fixture, 'size', 'md');
+    expect(nativeMainButton(fixture).classList).toContain('size-md');
   });
 
   it('keeps the fluid passthrough to the main native button', async () => {

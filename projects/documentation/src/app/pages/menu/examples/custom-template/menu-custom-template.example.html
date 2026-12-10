@@ -8,7 +8,7 @@
   <ng-template #customTpl>
     <dasar-menu [items]="customItems" (onItemClick)="onMenuClick($event)" appearance="filled">
       <ng-template menu-item-template let-item>
-        <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
           <span style="font-weight: 500">{{ item.label }}</span>
           <span style="color: lightsalmon; font-size: 10px"> Action key: {{ item.value }} </span>
         </div>

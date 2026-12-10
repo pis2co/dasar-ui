@@ -1,4 +1,8 @@
-<dasar-theme-provider [mode]="mode()" [tokenConfig]="tokenConfig">
+<dasar-theme-provider
+  style="height: auto; min-width: 0"
+  [mode]="mode()" [tokenConfig]="tokenConfig"
+  [wrapper-style]="{ height: 'auto', padding: 'var(--dasar-space-4)', 'box-sizing': 'border-box' }"
+>
   <dasar-card label="Light and dark">
     <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
       <dasar-button variant="primary" (click)="toggle()">
@@ -9,7 +13,7 @@
   </dasar-card>
 </dasar-theme-provider>
 
-<p style="font-size: 12px; margin-top: 8px; color: gray">
+<p style="font-size: 12px; margin: var(--dasar-space-4) 0 0; color: gray">
   The provider sets data-theme on its host and picks tokens.light or tokens.dark. Click the button
   to switch modes.
 </p>

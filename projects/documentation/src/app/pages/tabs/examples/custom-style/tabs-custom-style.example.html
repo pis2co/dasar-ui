@@ -1,19 +1,21 @@
-<dasar-tabs
-  [items]="items"
-  container-class="demo-tabs-container"
-  list-class="demo-tabs-list"
-  content-class="demo-tabs-content"
-  [container-style]="{
-    border: '1px dashed var(--dasar-theme-border-strong-color)',
-    padding: '4px',
-    'border-radius': 'var(--dasar-radius-lg)',
-  }"
-  [list-style]="{ 'justify-content': 'center' }"
-  [content-style]="{ 'font-style': 'italic', 'text-align': 'center' }"
->
-  <p>The container is dashed, the list is centered and the body is italic.</p>
-</dasar-tabs>
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
+  <dasar-tabs
+    [items]="items"
+    container-class="demo-tabs-container"
+    list-class="demo-tabs-list"
+    content-class="demo-tabs-content"
+    [container-style]="{
+      border: '1px dashed var(--dasar-theme-border-strong-color)',
+      padding: '4px',
+      'border-radius': 'var(--dasar-radius-lg)',
+    }"
+    [list-style]="{ 'justify-content': 'center' }"
+    [content-style]="{ 'font-style': 'italic', 'text-align': 'center' }"
+  >
+    <p>The container is dashed, the list is centered and the body is italic.</p>
+  </dasar-tabs>
 
-<dasar-tabs [items]="items" [container-style]="{ '--dasar-tabs-gap-normal': '20px' }">
-  <p>The tab gap is widened to 20px through the --dasar-tabs-gap-normal variable.</p>
-</dasar-tabs>
+  <dasar-tabs [items]="items" [container-style]="{ '--dasar-tabs-gap-normal': '20px' }">
+    <p>The tab gap is widened to 20px through the --dasar-tabs-gap-normal variable.</p>
+  </dasar-tabs>
+</div>

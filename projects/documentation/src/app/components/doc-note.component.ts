@@ -1,13 +1,5 @@
-import { Component, ElementRef, Input, inject, signal } from '@angular/core';
-import { DasarCardComponent, DasarChipComponent, DasarIconComponent } from 'dasar-ui';
-
-type NoteScope = 'on' | 'off' | 'both' | 'none';
-
-const SCOPES: Record<Exclude<NoteScope, 'none'>, { icon: string; label: string }> = {
-  on: { icon: 'wand', label: 'Design on' },
-  off: { icon: 'wand-off', label: 'Design off' },
-  both: { icon: 'layers-intersect', label: 'Both designs' },
-};
+import { afterNextRender, Component, ElementRef, Input, inject, signal } from '@angular/core';
+import { DasarCardComponent, DasarIconComponent } from 'dasar-ui';
 
 /**
  * A short, scannable reference note. Parts, each optional:
@@ -20,19 +12,18 @@ const SCOPES: Record<Exclude<NoteScope, 'none'>, { icon: string; label: string }
 @Component({
   selector: 'doc-note',
   standalone: true,
-  imports: [DasarCardComponent, DasarChipComponent, DasarIconComponent],
+  imports: [DasarCardComponent, DasarIconComponent],
   host: { '(click)': 'copy($event)' },
   template: `
-    <dasar-card class="note" appearance="outline">
+    <dasar-card
+      class="note"
+      appearance="outline"
+      [header-style]="{ padding: 'var(--dasar-space-3)' }"
+      [body-style]="{ padding: 'var(--dasar-space-3)' }"
+    >
       <div header-slot class="note-header">
         <span class="note-icon" aria-hidden="true"><dasar-icon [name]="icon" /></span>
         <h3 class="note-title">{{ title }}</h3>
-        @if (scopeInfo(); as info) {
-          <dasar-chip class="note-scope" static size="sm" appearance="outline" variant="secondary">
-            <dasar-icon [name]="info.icon" size="sm" />
-            {{ info.label }}
-          </dasar-chip>
-        }
       </div>
       <div class="note-body">
         <div class="note-main">
@@ -87,16 +78,26 @@ const SCOPES: Record<Exclude<NoteScope, 'none'>, { icon: string; label: string }
         grid-template-columns: minmax(0, 1fr);
       }
       @media (min-width: 1000px) {
-        .note-body {
+        .note-body:has(.note-facts:not(:empty)) {
           grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+          align-items: stretch;
+        }
+        .note-facts {
+          display: grid;
+          min-width: 0;
+        }
+        :host ::ng-deep dl[facts] {
+          grid-auto-rows: auto;
+          align-content: start;
+          grid-template-rows: var(--fact-rows, none);
         }
       }
       .note-main {
         display: flex;
         flex-direction: column;
-        gap: var(--dasar-space-3);
-        max-width: 75ch;
-        line-height: 1.65;
+        gap: var(--dasar-space-4);
+        min-width: 0;
+        line-height: 1.5;
         color: var(--dasar-theme-text-primary-color);
       }
       .note-lead {
@@ -138,6 +139,7 @@ const SCOPES: Record<Exclude<NoteScope, 'none'>, { icon: string; label: string }
         border-top: 1px solid var(--dasar-theme-border-subtle-color);
         min-width: 0;
         overflow-wrap: anywhere;
+        align-content: start;
       }
       :host ::ng-deep dl[facts] dt:first-of-type,
       :host ::ng-deep dl[facts] dt:first-of-type + dd {
@@ -151,6 +153,8 @@ const SCOPES: Record<Exclude<NoteScope, 'none'>, { icon: string; label: string }
       }
       :host ::ng-deep [callout] {
         display: block;
+        width: 100%;
+        box-sizing: border-box;
       }
       .note-copied {
         position: absolute;
@@ -165,14 +169,20 @@ const SCOPES: Record<Exclude<NoteScope, 'none'>, { icon: string; label: string }
 export class DocNoteComponent {
   @Input() title = '';
   @Input() icon = 'info-circle';
-  @Input() scope: NoteScope = 'none';
 
   protected readonly copied = signal('');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private timer?: ReturnType<typeof setTimeout>;
 
-  protected scopeInfo() {
-    return this.scope === 'none' ? null : SCOPES[this.scope];
+  constructor() {
+    afterNextRender(() => {
+      for (const facts of this.host.nativeElement.querySelectorAll<HTMLElement>('dl[facts]')) {
+        const rows = facts.querySelectorAll(':scope > dt').length;
+        facts.style.setProperty('--fact-rows', rows > 1
+          ? `repeat(${rows - 1}, auto) minmax(auto, 1fr)`
+          : 'minmax(auto, 1fr)');
+      }
+    });
   }
 
   protected copy(event: MouseEvent): void {

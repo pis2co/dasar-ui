@@ -150,16 +150,11 @@ const inline = new Marked();
               @for (block of release.blocks; track block.kind) {
                 <section class="cl-block" [attr.data-kind]="block.kind">
                   <h3 class="cl-block-title">
-                    <dasar-icon [name]="iconOf(block.kind)" size="sm" />
-                    {{ labelOf(block.kind) }}
-                    <dasar-chip
-                      class="cl-count"
-                      static
-                      size="xs"
-                      appearance="outline"
-                      variant="secondary"
-                      >{{ block.items.length }}</dasar-chip
-                    >
+                    <dasar-chip static [variant]="variantOf(block.kind)">
+                      <dasar-icon [name]="iconOf(block.kind)" size="sm" />
+                      {{ labelOf(block.kind) }}
+                      {{ block.items.length }}
+                    </dasar-chip>
                   </h3>
                   <ul class="cl-items">
                     @for (item of block.items; track $index) {
@@ -190,14 +185,15 @@ const inline = new Marked();
   styles: [
     `
       :host {
-        display: block;
-        max-width: 60rem;
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: var(--dasar-space-3);
       }
       .cl-summary {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
         gap: var(--dasar-space-3);
-        margin-bottom: var(--dasar-space-4);
       }
       .cl-stat {
         display: flex;
@@ -236,11 +232,14 @@ const inline = new Marked();
         outline-offset: 2px;
       }
       .cl-status {
-        margin: var(--dasar-space-3) 0;
+        margin: 0;
         font-size: var(--dasar-font-size-sm);
         color: var(--dasar-theme-text-secondary-color);
       }
       .cl-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--dasar-space-3);
         position: relative;
         margin: 0;
         padding: 0 0 0 var(--dasar-space-6);
@@ -256,7 +255,6 @@ const inline = new Marked();
       }
       .cl-release {
         position: relative;
-        margin-bottom: var(--dasar-space-4);
       }
       .cl-dot {
         position: absolute;
@@ -297,7 +295,7 @@ const inline = new Marked();
       .cl-blocks {
         display: flex;
         flex-direction: column;
-        gap: var(--dasar-space-4);
+        gap: var(--dasar-space-3);
       }
       .cl-block {
         --kind: var(--dasar-theme-primary-color);
@@ -316,21 +314,13 @@ const inline = new Marked();
         --kind-surface: var(--dasar-theme-danger-surface-color);
       }
       .cl-block-title {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--dasar-space-base);
+        display: block;
         margin: 0 0 var(--dasar-space-base);
-        padding: 2px var(--dasar-space-3);
-        border-radius: var(--dasar-radius-full);
-        background: var(--kind-surface);
-        color: var(--kind);
-        font-size: var(--dasar-font-size-sm);
-        font-weight: var(--dasar-font-weight-semibold);
+        font-size: inherit;
       }
       .cl-items {
         margin: 0;
         padding-inline-start: var(--dasar-space-5, 1.25em);
-        max-width: 75ch;
         line-height: 1.6;
       }
       .cl-items li {
@@ -353,7 +343,7 @@ const inline = new Marked();
       .cl-more {
         display: flex;
         justify-content: center;
-        margin: var(--dasar-space-4) 0;
+        margin: 0;
       }
     `,
   ],
@@ -430,6 +420,10 @@ export class DocChangelogComponent {
 
   protected iconOf(kind: Kind): string {
     return KINDS.find((k) => k.kind === kind)?.icon ?? 'info-circle';
+  }
+
+  protected variantOf(kind: Kind): 'primary' | 'success' | 'warning' | 'danger' {
+    return KINDS.find((k) => k.kind === kind)?.variant ?? 'primary';
   }
 
   protected labelOf(kind: Kind): string {

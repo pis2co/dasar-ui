@@ -1,8 +1,70 @@
 <docs-layout
   title="Toast"
-  description="Short messages that appear in a corner and close by themselves. Create them through DasarToastService from any component inside a dasar-toast-provider. Toasts stack, expand on hover and pause their timer while hovered."
+  description="Toasts are short notifications shown in a viewport stack. Add a dasar-toast-provider around your app, then inject DasarToastService in its descendants and call create."
   [apiData]="apiProps"
 >
+  <section class="toast-overview" data-doc-section="How it works" aria-labelledby="toast-how">
+    <h2 id="toast-how">How it works</h2>
+    <p>Wrap the part of the app that sends notifications in a provider, then create toasts through its service.</p>
+    <doc-note title="Two parts" icon="info-circle">
+      <p lead>The provider renders notifications; the service creates and controls them.</p>
+      <dl facts>
+        <dt>Provider</dt>
+        <dd><code>dasar-toast-provider</code> owns placement, the visible limit, the queue, scrolling and blur.</dd>
+        <dt>Service</dt>
+        <dd><code>DasarToastService</code> belongs to that provider and is injected by its descendants.</dd>
+      </dl>
+      <p>The stack is fixed to the viewport, even when the provider sits inside a small section of the page.</p>
+    </doc-note>
+
+    <doc-note title="From creation to removal" icon="list-numbers">
+      <p lead>Use <code>create(options)</code> to send a notification.</p>
+      <ol>
+        <li>Put one <code>dasar-toast-provider</code> near the app root, around the components that send toasts.</li>
+        <li>Inject <code>DasarToastService</code> in a child component or a service provided inside that scope.</li>
+        <li>Call <code>create(&#123; label: 'Saved', variant: 'success' &#125;)</code>. It returns a <code>DasarToastRef</code> with a numeric <code>id</code>, <code>close()</code> and <code>update(patch)</code>.</li>
+        <li>The provider renders up to <code>max</code> items. Extra items wait in creation order; their timers start when they are rendered.</li>
+        <li>The stack expands on hover or focus. Each toast pauses its countdown on hover or focus when <code>aliveOnHover</code> is true, then resumes the remaining time.</li>
+        <li>After its duration, a toast closes and is removed after its leave animation, freeing a queue slot. Set <code>duration: 0</code> to keep it open.</li>
+      </ol>
+      <p>Keep the ref or its id. Use <code>ref.close()</code> or <code>service.destroy(id)</code> to close it, and <code>ref.update(patch)</code> or <code>service.update(id, patch)</code> to merge options. These control methods return <code>void</code>; <code>service.destroyEverything()</code> closes visible and queued items.</p>
+      <p><code>onEnter</code> runs after entry, <code>onClose(ref, reason)</code> when closing starts, and <code>onLeave</code> after removal. Reasons are <code>button</code>, <code>timeout</code> and <code>destroy</code>. Closing a queued item removes it immediately.</p>
+      <dasar-alert callout [live]="false" variant="primary" appearance="outline" title="Method names">
+        The service has no <code>show()</code> or <code>success()</code> shortcut. Use <code>create</code> with a <code>variant</code>. Updating duration does not restart an existing countdown.
+      </dasar-alert>
+    </doc-note>
+
+    <doc-note title="Provider scope and server rendering" icon="layers-intersect">
+      <p lead>Place the provider above the component that injects the service, once per notification scope.</p>
+      <p>A component cannot inject a provider created inside its own template. Put the caller in a child component, as the setup example does. A root-provided application service also cannot see a provider below it; provide that service inside the notification scope instead.</p>
+      <p>Without a provider, injecting the service fails unless you register it yourself. Registering only the service does not render a stack. Each provider creates its own instance, queue and ids; nested callers use the nearest provider, and separate providers do not share notifications. Their viewport stacks can overlap if they use the same placement.</p>
+      <p>The provider can render on the server, but toast countdowns and entry fallback timers start only in the browser. The async example uses <code>afterNextRender</code> to avoid sending a notification during server rendering.</p>
+    </doc-note>
+
+    <doc-note title="Where settings live" icon="adjustments">
+      <p lead>Provider inputs control the stack; options passed to <code>create</code> control one toast.</p>
+      <p>These are the built-in defaults before theme configuration. There is no separate queue or queue-limit input: pending items wait automatically when the visible limit is reached.</p>
+      <div table class="toast-settings-wrap">
+        <table class="toast-settings">
+          <thead><tr><th>Setting</th><th>Where</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td><code>placement</code></td><td>Provider</td><td><code>bottom-right</code>; also top-left, top, top-right, bottom-left and bottom</td></tr>
+            <tr><td><code>max</code></td><td>Provider</td><td><code>5</code> visible; explicit values are floored and clamped to at least 1</td></tr>
+            <tr><td><code>scrollable</code></td><td>Provider</td><td><code>false</code>; true keeps the stack expanded and scrollable, still limited by max</td></tr>
+            <tr><td><code>blur</code></td><td>Provider</td><td><code>null</code>; a CSS radius such as 6px blurs behind each toast, not the page</td></tr>
+            <tr><td><code>container-class</code>, <code>container-style</code></td><td>Provider</td><td><code>null</code>; class and style for the stack container</td></tr>
+            <tr><td><code>duration</code></td><td>Toast options</td><td><code>4000</code> ms; 0 disables the countdown</td></tr>
+            <tr><td><code>aliveOnHover</code>, <code>closeable</code></td><td>Toast options</td><td><code>true</code>, <code>false</code></td></tr>
+            <tr><td><code>variant</code></td><td>Toast options</td><td><code>secondary</code>; primary, success, warning and danger are also available</td></tr>
+            <tr><td><code>label</code>, <code>caption</code>, <code>description</code>, <code>content</code>, <code>icon</code>, <code>to</code></td><td>Toast options</td><td>Unset; content accepts text or a template</td></tr>
+            <tr><td><code>onEnter</code>, <code>onClose</code>, <code>onLeave</code></td><td>Toast options</td><td>No callbacks</td></tr>
+            <tr><td><code>appearance</code>, <code>closeIconName</code></td><td>Theme component config for toast</td><td><code>solid</code>, <code>x</code>; appearance is not a create option</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },
@@ -12,6 +74,46 @@
     description="Inject DasarToastService and call create. The page is wrapped by one dasar-toast-provider."
   >
     <app-toast-basic-example />
+  </doc-example-component>
+
+  <doc-example-component
+    title="Set up the provider"
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: providerSetupHtml },
+      { label: 'TypeScript', lang: 'typescript', value: providerSetupTs },
+    ]"
+  >
+    <app-toast-provider-setup-example />
+  </doc-example-component>
+
+  <doc-example-component
+    title="Provider settings"
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: providerSettingsHtml },
+      { label: 'TypeScript', lang: 'typescript', value: providerSettingsTs },
+    ]"
+  >
+    <app-toast-provider-settings-example />
+  </doc-example-component>
+
+  <doc-example-component
+    title="Several providers"
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: severalProvidersHtml },
+      { label: 'TypeScript', lang: 'typescript', value: severalProvidersTs },
+    ]"
+  >
+    <app-toast-several-providers-example />
+  </doc-example-component>
+
+  <doc-example-component
+    title="Service without a visible trigger"
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: serviceNotificationHtml },
+      { label: 'TypeScript', lang: 'typescript', value: serviceNotificationTs },
+    ]"
+  >
+    <app-toast-service-notification-example />
   </doc-example-component>
 
   <doc-example-component
@@ -64,7 +166,7 @@
       { label: 'TypeScript', lang: 'typescript', value: durationTs },
     ]"
     title="Duration and hover"
-    description="The default duration is 4000ms. Use 0 to keep a toast until it is closed. alive-on-hover pauses the countdown."
+    description="The default duration is 4000ms. Use 0 to keep a toast until it is closed. aliveOnHover pauses the countdown."
   >
     <app-toast-duration-example />
   </doc-example-component>

@@ -83,7 +83,7 @@ interface Step {
     `
       :host {
         display: block;
-        max-width: 60rem;
+        min-width: 0;
       }
       .guide {
         position: relative;
@@ -92,7 +92,7 @@ interface Step {
         list-style: none;
         display: flex;
         flex-direction: column;
-        gap: var(--dasar-space-6);
+        gap: var(--dasar-space-3);
       }
       .guide-step {
         position: relative;
@@ -104,7 +104,7 @@ interface Step {
       .guide-step:not(:last-child)::before {
         content: '';
         position: absolute;
-        inset-block: 2.75rem calc(var(--dasar-space-6) * -1);
+        inset-block: 2.75rem calc(var(--dasar-space-3) * -1);
         inset-inline-start: calc(1.25rem - 1px);
         width: 2px;
         background: var(--dasar-theme-border-subtle-color);
@@ -125,25 +125,35 @@ interface Step {
         display: flex;
         align-items: center;
         gap: var(--dasar-space-3);
-        margin: 0 0 var(--dasar-space-3);
+        margin: 0 0 var(--dasar-space-base);
         font-size: var(--dasar-font-size-lg);
         font-weight: var(--dasar-font-weight-semibold);
       }
-      .guide-body ::ng-deep .doc-markdown {
-        max-width: 75ch;
+      .guide-body ::ng-deep .doc-markdown h2 {
+        margin-top: 0;
+      }
+      .guide-body ::ng-deep .doc-markdown > p,
+      .guide-body ::ng-deep .doc-markdown > ul,
+      .guide-body ::ng-deep .doc-markdown > ol,
+      .guide-body ::ng-deep .doc-markdown > blockquote {
+        margin-bottom: var(--dasar-space-base);
+      }
+      .guide-body ::ng-deep .doc-markdown > .doc-code-block,
+      .guide-body ::ng-deep .doc-markdown > table {
+        margin-bottom: var(--dasar-space-3);
       }
       .guide-body ::ng-deep .doc-markdown > :last-child {
         margin-bottom: 0;
       }
-      .guide-body ::ng-deep .doc-markdown h2 {
-        margin-top: 0;
+      .guide-body ::ng-deep .doc-markdown > blockquote {
+        margin-top: var(--dasar-space-4);
       }
       .guide-step.warning .guide-badge {
         background: var(--dasar-theme-warning-color);
       }
       .guide-cards {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
         gap: var(--dasar-space-3);
       }
       .guide-body {
@@ -155,10 +165,14 @@ interface Step {
         background: var(--dasar-theme-warning-surface-color);
       }
       .guide-card {
-        display: block;
+        display: grid;
+        min-width: 0;
         border-radius: var(--dasar-radius-md);
         color: var(--dasar-theme-text-primary-color);
         text-decoration: none;
+      }
+      .guide-card ::ng-deep .dasar-card-container {
+        height: 100%;
       }
       .guide-card:hover,
       .guide-card:focus-visible {
@@ -174,6 +188,7 @@ interface Step {
       .guide-card-text {
         display: flex;
         flex-direction: column;
+        text-align: start;
       }
       .guide-card-label {
         font-weight: var(--dasar-font-weight-semibold);

@@ -86,6 +86,7 @@ export class DrawerDocPage {
   protected fluidTs = fluidTs;
   protected fluidBorderlessHtml = fluidBorderlessHtml;
   protected fluidBorderlessTs = fluidBorderlessTs;
+
   protected filterHtml = filterHtml;
   protected filterTs = filterTs;
 
