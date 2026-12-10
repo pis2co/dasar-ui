@@ -1,6 +1,6 @@
-import { DasarButtonComponent, DasarCardComponent, DasarChipComponent } from 'dasar-ui';
+import { DasarButtonComponent, DasarCardComponent } from 'dasar-ui';
 import { Component, Input, signal } from '@angular/core';
-import { HighlightPipe } from '../utils/highlight.pipe';
+import { DocCodeComponent } from './doc-code.component';
 import { CommonModule } from '@angular/common';
 
 interface DocExampleCodeOption {
@@ -16,8 +16,7 @@ interface DocExampleCodeOption {
   imports: [
     CommonModule,
     DasarCardComponent,
-    DasarChipComponent,
-    HighlightPipe,
+    DocCodeComponent,
     DasarButtonComponent,
   ],
   template: `
@@ -56,31 +55,9 @@ interface DocExampleCodeOption {
       <div class="preview-area" [class.hidden]="mode() !== 'preview'" [ngStyle]="previewStyle">
         <ng-content></ng-content>
       </div>
-      <div class="code-area" [class.hidden]="mode() !== 'code'">
-        @if (selectedCode() != null) {
-          <div class="code-header">
-            <dasar-chip class="code-lang-badge" static size="xs" variant="secondary">{{ selectedCode()?.lang | uppercase }}</dasar-chip>
-            <dasar-button
-                class="copy-btn"
-                size="sm"
-                appearance="outline"
-                variant="secondary"
-                [class.copied]="isCopied()"
-                (click)="copyCode(selectedCode())"
-              >
-                {{ isCopied() ? 'Copied!' : 'Copy' }}
-              </dasar-button>
-          </div>
-          @if (selectedCode()?.value != null && selectedCode()?.lang != null) {
-            <div class="code-content">
-              <pre><code
-                [class]="'language-' + selectedCode()?.lang"
-                [innerHTML]="selectedCode()!.value | highlight:selectedCode()!.lang"
-              ></code></pre>
-            </div>
-          }
-        }
-      </div>
+      @if (selectedCode(); as code) {
+        <doc-code [class.hidden]="mode() !== 'code'" [value]="code.value" [language]="code.lang" />
+      }
     </dasar-card>
   `,
   styles: [
@@ -109,50 +86,9 @@ interface DocExampleCodeOption {
         border: 1px solid var(--dasar-theme-border-subtle-color);
       }
       .preview-area {
+        display: grid;
+        gap: var(--dasar-space-base);
         width: 100%;
-      }
-      .code-area {
-        background: #1e1e1e;
-        border-radius: var(--dasar-radius-md);
-        border: 1px solid var(--dasar-theme-border-subtle-color);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-      }
-      .code-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: #2d2d2d;
-        padding: var(--dasar-space-base);
-        border-bottom: 1px solid #404040;
-      }
-      .copy-btn ::ng-deep .dasar-button-native.dasar-button-native {
-        background: transparent;
-        border: 1px solid #555;
-        color: #cccccc;
-      }
-      .copy-btn ::ng-deep .dasar-button-native.dasar-button-native:hover {
-        background: #444;
-        color: #ffffff;
-      }
-      .copy-btn.copied ::ng-deep .dasar-button-native.dasar-button-native {
-        background: var(--dasar-theme-success-color);
-        border-color: var(--dasar-theme-success-color);
-        color: #ffffff;
-      }
-      .code-content {
-        padding: var(--dasar-space-base);
-        overflow-x: auto;
-      }
-      .code-content pre {
-        margin: 0;
-      }
-      .code-content code {
-        font-family: 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
-        color: #d4d4d4;
-        line-height: 1.6;
-        white-space: pre-wrap;
       }
       .hidden {
         display: none !important;
@@ -168,19 +104,9 @@ export class DocExampleComponent {
 
   selectedCode = signal<DocExampleCodeOption | null>(null);
   mode = signal<'preview' | 'code'>('preview');
-  isCopied = signal<boolean>(false);
 
   codeClicked(item: DocExampleCodeOption) {
     this.mode.set('code');
     this.selectedCode.set(item);
-  }
-  copyCode(item: DocExampleCodeOption | null) {
-    if (!item) return;
-    navigator.clipboard.writeText(item.value).then(() => {
-      this.isCopied.set(true);
-      setTimeout(() => {
-        this.isCopied.set(false);
-      }, 1000);
-    });
   }
 }

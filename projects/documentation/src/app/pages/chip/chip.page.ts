@@ -139,14 +139,14 @@ export class ChipDocPage {
     {
       name: 'size',
       type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-      defaultValue: "'xs'",
+      defaultValue: "'sm'",
       description: 'Controls the overall size, padding, and typography of the chip.',
     },
     {
       name: 'radius',
       type: 'ScaleAttributeType',
-      defaultValue: "'md'",
-      description: 'Sets the border radius curve. Defaults to a pill shape (full).',
+      defaultValue: "'sm'",
+      description: 'Sets the border radius curve. Defaults to sm. Use full for a pill shape.',
     },
     {
       name: 'icon-name',

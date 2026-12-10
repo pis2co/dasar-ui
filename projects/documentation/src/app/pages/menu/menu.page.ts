@@ -42,13 +42,18 @@ const templateTs = getDocsContent('projects/documentation/src/app/pages/menu/exa
 const filterHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/filter/menu-filter.example.html');
 // prettier-ignore
 const filterTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/filter/menu-filter.example.ts');
+// prettier-ignore
 // @ts-ignore - raw example
 const labelsHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/labels/menu-labels.example.html');
 // prettier-ignore
 // @ts-ignore - raw example
 const labelsTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/labels/menu-labels.example.ts');
 
+// prettier-ignore
+// @ts-ignore - raw example
 const fluidHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/fluid/menu-fluid.example.html');
+// prettier-ignore
+// @ts-ignore - raw example
 const fluidTs = getDocsContent('projects/documentation/src/app/pages/menu/examples/fluid/menu-fluid.example.ts');
 // prettier-ignore
 const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/menu/examples/fluid-borderless/menu-fluid-borderless.example.html');

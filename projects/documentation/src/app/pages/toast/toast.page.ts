@@ -1,3 +1,9 @@
+import { DocNoteComponent } from '../../components/doc-note.component';
+import { DasarAlertComponent } from 'dasar-ui';
+import { ToastProviderSetupExample } from './examples/provider-setup/toast-provider-setup.example';
+import { ToastProviderSettingsExample } from './examples/provider-settings/toast-provider-settings.example';
+import { ToastSeveralProvidersExample } from './examples/several-providers/toast-several-providers.example';
+import { ToastServiceNotificationExample } from './examples/service-notification/toast-service-notification.example';
 import { getDocsContent } from '../../docs-content.generated';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -45,9 +51,24 @@ const blurTs = getDocsContent('projects/documentation/src/app/pages/toast/exampl
 const slotsHtml = getDocsContent('projects/documentation/src/app/pages/toast/examples/slots/toast-slots.example.html');
 const slotsTs = getDocsContent('projects/documentation/src/app/pages/toast/examples/slots/toast-slots.example.ts');
 
+const providerSetupHtml = getDocsContent('projects/documentation/src/app/pages/toast/examples/provider-setup/toast-provider-setup.example.html');
+const providerSetupTs = getDocsContent('projects/documentation/src/app/pages/toast/examples/provider-setup/toast-provider-setup.example.ts');
+const providerSettingsHtml = getDocsContent('projects/documentation/src/app/pages/toast/examples/provider-settings/toast-provider-settings.example.html');
+const providerSettingsTs = getDocsContent('projects/documentation/src/app/pages/toast/examples/provider-settings/toast-provider-settings.example.ts');
+const severalProvidersHtml = getDocsContent('projects/documentation/src/app/pages/toast/examples/several-providers/toast-several-providers.example.html');
+const severalProvidersTs = getDocsContent('projects/documentation/src/app/pages/toast/examples/several-providers/toast-several-providers.example.ts');
+const serviceNotificationHtml = getDocsContent('projects/documentation/src/app/pages/toast/examples/service-notification/toast-service-notification.example.html');
+const serviceNotificationTs = getDocsContent('projects/documentation/src/app/pages/toast/examples/service-notification/toast-service-notification.example.ts');
+
 @Component({
   imports: [
     CommonModule,
+    DocNoteComponent,
+    DasarAlertComponent,
+    ToastProviderSetupExample,
+    ToastProviderSettingsExample,
+    ToastSeveralProvidersExample,
+    ToastServiceNotificationExample,
     DocsLayoutComponent,
     DocExampleComponent,
     ToastBasicExample,
@@ -65,10 +86,35 @@ const slotsTs = getDocsContent('projects/documentation/src/app/pages/toast/examp
     ToastSlotsExample,
   ],
   templateUrl: './toast.page.html',
+  styles: [`
+    .toast-overview { display: grid; gap: var(--dasar-space-3); }
+    .toast-overview > h2, .toast-overview > p { margin: 0; }
+    .toast-overview > h2 { font-size: var(--dasar-font-size-lg); }
+    .toast-overview ol { margin: 0; padding-inline-start: var(--dasar-space-6); }
+    .toast-overview li + li { margin-top: var(--dasar-space-base); }
+    .toast-settings-wrap { overflow-x: auto; }
+    .toast-settings { width: 100%; border-collapse: collapse; }
+    .toast-settings th, .toast-settings td {
+      padding: var(--dasar-space-base) var(--dasar-space-3);
+      border-bottom: 1px solid var(--dasar-theme-border-subtle-color);
+      text-align: start;
+      vertical-align: top;
+    }
+  `],
+
   selector: 'app-toast-page',
   standalone: true,
 })
 export class ToastDocPage {
+  protected providerSetupHtml = providerSetupHtml;
+  protected providerSetupTs = providerSetupTs;
+  protected providerSettingsHtml = providerSettingsHtml;
+  protected providerSettingsTs = providerSettingsTs;
+  protected severalProvidersHtml = severalProvidersHtml;
+  protected severalProvidersTs = severalProvidersTs;
+  protected serviceNotificationHtml = serviceNotificationHtml;
+  protected serviceNotificationTs = serviceNotificationTs;
+
   protected basicHtml = basicHtml;
   protected basicTs = basicTs;
 
@@ -121,6 +167,12 @@ export class ToastDocPage {
       type: 'void',
       defaultValue: '-',
       description: 'Closes one specific toast.',
+    },
+    {
+      name: 'DasarToastService.update(refOrId, patch)',
+      type: 'void',
+      defaultValue: '-',
+      description: 'Merges options into one toast. It does not restart the countdown.',
     },
     {
       name: 'DasarToastService.destroyEverything()',
@@ -189,7 +241,7 @@ export class ToastDocPage {
       type: "'solid' | 'elevated'",
       defaultValue: "'solid'",
       description:
-        'Visual appearance style of the toast container with standard or elevated shadow depth.',
+        'Theme componentConfig.toast.appearance controls the surface and shadow. It is not an option for service.create.',
     },
     {
       name: 'options.aliveOnHover',

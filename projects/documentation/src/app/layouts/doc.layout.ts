@@ -92,7 +92,6 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
         <div class="docs-content">
           <ng-content></ng-content>
         </div>
-        <br />
         <div class="component-reference-section">
           <h2 class="api-title">Component Reference</h2>
           <div class="component-reference-card">
@@ -158,7 +157,7 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
       .docs-content {
         flex-direction: column;
         display: flex;
-        gap: 12px;
+        gap: var(--dasar-space-3);
       }
       .docs-page-wrapper {
         background-color: var(--dasar-theme-bg-default-color);
@@ -183,6 +182,7 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
         /* The scrollbar shows, so a visitor can see that the list scrolls. Its look is in styles.scss */
       }
       .docs-main {
+        container: docs-scroll / size;
         overflow-y: auto;
         min-width: 0;
         flex: 1;
@@ -235,14 +235,17 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
       .component-reference-section:not(:has([reference-slot])) {
         display: none;
       }
+      .component-reference-section,
+      .api-reference-section {
+        margin-top: var(--dasar-space-3);
+      }
       .component-reference-card {
         display: flex;
         flex-direction: column;
-        gap: var(--dasar-space-4);
-        margin-bottom: var(--dasar-space-6);
+        gap: var(--dasar-space-3);
       }
       .component-reference-card ::ng-deep section + section {
-        margin-top: var(--dasar-space-6);
+        margin-top: 0;
       }
       .component-reference-card ::ng-deep section > h2 {
         margin: 0 0 var(--dasar-space-base);
@@ -256,7 +259,7 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
       .api-title {
         font-weight: var(--dasar-font-weight-semibold);
         color: var(--dasar-theme-text-primary-color);
-        margin: var(--dasar-space-base) 0;
+        margin: 0 0 var(--dasar-space-base);
         border-bottom: 1px solid var(--dasar-theme-border-subtle-color);
       }
       .api-reference-section code {
@@ -438,6 +441,11 @@ export class DocsLayoutComponent implements OnDestroy {
     this.attachScroller();
     const root = this.host.nativeElement;
     const found: DocSection[] = [];
+    for (const section of root.querySelectorAll<HTMLElement>('[data-doc-section]')) {
+      const label = section.dataset['docSection'] ?? '';
+      section.id = section.id || 'section-' + this.slug(label);
+      found.push({ label, element: section });
+    }
     const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-doc-title]'));
     if (cards.length) {
       found.push({ label: 'Examples', element: cards[0] });

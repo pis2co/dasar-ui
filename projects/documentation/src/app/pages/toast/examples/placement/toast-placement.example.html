@@ -1,11 +1,13 @@
-<div class="toast-row">
-  @for (item of placements; track item) {
-    <dasar-button size="sm" appearance="outline" (click)="placement.set(item)">{{
-      item
-    }}</dasar-button>
-  }
-</div>
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-base)">
+  <div class="toast-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--dasar-space-base)">
+    @for (item of placements; track item) {
+      <dasar-button size="sm" appearance="outline" (click)="placement.set(item)">{{
+        item
+      }}</dasar-button>
+    }
+  </div>
 
-<dasar-toast-provider [placement]="placement()">
-  <app-toast-placement-fire [placement]="placement()" />
-</dasar-toast-provider>
+  <dasar-toast-provider [placement]="placement()">
+    <app-toast-placement-fire [placement]="placement()" />
+  </dasar-toast-provider>
+</div>

@@ -4,10 +4,12 @@ import { DasarButtonComponent, DasarToastComponent, DasarToastService } from 'da
 @Component({
   selector: 'app-toast-scrollable-fire',
   imports: [DasarButtonComponent],
-  template: `<dasar-button size="sm" (click)="show()">Create 20 persistent toasts</dasar-button>
-    <dasar-button size="sm" variant="secondary" (click)="toast.destroyEverything()"
-      >Clear</dasar-button
-    >`,
+  template: `<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--dasar-space-base)">
+      <dasar-button size="sm" (click)="show()">Create 20 persistent toasts</dasar-button>
+      <dasar-button size="sm" variant="secondary" (click)="toast.destroyEverything()"
+        >Clear</dasar-button
+      >
+    </div>`,
   standalone: true,
 })
 export class ToastScrollableFire {

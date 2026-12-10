@@ -1,4 +1,8 @@
-<dasar-theme-provider [componentConfig]="componentConfig">
+<dasar-theme-provider
+  style="height: auto; min-width: 0"
+  [componentConfig]="componentConfig"
+  [wrapper-style]="{ height: 'auto', padding: 'var(--dasar-space-4)', 'box-sizing': 'border-box' }"
+>
   <dasar-card label="From component config">
     <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
       <dasar-button variant="primary">Outline sm</dasar-button>
@@ -7,7 +11,7 @@
   </dasar-card>
 </dasar-theme-provider>
 
-<p style="font-size: 12px; margin-top: 8px; color: gray">
+<p style="font-size: 12px; margin: var(--dasar-space-4) 0 0; color: gray">
   components.button sets appearance and size. components.card sets the elevated look and compact
   spacing. Explicit inputs on a component always win over these defaults.
 </p>

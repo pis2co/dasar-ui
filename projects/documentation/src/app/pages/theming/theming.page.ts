@@ -66,35 +66,6 @@ const cssOverrideCss = getDocsContent('projects/documentation/src/app/pages/them
   standalone: true,
 })
 export class ThemingDocPage {
-  protected readonly startupCode = `import { ApplicationConfig } from '@angular/core';
-import { provideDasarDesign } from 'dasar-ui';
-
-export const appConfig: ApplicationConfig = {
-  providers: [provideDasarDesign()],
-};`;
-
-  protected readonly runtimeCode = `import { inject } from '@angular/core';
-import { DasarThemeService } from 'dasar-ui';
-
-// Inside a component or service
-private readonly theme = inject(DasarThemeService);
-
-enableDesign() {
-  this.theme.setNewDesign(true);
-}
-
-disableDesign() {
-  this.theme.setNewDesign(false);
-}
-
-isDesignEnabled() {
-  return this.theme.newDesign();
-}
-
-applyTheme() {
-  this.theme.setGlobalTheme({ mode: 'light', newDesign: true });
-}`;
-
   protected readonly designConfigCode = `import { DasarThemeConfig } from 'dasar-ui';
 
 const themeConfig: DasarThemeConfig = {
@@ -418,17 +389,16 @@ this.theme.setGlobalTheme(themeConfig);`;
 
   protected readonly iconColumns: DasarTableColumn[] = [
     { key: 'size', label: 'Size' },
-    { key: 'off', label: 'Design off, width × height in px' },
-    { key: 'on', label: 'Design on, width × height in px' },
+    { key: 'on', label: 'Width × height in px' },
   ];
   protected readonly iconSizes = [
-    { size: 'none, full', off: '16 × 12', on: '16 × 16' },
-    { size: 'xs', off: '16 × 12', on: '12 × 12' },
-    { size: 'sm', off: '16 × 12', on: '16 × 16' },
-    { size: 'md', off: '24 × 20', on: '20 × 20' },
-    { size: 'lg', off: '32 × 28', on: '24 × 24' },
-    { size: 'xl', off: '40 × 36', on: '32 × 32' },
-    { size: 'number n', off: 'n × (n − 4)', on: 'n × n' },
+    { size: 'none, full', on: '16 × 16' },
+    { size: 'xs', on: '12 × 12' },
+    { size: 'sm', on: '16 × 16' },
+    { size: 'md', on: '20 × 20' },
+    { size: 'lg', on: '24 × 24' },
+    { size: 'xl', on: '32 × 32' },
+    { size: 'number n', on: 'n × n' },
   ];
   protected customTokensHtml = customTokensHtml;
   protected customTokensTs = customTokensTs;

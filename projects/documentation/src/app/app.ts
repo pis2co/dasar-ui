@@ -1,7 +1,6 @@
 import { docsVersion } from './docs-version.generated';
 import {
   DasarThemeProviderComponent,
-  DasarThemeService,
   DasarBreakpointService,
   DasarButtonComponent,
   DasarCardComponent,
@@ -23,7 +22,7 @@ import { DocSearchComponent } from './search/doc-search.component';
 import { DocSearchService } from './search/doc-search.service';
 
 interface HeaderAction {
-  key: 'changelog' | 'github' | 'npm' | 'customize' | 'theme' | 'design';
+  key: 'changelog' | 'github' | 'npm' | 'customize' | 'theme';
   label: string;
   icon: string;
   variant: 'primary' | 'secondary' | 'danger';
@@ -63,7 +62,6 @@ interface HeaderAction {
 export class App {
   protected readonly customize = inject(DocCustomizeService);
   protected readonly search = inject(DocSearchService);
-  private readonly theme = inject(DasarThemeService);
   private readonly breakpoint = inject(DasarBreakpointService);
   protected readonly customizeOpen = signal(false);
   protected readonly menuOpen = signal(false);
@@ -95,13 +93,6 @@ export class App {
       icon: 'pencil',
       variant: 'secondary',
       appearance: 'outline',
-    },
-    {
-      key: 'design',
-      label: this.theme.newDesign() ? 'New design on: turn off' : 'New design off: turn on',
-      icon: this.theme.newDesign() ? 'wand' : 'wand-off',
-      variant: this.theme.newDesign() ? 'primary' : 'secondary',
-      appearance: this.theme.newDesign() ? 'solid' : 'outline',
     },
     {
       key: 'theme',
@@ -157,10 +148,6 @@ export class App {
   }
 
   protected runAction(action: HeaderAction, fromMenu = false) {
-    if (action.key === 'design') {
-      this.theme.setNewDesign(!this.theme.newDesign());
-      return;
-    }
     if (action.key === 'theme') {
       this.customize.toggleMode();
       return;

@@ -1,10 +1,10 @@
 @for (appearance of appearances; track appearance) {
-  <p style="font-size: 12px; margin: 8px 0 4px; color: gray">{{ appearance }}</p>
+  <p style="font-size: 12px; margin: var(--dasar-space-base) 0; color: gray">{{ appearance }}</p>
   <dasar-tabs [appearance]="appearance" [items]="items">
     <p>{{ appearance }} body content.</p>
   </dasar-tabs>
 }
-<p style="font-size: 12px; margin: 8px 0 4px; color: gray">elevated</p>
+<p style="font-size: 12px; margin: var(--dasar-space-base) 0; color: gray">elevated</p>
 <dasar-tabs appearance="elevated" [items]="items">
   <p>elevated body content.</p>
 </dasar-tabs>

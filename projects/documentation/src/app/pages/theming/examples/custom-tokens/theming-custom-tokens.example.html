@@ -1,4 +1,8 @@
-<dasar-theme-provider [componentConfig]="componentConfig" [tokenConfig]="tokenConfig">
+<dasar-theme-provider
+  style="height: auto; min-width: 0"
+  [componentConfig]="componentConfig" [tokenConfig]="tokenConfig"
+  [wrapper-style]="{ height: 'auto', padding: 'var(--dasar-space-4)', 'box-sizing': 'border-box' }"
+>
   <dasar-card label="Scoped theme">
     <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
       <dasar-button variant="primary">Themed button</dasar-button>
@@ -7,7 +11,7 @@
   </dasar-card>
 </dasar-theme-provider>
 
-<p style="font-size: 12px; margin-top: 8px; color: gray">
+<p style="font-size: 12px; margin: var(--dasar-space-4) 0 0; color: gray">
   tokens.light.common sets the primary color, tokens.light.button sets the md radius and the font
   weight. Only content inside this provider is affected.
 </p>

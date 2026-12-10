@@ -106,11 +106,11 @@ export class DasarChip {
   @Input() radius = resolveThemeDefault(
     'chip',
     'radius',
-    'md',
+    'sm',
     this.themeProvider,
     this.themeService,
   );
-  @Input() size = resolveThemeDefault('chip', 'size', 'xs', this.themeProvider, this.themeService);
+  @Input() size = resolveThemeDefault('chip', 'size', 'sm', this.themeProvider, this.themeService);
   @Input() label = resolveThemeDefault(
     'chip',
     'label',

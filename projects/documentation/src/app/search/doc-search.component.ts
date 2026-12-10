@@ -56,6 +56,7 @@ interface Row {
         <div class="ds-box" (keydown)="onKey($event, close)">
           <dasar-input
             class="ds-field"
+            [container-style]="{ 'padding-left': '12px', gap: '8px' }"
             full-width
             placeholder="Search pages, examples, API, icons, CSS variables"
             autocomplete="off"
