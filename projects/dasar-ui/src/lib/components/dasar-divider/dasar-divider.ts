@@ -70,7 +70,7 @@ export class DasarDivider {
   @Input() spacing = resolveThemeDefault(
     'divider',
     'spacing',
-    'md' as DasarDividerSpacingType,
+    'none' as DasarDividerSpacingType,
     this.themeProvider,
     this.themeService,
   );
