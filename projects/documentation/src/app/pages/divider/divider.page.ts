@@ -116,8 +116,8 @@ export class DividerDocPage {
     {
       name: 'spacing',
       type: 'ScaleAttributeType',
-      defaultValue: "'md'",
-      description: 'Space around the divider.',
+      defaultValue: "'none'",
+      description: 'Space around the divider. No space by default; use xs, sm, md, lg or xl for more.',
     },
     {
       name: 'container-class',

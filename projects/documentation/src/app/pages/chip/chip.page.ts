@@ -139,7 +139,7 @@ export class ChipDocPage {
     {
       name: 'size',
       type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-      defaultValue: "'sm'",
+      defaultValue: "'xs'",
       description: 'Controls the overall size, padding, and typography of the chip.',
     },
     {
