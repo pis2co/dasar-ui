@@ -17,6 +17,7 @@ export * from './lib/components/dasar-card/dasar-card';
 export * from './lib/components/dasar-list/dasar-list';
 export * from './lib/components/dasar-chip/dasar-chip';
 export * from './lib/components/dasar-divider/dasar-divider';
+export * from './lib/components/dasar-summary-card/dasar-summary-card';
 export * from './lib/components/dasar-alert/dasar-alert';
 export * from './lib/components/dasar-checkbox/dasar-checkbox';
 export * from './lib/components/dasar-checkbox-group/dasar-checkbox-group';

@@ -14,6 +14,7 @@ import { DasarTableConfig } from '../components/dasar-table/dasar-table';
 import { DasarCardConfig } from '../components/dasar-card/dasar-card';
 import { DasarChipConfig } from '../components/dasar-chip/dasar-chip';
 import { DasarDividerConfig } from '../components/dasar-divider/dasar-divider';
+import { DasarSummaryCardConfig } from '../components/dasar-summary-card/dasar-summary-card';
 import { DasarAlertConfig } from '../components/dasar-alert/dasar-alert';
 import {
   DasarCheckboxConfig,
@@ -346,6 +347,23 @@ export interface DasarThemeRadio {
   labelFontSizeSm?: string;
   labelFontSizeMd?: string;
   labelFontSizeLg?: string;
+}
+export interface DasarThemeSummaryCard {
+  minHeight?: string;
+  gap?: string;
+  accentColumn?: string;
+  accentWidth?: string;
+  accentOffset?: string;
+  accentRadius?: string;
+  accentColor?: string;
+  labelGap?: string;
+  labelOffset?: string;
+  titleFontSize?: string;
+  subtitleFontSize?: string;
+  iconColor?: string;
+  iconColorDark?: string;
+  valueColor?: string;
+  valueFontSize?: string;
 }
 export interface DasarThemeDivider {
   color?: string;
@@ -1333,6 +1351,7 @@ export type DasarComponentConfig = {
   card?: DasarCardConfig;
   chip?: DasarChipConfig;
   divider?: DasarDividerConfig;
+  summaryCard?: DasarSummaryCardConfig;
   alert?: DasarAlertConfig;
   checkbox?: DasarCheckboxConfig;
   checkboxGroup?: DasarCheckboxGroupConfig;
@@ -1433,6 +1452,7 @@ export interface DasarThemeConfig {
       datepicker?: DasarThemeDatepicker;
       chip?: DasarThemeChip;
       divider?: DasarThemeDivider;
+      summaryCard?: DasarThemeSummaryCard;
       alert?: DasarThemeAlert;
       checkbox?: DasarThemeCheckbox;
       radio?: DasarThemeRadio;
@@ -1469,6 +1489,7 @@ export interface DasarThemeConfig {
       datepicker?: DasarThemeDatepicker;
       chip?: DasarThemeChip;
       divider?: DasarThemeDivider;
+      summaryCard?: DasarThemeSummaryCard;
       alert?: DasarThemeAlert;
       checkbox?: DasarThemeCheckbox;
       radio?: DasarThemeRadio;

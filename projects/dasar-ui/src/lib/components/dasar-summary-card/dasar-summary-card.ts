@@ -1,0 +1,129 @@
+import { ViewEncapsulation, booleanAttribute, HostBinding, Component, inject, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { DASAR_THEME_PROVIDER } from '../dasar-theme-provider/dasar-theme-provider';
+import { DasarCardAppearance, DasarCardRadius, DasarCardComponent } from '../dasar-card/dasar-card';
+import { DasarIconComponent } from '../dasar-icon/dasar-icon';
+import { DasarSkeletonComponent } from '../dasar-skeleton/dasar-skeleton';
+import { ClassType, StyleType } from '../../models/type.model';
+import { resolveThemeDefault } from '../../utils/common';
+import { DasarThemeService } from '../../services/theme.service';
+
+export interface DasarSummaryCardConfig {
+  title?: string;
+  subtitle?: string;
+  value?: string | number | null;
+  iconName?: string;
+  accent?: string | null;
+  loading?: boolean;
+  appearance?: DasarCardAppearance;
+  radius?: DasarCardRadius;
+  containerClass?: ClassType;
+  containerStyle?: StyleType;
+}
+
+@Component({
+  encapsulation: ViewEncapsulation.None,
+  styleUrls: ['./dasar-summary-card.scss'],
+  templateUrl: './dasar-summary-card.html',
+  selector: 'dasar-summary-card',
+  standalone: true,
+  imports: [CommonModule, DasarCardComponent, DasarIconComponent, DasarSkeletonComponent],
+})
+export class DasarSummaryCard {
+  private themeProvider = inject(DASAR_THEME_PROVIDER, { optional: true });
+  private themeService = inject(DasarThemeService, { optional: true });
+
+  @Input() title: string = resolveThemeDefault(
+    'summaryCard',
+    'title',
+    '',
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input() subtitle: string = resolveThemeDefault(
+    'summaryCard',
+    'subtitle',
+    '',
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input() value: string | number | null | undefined = resolveThemeDefault(
+    'summaryCard',
+    'value',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'icon-name' }) iconName: string = resolveThemeDefault(
+    'summaryCard',
+    'iconName',
+    '',
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input() accent: string | null = resolveThemeDefault(
+    'summaryCard',
+    'accent',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ transform: booleanAttribute }) loading: boolean = resolveThemeDefault(
+    'summaryCard',
+    'loading',
+    false,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input() appearance: DasarCardAppearance = resolveThemeDefault(
+    'summaryCard',
+    'appearance',
+    'outline',
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input() radius: DasarCardRadius = resolveThemeDefault(
+    'summaryCard',
+    'radius',
+    'md',
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'container-class' }) containerClass: ClassType = resolveThemeDefault(
+    'summaryCard',
+    'containerClass',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'container-style' }) containerStyle: StyleType = resolveThemeDefault(
+    'summaryCard',
+    'containerStyle',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+
+  @HostBinding('class.dasar-summary-card-host') readonly hostClass = true;
+
+  @HostBinding('attr.aria-busy')
+  get ariaBusy() {
+    return this.loading ? 'true' : null;
+  }
+
+  get displayValue(): string {
+    return this.value === null || this.value === undefined || this.value === ''
+      ? '-'
+      : String(this.value);
+  }
+
+  get ariaLabel(): string | null {
+    return [this.title, this.subtitle].filter(Boolean).join(' ') || null;
+  }
+
+  get minHeight(): string {
+    return 'var(--dasar-summary-card-min-height, 100px)';
+  }
+}
+
+export const DasarSummaryCardComponent = [DasarSummaryCard] as const;
