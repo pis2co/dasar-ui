@@ -84,6 +84,26 @@ export const routes: Routes = [
     title: 'Chip Docs | Dasar UI',
   },
   {
+    path: 'components/checkbox-group',
+    loadComponent: () => import('../pages/checkbox-group/checkbox-group.page').then((m) => m.CheckboxGroupDocPage),
+    title: 'Checkbox Group Docs | Dasar UI',
+  },
+  {
+    path: 'components/radio-group',
+    loadComponent: () => import('../pages/radio-group/radio-group.page').then((m) => m.RadioGroupDocPage),
+    title: 'Radio Group Docs | Dasar UI',
+  },
+  {
+    path: 'components/overlay',
+    loadComponent: () => import('../pages/overlay/overlay.page').then((m) => m.OverlayDocPage),
+    title: 'Overlay Docs | Dasar UI',
+  },
+  {
+    path: 'components/theme-provider',
+    loadComponent: () => import('../pages/theme-provider/theme-provider.page').then((m) => m.ThemeProviderDocPage),
+    title: 'Theme Provider Docs | Dasar UI',
+  },
+  {
     path: 'components/divider',
     loadComponent: () => import('../pages/divider/divider.page').then((m) => m.DividerDocPage),
     title: 'Divider Docs | Dasar UI',

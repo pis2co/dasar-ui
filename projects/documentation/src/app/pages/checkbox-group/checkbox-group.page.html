@@ -1,0 +1,46 @@
+<docs-layout
+  title="Checkbox Group"
+  description="Groups several checkboxes into one array value. Sets size, appearance, direction, disabled and error for every child, works with ngModel and reactive forms, and matches objects through value-field."
+  [apiData]="apiProps"
+>
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: basicHtml },
+      { label: 'TypeScript', lang: 'typescript', value: basicTs },
+    ]"
+    title="Basic"
+  >
+    <app-checkbox-group-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: appearanceHtml },
+      { label: 'TypeScript', lang: 'typescript', value: appearanceTs },
+    ]"
+    title="Appearance Passthrough"
+    description="The appearance input set on dasar-checkbox-group passes down to all child checkboxes unless overridden."
+  >
+    <app-checkbox-group-appearance-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: layoutHtml },
+      { label: 'TypeScript', lang: 'typescript', value: layoutTs },
+    ]"
+    title="Layout"
+  >
+    <app-checkbox-group-layout-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: valueFieldHtml },
+      { label: 'TypeScript', lang: 'typescript', value: valueFieldTs },
+    ]"
+    title="Value Field"
+  >
+    <app-checkbox-group-value-field-example />
+  </doc-example-component>
+</docs-layout>

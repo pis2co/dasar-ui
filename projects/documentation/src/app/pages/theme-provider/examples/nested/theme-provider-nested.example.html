@@ -1,0 +1,15 @@
+<dasar-theme-provider mode="dark">
+  <div style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <dasar-alert title="Outer provider">Dark.</dasar-alert>
+
+    <dasar-theme-provider>
+      <dasar-alert title="Inner provider without a mode">Follows the parent, so it is dark too.</dasar-alert>
+    </dasar-theme-provider>
+
+    <dasar-theme-provider mode="light">
+      <div style="padding: 12px">
+        <dasar-alert title="Inner provider with its own mode">Light inside a dark parent.</dasar-alert>
+      </div>
+    </dasar-theme-provider>
+  </div>
+</dasar-theme-provider>

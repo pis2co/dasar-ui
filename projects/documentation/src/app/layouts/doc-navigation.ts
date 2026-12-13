@@ -40,6 +40,7 @@ export const DOC_NAVIGATION: DocNavGroup[] = [
       { label: 'Theme Tokens', route: '/theming/tokens' },
       { label: 'CSS Variables', route: '/theming/css-variables' },
       { label: 'Component Config', route: '/theming/component-config' },
+      { label: 'Theme Provider', route: '/components/theme-provider' },
     ],
   },
   {
@@ -57,6 +58,7 @@ export const DOC_NAVIGATION: DocNavGroup[] = [
       { label: 'Summary Card', route: '/components/summary-card' },
       { label: 'Modal', route: '/components/modal' },
       { label: 'Drawer', route: '/components/drawer' },
+      { label: 'Overlay', route: '/components/overlay' },
       { label: 'Tree', route: '/components/tree' },
       { label: 'Split', route: '/components/split' },
       // { label: 'Tooltip', route: '/components/tooltip' },
@@ -89,7 +91,9 @@ export const DOC_NAVIGATION: DocNavGroup[] = [
       // { label: 'Pin', route: '/components/pin' },
       { label: 'Slider', route: '/components/slider' },
       { label: 'Checkbox', route: '/components/checkbox' },
+      { label: 'Checkbox Group', route: '/components/checkbox-group' },
       { label: 'Radio', route: '/components/radio' },
+      { label: 'Radio Group', route: '/components/radio-group' },
       { label: 'Switch', route: '/components/switch' },
       { label: 'Skeleton', route: '/components/skeleton' },
 

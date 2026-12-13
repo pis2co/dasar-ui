@@ -1,0 +1,7 @@
+<div style="display: flex; flex-direction: column; gap: 12px">
+  <dasar-alert title="Outside the provider">Uses the global theme.</dasar-alert>
+
+  <dasar-theme-provider [componentConfig]="componentConfig" [tokenConfig]="tokenConfig">
+    <dasar-alert title="Inside the provider">Closeable, with a rounder radius.</dasar-alert>
+  </dasar-theme-provider>
+</div>
