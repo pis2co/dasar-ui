@@ -54,6 +54,7 @@ export const DOC_NAVIGATION: DocNavGroup[] = [
       { label: 'Divider', route: '/components/divider' },
       { label: 'Alert', route: '/components/alert' },
       { label: 'Card', route: '/components/card' },
+      { label: 'Summary Card', route: '/components/summary-card' },
       { label: 'Modal', route: '/components/modal' },
       { label: 'Drawer', route: '/components/drawer' },
       { label: 'Tree', route: '/components/tree' },

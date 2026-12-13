@@ -89,6 +89,12 @@ export const routes: Routes = [
     title: 'Divider Docs | Dasar UI',
   },
   {
+    path: 'components/summary-card',
+    loadComponent: () =>
+      import('../pages/summary-card/summary-card.page').then((m) => m.SummaryCardDocPage),
+    title: 'Summary Card Docs | Dasar UI',
+  },
+  {
     path: 'components/alert',
     loadComponent: () => import('../pages/alert/alert.page').then((m) => m.AlertDocPage),
     title: 'Alert Docs | Dasar UI',
