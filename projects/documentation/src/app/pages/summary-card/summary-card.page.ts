@@ -3,12 +3,15 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { SummaryCardDefaultExample } from './examples/default/summary-card-default.example';
 import { SummaryCardAccentExample } from './examples/accent/summary-card-accent.example';
 import { SummaryCardNoValueExample } from './examples/no-value/summary-card-no-value.example';
 import { SummaryCardLoadingExample } from './examples/loading/summary-card-loading.example';
 import { SummaryCardRowExample } from './examples/row/summary-card-row.example';
+import { SummaryCardAppearanceExample } from './examples/appearance/appearance.example';
+import { SummaryCardSlotsExample } from './examples/slots/slots.example';
 
 const defaultHtml = getDocsContent('projects/documentation/src/app/pages/summary-card/examples/default/summary-card-default.example.html');
 const defaultTs = getDocsContent('projects/documentation/src/app/pages/summary-card/examples/default/summary-card-default.example.ts');
@@ -25,16 +28,25 @@ const loadingTs = getDocsContent('projects/documentation/src/app/pages/summary-c
 const rowHtml = getDocsContent('projects/documentation/src/app/pages/summary-card/examples/row/summary-card-row.example.html');
 const rowTs = getDocsContent('projects/documentation/src/app/pages/summary-card/examples/row/summary-card-row.example.ts');
 
+const appearanceHtml = getDocsContent('projects/documentation/src/app/pages/summary-card/examples/appearance/appearance.example.html');
+const appearanceTs = getDocsContent('projects/documentation/src/app/pages/summary-card/examples/appearance/appearance.example.ts');
+
+const slotsHtml = getDocsContent('projects/documentation/src/app/pages/summary-card/examples/slots/slots.example.html');
+const slotsTs = getDocsContent('projects/documentation/src/app/pages/summary-card/examples/slots/slots.example.ts');
+
 @Component({
   imports: [
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     SummaryCardDefaultExample,
     SummaryCardAccentExample,
     SummaryCardNoValueExample,
     SummaryCardLoadingExample,
     SummaryCardRowExample,
+    SummaryCardAppearanceExample,
+    SummaryCardSlotsExample,
   ],
   templateUrl: './summary-card.page.html',
   selector: 'app-summary-card-page',
@@ -55,6 +67,12 @@ export class SummaryCardDocPage {
 
   protected rowHtml = rowHtml;
   protected rowTs = rowTs;
+
+  protected appearanceHtml = appearanceHtml;
+  protected appearanceTs = appearanceTs;
+
+  protected slotsHtml = slotsHtml;
+  protected slotsTs = slotsTs;
 
   protected readonly apiProps: DocApiProperty[] = [
     {
@@ -95,9 +113,45 @@ export class SummaryCardDocPage {
     },
     {
       name: 'appearance',
-      type: 'DasarCardAppearance',
+      type: '\'outline\' | \'borderless\' | \'elevated\' | null',
       defaultValue: '\'outline\'',
-      description: 'Appearance passed to the card component',
+      description: 'Card appearance, with null rendered as outline',
+    },
+    {
+      name: 'fluid',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Removes the inner padding of the card',
+    },
+    {
+      name: 'title-slot',
+      type: 'Content projection',
+      defaultValue: '-',
+      description: 'Replaces the default title section',
+    },
+    {
+      name: 'subtitle-slot',
+      type: 'Content projection',
+      defaultValue: '-',
+      description: 'Replaces the default subtitle section',
+    },
+    {
+      name: 'icon-slot',
+      type: 'Content projection',
+      defaultValue: '-',
+      description: 'Replaces the default icon section, including when icon-name is empty',
+    },
+    {
+      name: 'value-slot',
+      type: 'Content projection',
+      defaultValue: '-',
+      description: 'Replaces the default value section',
+    },
+    {
+      name: 'accent-slot',
+      type: 'Content projection',
+      defaultValue: '-',
+      description: 'Replaces the default accent bar section',
     },
     {
       name: 'radius',

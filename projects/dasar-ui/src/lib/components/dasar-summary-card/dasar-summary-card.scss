@@ -22,6 +22,12 @@
   background: var(--dasar-summary-card-accent-color, var(--dasar-theme-primary-color));
 }
 
+.dasar-summary-card-accent-slot {
+  grid-area: accent;
+  justify-self: start;
+  align-self: stretch;
+}
+
 .dasar-summary-card-label {
   grid-area: label;
   display: flex;

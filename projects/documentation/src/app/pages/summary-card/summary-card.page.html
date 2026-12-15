@@ -3,6 +3,29 @@
   description="Compact card for one key figure, with a title, a subtitle, an icon, a colored accent bar and a loading state. Built on the card component"
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="summary-card-how">
+    <h2 id="summary-card-how">How it works</h2>
+    <p>Show a key figure with its title, context and loading state</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A summary card combines a value with optional text, an icon and an accent</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-summary-card</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarSummaryCardComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it for a single metric or status. An absent value displays a hyphen, and loading sets the host aria-busy attribute</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Pass the figure as inputs or replace individual areas with slots</p>
+      <ol>
+        <li>Import <code>DasarSummaryCardComponent</code> and add it to the imports of your standalone component</li>
+        <li>Set <code>title</code>, <code>subtitle</code> and <code>value</code>, with optional <code>icon-name</code> and <code>accent</code></li>
+        <li>Bind <code>loading</code> while waiting for data, or supply direct children with slot attributes for custom content</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: defaultHtml },
@@ -51,6 +74,26 @@
     title="Row of Four"
   >
     <app-summary-card-row-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: appearanceHtml },
+      { label: 'TypeScript', lang: 'typescript', value: appearanceTs },
+    ]"
+    title="Appearance and Fluid"
+  >
+    <app-summary-card-appearance-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: slotsHtml },
+      { label: 'TypeScript', lang: 'typescript', value: slotsTs },
+    ]"
+    title="Custom Slots"
+  >
+    <app-summary-card-slots-example />
   </doc-example-component>
 </docs-layout>
 

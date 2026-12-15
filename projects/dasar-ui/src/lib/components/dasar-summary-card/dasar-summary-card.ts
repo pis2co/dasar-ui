@@ -1,4 +1,4 @@
-import { ViewEncapsulation, booleanAttribute, HostBinding, Component, inject, Input } from '@angular/core';
+import { ViewEncapsulation, booleanAttribute, ContentChild, HostBinding, Component, Directive, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DASAR_THEME_PROVIDER } from '../dasar-theme-provider/dasar-theme-provider';
 import { DasarCardAppearance, DasarCardRadius, DasarCardComponent } from '../dasar-card/dasar-card';
@@ -15,11 +15,23 @@ export interface DasarSummaryCardConfig {
   iconName?: string;
   accent?: string | null;
   loading?: boolean;
-  appearance?: DasarCardAppearance;
+  appearance?: DasarCardAppearance | null;
+  fluid?: boolean;
   radius?: DasarCardRadius;
   containerClass?: ClassType;
   containerStyle?: StyleType;
 }
+
+@Directive({ selector: '[title-slot]', standalone: true })
+export class DasarSummaryCardTitleSlot {}
+@Directive({ selector: '[subtitle-slot]', standalone: true })
+export class DasarSummaryCardSubtitleSlot {}
+@Directive({ selector: '[icon-slot]', standalone: true })
+export class DasarSummaryCardIconSlot {}
+@Directive({ selector: '[value-slot]', standalone: true })
+export class DasarSummaryCardValueSlot {}
+@Directive({ selector: '[accent-slot]', standalone: true })
+export class DasarSummaryCardAccentSlot {}
 
 @Component({
   encapsulation: ViewEncapsulation.None,
@@ -30,6 +42,12 @@ export interface DasarSummaryCardConfig {
   imports: [CommonModule, DasarCardComponent, DasarIconComponent, DasarSkeletonComponent],
 })
 export class DasarSummaryCard {
+  @ContentChild(DasarSummaryCardTitleSlot, { descendants: false }) providedTitle?: DasarSummaryCardTitleSlot;
+  @ContentChild(DasarSummaryCardSubtitleSlot, { descendants: false }) providedSubtitle?: DasarSummaryCardSubtitleSlot;
+  @ContentChild(DasarSummaryCardIconSlot, { descendants: false }) providedIcon?: DasarSummaryCardIconSlot;
+  @ContentChild(DasarSummaryCardValueSlot, { descendants: false }) providedValue?: DasarSummaryCardValueSlot;
+  @ContentChild(DasarSummaryCardAccentSlot, { descendants: false }) providedAccent?: DasarSummaryCardAccentSlot;
+
   private themeProvider = inject(DASAR_THEME_PROVIDER, { optional: true });
   private themeService = inject(DasarThemeService, { optional: true });
 
@@ -75,10 +93,17 @@ export class DasarSummaryCard {
     this.themeProvider,
     this.themeService,
   );
-  @Input() appearance: DasarCardAppearance = resolveThemeDefault(
+  @Input() appearance: DasarCardAppearance | null = resolveThemeDefault(
     'summaryCard',
     'appearance',
     'outline',
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ transform: booleanAttribute }) fluid: boolean = resolveThemeDefault(
+    'summaryCard',
+    'fluid',
+    false,
     this.themeProvider,
     this.themeService,
   );
@@ -111,6 +136,26 @@ export class DasarSummaryCard {
     return this.loading ? 'true' : null;
   }
 
+  get hasTitleSlot(): boolean {
+    return !!this.providedTitle;
+  }
+
+  get hasSubtitleSlot(): boolean {
+    return !!this.providedSubtitle;
+  }
+
+  get hasIconSlot(): boolean {
+    return !!this.providedIcon;
+  }
+
+  get hasValueSlot(): boolean {
+    return !!this.providedValue;
+  }
+
+  get hasAccentSlot(): boolean {
+    return !!this.providedAccent;
+  }
+
   get displayValue(): string {
     return this.value === null || this.value === undefined || this.value === ''
       ? '-'
@@ -126,4 +171,11 @@ export class DasarSummaryCard {
   }
 }
 
-export const DasarSummaryCardComponent = [DasarSummaryCard] as const;
+export const DasarSummaryCardComponent = [
+  DasarSummaryCard,
+  DasarSummaryCardTitleSlot,
+  DasarSummaryCardSubtitleSlot,
+  DasarSummaryCardIconSlot,
+  DasarSummaryCardValueSlot,
+  DasarSummaryCardAccentSlot,
+] as const;
