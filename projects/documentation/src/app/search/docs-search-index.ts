@@ -10,6 +10,7 @@ export const SEARCH_KINDS: { kind: DocsSearchKind; label: string; icon: string }
   { kind: 'page', label: 'Pages', icon: 'file-text' },
   { kind: 'example', label: 'Examples', icon: 'layout-list' },
   { kind: 'api', label: 'API', icon: 'braces' },
+  { kind: 'type', label: 'Types', icon: 'braces' },
   { kind: 'config', label: 'Config', icon: 'settings' },
   { kind: 'variable', label: 'CSS variables', icon: 'variable' },
   { kind: 'icon', label: 'Icons', icon: 'puzzle' },

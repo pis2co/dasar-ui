@@ -3,6 +3,30 @@
   description="A numeric input field with built-in increment and decrement stepper controls."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="number-input-how">
+    <h2 id="number-input-how">How it works</h2>
+    <p>Enter a number directly or adjust it with stepper controls</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>The numeric field implements ControlValueAccessor and emits numbers or null</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-number-input</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarNumberInputComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it for quantities and other numeric values. The stepper checks min and max before changing the value; direct typing is converted to a number without clamping</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Connect a numeric value and set the permitted stepper range</p>
+      <ol>
+        <li>Import <code>DasarNumberInputComponent</code> from <code>dasar-ui</code> and add it to your standalone component imports</li>
+        <li>Add <code>FormsModule</code> for <code>[(ngModel)]</code>, or bind <code>[value]</code> and handle <code>(valueChange)</code></li>
+        <li>Supply <code>label</code> and choose <code>step</code>, <code>min</code>, <code>max</code> for native number input attributes and stepper limits</li>
+        <li>Use <code>prefix-slot</code> for leading content and <code>decrement-slot</code>, <code>increment-slot</code> to replace the stepper content</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

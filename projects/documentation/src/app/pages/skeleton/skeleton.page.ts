@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { SkeletonBasicExample } from './examples/basic/skeleton-basic.example';
 import { SkeletonTypesExample } from './examples/types/skeleton-types.example';
@@ -50,6 +51,7 @@ const themeTs = getDocsContent('projects/documentation/src/app/pages/skeleton/ex
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     SkeletonBasicExample,
     SkeletonTypesExample,
     SkeletonSizesExample,

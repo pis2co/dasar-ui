@@ -3,6 +3,29 @@
   description="A loading placeholder for text and boxes with sizes, repeat lines, circular avatars and an optional shimmer animation."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="skeleton-how">
+    <h2 id="skeleton-how">How it works</h2>
+    <p>Reserve space for text, boxes or avatars while content loads</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A skeleton renders placeholder shapes with an optional animation</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-skeleton</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarSkeletonComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use text placeholders for lines and box placeholders for larger content areas. Repeated text shortens the last line, while circle mode uses equal width and height</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Choose the shape and dimensions that match the content you are waiting for</p>
+      <ol>
+        <li>Import <code>DasarSkeletonComponent</code> and add it to the imports of your standalone component</li>
+        <li>Set <code>type</code> to <code>text</code> or <code>box</code>, and use <code>circle</code> for a round placeholder</li>
+        <li>Set <code>repeat</code> for multiple items and bind <code>animated</code> to control the animation</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

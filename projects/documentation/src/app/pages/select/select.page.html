@@ -4,6 +4,28 @@
   description="A customizable dropdown selection component supporting single and multiple values, inline searching, and rich custom templates."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="select-how">
+    <h2 id="select-how">How it works</h2>
+    <p>Choose one or more values from a dropdown of labeled options</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>The dropdown maps option labels to their underlying values</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-select</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarSelectComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it when choices belong in a compact field. It filters option labels locally when searchable and supports custom templates for options and selected chips</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Supply options and bind the selected value</p>
+      <ol>
+        <li>Import <code>DasarSelectComponent</code> and add it to your standalone component imports</li>
+        <li>Pass <code>options</code> with <code>label</code> and <code>value</code> fields, then bind <code>[(value)]</code> or an Angular form control</li>
+        <li>Set <code>multiple-type</code> to <code>text</code> or <code>chip</code> for multiple values and enable <code>searchable</code> when needed</li>
+      </ol>
+    </doc-note>
+  </section>
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

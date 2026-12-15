@@ -43,10 +43,14 @@ import { DasarCardComponent, DasarIconComponent } from 'dasar-ui';
     `
       :host {
         display: block;
+        min-width: 0;
+        max-width: 100%;
       }
       .note {
         display: block;
         position: relative;
+        min-width: 0;
+        max-width: 100%;
       }
       .note-header {
         display: flex;
@@ -74,6 +78,7 @@ import { DasarCardComponent, DasarIconComponent } from 'dasar-ui';
       }
       .note-body {
         display: grid;
+        min-width: 0;
         gap: var(--dasar-space-4);
         grid-template-columns: minmax(0, 1fr);
       }
@@ -84,7 +89,6 @@ import { DasarCardComponent, DasarIconComponent } from 'dasar-ui';
         }
         .note-facts {
           display: grid;
-          min-width: 0;
         }
         :host ::ng-deep dl[facts] {
           grid-auto-rows: auto;
@@ -113,10 +117,15 @@ import { DasarCardComponent, DasarIconComponent } from 'dasar-ui';
       .note-facts:empty {
         display: none;
       }
+      .note-facts {
+        min-width: 0;
+      }
       :host ::ng-deep p {
         margin: 0;
       }
       :host ::ng-deep code {
+        white-space: normal;
+        overflow-wrap: anywhere;
         padding: 1px var(--dasar-space-1);
         border-radius: var(--dasar-radius-sm);
         background: var(--dasar-theme-bg-hover-color);
@@ -126,7 +135,8 @@ import { DasarCardComponent, DasarIconComponent } from 'dasar-ui';
       }
       :host ::ng-deep dl[facts] {
         display: grid;
-        grid-template-columns: minmax(7rem, 0.9fr) minmax(0, 1.4fr);
+        grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+        min-width: 0;
         margin: 0;
         border: 1px solid var(--dasar-theme-border-subtle-color);
         border-radius: var(--dasar-radius-md);
@@ -150,6 +160,14 @@ import { DasarCardComponent, DasarIconComponent } from 'dasar-ui';
         font-weight: var(--dasar-font-weight-semibold);
         color: var(--dasar-theme-text-secondary-color);
         background: var(--dasar-theme-bg-hover-color);
+      }
+      @media (max-width: 479.98px) {
+        :host ::ng-deep dl[facts] {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        :host ::ng-deep dl[facts] dd {
+          border-top: 0;
+        }
       }
       :host ::ng-deep [callout] {
         display: block;

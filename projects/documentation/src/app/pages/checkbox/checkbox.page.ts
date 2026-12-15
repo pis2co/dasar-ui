@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { CheckboxBasicExample } from './examples/basic/checkbox-basic.example';
 import { CheckboxAppearanceExample } from './examples/appearance/checkbox-appearance.example';
@@ -67,6 +68,7 @@ const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/c
 
 @Component({
   imports: [
+    DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,

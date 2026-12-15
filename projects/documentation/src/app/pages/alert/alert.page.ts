@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { AlertBasicExample } from './examples/basic/alert-basic.example';
 import { AlertAppearanceExample } from './examples/appearance/alert-appearance.example';
@@ -62,6 +63,7 @@ const radiusThemeTs = getDocsContent('projects/documentation/src/app/pages/alert
 
 @Component({
   imports: [
+    DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,

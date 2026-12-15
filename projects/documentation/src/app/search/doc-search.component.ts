@@ -58,7 +58,7 @@ interface Row {
             class="ds-field"
             [container-style]="{ 'padding-left': '12px', gap: '8px' }"
             full-width
-            placeholder="Search pages, examples, API, icons, CSS variables"
+            placeholder="Search pages, examples, API, types, icons, CSS variables"
             autocomplete="off"
             role="combobox"
             aria-label="Search docs"

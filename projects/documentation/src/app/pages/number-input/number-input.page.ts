@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { NumberInputBasicExample } from './examples/basic/number-input-basic.example';
 import { NumberInputAppearanceExample } from './examples/appearance/number-input-appearance.example';
@@ -29,6 +30,7 @@ const decimalTs = getDocsContent('projects/documentation/src/app/pages/number-in
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     NumberInputBasicExample,
     NumberInputAppearanceExample,
     NumberInputLimitsExample,

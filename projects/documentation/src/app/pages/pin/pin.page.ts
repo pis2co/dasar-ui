@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { PinBasicExample } from './examples/basic/pin-basic.example';
 import { PinAppearanceWithElevatedExample } from './examples/appearance-with-elevated/pin-appearance-with-elevated.example';
@@ -26,6 +27,7 @@ const errorTs = getDocsContent('projects/documentation/src/app/pages/pin/example
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     PinBasicExample,
     PinAppearanceWithElevatedExample,
     PinSizesExample,

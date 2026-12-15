@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { CheckboxGroupExample } from '../checkbox/examples/group/checkbox-group.example';
 import { CheckboxGroupAppearanceExample } from '../checkbox/examples/group-appearance/checkbox-group-appearance.example';
@@ -22,7 +23,7 @@ const valueFieldHtml = getDocsContent('projects/documentation/src/app/pages/chec
 const valueFieldTs = getDocsContent('projects/documentation/src/app/pages/checkbox/examples/group-value-field/checkbox-group-value-field.example.ts');
 
 @Component({
-  imports: [CommonModule, DocsLayoutComponent, DocExampleComponent, CheckboxGroupExample, CheckboxGroupAppearanceExample, CheckboxGroupLayoutExample, CheckboxGroupValueFieldExample],
+  imports: [DocNoteComponent, CommonModule, DocsLayoutComponent, DocExampleComponent, CheckboxGroupExample, CheckboxGroupAppearanceExample, CheckboxGroupLayoutExample, CheckboxGroupValueFieldExample],
   templateUrl: './checkbox-group.page.html',
   selector: 'app-checkbox-group-page',
   standalone: true,

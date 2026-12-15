@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { PaginationBasicExample } from './examples/basic/pagination-basic.example';
 import { PaginationPageSlotExample } from './examples/page-slot/pagination-page-slot.example';
@@ -70,6 +71,7 @@ const themeTs = getDocsContent('projects/documentation/src/app/pages/pagination/
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     PaginationBasicExample,
     PaginationPageSlotExample,
     PaginationSizePickerExample,

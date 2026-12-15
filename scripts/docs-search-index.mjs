@@ -47,7 +47,7 @@ export function readApi(source) {
 }
 
 /** Entries as { k: kind, l: label, c: context, r: route, a: anchor } */
-export function buildEntries(appDir, navigationSource) {
+export function buildEntries(appDir, navigationSource, models = []) {
   const entries = [];
   const pagesDir = path.join(appDir, 'pages');
   for (const page of readPages(navigationSource)) {
@@ -68,6 +68,9 @@ export function buildEntries(appDir, navigationSource) {
         entries.push({ k: 'api', l: row.name, c: `${page.label} · ${row.type}`, r: page.route });
       }
     }
+  }
+  for (const model of models) {
+    entries.push({ k: 'type', l: model.name, c: `Models, ${model.group}`, r: '/data/models', a: model.name });
   }
   return entries;
 }

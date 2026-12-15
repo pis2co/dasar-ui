@@ -22,7 +22,7 @@ export class MenuCustomTemplateExample {
   ];
 
   protected actionItems: DasarMenuItem[] = [
-    { label: 'Edit Project', value: 'edit', iconName: 'edit-2' },
+    { label: 'Edit Project', value: 'edit', iconName: 'edit' },
     { label: 'Share', value: 'share', iconName: 'share-2' },
     { divider: true, label: '', value: 'divider' },
     { label: 'Delete', value: 'delete', iconName: 'trash', disabled: true },

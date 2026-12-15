@@ -3,6 +3,29 @@
   description="Shows a short, important message in one of five color variants, with an optional title, leading icon and close button. Bordered by default. Emits onClose when dismissed and onAfterLeave once the leave animation finishes, and supports [(visible)] to show it again."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="alert-how">
+    <h2 id="alert-how">How it works</h2>
+    <p>Show a message beside the content it concerns</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>An inline message can include a title, icon and dismiss control</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-alert</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarAlertComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use an alert for feedback that belongs in the page. With live enabled it assigns alert to warning and danger variants and status to other variants</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Connect the component to your content and state</p>
+      <ol>
+        <li>Import <code>DasarAlertComponent</code> and add it to the imports of your standalone component</li>
+        <li>Project the message inside dasar-alert and set title and variant</li>
+        <li>Bind [(visible)] to reopen it and handle onClose or onAfterLeave</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

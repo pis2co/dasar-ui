@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { SplitBasicExample } from './examples/basic/split-basic.example';
 import { SplitVerticalExample } from './examples/vertical/split-vertical.example';
@@ -35,6 +36,7 @@ const nestedTs = getDocsContent('projects/documentation/src/app/pages/split/exam
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     SplitBasicExample,
     SplitVerticalExample,
     SplitLimitsExample,

@@ -4,6 +4,28 @@
   description="A radio button for picking one option out of several. Standalone radios sharing a name and ngModel behave as one group, including native arrow-key navigation. Dasar-radio-group manages the selection for you, with optional value-field matching for objects."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="radio-how">
+    <h2 id="radio-how">How it works</h2>
+    <p>Choose a single option by matching its checked value to the selected value</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>Each radio represents one possible value</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-radio</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarRadioComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use a shared value and name for related standalone radios. A radio inside dasar-radio-group receives its selection state and shared appearance from that group</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Give each option a label and a distinct checked value</p>
+      <ol>
+        <li>Import <code>DasarRadioComponent</code> and add it to your standalone component imports</li>
+        <li>Set <code>label</code> and <code>checked-value</code> on each radio</li>
+        <li>Share <code>name</code> and <code>[(value)]</code> across related radios, or import <code>FormsModule</code> and bind the same <code>ngModel</code></li>
+      </ol>
+    </doc-note>
+  </section>
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

@@ -1,6 +1,12 @@
 @import 'prismjs/themes/prism-okaidia.css';
 
 html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html,
 body,
 h1,
 h2,
@@ -159,4 +165,18 @@ p {
   100% {
     box-shadow: 0 0 0 3px transparent;
   }
+}
+
+.doc-overview { display: grid; gap: var(--dasar-space-3); }
+.doc-overview > h2, .doc-overview > p { margin: 0; }
+.doc-overview > h2 { font-size: var(--dasar-font-size-lg); }
+.doc-overview ol { margin: 0; padding-inline-start: var(--dasar-space-6); }
+.doc-overview li + li { margin-top: var(--dasar-space-base); }
+.doc-settings-wrap { overflow-x: auto; }
+.doc-settings { width: 100%; border-collapse: collapse; }
+.doc-settings th, .doc-settings td {
+  padding: var(--dasar-space-base) var(--dasar-space-3);
+  border-bottom: 1px solid var(--dasar-theme-border-subtle-color);
+  text-align: start;
+  vertical-align: top;
 }

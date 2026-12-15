@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { DividerBasicExample } from './examples/basic/divider-basic.example';
 import { DividerDashedExample } from './examples/dashed/divider-dashed.example';
@@ -46,6 +47,7 @@ const advancedThemeTs = getDocsContent('projects/documentation/src/app/pages/div
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     DividerBasicExample,
     DividerDashedExample,
     DividerLabelExample,

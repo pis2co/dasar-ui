@@ -3,6 +3,29 @@
   description="Reactive viewport info for showing different views per device. DasarBreakpointService exposes width, height, name and smAndDown style signals. Dasar-breakpoint shows or hides its content with hidden-at and show-at."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="breakpoint-how">
+    <h2 id="breakpoint-how">How it works</h2>
+    <p>Show content at selected viewport sizes</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A wrapper controls visibility using named breakpoints</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-breakpoint</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarBreakpointComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use the wrapper for content tied to viewport size. A nonempty show-at list takes priority over hidden-at</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Connect the component to your content and state</p>
+      <ol>
+        <li>Import <code>DasarBreakpointComponent</code> and add it to the imports of your standalone component</li>
+        <li>Wrap content in dasar-breakpoint and set show-at or hidden-at</li>
+        <li>Listen to onMediaUpdate for breakpoint changes and onShow or onHidden for visibility changes</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: serviceBasicsHtml },

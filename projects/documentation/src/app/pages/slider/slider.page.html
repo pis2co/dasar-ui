@@ -4,6 +4,29 @@
   description="A slider input component allowing users to select a numeric value or range along a track, supporting sizes, appearance variants, labels, hints, and error states."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="slider-how">
+    <h2 id="slider-how">How it works</h2>
+    <p>Select one numeric value along a track</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A slider connects a numeric value to a movable thumb</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-slider</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarSliderComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it for numeric settings with a defined minimum, maximum and step. It implements ControlValueAccessor for Angular forms and emits value changes from user interaction</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Define the numeric bounds and bind the selected value</p>
+      <ol>
+        <li>Import <code>DasarSliderComponent</code> and add it to the imports of your standalone component</li>
+        <li>Set <code>min</code>, <code>max</code> and <code>step</code> for the allowed values</li>
+        <li>Bind <code>[(value)]</code> or use an Angular form control, and set <code>label</code> and <code>hint</code> to explain the setting</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

@@ -4,7 +4,7 @@
   [mode]="customize.mode()"
 >
   <dasar-toast-provider>
-    <div [ngStyle]="{ height: '100vh', overflow: 'hidden' }">
+    <div [ngStyle]="{ height: '100vh', overflow: 'clip', '--docs-content-height': 'calc(100vh - 50px)' }">
       @for (key of [customize.renderKey()]; track key) {
         <dasar-card
           class="docs-navbar"
@@ -104,7 +104,7 @@
           </div>
         </dasar-card>
       }
-      <div [ngStyle]="{ height: 'calc(100vh - 50px)' }">
+      <div [ngStyle]="{ height: 'var(--docs-content-height)' }">
         @for (key of [customize.renderKey()]; track key) {
           <router-outlet></router-outlet>
         }

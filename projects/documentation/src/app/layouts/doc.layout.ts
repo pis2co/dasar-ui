@@ -21,6 +21,7 @@ import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
+import { DocTypePanelComponent } from '../components/doc-type-panel.component';
 import {
   DocNavComponent,
   DocsSidebarService,
@@ -60,6 +61,7 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
     DasarChipComponent,
     DasarCardComponent,
     DocNavComponent,
+    DocTypePanelComponent,
   ],
   selector: 'docs-layout',
   standalone: true,
@@ -101,10 +103,12 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
         @if (apiData && apiData.length > 0) {
           <div class="api-reference-section">
             <h2 class="api-title">API Reference</h2>
+            <!-- Stripe backgrounds override the card surface -->
             <dasar-table
               [columns]="apiColumns"
               [hoverable]="true"
-              [striped]="true"
+              [striped]="apiResponsive !== 'cards'"
+              [responsive]="apiResponsive"
               [data]="apiData"
               appearance="outline"
               spacing="normal"
@@ -115,9 +119,7 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
                 >
               </ng-template>
               <ng-template cell-slot="type" let-value>
-                <span
-                  ><code>{{ value }}</code></span
-                >
+                <doc-type-panel [type]="value" />
               </ng-template>
             </dasar-table>
           </div>
@@ -132,6 +134,8 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
           [size]="sidebar.width()"
           [min]="minWidth"
           [max]="maxWidth"
+          [first-panel-style]="{ overflow: 'hidden' }"
+          [second-panel-style]="{ overflow: 'hidden' }"
           (sizeChange)="sidebar.set($event)"
         >
           <aside first-panel-slot class="docs-sidebar">
@@ -152,7 +156,8 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
     `
       :host {
         display: block;
-        height: 100%;
+        height: var(--docs-content-height, 100%);
+        min-height: 0;
       }
       .docs-content {
         flex-direction: column;
@@ -164,6 +169,7 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
         font-family: var(--dasar-font-sans);
         display: flex;
         height: 100%;
+        min-height: 0;
       }
       /* The bar between the sidebar and the page is a thin line, like the old border. It turns
          primary on hover and while dragging, and its grab area stays 10px wide */
@@ -172,6 +178,7 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
         --dasar-split-bar-color: var(--dasar-theme-border-subtle-color);
         width: 100%;
         height: 100%;
+        min-height: 0;
       }
       .docs-sidebar {
         background: var(--dasar-theme-bg-surface-color);
@@ -179,12 +186,14 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
         overflow-x: hidden;
         width: 100%;
         height: 100%;
+        min-height: 0;
         /* The scrollbar shows, so a visitor can see that the list scrolls. Its look is in styles.scss */
       }
       .docs-main {
         container: docs-scroll / size;
         overflow-y: auto;
         min-width: 0;
+        min-height: 0;
         flex: 1;
         width: 100%;
         height: 100%;
@@ -239,6 +248,49 @@ const SIDEBAR_QUERY = '(min-width: 768px)';
       .api-reference-section {
         margin-top: var(--dasar-space-3);
       }
+      .api-reference-section {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .api-reference-section > dasar-table {
+        display: block;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .api-reference-section ::ng-deep .dasar-table-wrapper {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      @container (max-width: 767.98px) {
+        .api-reference-section ::ng-deep .responsive-cards .dasar-table-native tbody tr.dasar-table-row > td {
+          min-width: 0;
+          height: auto;
+          min-height: var(--dasar-space-8);
+          overflow: visible;
+          overflow-wrap: anywhere;
+        }
+        .api-reference-section ::ng-deep .responsive-cards .dasar-table-native tbody tr.dasar-table-row > td:nth-child(1 of :not(.expand-col-cell):not(.mobile-title)) {
+          display: flex;
+          grid-column: 1 / -1;
+          grid-row: auto;
+        }
+        .api-reference-section ::ng-deep .responsive-cards .dasar-table-native tbody tr.dasar-table-row > td:nth-child(1 of :not(.expand-col-cell):not(.mobile-title))::before {
+          content: attr(data-label);
+        }
+        .api-reference-section ::ng-deep .responsive-cards .dasar-table-native tbody tr.dasar-table-row > td > *,
+        .api-reference-section ::ng-deep .responsive-cards .dasar-table-native tbody tr.dasar-table-row > td > * * {
+          max-height: none;
+        }
+        .api-reference-section ::ng-deep .responsive-cards .dasar-table-native tbody tr.dasar-table-row > td:has(> doc-type-panel) {
+          --doc-type-align: right;
+        }
+        .api-reference-section ::ng-deep .responsive-cards .dasar-table-native tbody tr.dasar-table-row > td > doc-type-panel {
+          justify-self: end;
+          max-width: 100%;
+          min-width: 0;
+          text-align: right;
+        }
+      }
       .component-reference-card {
         display: flex;
         flex-direction: column;
@@ -280,6 +332,7 @@ export class DocsLayoutComponent implements OnDestroy {
   @Input() description = '';
   @Input({ transform: booleanAttribute }) builtOnPrimitive = false;
   @Input() apiData: DocApiProperty[] = [];
+  @Input('api-responsive') apiResponsive: 'scroll' | 'cards' = 'scroll';
 
   protected readonly sidebar = inject(DocsSidebarService);
   protected readonly minWidth = DOC_SIDEBAR_MIN;
@@ -307,8 +360,8 @@ export class DocsLayoutComponent implements OnDestroy {
   private lockUntil = 0;
 
   apiColumns: DasarTableColumn[] = [
-    { key: 'name', label: 'Property' },
-    { key: 'type', label: 'Type' },
+    { key: 'name', label: 'Property', primary: true },
+    { key: 'type', label: 'Type', align: 'left' },
     { key: 'defaultValue', label: 'Default' },
     { key: 'description', label: 'Description' },
   ];

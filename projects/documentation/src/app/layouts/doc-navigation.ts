@@ -102,7 +102,10 @@ export const DOC_NAVIGATION: DocNavGroup[] = [
   },
   {
     title: 'Data',
-    items: [{ label: 'Table', route: '/components/table' }],
+    items: [
+      { label: 'Table', route: '/components/table' },
+      { label: 'Models', route: '/data/models' },
+    ],
   },
 ];
 
