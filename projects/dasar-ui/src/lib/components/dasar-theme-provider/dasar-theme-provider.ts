@@ -4,6 +4,7 @@ import {
   datepickerMap,
   calendarMap,
   dividerMap,
+  summaryCardMap,
   alertMap,
   checkboxMap,
   radioMap,
@@ -354,6 +355,15 @@ export class DasarThemeProviderComponent implements OnChanges {
         element: hostElement,
         payload: dividerTokens,
         dictionary: dividerMap,
+      });
+    }
+    const summaryCardTokens =
+      this.tokenConfig?.[currentMode]?.summaryCard || this.tokenConfig?.light?.summaryCard;
+    if (summaryCardTokens) {
+      this.injectMappedTokens({
+        element: hostElement,
+        payload: summaryCardTokens,
+        dictionary: summaryCardMap,
       });
     }
     const alertTokens = this.tokenConfig?.[currentMode]?.alert || this.tokenConfig?.light?.alert;

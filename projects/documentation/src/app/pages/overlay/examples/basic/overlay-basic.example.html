@@ -1,0 +1,10 @@
+<dasar-button (click)="open.set(true)">Open overlay</dasar-button>
+
+@if (open()) {
+  <dasar-overlay (onClick)="open.set(false)">
+    <dasar-card label="Overlay content">
+      <p>Click the dimmed area to close, or use the button.</p>
+      <dasar-button (click)="open.set(false)">Close</dasar-button>
+    </dasar-card>
+  </dasar-overlay>
+}

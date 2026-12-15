@@ -1,0 +1,14 @@
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+  <dasar-button (click)="show('0px', 'rgba(0, 0, 0, 0.45)')">No blur</dasar-button>
+  <dasar-button (click)="show('12px', 'rgba(0, 0, 0, 0.45)')">Heavy blur</dasar-button>
+  <dasar-button (click)="show('6px', 'rgba(37, 99, 235, 0.35)')">Tinted</dasar-button>
+</div>
+
+@if (open()) {
+  <dasar-overlay [blur]="blur()" [background]="background()" (onClick)="open.set(false)">
+    <dasar-card label="Backdrop">
+      <p>blur {{ blur() }}, background {{ background() }}</p>
+      <dasar-button (click)="open.set(false)">Close</dasar-button>
+    </dasar-card>
+  </dasar-overlay>
+}

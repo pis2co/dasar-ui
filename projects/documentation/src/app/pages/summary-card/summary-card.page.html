@@ -1,0 +1,56 @@
+<docs-layout
+  title="Summary Card"
+  description="Compact card for one key figure, with a title, a subtitle, an icon, a colored accent bar and a loading state. Built on the card component"
+  [apiData]="apiProps"
+>
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: defaultHtml },
+      { label: 'TypeScript', lang: 'typescript', value: defaultTs },
+    ]"
+    title="Default"
+  >
+    <app-summary-card-default-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: accentHtml },
+      { label: 'TypeScript', lang: 'typescript', value: accentTs },
+    ]"
+    title="Custom Accent"
+  >
+    <app-summary-card-accent-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: noValueHtml },
+      { label: 'TypeScript', lang: 'typescript', value: noValueTs },
+    ]"
+    title="No Value"
+  >
+    <app-summary-card-no-value-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: loadingHtml },
+      { label: 'TypeScript', lang: 'typescript', value: loadingTs },
+    ]"
+    title="Loading"
+  >
+    <app-summary-card-loading-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: rowHtml },
+      { label: 'TypeScript', lang: 'typescript', value: rowTs },
+    ]"
+    title="Row of Four"
+  >
+    <app-summary-card-row-example />
+  </doc-example-component>
+</docs-layout>
+

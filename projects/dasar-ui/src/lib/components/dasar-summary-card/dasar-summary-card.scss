@@ -1,0 +1,71 @@
+.dasar-summary-card-host {
+  display: block;
+  min-width: 0;
+}
+
+.dasar-summary-card {
+  display: grid;
+  grid-template-columns: var(--dasar-summary-card-accent-column, 16px) minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'accent label icon' 'accent value value';
+  column-gap: var(--dasar-summary-card-gap, 8px);
+  min-height: var(--dasar-summary-card-min-height, 100px);
+}
+
+.dasar-summary-card-accent {
+  grid-area: accent;
+  justify-self: start;
+  align-self: stretch;
+  width: var(--dasar-summary-card-accent-width, 4px);
+  margin: var(--dasar-summary-card-accent-offset, 4px) 0;
+  border-radius: var(--dasar-summary-card-accent-radius, 4px);
+  background: var(--dasar-summary-card-accent-color, var(--dasar-theme-primary-color));
+}
+
+.dasar-summary-card-label {
+  grid-area: label;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--dasar-summary-card-label-gap, 4px);
+  padding-top: var(--dasar-summary-card-label-offset, 4px);
+  overflow-wrap: anywhere;
+}
+
+.dasar-summary-card-title {
+  color: var(--dasar-theme-text-primary-color);
+  font-size: var(--dasar-summary-card-title-font-size, 14px);
+}
+
+.dasar-summary-card-subtitle {
+  color: var(--dasar-theme-text-secondary-color);
+  font-size: var(--dasar-summary-card-subtitle-font-size, 12px);
+}
+
+.dasar-summary-card-icon {
+  grid-area: icon;
+  align-self: start;
+  justify-self: end;
+  color: var(--dasar-summary-card-icon-color, var(--dasar-theme-border-strong-color));
+}
+
+.dasar-summary-card-value {
+  grid-area: value;
+  align-self: end;
+  justify-self: end;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--dasar-summary-card-value-color, var(--dasar-theme-primary-color));
+  font-size: var(--dasar-summary-card-value-font-size, 36px);
+  line-height: 1;
+}
+
+[data-theme='dark'] .dasar-summary-card-icon {
+  color: var(--dasar-summary-card-icon-color-dark, #fff);
+  opacity: 1;
+}
+
+[data-theme='dark'] .dasar-summary-card-icon svg {
+  stroke: var(--dasar-summary-card-icon-color-dark, #fff);
+}

@@ -1,0 +1,35 @@
+<docs-layout
+  title="Theme Provider"
+  description="Scopes tokens, component defaults and a light or dark mode to the content inside it. Providers can be nested, and each one follows its parent unless it sets its own mode. The Theming section explains how it relates to global themes."
+  [apiData]="apiProps"
+>
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: scopedHtml },
+      { label: 'TypeScript', lang: 'typescript', value: scopedTs },
+    ]"
+    title="Scoped Config and Tokens"
+  >
+    <app-theme-provider-scoped-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: modeHtml },
+      { label: 'TypeScript', lang: 'typescript', value: modeTs },
+    ]"
+    title="Mode"
+  >
+    <app-theme-provider-mode-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: nestedHtml },
+      { label: 'TypeScript', lang: 'typescript', value: nestedTs },
+    ]"
+    title="Nested Providers"
+  >
+    <app-theme-provider-nested-example />
+  </doc-example-component>
+</docs-layout>

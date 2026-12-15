@@ -1,0 +1,25 @@
+<docs-layout
+  title="Overlay"
+  description="A full screen backdrop with blur and a tint that centers its content. It is the building block under dasar-modal and dasar-drawer. It emits onClick for backdrop clicks and leaves showing and hiding to you."
+  [apiData]="apiProps"
+>
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: basicHtml },
+      { label: 'TypeScript', lang: 'typescript', value: basicTs },
+    ]"
+    title="Basic"
+  >
+    <app-overlay-basic-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: appearanceHtml },
+      { label: 'TypeScript', lang: 'typescript', value: appearanceTs },
+    ]"
+    title="Blur and Background"
+  >
+    <app-overlay-appearance-example />
+  </doc-example-component>
+</docs-layout>

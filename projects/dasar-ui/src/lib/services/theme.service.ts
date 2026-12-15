@@ -5,6 +5,7 @@ import {
   DasarThemeButtonGroup,
   DasarThemeCalendar,
   DasarThemeDivider,
+  DasarThemeSummaryCard,
   DasarThemeAlert,
   DasarThemeCheckbox,
   DasarThemeRadio,
@@ -769,6 +770,23 @@ export const dividerMap: Record<keyof DasarThemeDivider, string> = {
   labelOffset: '--dasar-divider-label-offset',
   verticalMinHeight: '--dasar-divider-vertical-min-height',
 };
+export const summaryCardMap: Record<keyof DasarThemeSummaryCard, string> = {
+  minHeight: '--dasar-summary-card-min-height',
+  gap: '--dasar-summary-card-gap',
+  accentColumn: '--dasar-summary-card-accent-column',
+  accentWidth: '--dasar-summary-card-accent-width',
+  accentOffset: '--dasar-summary-card-accent-offset',
+  accentRadius: '--dasar-summary-card-accent-radius',
+  accentColor: '--dasar-summary-card-accent-color',
+  labelGap: '--dasar-summary-card-label-gap',
+  labelOffset: '--dasar-summary-card-label-offset',
+  titleFontSize: '--dasar-summary-card-title-font-size',
+  subtitleFontSize: '--dasar-summary-card-subtitle-font-size',
+  iconColor: '--dasar-summary-card-icon-color',
+  iconColorDark: '--dasar-summary-card-icon-color-dark',
+  valueColor: '--dasar-summary-card-value-color',
+  valueFontSize: '--dasar-summary-card-value-font-size',
+};
 export const alertMap: Record<keyof DasarThemeAlert, string> = {
   padding: '--dasar-alert-padding',
   gap: '--dasar-alert-gap',
@@ -1009,6 +1027,28 @@ export const menuMap: Record<keyof DasarThemeMenu, string> = {
   itemActiveBackground: '--dasar-menu-item-active-background',
 };
 export const tableMap: Record<string, string> = {
+  headerBorder: '--dasar-table-header-border',
+  rowSelectedBackground: '--dasar-table-row-selected-background',
+  rowSelectedIndicatorColor: '--dasar-table-row-selected-indicator-color',
+  rowSelectedIndicatorWidth: '--dasar-table-row-selected-indicator-width',
+  expandedBackground: '--dasar-table-expanded-background',
+  expandedConnectorColor: '--dasar-table-expanded-connector-color',
+  expandedConnectorWidth: '--dasar-table-expanded-connector-width',
+  stickyBackground: '--dasar-table-sticky-background',
+  stickyColumnShadow: '--dasar-table-sticky-column-shadow',
+  stickyHeaderShadow: '--dasar-table-sticky-header-shadow',
+  touchTarget: '--dasar-table-touch-target',
+  mobileCardBackground: '--dasar-table-mobile-card-background',
+  mobileCardBorder: '--dasar-table-mobile-card-border',
+  groupHeaderBackground: '--dasar-table-group-header-background',
+  groupHeaderBorder: '--dasar-table-group-header-border',
+  mobileCardRadius: '--dasar-table-mobile-card-radius',
+  mobileCardGap: '--dasar-table-mobile-card-gap',
+  mobileSurface: '--dasar-table-mobile-surface',
+  mobileHeadBackground: '--dasar-table-mobile-head-background',
+  mobileDetailsBackground: '--dasar-table-mobile-details-background',
+  mobileRowGap: '--dasar-table-mobile-row-gap',
+  mobileLabelColor: '--dasar-table-mobile-label-color',
   radius: '--dasar-table-radius',
   background: '--dasar-table-background',
   outlineBorder: '--dasar-table-outline-border',
@@ -1038,6 +1078,9 @@ export const tableMap: Record<string, string> = {
   relaxedPaddingHorizontal: '--dasar-table-relaxed-padding-horizontal',
   color: '--dasar-table-color',
   headerBackground: '--dasar-table-header-background',
+  headerPrimaryBackground: '--dasar-table-header-primary-background',
+  headerPrimaryColor: '--dasar-table-header-primary-color',
+  headerPrimaryBorder: '--dasar-table-header-primary-border',
   headerFontWeight: '--dasar-table-header-font-weight',
   headerColor: '--dasar-table-header-color',
   headerHoverBackground: '--dasar-table-header-hover-background',
@@ -1055,6 +1098,7 @@ export const tableMap: Record<string, string> = {
   expandBtnHoverColor: '--dasar-table-expand-btn-hover-color',
   stateCellPadding: '--dasar-table-state-cell-padding',
   stateContentGap: '--dasar-table-state-content-gap',
+  stateActionGap: '--dasar-table-state-action-gap',
   stateContentColor: '--dasar-table-state-content-color',
   spinnerTrack: '--dasar-table-spinner-track',
   spinnerColor: '--dasar-table-spinner-color',
@@ -1422,6 +1466,9 @@ export class DasarThemeService {
     }
     if (config.tokens?.[config.mode]?.divider) {
       this.injectMappedTokens(root, config.tokens?.[config.mode]?.divider, dividerMap);
+    }
+    if (config.tokens?.[config.mode]?.summaryCard) {
+      this.injectMappedTokens(root, config.tokens?.[config.mode]?.summaryCard, summaryCardMap);
     }
     if (config.tokens?.[config.mode]?.alert) {
       this.injectMappedTokens(root, config.tokens?.[config.mode]?.alert, alertMap);

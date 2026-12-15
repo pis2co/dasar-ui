@@ -1,0 +1,18 @@
+@if (loading) {
+  <dasar-skeleton type="box" fullWidth animated [height]="minHeight" />
+} @else {
+  <dasar-card full-width [appearance]="appearance" [radius]="radius">
+    <div class="dasar-summary-card" [ngClass]="containerClass" [ngStyle]="containerStyle"
+         role="group" [attr.aria-label]="ariaLabel">
+      <span class="dasar-summary-card-accent" [style.--dasar-summary-card-accent-color]="accent"></span>
+      <div class="dasar-summary-card-label">
+        <strong class="dasar-summary-card-title">{{ title }}</strong>
+        <span class="dasar-summary-card-subtitle">{{ subtitle }}</span>
+      </div>
+      @if (iconName) {
+        <dasar-icon class="dasar-summary-card-icon" [name]="iconName" size="xl" aria-hidden="true" />
+      }
+      <strong class="dasar-summary-card-value">{{ displayValue }}</strong>
+    </div>
+  </dasar-card>
+}

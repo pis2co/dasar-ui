@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.59.0](https://github.com/pis2co/dasar-ui/compare/v3.58.3...v3.59.0) (2026-12-15)
+
+#### Added
+
+* **theme:** update `theme.model.ts`, `theme.service.ts`, and `api-surface.fixture.ts`
+
+#### Changed
+
+* **config:** update `.gitignore`
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.58.3](https://github.com/pis2co/dasar-ui/compare/v3.58.2...v3.58.3) (2026-12-11)
 
 #### Added
