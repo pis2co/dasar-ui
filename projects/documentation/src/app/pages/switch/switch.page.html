@@ -4,6 +4,30 @@
   description="A toggle with checked and unchecked values, thumb icons, track content slots and keyboard support."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="switch-how">
+    <h2 id="switch-how">How it works</h2>
+    <p>Toggle a setting between checked and unchecked values</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A switch maps its checked state to a pair of configurable values</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-switch</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarSwitchComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it for a setting with two states. It supports Angular forms, custom track content and state-specific thumb icons</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Bind the value and define what each state means</p>
+      <ol>
+        <li>Import <code>DasarSwitchComponent</code> and add it to the imports of your standalone component</li>
+        <li>Bind <code>[(value)]</code> or use an Angular form control, and provide a <code>label</code> for the setting</li>
+        <li>Set <code>checked-value</code> and <code>unchecked-value</code> for custom states, or use <code>default-value</code> when no value is bound</li>
+        <li>Listen to <code>onUpdate</code> for user changes and use slots to replace track text or thumb icons</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { SwitchBasicExample } from './examples/basic/switch-basic.example';
 import { SwitchAppearanceExample } from './examples/appearance/switch-appearance.example';
@@ -70,6 +71,7 @@ const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/s
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     SwitchFluidExample,
     SwitchFluidBorderlessExample,
     SwitchBasicExample,

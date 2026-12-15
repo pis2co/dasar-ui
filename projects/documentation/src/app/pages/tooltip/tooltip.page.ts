@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { TooltipBasicExample } from './examples/basic/tooltip-basic.example';
 import { TooltipPlacementsExample } from './examples/placements/tooltip-placements.example';
@@ -26,6 +27,7 @@ const disabledTs = getDocsContent('projects/documentation/src/app/pages/tooltip/
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     TooltipBasicExample,
     TooltipPlacementsExample,
     TooltipAppearanceExample,

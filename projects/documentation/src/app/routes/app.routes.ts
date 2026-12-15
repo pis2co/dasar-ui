@@ -208,6 +208,11 @@ export const routes: Routes = [
     title: 'Table Docs | Dasar UI',
   },
   {
+    path: 'data/models',
+    loadComponent: () => import('../pages/models/models.page').then((m) => m.ModelsDocPage),
+    title: 'Models Docs | Dasar UI',
+  },
+  {
     path: 'components/select',
     loadComponent: () => import('../pages/select/select.page').then((m) => m.SelectDocPage),
     title: 'Select Docs | Dasar UI',

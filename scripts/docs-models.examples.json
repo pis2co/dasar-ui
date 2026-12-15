@@ -1,0 +1,8 @@
+{
+  "DasarMenuItem": "{ label: 'Profile', value: 'profile', iconName: 'user' }",
+  "DasarTableColumn": "{ key: 'firstName', label: 'First Name' }",
+  "DasarSelectOption": "{ label: 'Indonesia', value: 'id' }",
+  "DasarTreeItem": "{ key: 'src', label: 'src', children: [{ key: 'main.ts', label: 'main.ts' }] }",
+  "DasarToastOptions": "{ label: 'Event created', caption: 'Sunday, December 3 at 9:00 AM' }",
+  "DasarCalendarEvent": "{ date: new Date(2026, 11, 3), label: 'Team planning', time: '09:00', room: 'Cedar' }"
+}

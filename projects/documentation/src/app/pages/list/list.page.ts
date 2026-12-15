@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { ListBasicExample } from './examples/basic/list-basic.example';
 import { ListSizeExample } from './examples/size/list-size.example';
@@ -81,6 +82,7 @@ const keyboardTs = getDocsContent('projects/documentation/src/app/pages/list/exa
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     ListBasicExample,
     ListSizeExample,
     ListBorderedDividerExample,

@@ -4,6 +4,29 @@
   description="A checkbox for boolean or custom on/off values, with label, hint, error and disabled states. Works with ngModel and reactive forms. Dasar-checkbox-group combines several checkboxes into one array value, with optional value-field matching for objects."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="checkbox-how">
+    <h2 id="checkbox-how">How it works</h2>
+    <p>Choose between checked and unchecked values</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A checkbox maps its checked state to a configurable value</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-checkbox</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarCheckboxComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use a checkbox for an independent choice or inside a checkbox group. It supports Angular forms and an indeterminate visual state</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Connect the component to your content and state</p>
+      <ol>
+        <li>Import <code>DasarCheckboxComponent</code> and add it to the imports of your standalone component</li>
+        <li>Give dasar-checkbox a label and bind [(value)] or connect an Angular form</li>
+        <li>Set checked-value and unchecked-value for nonboolean values and handle onUpdate when needed</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

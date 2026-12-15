@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { RadioGroupExample } from '../radio/examples/group/radio-group.example';
 import { RadioGroupAppearanceExample } from '../radio/examples/group-appearance/radio-group-appearance.example';
@@ -22,7 +23,7 @@ const valueFieldHtml = getDocsContent('projects/documentation/src/app/pages/radi
 const valueFieldTs = getDocsContent('projects/documentation/src/app/pages/radio/examples/group-value-field/radio-group-value-field.example.ts');
 
 @Component({
-  imports: [CommonModule, DocsLayoutComponent, DocExampleComponent, RadioGroupExample, RadioGroupAppearanceExample, RadioGroupLayoutExample, RadioGroupValueFieldExample],
+  imports: [CommonModule, DocsLayoutComponent, DocExampleComponent, DocNoteComponent, RadioGroupExample, RadioGroupAppearanceExample, RadioGroupLayoutExample, RadioGroupValueFieldExample],
   templateUrl: './radio-group.page.html',
   selector: 'app-radio-group-page',
   standalone: true,

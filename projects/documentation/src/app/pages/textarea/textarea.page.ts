@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { TextareaBasicExample } from './examples/basic/textarea-basic.example';
 import { TextareaSizesExample } from './examples/sizes/textarea-sizes.example';
@@ -37,6 +38,7 @@ const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/t
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     TextareaBasicExample,
     TextareaSizesExample,
     TextareaAppearanceExample,

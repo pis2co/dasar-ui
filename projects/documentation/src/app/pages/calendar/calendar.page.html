@@ -4,6 +4,29 @@
   description="A robust and fully customizable calendar component for displaying dates, scheduling, and acting as the core of date-pickers."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="calendar-how">
+    <h2 id="calendar-how">How it works</h2>
+    <p>Select dates or display dated events</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A calendar combines date selection with month and year navigation</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-calendar</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarCalendarComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use the calendar when the date grid should stay visible. It supports a single date or a range and displays events attached to dates</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Connect the component to your content and state</p>
+      <ol>
+        <li>Import <code>DasarCalendarComponent</code> and add it to the imports of your standalone component</li>
+        <li>Bind [(value)] for one date or enable range and bind [(rangeValue)]</li>
+        <li>Use min, max or dateDisabled to limit selection and supply events for dated entries</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

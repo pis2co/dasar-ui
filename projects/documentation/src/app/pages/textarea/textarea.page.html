@@ -4,6 +4,29 @@
   description="A multi-line text input component supporting labels, appearance variants, size scales, error states, and helper text."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="textarea-how">
+    <h2 id="textarea-how">How it works</h2>
+    <p>Collect multiline text with a label, hint and form binding</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A native textarea is wrapped with label and validation styling</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-textarea</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarTextareaComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it for notes, descriptions or other multiline values. It implements ControlValueAccessor and emits valueChange when the user edits the text</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Import the API and connect it to your data</p>
+      <ol>
+        <li>Import <code>DasarTextareaComponent</code> and add it to your standalone component imports</li>
+        <li>Set <code>label</code> and bind <code>[(value)]</code>; add FormsModule for <code>ngModel</code> or ReactiveFormsModule for reactive forms</li>
+        <li>Set <code>rows</code> for the initial height and use <code>error</code> with <code>hint</code> to explain validation feedback</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

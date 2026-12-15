@@ -3,6 +3,29 @@
   description="Groups several checkboxes into one array value. Sets size, appearance, direction, disabled and error for every child, works with ngModel and reactive forms, and matches objects through value-field."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="checkbox-group-how">
+    <h2 id="checkbox-group-how">How it works</h2>
+    <p>Collect checkbox choices in one array value</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A group synchronizes selected values and shared child settings</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-checkbox-group</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarCheckboxGroupComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use a group when several checkboxes belong to one field. It applies appearance, disabled and error settings to its child checkboxes</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Connect the component to your content and state</p>
+      <ol>
+        <li>Import <code>DasarCheckboxGroupComponent</code> and add it to the imports of your standalone component</li>
+        <li>Import DasarCheckboxComponent too and put dasar-checkbox children inside dasar-checkbox-group</li>
+        <li>Bind [(value)] to an array and set child checked-value inputs, using value-field to match objects by a key</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

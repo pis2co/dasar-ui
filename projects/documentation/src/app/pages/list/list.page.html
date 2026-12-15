@@ -3,6 +3,30 @@
   description="A vertical list of items with an optional header, footer, prefix and suffix, plus dividers, borders and hover or click states."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="list-how">
+    <h2 id="list-how">How it works</h2>
+    <p>Group rows in a list with optional selection and scrolling</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>The list owns selection while each dasar-list-item supplies its value and content</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-list</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarListComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use plain rows for static content or enable selectable for form values. Keyboard selection uses arrows, Home and End to focus rows, then Enter or Space to select</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Add rows, then enable selection when a value must be stored</p>
+      <ol>
+        <li>Import <code>DasarListComponent</code> from <code>dasar-ui</code> and add it to your standalone component imports</li>
+        <li>Place <code>dasar-list-item</code> children inside <code>dasar-list</code> and assign item <code>value</code> inputs for selection</li>
+        <li>Enable <code>selectable</code> and bind <code>[(value)]</code> or use Angular forms; set <code>value-field</code> to compare objects by a field</li>
+        <li>Set <code>max-height</code> to constrain scrolling and <code>show-focus</code> to display keyboard focus</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

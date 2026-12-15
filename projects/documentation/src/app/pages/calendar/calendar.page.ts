@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { CalendarBasicExample } from './examples/basic/calendar-basic.example';
 import { CalendarDropdownExample } from './examples/dropdown/calendar-dropdown.example';
@@ -51,6 +52,7 @@ const stylesTs = getDocsContent('projects/documentation/src/app/pages/calendar/e
 
 @Component({
   imports: [
+    DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,

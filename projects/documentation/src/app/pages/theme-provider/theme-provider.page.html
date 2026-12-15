@@ -3,6 +3,30 @@
   description="Scopes tokens, component defaults and a light or dark mode to the content inside it. Providers can be nested, and each one follows its parent unless it sets its own mode. The Theming section explains how it relates to global themes."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="theme-provider-how">
+    <h2 id="theme-provider-how">How it works</h2>
+    <p>Scope theme tokens, palettes and component defaults to a part of the app</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A provider supplies theme configuration to its descendants</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-theme-provider</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarThemeProviderComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Wrap a region when it needs its own component defaults or visual tokens. Nested providers follow the parent mode unless they receive their own mode</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Wrap the region that needs the configuration</p>
+      <ol>
+        <li>Import <code>DasarThemeProviderComponent</code> and add it to your standalone component imports</li>
+        <li>Wrap the content to configure in <code>dasar-theme-provider</code></li>
+        <li>Bind <code>componentConfig</code> for component defaults, <code>tokenConfig</code> for tokens by mode and <code>colorConfig</code> for palettes</li>
+        <li>Set <code>mode</code> to <code>light</code> or <code>dark</code> when this scope should choose its own mode</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: scopedHtml },

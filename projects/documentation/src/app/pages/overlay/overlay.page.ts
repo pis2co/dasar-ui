@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { OverlayBasicExample } from './examples/basic/overlay-basic.example';
 import { OverlayAppearanceExample } from './examples/appearance/overlay-appearance.example';
@@ -15,7 +16,7 @@ const appearanceTs = getDocsContent('projects/documentation/src/app/pages/overla
 
 
 @Component({
-  imports: [CommonModule, DocsLayoutComponent, DocExampleComponent, OverlayBasicExample, OverlayAppearanceExample],
+  imports: [CommonModule, DocsLayoutComponent, DocExampleComponent, DocNoteComponent, OverlayBasicExample, OverlayAppearanceExample],
   templateUrl: './overlay.page.html',
   selector: 'app-overlay-page',
   standalone: true,

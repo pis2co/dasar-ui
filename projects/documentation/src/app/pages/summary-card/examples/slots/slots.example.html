@@ -1,0 +1,25 @@
+<div style="display: grid; gap: var(--dasar-space-3); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); min-width: 0;">
+  @for (card of cards; track card.label) {
+    <dasar-summary-card class="summary-kpi" [title]="card.label" [container-style]="cardStyle" style="min-width: 0; overflow-wrap: anywhere;">
+      <span title-slot style="color: var(--dasar-theme-text-secondary-color); font-size: var(--dasar-font-size-sm);">{{ card.label }}</span>
+      <span subtitle-slot hidden></span>
+      <dasar-chip icon-slot [label]="card.badgeText" [variant]="card.badgeVariant" appearance="subtle" static />
+      <span accent-slot hidden></span>
+      <div value-slot style="display: flex; flex-direction: column; gap: var(--dasar-space-3); min-width: 0; height: 100%; line-height: var(--dasar-line-height-normal);">
+        <strong style="font-size: var(--dasar-font-size-xl); font-weight: var(--dasar-font-weight-semibold); color: var(--dasar-theme-primary-color);">{{ card.value }}</strong>
+        @if (card.percent !== null) {
+          <div style="display: grid; gap: var(--dasar-space-1);">
+            <span style="text-align: right; font-size: var(--dasar-font-size-xs); color: var(--dasar-theme-text-secondary-color);">{{ card.percent }}%</span>
+            <div role="progressbar" [attr.aria-label]="card.label" [attr.aria-valuenow]="card.percent" aria-valuemin="0" aria-valuemax="100" style="background: var(--dasar-theme-bg-hover-color); border-radius: var(--dasar-radius-full); height: var(--dasar-space-base); overflow: hidden;">
+              <div [style.width.%]="card.percent" style="height: 100%; background: var(--dasar-theme-warning-color); border-radius: var(--dasar-radius-full);"></div>
+            </div>
+          </div>
+        }
+        <div style="display: flex; justify-content: space-between; gap: var(--dasar-space-3); margin-top: auto; font-size: var(--dasar-font-size-xs); color: var(--dasar-theme-text-secondary-color);">
+          <span style="min-width: 0;">{{ card.footerLeft }}</span>
+          <span style="min-width: 0; text-align: right;">{{ card.footerRight }}</span>
+        </div>
+      </div>
+    </dasar-summary-card>
+  }
+</div>

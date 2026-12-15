@@ -3,6 +3,29 @@
   description="Divides a container into two resizable panels. Drag the bar or use the arrow keys. It supports both directions, size limits, events and slots."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="split-how">
+    <h2 id="split-how">How it works</h2>
+    <p>Divide a container into two panels with a resizable separator</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A split assigns a configurable size to the first of two panels</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-split</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarSplitComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it when readers need to resize adjacent content areas. Pointer dragging and keyboard resizing apply the configured minimum and maximum bounds</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Project each panel and set the initial size and bounds</p>
+      <ol>
+        <li>Import <code>DasarSplitComponent</code> and add it to the imports of your standalone component</li>
+        <li>Put content in <code>first-panel-slot</code> and <code>second-panel-slot</code>, with optional separator content in <code>trigger-panel</code></li>
+        <li>Set <code>direction</code>, <code>size</code>, <code>min</code> and <code>max</code>, then listen to <code>sizeChange</code> for the new size in pixels</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

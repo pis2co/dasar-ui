@@ -3,6 +3,29 @@
   description="Separates content with a horizontal or vertical line. Supports solid or dashed lines, an optional label placed left, center or right, and spacing presets."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="divider-how">
+    <h2 id="divider-how">How it works</h2>
+    <p>Separate adjacent content with a line and an optional label</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A separator exposes its horizontal or vertical orientation to assistive technology</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-divider</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarDividerComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it between content groups or inline items. Labels appear only on horizontal dividers</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Place the separator between groups and choose its orientation</p>
+      <ol>
+        <li>Import <code>DasarDividerComponent</code> from <code>dasar-ui</code> and add it to your standalone component imports</li>
+        <li>Place <code>dasar-divider</code> between the content groups</li>
+        <li>Set <code>spacing</code>, <code>dashed</code>, <code>vertical</code> for the layout, and use <code>label</code> or an <code>ng-template divider-label-slot</code> for a horizontal label</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

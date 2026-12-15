@@ -3,6 +3,28 @@
   description="Groups several radios into one selected value. Sets size, appearance, direction, disabled and error for every child, supports arrow-key navigation, works with ngModel and reactive forms, and matches objects through value-field."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="radio-group-how">
+    <h2 id="radio-group-how">How it works</h2>
+    <p>Manage one selected value across a set of child radios</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>The group synchronizes selection and shared settings for its child radios</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-radio-group</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarRadioGroupComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it when related options should share one form value. It passes appearance, disabled and error state to children, while a null group size preserves each child size</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Place radios inside the group and bind the selected value on the group</p>
+      <ol>
+        <li>Import <code>DasarRadioGroupComponent</code> and <code>DasarRadioComponent</code> from <code>dasar-ui</code> and add both to your standalone component imports</li>
+        <li>Add child <code>dasar-radio</code> elements with a <code>label</code> and a distinct <code>checked-value</code></li>
+        <li>Bind <code>[(value)]</code> on the group, or use Angular forms; set <code>value-field</code> when object values should match by a property</li>
+      </ol>
+    </doc-note>
+  </section>
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { BreakpointServiceBasicsExample } from './examples/service-basics/breakpoint-service-basics.example';
 import { BreakpointHiddenAtExample } from './examples/hidden-at/breakpoint-hidden-at.example';
@@ -39,6 +40,7 @@ const advancedThemeTs = getDocsContent('projects/documentation/src/app/pages/bre
 
 @Component({
   imports: [
+    DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,

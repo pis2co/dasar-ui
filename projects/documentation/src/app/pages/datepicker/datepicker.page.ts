@@ -1,6 +1,7 @@
 import { getDocsContent } from '../../docs-content.generated';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 
@@ -44,6 +45,7 @@ const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/d
 
 @Component({
   imports: [
+    DocNoteComponent,
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
