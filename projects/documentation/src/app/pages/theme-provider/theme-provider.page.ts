@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { ThemeProviderScopedExample } from './examples/scoped/theme-provider-scoped.example';
 import { ThemeProviderModeExample } from './examples/mode/theme-provider-mode.example';
@@ -18,7 +19,7 @@ const nestedHtml = getDocsContent('projects/documentation/src/app/pages/theme-pr
 const nestedTs = getDocsContent('projects/documentation/src/app/pages/theme-provider/examples/nested/theme-provider-nested.example.ts');
 
 @Component({
-  imports: [CommonModule, DocsLayoutComponent, DocExampleComponent, ThemeProviderScopedExample, ThemeProviderModeExample, ThemeProviderNestedExample],
+  imports: [CommonModule, DocsLayoutComponent, DocExampleComponent, DocNoteComponent, ThemeProviderScopedExample, ThemeProviderModeExample, ThemeProviderNestedExample],
   templateUrl: './theme-provider.page.html',
   selector: 'app-theme-provider-page',
   standalone: true,

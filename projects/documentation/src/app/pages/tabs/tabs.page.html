@@ -4,6 +4,29 @@
   description="A tab strip for switching between related views. It renders string items or custom trigger templates, removes its body padding when no content is projected, draws no border or line with the borderless appearance, and shows scroll arrows by itself as soon as the strip is wider than its container."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="tabs-how">
+    <h2 id="tabs-how">How it works</h2>
+    <p>Switch between related views with a tab strip and projected body content</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>Tab labels come from strings or custom trigger templates</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-tabs</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarTabsComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use tabs when related content shares one area of the page. The component measures overflow and shows scroll controls when the strip is wider than its container</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Import the API and connect it to your data</p>
+      <ol>
+        <li>Import <code>DasarTabsComponent</code> and add it to your standalone component imports</li>
+        <li>Bind <code>items</code> or provide <code>tab-item-slot</code> templates for the triggers</li>
+        <li>Bind <code>active-index</code> and update your view from <code>onTabsChange</code>; project the matching body content inside the component</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

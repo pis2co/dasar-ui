@@ -3,6 +3,30 @@
   description="A hierarchical list with expand and collapse, selection, checkboxes with partial state, search, connecting lines, drag and drop reordering and slots for every part of a row."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="tree-how">
+    <h2 id="tree-how">How it works</h2>
+    <p>Browse nested items with expansion, selection, search and optional reordering</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A tree renders hierarchical items identified by stable keys</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-tree</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarTreeComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it for nested navigation or file structures. It manages expanded rows, selection and checkbox state and implements ControlValueAccessor for form binding</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Import the API and connect it to your data</p>
+      <ol>
+        <li>Import <code>DasarTreeComponent</code> and add it to your standalone component imports</li>
+        <li>Bind <code>items</code> with key, label and optional children; choose <code>type</code> for selectable, multiple or file behavior</li>
+        <li>Bind <code>[(value)]</code> or the selected and checked key inputs for state; use <code>expandedKeysChange</code> to retain expansion</li>
+        <li>Enable <code>draggable</code> and bind <code>[(items)]</code> to retain reordered data</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

@@ -4,6 +4,28 @@
   description="A segmented PIN/OTP input component designed for numeric or alphanumeric codes, supporting auto-focus navigation, appearance styles, sizing scales, and error validation."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="pin-how">
+    <h2 id="pin-how">How it works</h2>
+    <p>Collect a PIN or one-time code in a fixed number of segments</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>One string value represents the code across all segments</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-pin</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarPinComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it for a short verification code. It integrates with Angular forms and emits the completed code separately from value changes</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Bind the code as a string and choose the accepted characters</p>
+      <ol>
+        <li>Import <code>DasarPinComponent</code> and add it to your standalone component imports</li>
+        <li>Bind <code>[(value)]</code>, or import <code>FormsModule</code> and use <code>[(ngModel)]</code></li>
+        <li>Set <code>length</code>, <code>pattern</code> and <code>inputMode</code> for your code format, then handle <code>complete</code></li>
+      </ol>
+    </doc-note>
+  </section>
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

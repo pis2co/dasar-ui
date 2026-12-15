@@ -3,6 +3,28 @@
   description="Page navigation with a sliding window of pages, an items-per-page picker, an ellipsis dropdown of hidden pages and a page summary; borderless draws no border or line"
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="pagination-how">
+    <h2 id="pagination-how">How it works</h2>
+    <p>Navigate numbered pages and choose how many items each page contains</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A page control keeps the current page within the supplied page count</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-pagination</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarPaginationComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it beside a list or table that you paginate in your application. It clamps page numbers, renders ellipses and emits navigation changes</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Supply the page count and keep your data in sync with page changes</p>
+      <ol>
+        <li>Import <code>DasarPaginationComponent</code> and add it to your standalone component imports</li>
+        <li>Set <code>page-count</code> and bind <code>[(page)]</code>, or use <code>default-page</code> for the initial page</li>
+        <li>Handle <code>onUpdatePageSize</code> when the size picker changes, then update your data and <code>page-count</code></li>
+      </ol>
+    </doc-note>
+  </section>
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

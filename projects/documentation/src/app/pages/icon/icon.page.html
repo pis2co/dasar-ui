@@ -3,6 +3,29 @@
   description="An SVG icon rendered by name from the built-in registry, with adjustable size, color and stroke width."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="icon-how">
+    <h2 id="icon-how">How it works</h2>
+    <p>Render an SVG from the built-in icon registry by name</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>The icon looks up SVG nodes in the registry and renders them at the selected size</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-icon</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarIconComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use a label when the icon conveys meaning on its own. Without a label the SVG is hidden from assistive technology; an unknown name renders no SVG</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Choose a registry name and give meaningful icons an accessible label</p>
+      <ol>
+        <li>Import <code>DasarIconComponent</code> from <code>dasar-ui</code> and add it to your standalone component imports</li>
+        <li>Set <code>name</code> to a registry name such as <code>home</code></li>
+        <li>Set <code>size</code>, <code>color</code>, <code>stroke</code> as needed and supply <code>label</code> for a meaningful standalone icon</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [previewStyle]="{ display: 'flex', gap: '12px', 'align-items': 'center', 'flex-wrap': 'wrap' }"
     [codes]="[{ label: 'HTML', lang: 'html', value: basicExampleCode }]"

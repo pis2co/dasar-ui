@@ -20,9 +20,17 @@ interface DocExampleCodeOption {
     DasarButtonComponent,
   ],
   template: `
-    <dasar-card [label]="title">
+    <dasar-card
+      [label]="title"
+      header-class="doc-example-header"
+      content-header-class="doc-example-title"
+      extra-header-class="doc-example-switch"
+    >
       <dasar-card
         extra-header-slot
+        class="doc-example-segments"
+        [class.scrollable]="codes.length > 3"
+        body-class="doc-example-segments-body"
         fluid
         appearance="outline"
         [container-style]="{
@@ -87,11 +95,56 @@ interface DocExampleCodeOption {
       }
       .preview-area {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--dasar-space-base);
         width: 100%;
+        min-width: 0;
+      }
+      :host ::ng-deep .preview-area > * {
+        min-width: 0;
       }
       .hidden {
         display: none !important;
+      }
+      @media (width < 640px) {
+        /* Card class inputs live inside its view, beyond this component's style scope */
+        :host ::ng-deep .doc-example-header {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        :host ::ng-deep .doc-example-title,
+        :host ::ng-deep .doc-example-switch,
+        .doc-example-segments {
+          width: 100%;
+          min-width: 0;
+        }
+        :host ::ng-deep .doc-example-segments-body {
+          display: flex;
+          min-width: 0;
+        }
+        .doc-example-segments dasar-button {
+          flex: 1 1 0;
+          min-width: 0;
+        }
+        :host ::ng-deep .doc-example-segments .dasar-button-native {
+          width: 100%;
+          min-width: 0;
+          height: auto;
+          min-height: var(--dasar-btn-target-min, var(--dasar-ds-target-min, var(--dasar-space-12)));
+          padding-inline: var(--dasar-space-1);
+          white-space: normal;
+          overflow-wrap: anywhere;
+          text-align: center;
+        }
+        :host ::ng-deep .doc-example-segments .dasar-button-native:focus-visible {
+          outline-offset: calc(-1 * var(--dasar-space-1));
+        }
+        :host ::ng-deep .doc-example-segments.scrollable .doc-example-segments-body {
+          overflow-x: auto;
+        }
+        .doc-example-segments.scrollable dasar-button {
+          min-width: 25%;
+        }
       }
     `,
   ],

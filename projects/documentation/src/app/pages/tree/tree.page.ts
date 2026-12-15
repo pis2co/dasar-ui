@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { TreeBasicExample } from './examples/basic/tree-basic.example';
 import { TreeFileExample } from './examples/file/tree-file.example';
@@ -44,6 +45,7 @@ const ngModelTs = getDocsContent('projects/documentation/src/app/pages/tree/exam
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     TreeBasicExample,
     TreeFileExample,
     TreeSelectableExample,

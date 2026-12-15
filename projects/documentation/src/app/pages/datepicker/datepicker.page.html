@@ -3,6 +3,29 @@
   description="A fully featured date selection component utilizing Dasar Calendar internally, supporting smart placement, localization, a borderless appearance that draws no border or line, and rich custom templating."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="datepicker-how">
+    <h2 id="datepicker-how">How it works</h2>
+    <p>Choose a date or time from a popup field</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A datepicker combines a trigger field with date and time selection</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-datepicker</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarDatepickerComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use the field when a calendar should open on demand. It supports Angular forms, ranges and separate display and value formats</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Connect the component to your content and state</p>
+      <ol>
+        <li>Import <code>DasarDatepickerComponent</code> and add it to the imports of your standalone component</li>
+        <li>Give dasar-datepicker a label and bind [(value)] or connect an Angular form</li>
+        <li>Choose type for date, datetime or time and set display-format and value-format</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

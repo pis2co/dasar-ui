@@ -1,5 +1,6 @@
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 import { DasarCardComponent, DasarIconComponent } from 'dasar-ui';
 import { CommonModule } from '@angular/common';
 import { IconSearchComponent } from './icon-search.component';
@@ -18,6 +19,7 @@ const fluidTs = getDocsContent('projects/documentation/src/app/pages/icon/exampl
     DasarCardComponent,
     DasarIconComponent,
     DocExampleComponent,
+    DocNoteComponent,
     IconSearchComponent,
     IconFluidExample,
   ],

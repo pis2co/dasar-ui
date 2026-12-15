@@ -3,6 +3,30 @@
   description="A full screen backdrop with blur and a tint that centers its content. It is the building block under dasar-modal and dasar-drawer. It emits onClick for backdrop clicks and leaves showing and hiding to you."
   [apiData]="apiProps"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="overlay-how">
+    <h2 id="overlay-how">How it works</h2>
+    <p>Place content over a backdrop controlled by your application</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>The overlay emits backdrop clicks and leaves visibility to the caller</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-overlay</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarOverlayComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it as a backdrop around projected content. Clicks inside the content do not emit onClick, and close-on-click does not control the click handler</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Keep the open state in your application and handle backdrop clicks</p>
+      <ol>
+        <li>Import <code>DasarOverlayComponent</code> from <code>dasar-ui</code> and add it to your standalone component imports</li>
+        <li>Render <code>dasar-overlay</code> conditionally with <code>&#64;if</code> and put the content inside it</li>
+        <li>Handle <code>(onClick)</code> to update your open state, and provide a close action within the content</li>
+        <li>Set <code>blur</code>, <code>background</code>, <code>z-index</code> when the default backdrop needs adjustment</li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: basicHtml },

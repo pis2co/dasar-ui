@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { InputBasicExample } from './examples/basic/input-basic.example';
 import { InputAppearanceExample } from './examples/appearance/input-appearance.example';
@@ -38,6 +39,7 @@ const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/i
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     InputBasicExample,
     InputAppearanceExample,
     InputMaskExample,

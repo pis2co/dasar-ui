@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 
 import { SelectBasicExample } from './examples/basic/select-basic.example';
 import { SelectAppearanceExample } from './examples/appearance/select-appearance.example';
@@ -45,6 +46,7 @@ const placementTs = getDocsContent('projects/documentation/src/app/pages/select/
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     SelectBasicExample,
     SelectAppearanceExample,
     SelectSearchExample,

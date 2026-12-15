@@ -1,0 +1,53 @@
+<docs-layout title="Models" description="Browse exported types, their fields and the components that use them">
+  <div class="models">
+    <dasar-input label="Filter by name" placeholder="Find a type" full-width [value]="filterText()" (valueChange)="filterText.set($event)" />
+    <dasar-tabs aria-label="Model groups" appearance="outline" [items]="groupLabels()" [active-index]="groups.indexOf(selectedGroup())" (onTabsChange)="selectGroup(groups[$event])" />
+    <div class="model-sections">
+    @for (model of models(); track model.name) {
+      <section class="model-section" [id]="model.name" tabindex="-1" [attr.aria-labelledby]="model.name + '-heading'" [attr.data-active]="activeType() === model.name">
+        <div class="model-heading">
+          <div class="model-title">
+          <h2 [id]="model.name + '-heading'"><a [routerLink]="['/data/models']" [fragment]="model.name">{{ model.name }}</a></h2>
+          <dasar-chip static>{{ model.kind }}</dasar-chip>
+          @if (filterQuery()) { <span class="model-group">{{ model.group }}</span> }
+          </div>
+          <dasar-tabs [attr.aria-label]="model.name + ' details'" [items]="(model.kind === 'interface' ? interfaceTabs : unionTabs).slice(0, model.example ? 3 : 2)" [active-index]="itemTabs()[model.name] ?? 0" (onTabsChange)="selectItemTab(model.name, $event)" />
+        </div>
+        @if (model.description) { <p>{{ model.description }}</p> }
+        @if (model.usedBy.length) {
+          <div class="used-in"><span>Used in</span>
+            @for (slug of model.usedBy; track slug) { <a [routerLink]="['/components', slug]">{{ slug }}</a> }
+          </div>
+        }
+        @if ((itemTabs()[model.name] ?? 0) === 0) {
+        @if (model.kind === 'interface') {
+          <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="model.name + ' fields'">
+            <dasar-table [columns]="columns" [data]="model.fields" [containerStyle]="{ 'box-sizing': 'border-box', 'min-width': '0', 'max-width': '100%' }" responsive="scroll" appearance="outline" fluid>
+              <ng-template cell-slot="name" let-value><code>{{ value }}</code></ng-template>
+              <ng-template cell-slot="type" let-value><code>{{ value }}</code></ng-template>
+              <ng-template cell-slot="optional" let-value>{{ value ? 'No' : 'Yes' }}</ng-template>
+            </dasar-table>
+          </div>
+        } @else if (model.members.length) {
+          <ul class="members" aria-label="Union members">
+            @for (member of model.members; track $index) { <li><dasar-chip static><code>{{ member }}</code></dasar-chip></li> }
+          </ul>
+        }
+        }
+        @if (itemTabs()[model.name] === 1) {
+        <div class="code-section">
+          <h3>Definition</h3>
+          <doc-code [value]="model.definition" language="typescript" />
+        </div>
+        }
+        @if (itemTabs()[model.name] === 2 && model.example) {
+        <div class="code-section">
+          <h3>Example</h3>
+          <doc-code [value]="model.example" language="typescript" />
+        </div>
+        }
+      </section>
+    } @empty { <p>No types match this filter</p> }
+    </div>
+  </div>
+</docs-layout>
