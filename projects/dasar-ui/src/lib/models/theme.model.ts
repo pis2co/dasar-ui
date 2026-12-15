@@ -986,6 +986,28 @@ export interface DasarThemeCard {
   actionsGap?: string;
 }
 export interface DasarThemeTable {
+  headerBorder?: string;
+  rowSelectedBackground?: string;
+  rowSelectedIndicatorColor?: string;
+  rowSelectedIndicatorWidth?: string;
+  expandedBackground?: string;
+  expandedConnectorColor?: string;
+  expandedConnectorWidth?: string;
+  stickyBackground?: string;
+  stickyColumnShadow?: string;
+  stickyHeaderShadow?: string;
+  touchTarget?: string;
+  mobileCardBackground?: string;
+  mobileCardBorder?: string;
+  groupHeaderBackground?: string;
+  groupHeaderBorder?: string;
+  mobileCardRadius?: string;
+  mobileCardGap?: string;
+  mobileSurface?: string;
+  mobileHeadBackground?: string;
+  mobileDetailsBackground?: string;
+  mobileRowGap?: string;
+  mobileLabelColor?: string;
   radius?: string;
   background?: string;
   outlineBorder?: string;
@@ -1015,6 +1037,9 @@ export interface DasarThemeTable {
   relaxedPaddingHorizontal?: string;
   color?: string;
   headerBackground?: string;
+  headerPrimaryBackground?: string;
+  headerPrimaryColor?: string;
+  headerPrimaryBorder?: string;
   headerFontWeight?: string;
   headerColor?: string;
   headerHoverBackground?: string;
@@ -1032,6 +1057,7 @@ export interface DasarThemeTable {
   expandBtnHoverColor?: string;
   stateCellPadding?: string;
   stateContentGap?: string;
+  stateActionGap?: string;
   stateContentColor?: string;
   spinnerTrack?: string;
   spinnerColor?: string;
