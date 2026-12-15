@@ -1,20 +1,22 @@
-<div style="width: 100%; max-width: 800px">
-  <dasar-table [data]="data" [columns]="columns">
+<div style="display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box">
+  <dasar-table [data]="pagedRows()" [columns]="columns">
     <div
       pagination-slot
       style="display: flex; justify-content: space-between; width: 100%; align-items: center; flex-wrap: wrap; gap: var(--dasar-space-base)"
     >
-      <span style="font-size: 14px; color: var(--dasar-theme-text-secondary-color)"
-        >Showing 1 to 5 of 97 results</span
-      >
-      <div style="display: flex; gap: 8px">
-        <dasar-button appearance="outline" size="sm">Prev</dasar-button>
-        <dasar-button variant="primary" size="sm">1</dasar-button>
-        <dasar-button variant="ghost" size="sm">2</dasar-button>
-        <dasar-button variant="ghost" size="sm">3</dasar-button>
-        <dasar-button variant="ghost" size="sm">...</dasar-button>
-        <dasar-button appearance="outline" size="sm">Next</dasar-button>
-      </div>
+      <span style="font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color)">
+        {{ summary() }}
+      </span>
+      <dasar-pagination
+        [page]="page()"
+        [page-count]="pageCount()"
+        [page-sizes]="pageSize()"
+        [page-size-options]="[5, 10, 20]"
+        (onUpdatePage)="page.set($event)"
+        (onUpdatePageSize)="updatePageSize($event)"
+        size="sm"
+        appearance="outline"
+      />
     </div>
   </dasar-table>
 </div>

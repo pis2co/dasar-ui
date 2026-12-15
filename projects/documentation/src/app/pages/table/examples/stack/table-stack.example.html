@@ -1,0 +1,13 @@
+<dasar-table [data]="orders" [columns]="columns" [responsive]="'stack'" [expandable]="true">
+  <ng-template cell-slot="status" let-val>
+    <dasar-chip appearance="subtle" [variant]="val === 'Active' ? 'success' : val === 'Pending' ? 'warning' : 'danger'">
+      {{ val }}
+    </dasar-chip>
+  </ng-template>
+  <ng-template expanded-slot let-row>
+    <div style="padding: var(--dasar-space-4); display: grid; gap: var(--dasar-space-3)">
+      <div>Shipping address: {{ row.address }}</div>
+      <div>Delivery: {{ row.delivery }}</div>
+    </div>
+  </ng-template>
+</dasar-table>

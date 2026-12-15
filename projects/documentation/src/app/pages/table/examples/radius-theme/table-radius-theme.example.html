@@ -1,7 +1,11 @@
-<dasar-theme-provider [componentConfig]="componentConfig" [tokenConfig]="tokenConfig">
-  <dasar-table [columns]="columns" [data]="data"></dasar-table>
-</dasar-theme-provider>
+<div style="display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box">
+  <dasar-theme-provider [componentConfig]="componentConfig" [tokenConfig]="tokenConfig" style="height: auto; min-width: 0" [wrapper-style]="{ height: 'auto', minWidth: 0 }">
+    <div style="display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box">
+      <dasar-table [columns]="columns" [data]="data"></dasar-table>
+    </div>
+  </dasar-theme-provider>
 
-<p style="font-size: 12px; margin-top: 8px; color: gray">
-  Radius xl from components.table, sized by tokens.light.table.containerRadiusXl.
-</p>
+  <p style="margin: var(--dasar-space-3) 0 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color); line-height: 1.5; overflow-wrap: anywhere; max-width: 100%">
+    Radius xl comes from components.table and is sized by tokens.light.table.containerRadiusXl
+  </p>
+</div>

@@ -1,0 +1,27 @@
+<dasar-table
+  [data]="assets"
+  [columns]="columns"
+  [row-selected]="rowSelected"
+  [striped]="false"
+  [hoverable]="true"
+  (onRowClick)="selectedId.set($event.row.id)"
+>
+  <ng-template cell-slot="status" let-val>
+    <dasar-chip appearance="subtle" [variant]="val === 'Active' ? 'success' : val === 'Pending' ? 'warning' : 'danger'">
+      {{ val }}
+    </dasar-chip>
+  </ng-template>
+  <ng-template cell-slot="price" let-val>${{ val | number: '1.2-2' }}</ng-template>
+  <ng-template cell-slot="change" let-val>{{ val > 0 ? '+' : '' }}{{ val | number: '1.2-2' }}%</ng-template>
+  <ng-template cell-slot="amount" let-val>{{ val | number: '1.0-4' }}</ng-template>
+  <ng-template cell-slot="actions" let-row="row">
+    <div style="display: flex; gap: var(--dasar-space-1); justify-content: flex-end">
+      <dasar-button variant="ghost" icon-only [aria-label]="'Edit ' + row.asset" (click)="$event.stopPropagation()">
+        <dasar-icon name="edit"></dasar-icon>
+      </dasar-button>
+      <dasar-button variant="ghost" icon-only [aria-label]="'Delete ' + row.asset" (click)="$event.stopPropagation()">
+        <dasar-icon name="trash"></dasar-icon>
+      </dasar-button>
+    </div>
+  </ng-template>
+</dasar-table>

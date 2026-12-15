@@ -1,38 +1,36 @@
-<div style="width: 100%; max-width: 800px">
-  <dasar-table [data]="data" [columns]="columns" appearance="borderless">
+<div style="display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box">
+  <dasar-table [data]="data" [columns]="columns" appearance="outline">
     <ng-container body-slot>
       @for (row of data; track row.id) {
-        <tr style="border-bottom: 12px solid transparent">
-          <td colspan="3" style="padding: 0">
-            <div
-              style="
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                background: var(--dasar-theme-bg-surface-color);
-                padding: 16px 24px;
-                border-radius: 12px;
-                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-                border: 1px solid var(--dasar-theme-border-subtle-color);
-                gap: var(--dasar-space-base);
-                flex-wrap: wrap;
-              "
-            >
-              <div style="display: flex; gap: 16px; align-items: center">
-                <dasar-icon
-                  name="file-text"
-                  size="lg"
-                  style="color: var(--dasar-theme-primary-color)"
-                ></dasar-icon>
-                <div>
-                  <div style="font-weight: 600; font-size: 16px">{{ row.title }}</div>
-                  <div style="color: var(--dasar-theme-text-secondary-color); font-size: 14px">
-                    {{ row.date }}
-                  </div>
+        <tr>
+          <td style="padding: var(--dasar-space-3) var(--dasar-space-5)">
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: var(--dasar-space-3)">
+              <div
+                style="display: flex; align-items: center; justify-content: center; width: var(--dasar-space-10); height: var(--dasar-space-10); flex-shrink: 0; border-radius: var(--dasar-radius-md); background: var(--dasar-theme-bg-hover-color)"
+              >
+                <dasar-icon name="file-text" size="md" style="color: var(--dasar-theme-primary-color)" />
+              </div>
+              <div style="min-width: 0; overflow-wrap: anywhere">
+                <div style="font-weight: var(--dasar-font-weight-semibold)">{{ row.name }}</div>
+                <div style="font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color)">
+                  {{ row.size }}
                 </div>
               </div>
-              <dasar-button variant="secondary" size="sm">Download</dasar-button>
             </div>
+          </td>
+          <td style="padding: var(--dasar-space-3) var(--dasar-space-5); color: var(--dasar-theme-text-secondary-color); font-variant-numeric: tabular-nums">
+            {{ row.date }}
+          </td>
+          <td style="padding: var(--dasar-space-3) var(--dasar-space-5)">
+            <dasar-chip
+              [variant]="row.status === 'Ready' ? 'success' : row.status === 'Pending' ? 'warning' : 'secondary'"
+              size="sm"
+            >
+              {{ row.status }}
+            </dasar-chip>
+          </td>
+          <td style="padding: var(--dasar-space-3) var(--dasar-space-5); text-align: right; white-space: nowrap">
+            <dasar-button variant="secondary" size="sm">Download</dasar-button>
           </td>
         </tr>
       }
