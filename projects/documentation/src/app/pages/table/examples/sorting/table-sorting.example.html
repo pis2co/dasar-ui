@@ -1,0 +1,14 @@
+<div style="display: block; min-width: 0; max-width: 100%">
+  <span aria-live="polite" style="display: block; padding-bottom: var(--dasar-space-base); font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color)">
+    {{ sortDirection === null ? 'Original order' : 'Sorted by ' + sortKey + ', ' + (sortDirection === 'asc' ? 'ascending' : 'descending') }}
+  </span>
+  <div style="display: block; overflow-x: auto; min-width: 0; max-width: 100%">
+    <dasar-table
+      [data]="data()"
+      [columns]="columns"
+      [sortKey]="sortKey"
+      [sortDirection]="sortDirection"
+      (onSortChange)="onSort($event)"
+    />
+  </div>
+</div>

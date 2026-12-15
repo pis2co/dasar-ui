@@ -1,8 +1,9 @@
-<div style="width: 100%; max-width: 800px; overflow-x: auto">
-  <dasar-table
-    [data]="heatmapData"
-    [columns]="columns"
-    appearance="borderless"
-    spacing="compact"
-  ></dasar-table>
-</div>
+<dasar-table
+  [data]="heatmapData"
+  [columns]="columns"
+  appearance="borderless"
+  spacing="compact"
+  seamless
+  sticky-first-column
+  [tableStyle]="{ minWidth: '900px' }"
+></dasar-table>

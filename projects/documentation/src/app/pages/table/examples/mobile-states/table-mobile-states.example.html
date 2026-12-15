@@ -1,0 +1,23 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-3); min-width: 0; max-width: 100%">
+  <div role="group" aria-label="Table state" style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-3)">
+    <dasar-button type="button" size="lg" appearance="outline" full-width [aria-pressed]="state() === 'loading'" (click)="showState('loading')">Loading</dasar-button>
+    <dasar-button type="button" size="lg" appearance="outline" full-width [aria-pressed]="state() === 'error'" (click)="showState('error')">Error</dasar-button>
+    <dasar-button type="button" size="lg" appearance="outline" full-width [aria-pressed]="state() === 'empty'" (click)="showState('empty')">Empty</dasar-button>
+  </div>
+  <div style="display: block; min-width: 0; max-width: 100%; overflow-wrap: anywhere">
+    <dasar-table
+      [data]="data()"
+      [columns]="columns"
+      mobile-layout="stacked"
+      [loading]="state() === 'loading'"
+      loadingText="Loading team members"
+      [error]="state() === 'error' ? 'Team members could not be loaded' : null"
+      retry-text="Try again"
+      emptyTitle="No team members yet"
+      emptyDescription="Add team members to show their roles and status"
+      empty-action-text="Add team members"
+      (retry)="retry()"
+      (emptyAction)="fillData()"
+    />
+  </div>
+</div>

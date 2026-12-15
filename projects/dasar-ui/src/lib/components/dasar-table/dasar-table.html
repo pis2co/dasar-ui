@@ -1,31 +1,45 @@
 <div
-  class="dasar-table-container appearance-{{ appearance }} size-{{ size }} spacing-{{
+  class="dasar-table-container appearance-{{ appearance }} variant-{{ variant }} size-{{ size }} spacing-{{
     spacing
   }} radius-{{ radius }}"
   [ngClass]="containerClass"
   [ngStyle]="containerStyle"
   [class.fluid]="fluid"
+  [class.sticky-header]="stickyHeader"
+  [class.sticky-first-column]="stickyFirstColumn"
+  [class.seamless]="seamless"
+  [class.responsive-scroll]="effectiveResponsive === 'scroll'"
+  [class.responsive-stack]="effectiveResponsive === 'stack'"
+  [class.responsive-cards]="effectiveResponsive === 'cards'"
+  [class.responsive-compact]="effectiveResponsive === 'compact'"
+  [class.has-max-height]="!!maxHeight"
 >
-  <div class="dasar-table-wrapper" [ngClass]="wrapperClass" [ngStyle]="wrapperStyle">
+  <div class="dasar-table-wrapper" [ngClass]="wrapperClass" [ngStyle]="wrapperStyle" [style.max-height]="maxHeight">
     <table
       class="dasar-table-native"
       [class.hoverable]="hoverable"
       [class.striped]="striped"
+      [style.--dasar-table-group-header-height]="groupHeaderHeight()"
       [ngClass]="tableClass"
       [ngStyle]="tableStyle"
+      [attr.aria-busy]="loading && !error"
+      [attr.aria-label]="loading && !error ? loadingText : null"
     >
       @if (columns.length > 0) {
         <thead [ngClass]="headerClass" [ngStyle]="headerStyle">
           @if (hasHeader) {
             <ng-content select="[header-slot]"></ng-content>
           } @else {
-            <tr>
-              @if (expandable) {
-                <th class="expand-col-header" style="width: 40px"></th>
-              }
-              @for (col of columns; track col.key) {
+            <ng-template #columnHeader let-col let-rowspan="rowspan">
                 <th
-                  [style.text-align]="col.align || 'left'"
+                  [attr.rowspan]="rowspan"
+                  [class.group-start]="isGroupStart(col)"
+                  [class.first-leaf-header]="hasGroups && !expandable && col === leafColumns[0]"
+                  [attr.tabindex]="col.sortable ? 0 : null"
+                  (keydown.enter)="onHeaderKeydown($event, col)"
+                  (keydown.space)="onHeaderKeydown($event, col)"
+                  [style.text-align]="columnAlign(col)"
+                  [class.numeric]="isNumericColumn(col)"
                   [style.width]="col.width || 'auto'"
                   [class.sortable]="col.sortable"
                   [ngClass]="getColHeaderClass(col)"
@@ -35,9 +49,9 @@
                   <div
                     class="th-content"
                     [style.justify-content]="
-                      col.align === 'right'
+                      columnAlign(col) === 'right'
                         ? 'flex-end'
-                        : col.align === 'center'
+                        : columnAlign(col) === 'center'
                           ? 'center'
                           : 'flex-start'
                     "
@@ -56,32 +70,86 @@
                     }
                   </div>
                 </th>
-              }
-            </tr>
+            </ng-template>
+            @if (hasGroups) {
+              <tr #groupHeaderRow>
+                @if (expandable) {
+                  <th class="expand-col-header" rowspan="2"></th>
+                }
+                @for (col of columns; track col.key) {
+                  @if (col.children?.length) {
+                    <th class="group-header" scope="colgroup" [attr.colspan]="col.children!.length">
+                      {{ col.label ?? col.key }}
+                    </th>
+                  } @else {
+                    <ng-container *ngTemplateOutlet="columnHeader; context: { $implicit: col, rowspan: 2 }"></ng-container>
+                  }
+                }
+              </tr>
+              <tr class="child-header-row">
+                @for (group of columns; track group.key) {
+                  @if (group.children?.length) {
+                    @for (col of group.children; track col.key) {
+                      <ng-container *ngTemplateOutlet="columnHeader; context: { $implicit: col }"></ng-container>
+                    }
+                  }
+                }
+              </tr>
+            } @else {
+              <tr>
+                @if (expandable) {
+                  <th class="expand-col-header"></th>
+                }
+                @for (col of columns; track col.key) {
+                  <ng-container *ngTemplateOutlet="columnHeader; context: { $implicit: col }"></ng-container>
+                }
+              </tr>
+            }
           }
         </thead>
         <tbody [ngClass]="bodyClass" [ngStyle]="bodyStyle">
           @if (hasBody) {
             <ng-content select="[body-slot]"></ng-content>
           } @else {
-            @if (loading) {
+            @if (error) {
               <tr class="state-row">
-                <td [attr.colspan]="columns.length + (expandable ? 1 : 0)" class="state-cell">
-                  <div class="state-content">
-                    <div class="dasar-spinner"></div>
-                    <span>{{ loadingText }}</span>
+                <td [attr.colspan]="leafColumns.length + (expandable ? 1 : 0)" class="state-cell">
+                  <div class="state-content table-error-content">
+                    <dasar-alert variant="danger" [live]="true" [closeable]="false" role="alert">
+                      {{ error }}
+                    </dasar-alert>
+                    <dasar-button class="table-state-action" type="button" [static]="false" (click)="retry.emit()">{{ retryText }}</dasar-button>
                   </div>
                 </td>
               </tr>
+            } @else if (loading) {
+              @for (placeholder of [0, 1, 2]; track placeholder) {
+                <tr class="state-row loading-row" aria-hidden="true">
+                  <td [attr.colspan]="leafColumns.length + (expandable ? 1 : 0)" class="state-cell">
+                    <div class="table-loading-columns" [style.grid-template-columns]="'repeat(' + leafColumns.length + ', minmax(0, 1fr))'">
+                      @for (col of leafColumns; track col.key) {
+                        <dasar-skeleton type="text" width="80%" [repeat]="1" />
+                      }
+                    </div>
+                    <div class="table-loading-record">
+                      <dasar-skeleton type="text" width="80%" [repeat]="1" />
+                      <dasar-skeleton type="text" width="45%" [repeat]="2" />
+                    </div>
+                  </td>
+                </tr>
+              }
             } @else if (data.length === 0) {
               <tr class="state-row">
-                <td [attr.colspan]="columns.length + (expandable ? 1 : 0)" class="state-cell">
+                <td [attr.colspan]="leafColumns.length + (expandable ? 1 : 0)" class="state-cell">
                   @if (hasEmpty) {
                     <ng-content select="[empty-slot]"></ng-content>
                   } @else {
                     <div class="empty-content">
                       <h5>{{ emptyTitle }}</h5>
                       <p>{{ emptyDescription }}</p>
+                      @if (emptyActionText) {
+                        <dasar-button class="table-state-action" type="button" [static]="false" (click)="emptyAction.emit()">{{ emptyActionText }}</dasar-button>
+                      }
                     </div>
                   }
                 </td>
@@ -91,6 +159,7 @@
                 <tr
                   class="dasar-table-row"
                   [class.expanded]="isExpanded(i)"
+                  [class.selected]="isRowSelected(row, i)"
                   (click)="rowClick(row, i, $event)"
                   (dblclick)="rowDblClick(row, i, $event)"
                   (contextmenu)="rowContextMenu(row, i, $event)"
@@ -98,12 +167,14 @@
                   @if (expandable) {
                     <td
                       class="expand-col-cell"
-                      style="width: 40px; display: flex; justify-items: center; align-items: center"
                     >
                       <dasar-button
+                        class="expand-trigger"
                         variant="ghost"
                         [size]="size"
                         icon-only
+                        [aria-label]="isExpanded(i) ? 'Collapse row' : 'Expand row'"
+                        [aria-expanded]="isExpanded(i)"
                         [class.is-expanded]="isExpanded(i)"
                         (click)="toggleExpand(row, i, $event)"
                       >
@@ -113,9 +184,13 @@
                       </dasar-button>
                     </td>
                   }
-                  @for (col of columns; track col.key) {
+                  @for (col of leafColumns; track col.key) {
                     <td
-                      [style.text-align]="col.align || 'left'"
+                      [style.text-align]="columnAlign(col)"
+                      [class.numeric]="isNumericColumn(col)"
+                      [class.group-start]="isGroupStart(col)"
+                      [class.mobile-title]="isPrimaryColumn(col)"
+                      [attr.data-label]="getColCellLabel(col)"
                       [ngClass]="getColCellClass(col, row, i)"
                       [ngStyle]="getColCellStyle(col, row, i)"
                     >
@@ -135,7 +210,7 @@
                 @if (expandable && isExpanded(i) && hasExpanded) {
                   <tr class="dasar-table-expanded-row">
                     <td
-                      [attr.colspan]="columns.length + (expandable ? 1 : 0)"
+                      [attr.colspan]="leafColumns.length + (expandable ? 1 : 0)"
                       class="expanded-cell"
                     >
                       <ng-container

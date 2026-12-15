@@ -2,7 +2,35 @@
   title="Table"
   description="A data table driven by column definitions, with sorting, pagination, expandable rows, loading and empty states, and cell, header and body slots for custom content."
   [apiData]="apiProps"
+  api-responsive="cards"
 >
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="table-how">
+    <h2 id="table-how">How it works</h2>
+    <p>Display data with column definitions, custom cells and row details</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A data table driven by a columns array and a data array</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-table</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarTableComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>Use it for sortable columns, expandable rows, loading and empty states, a sticky header and first column, or a stacked mobile layout with <code>responsive="stack"</code>. Slots customise cells, the header, body, empty state, expanded rows and pagination</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Define the rows and columns, then add the slots and event handlers you need</p>
+      <ol>
+        <li>Import <code>DasarTableComponent</code> and add it to the imports of your standalone component</li>
+        <li>Define columns with <code>key</code>, <code>label</code>, <code>sortable</code>, <code>width</code>, <code>align</code>, <code>numeric</code> and <code>primary</code>, and a data array with matching keys</li>
+        <li>Bind the arrays with <code>[columns]</code> and <code>[data]</code></li>
+        <li>Customise a cell with an <code>ng-template</code> carrying <code>cell-slot="columnKey"</code></li>
+        <li>Add <code>expandable</code> and an <code>ng-template expanded-slot</code> for detail rows</li>
+        <li>Bind <code>sortKey</code> and <code>sortDirection</code> and listen to <code>(onSortChange)</code>, which emits <code>&#123; column: columnKey, direction: this.sortDirection &#125;</code>. Clicking a new column starts at <code>asc</code>; repeated clicks cycle through <code>desc</code> and <code>null</code>, clearing <code>sortKey</code> at <code>null</code> while the event still names the clicked column. Sort the data in your handler; the table does not reorder rows</li>
+        <li>For a bounded height, combine <code>max-height</code> with <code>sticky-header</code></li>
+      </ol>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: badgeHtml },
@@ -53,6 +81,54 @@
     <app-table-empty></app-table-empty>
   </doc-example-component>
 
+  <section class="doc-overview" data-doc-section="Using pagination" aria-labelledby="table-pagination-how">
+    <h2 id="table-pagination-how">Using pagination with the table</h2>
+    <p>Keep page state in your component and pass the visible rows to the table</p>
+    <doc-note title="Two parts" icon="info-circle">
+      <p lead>The table shows the rows you give it; <code>dasar-pagination</code> drives the page</p>
+      <dl facts>
+        <dt>Table</dt>
+        <dd><code>dasar-table</code> renders <code>[data]</code> without slicing the data on its own</dd>
+        <dt>Pagination</dt>
+        <dd><code>dasar-pagination</code> emits page and page size changes for your component to handle</dd>
+      </dl>
+    </doc-note>
+
+    <doc-note title="From click to rows" icon="list-numbers">
+      <p lead>Derive the visible rows from the current page and page size</p>
+      <ol>
+        <li>Keep <code>page</code> and <code>pageSize</code> in signals</li>
+        <li>Slice the data with a <code>computed</code>, using <code>(page() - 1) * pageSize()</code> as the start and <code>page() * pageSize()</code> as the end</li>
+        <li>Pass the computed slice to <code>[data]</code> on <code>dasar-table</code></li>
+        <li>Place <code>dasar-pagination</code> inside an element with the <code>pagination-slot</code> attribute and bind <code>[page]</code>, <code>[page-sizes]</code> and <code>[page-count]</code></li>
+        <li>Update <code>page</code> from <code>(onUpdatePage)</code> with <code>page.set($event)</code></li>
+        <li>When <code>(onUpdatePageSize)</code> fires, update <code>pageSize</code> and reset <code>page</code> to <code>1</code></li>
+      </ol>
+      <p>Calculate <code>page-count</code> with <code>Math.ceil(data.length / pageSize())</code></p>
+    </doc-note>
+
+    <doc-note title="Where settings live" icon="adjustments">
+      <p lead>Pagination inputs control the page; table inputs style the footer wrapper</p>
+      <p>These are the built-in defaults before theme configuration</p>
+      <div table class="doc-settings-wrap" style="display: block; overflow-x: auto; min-width: 0; max-width: 100%">
+        <table class="doc-settings">
+          <thead><tr><th scope="col">Setting</th><th scope="col">Where</th><th scope="col">Default</th></tr></thead>
+          <tbody>
+            <tr><td><code>page</code></td><td><code>dasar-pagination</code></td><td><code>1</code>; initial page comes from <code>default-page</code> when page is unbound</td></tr>
+            <tr><td><code>page-count</code></td><td><code>dasar-pagination</code></td><td><code>1</code></td></tr>
+            <tr><td><code>page-sizes</code></td><td><code>dasar-pagination</code></td><td><code>10</code> rows per page</td></tr>
+            <tr><td><code>page-size-options</code></td><td><code>dasar-pagination</code></td><td><code>[10, 20, 30, 40]</code></td></tr>
+            <tr><td><code>size</code></td><td><code>dasar-pagination</code></td><td><code>md</code></td></tr>
+            <tr><td><code>appearance</code></td><td><code>dasar-pagination</code></td><td><code>ghost</code></td></tr>
+            <tr><td><code>paginationClass</code></td><td><code>dasar-table</code></td><td><code>''</code>; CSS classes for the pagination slot wrapper</td></tr>
+            <tr><td><code>paginationStyle</code></td><td><code>dasar-table</code></td><td><code>null</code>; inline styles for the pagination slot wrapper</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The footer hooks use <code>[paginationClass]</code> and <code>[paginationStyle]</code>; <code>pagination-class</code> and <code>pagination-style</code> are not input aliases</p>
+    </doc-note>
+  </section>
+
   <doc-example-component
     [codes]="[
       { label: 'HTML', lang: 'html', value: paginationHtml },
@@ -61,6 +137,40 @@
     title="Custom Pagination Footer"
   >
     <app-table-pagination></app-table-pagination>
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: sortingHtml },
+      { label: 'TypeScript', lang: 'typescript', value: sortingTs },
+    ]"
+    title="Sorting"
+  >
+    <p lead>The table reports the column click through <code>(onSortChange)</code>; the handler sorts the data and restores the original order when the direction is <code>null</code></p>
+    <app-table-sorting />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: groupedColumnsHtml },
+      { label: 'TypeScript', lang: 'typescript', value: groupedColumnsTs },
+    ]"
+    title="Grouped column headers"
+  >
+    <p lead>A column with <code>children</code> becomes a group header that spans its child columns</p>
+    <p>The cards, compact and stack layouts use the child columns and ignore the groups</p>
+    <app-table-grouped-columns />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: mobileStatesHtml },
+      { label: 'TypeScript', lang: 'typescript', value: mobileStatesTs },
+    ]"
+    title="Mobile loading, error and empty states"
+  >
+    <p lead>Choose a state, retry a failed load or add team members to fill an empty table</p>
+    <app-table-mobile-states />
   </doc-example-component>
 
   <doc-example-component
@@ -91,6 +201,16 @@
     title="Appearance"
   >
     <app-table-appearance-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: variantHtml },
+      { label: 'TypeScript', lang: 'typescript', value: variantTs },
+    ]"
+    title="Variant"
+  >
+    <app-table-variant />
   </doc-example-component>
 
   <doc-example-component
@@ -142,6 +262,84 @@
   >
     <app-table-heatmap></app-table-heatmap>
   </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: statusHtml },
+      { label: 'TypeScript', lang: 'typescript', value: statusTs },
+    ]"
+    title="Status badges, row accent and numbers"
+  >
+    <app-table-status></app-table-status>
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: stickyHtml },
+      { label: 'TypeScript', lang: 'typescript', value: stickyTs },
+    ]"
+    title="Sticky header and first column"
+  >
+    <app-table-sticky></app-table-sticky>
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: stackHtml },
+      { label: 'TypeScript', lang: 'typescript', value: stackTs },
+    ]"
+    title="Stacked layout on mobile: Resize below 768px"
+  >
+    <app-table-stack></app-table-stack>
+  </doc-example-component>
+
+  <section class="doc-overview" data-doc-section="Mobile layouts" aria-labelledby="table-mobile-layouts">
+    <h2 id="table-mobile-layouts">Mobile layouts</h2>
+    <doc-note title="Mobile layouts" icon="info-circle">
+      <p lead>The <code>responsive</code> values are <code>scroll</code>, <code>stack</code>, <code>cards</code> and <code>compact</code>, with cards and compact showing the fields on each record when the table is narrower than 768 px</p>
+      <p>The <code>mobileLayout</code> input, written as <code>mobile-layout</code> in templates, is an alias for <code>responsive</code>: <code>stacked</code> maps to <code>cards</code>, <code>accordion</code> to <code>compact</code> and <code>scroll</code> to <code>scroll</code></p>
+      <p>Below the breakpoint, when <code>responsive</code> is not <code>scroll</code>, the primary column is each row's title next to the expand control, followed by the other columns as label and value pairs. The first column with <code>primary: true</code> is used, or the first column when none is marked</p>
+      <p>In <code>cards</code> and <code>compact</code>, the chevron opens the extra details row when <code>[expandable]="true"</code>. The breakpoint uses the width of the table, not the window. At a table width of 768 px and wider, both use the standard table layout</p>
+    </doc-note>
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: mobileCardsHtml },
+        { label: 'TypeScript', lang: 'typescript', value: mobileCardsTs },
+      ]"
+      title="Mobile cards"
+    >
+      <app-table-mobile-cards />
+    </doc-example-component>
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: mobileCardsStaticHtml },
+        { label: 'TypeScript', lang: 'typescript', value: mobileCardsStaticTs },
+      ]"
+      title="Mobile cards without expansion"
+    >
+      <p>Without <code>expandable</code>, rows show no chevron and no details row</p>
+      <app-table-mobile-cards-static />
+    </doc-example-component>
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: mobileCompactHtml },
+        { label: 'TypeScript', lang: 'typescript', value: mobileCompactTs },
+      ]"
+      title="Mobile compact rows"
+    >
+      <app-table-mobile-compact />
+    </doc-example-component>
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: mobileCompactStaticHtml },
+        { label: 'TypeScript', lang: 'typescript', value: mobileCompactStaticTs },
+      ]"
+      title="Mobile compact without expansion"
+    >
+      <p>Without <code>expandable</code>, rows show no chevron and no details row</p>
+      <app-table-mobile-compact-static />
+    </doc-example-component>
+  </section>
 
   <doc-example-component
     [codes]="[

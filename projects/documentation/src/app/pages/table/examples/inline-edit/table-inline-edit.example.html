@@ -1,4 +1,4 @@
-<div style="width: 100%; max-width: 800px">
+<div style="display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box">
   <dasar-table [data]="employees" [columns]="columns">
     <ng-template cell-slot="name" let-val let-row="row">
       @if (row.isEditing) {
@@ -29,7 +29,7 @@
           <dasar-button variant="ghost" size="sm" (click)="cancelEdit(row)">Cancel</dasar-button>
         } @else {
           <dasar-button appearance="outline" size="sm" icon-only (click)="startEdit(row)">
-            <dasar-icon name="edit-2" size="sm"></dasar-icon>
+            <dasar-icon name="edit" size="sm"></dasar-icon>
           </dasar-button>
         }
       </div>

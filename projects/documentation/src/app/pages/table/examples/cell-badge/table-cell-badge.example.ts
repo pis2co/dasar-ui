@@ -2,6 +2,10 @@ import { DasarTableComponent, DasarTableColumn, DasarChipComponent } from 'dasar
 import { Component } from '@angular/core';
 
 @Component({
+  styles: [
+    ':host { display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; }',
+    'dasar-table { min-width: 0; max-width: 100%; box-sizing: border-box; }',
+  ],
   imports: [DasarTableComponent, DasarChipComponent],
   templateUrl: './table-cell-badge.example.html',
   selector: 'app-table-cell-badge',
