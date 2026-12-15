@@ -2,6 +2,10 @@ import { Component } from '@angular/core';
 import { DasarTableComponent, DasarTableColumn } from 'dasar-ui';
 
 @Component({
+  styles: [
+    ':host { display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; }',
+    'dasar-table { min-width: 0; max-width: 100%; box-sizing: border-box; }',
+  ],
   selector: 'app-table-expanded',
   standalone: true,
   imports: [DasarTableComponent],

@@ -1,4 +1,4 @@
-<div style="width: 100%; max-width: 800px">
+<div style="display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box">
   <dasar-table [data]="departments" [columns]="columns" [expandable]="true" appearance="elevated">
     <ng-template expanded-slot let-row>
       <div
@@ -17,12 +17,14 @@
         >
           Employees in {{ row.name }}
         </h5>
-        <dasar-table
-          [data]="row.employees"
-          [columns]="employeeColumns"
-          appearance="outline"
-          size="sm"
-        ></dasar-table>
+        <div style="display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; contain: inline-size">
+          <dasar-table
+            [data]="row.employees"
+            [columns]="employeeColumns"
+            appearance="outline"
+            size="sm"
+          ></dasar-table>
+        </div>
       </div>
     </ng-template>
   </dasar-table>

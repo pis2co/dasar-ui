@@ -8,6 +8,10 @@ import {
 } from 'dasar-ui';
 
 @Component({
+  styles: [
+    ':host { display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; }',
+    'dasar-table { min-width: 0; max-width: 100%; box-sizing: border-box; }',
+  ],
   templateUrl: './table-radius-theme.example.html',
   selector: 'app-table-radius-theme-example',
   imports: [DasarThemeProviderComponent, DasarTableComponent],

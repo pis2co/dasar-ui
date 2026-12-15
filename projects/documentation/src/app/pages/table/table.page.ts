@@ -1,6 +1,7 @@
 import { getDocsContent } from '../../docs-content.generated';
 import { DocsLayoutComponent, DocApiProperty } from '../../layouts/doc.layout';
 import { DocExampleComponent } from '../../components/doc-example.component';
+import { DocNoteComponent } from '../../components/doc-note.component';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 
@@ -11,14 +12,25 @@ import { TableCellActionsExample } from './examples/cell-actions/table-cell-acti
 import { TableCustomBodyExample } from './examples/custom-body/table-custom-body.example';
 import { TableInlineEditExample } from './examples/inline-edit/table-inline-edit.example';
 import { TablePaginationExample } from './examples/pagination/table-pagination.example';
+import { TableSortingExample } from './examples/sorting/table-sorting.example';
+import { TableGroupedColumnsExample } from './examples/grouped-columns/table-grouped-columns.example';
+import { TableMobileStatesExample } from './examples/mobile-states/table-mobile-states.example';
 import { TableCellBadgeExample } from './examples/cell-badge/table-cell-badge.example';
 import { TableExpandedExample } from './examples/expanded/table-expanded.example';
 import { TableHeatmapExample } from './examples/heatmap/table-heatmap.example';
+import { TableStatusExample } from './examples/status/table-status.example';
+import { TableStickyExample } from './examples/sticky/table-sticky.example';
+import { TableStackExample } from './examples/stack/table-stack.example';
+import { TableMobileCardsExample } from './examples/mobile-cards/table-mobile-cards.example';
+import { TableMobileCardsStaticExample } from './examples/mobile-cards-static/table-mobile-cards-static.example';
+import { TableMobileCompactExample } from './examples/mobile-compact/table-mobile-compact.example';
+import { TableMobileCompactStaticExample } from './examples/mobile-compact-static/table-mobile-compact-static.example';
 import { TableNestedExample } from './examples/nested/table-nested.example';
 import { TableEmptyExample } from './examples/empty/table-empty.example';
 import { TableRadiusExample } from './examples/radius/table-radius.example';
 import { TableRadiusThemeExample } from './examples/radius-theme/table-radius-theme.example';
 import { TableAppearanceExample } from './examples/appearance/table-appearance.example';
+import { TableVariantExample } from './examples/variant/table-variant.example';
 import { TableFluidExample } from './examples/fluid/table-fluid.example';
 import { TableFluidBorderlessExample } from './examples/fluid-borderless/table-fluid-borderless.example';
 
@@ -27,6 +39,12 @@ const profileTs = getDocsContent('projects/documentation/src/app/pages/table/exa
 const actionsHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/cell-actions/table-cell-actions.example.html');
 const paginationHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/pagination/table-pagination.example.html');
 const paginationTs = getDocsContent('projects/documentation/src/app/pages/table/examples/pagination/table-pagination.example.ts');
+const sortingHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/sorting/table-sorting.example.html');
+const sortingTs = getDocsContent('projects/documentation/src/app/pages/table/examples/sorting/table-sorting.example.ts');
+const groupedColumnsHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/grouped-columns/table-grouped-columns.example.html');
+const groupedColumnsTs = getDocsContent('projects/documentation/src/app/pages/table/examples/grouped-columns/table-grouped-columns.example.ts');
+const mobileStatesHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-states/table-mobile-states.example.html');
+const mobileStatesTs = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-states/table-mobile-states.example.ts');
 const customSizesHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/custom-sizes/table-custom-sizes.example.html');
 const customSizesTs = getDocsContent('projects/documentation/src/app/pages/table/examples/custom-sizes/table-custom-sizes.example.ts');
 const customBodyHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/custom-body/table-custom-body.example.html');
@@ -40,6 +58,20 @@ const emptyHtml = getDocsContent('projects/documentation/src/app/pages/table/exa
 const emptyTs = getDocsContent('projects/documentation/src/app/pages/table/examples/empty/table-empty.example.ts');
 const heatmapHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/heatmap/table-heatmap.example.html');
 const heatmapTs = getDocsContent('projects/documentation/src/app/pages/table/examples/heatmap/table-heatmap.example.ts');
+const statusHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/status/table-status.example.html');
+const statusTs = getDocsContent('projects/documentation/src/app/pages/table/examples/status/table-status.example.ts');
+const stickyHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/sticky/table-sticky.example.html');
+const stickyTs = getDocsContent('projects/documentation/src/app/pages/table/examples/sticky/table-sticky.example.ts');
+const stackHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/stack/table-stack.example.html');
+const stackTs = getDocsContent('projects/documentation/src/app/pages/table/examples/stack/table-stack.example.ts');
+const mobileCardsHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-cards/table-mobile-cards.example.html');
+const mobileCardsStaticHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-cards-static/table-mobile-cards-static.example.html');
+const mobileCardsTs = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-cards/table-mobile-cards.example.ts');
+const mobileCardsStaticTs = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-cards-static/table-mobile-cards-static.example.ts');
+const mobileCompactHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-compact/table-mobile-compact.example.html');
+const mobileCompactStaticHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-compact-static/table-mobile-compact-static.example.html');
+const mobileCompactTs = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-compact/table-mobile-compact.example.ts');
+const mobileCompactStaticTs = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-compact-static/table-mobile-compact-static.example.ts');
 const dynamicStyleHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/dynamic-style/table-dynamic-style.example.html');
 const dynamicStyleTs = getDocsContent('projects/documentation/src/app/pages/table/examples/dynamic-style/table-dynamic-style.example.ts');
 const inlineEditHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/inline-edit/table-inline-edit.example.html');
@@ -52,6 +84,8 @@ const radiusThemeHtml = getDocsContent('projects/documentation/src/app/pages/tab
 const radiusThemeTs = getDocsContent('projects/documentation/src/app/pages/table/examples/radius-theme/table-radius-theme.example.ts');
 const appearanceHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/appearance/table-appearance.example.html');
 const appearanceTs = getDocsContent('projects/documentation/src/app/pages/table/examples/appearance/table-appearance.example.ts');
+const variantHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/variant/table-variant.example.html');
+const variantTs = getDocsContent('projects/documentation/src/app/pages/table/examples/variant/table-variant.example.ts');
 const fluidHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/fluid/table-fluid.example.html');
 const fluidTs = getDocsContent('projects/documentation/src/app/pages/table/examples/fluid/table-fluid.example.ts');
 // prettier-ignore
@@ -64,9 +98,17 @@ const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/t
     CommonModule,
     DocsLayoutComponent,
     DocExampleComponent,
+    DocNoteComponent,
     TableFluidExample,
     TableFluidBorderlessExample,
     TableHeatmapExample,
+    TableStatusExample,
+    TableStickyExample,
+    TableStackExample,
+    TableMobileCardsExample,
+    TableMobileCardsStaticExample,
+    TableMobileCompactExample,
+    TableMobileCompactStaticExample,
     TableDynamicStyleExample,
     TableInlineEditExample,
     TableNestedExample,
@@ -76,11 +118,15 @@ const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/t
     TableExpandedExample,
     TableEmptyExample,
     TablePaginationExample,
+    TableSortingExample,
+    TableGroupedColumnsExample,
+    TableMobileStatesExample,
     TableCustomSizesExample,
     TableCustomBodyExample,
     TableRadiusExample,
     TableRadiusThemeExample,
     TableAppearanceExample,
+    TableVariantExample,
   ],
   templateUrl: './table.page.html',
   selector: 'app-table-page',
@@ -103,12 +149,32 @@ export class TableDocPage {
   protected emptyTs = emptyTs;
   protected paginationHtml = paginationHtml;
   protected paginationTs = paginationTs;
+  protected sortingHtml = sortingHtml;
+  protected sortingTs = sortingTs;
+  protected groupedColumnsHtml = groupedColumnsHtml;
+  protected groupedColumnsTs = groupedColumnsTs;
+  protected mobileStatesHtml = mobileStatesHtml;
+  protected mobileStatesTs = mobileStatesTs;
   protected customSizesHtml = customSizesHtml;
   protected customSizesTs = customSizesTs;
   protected customBodyHtml = customBodyHtml;
   protected customBodyTs = customBodyTs;
   protected heatmapHtml = heatmapHtml;
   protected heatmapTs = heatmapTs;
+  protected statusHtml = statusHtml;
+  protected statusTs = statusTs;
+  protected stickyHtml = stickyHtml;
+  protected stickyTs = stickyTs;
+  protected stackHtml = stackHtml;
+  protected stackTs = stackTs;
+  protected mobileCardsHtml = mobileCardsHtml;
+  protected mobileCardsStaticHtml = mobileCardsStaticHtml;
+  protected mobileCardsTs = mobileCardsTs;
+  protected mobileCardsStaticTs = mobileCardsStaticTs;
+  protected mobileCompactHtml = mobileCompactHtml;
+  protected mobileCompactStaticHtml = mobileCompactStaticHtml;
+  protected mobileCompactTs = mobileCompactTs;
+  protected mobileCompactStaticTs = mobileCompactStaticTs;
   protected dynamicStyleHtml = dynamicStyleHtml;
   protected dynamicStyleTs = dynamicStyleTs;
   protected inlineEditHtml = inlineEditHtml;
@@ -121,8 +187,70 @@ export class TableDocPage {
   protected radiusThemeTs = radiusThemeTs;
   protected appearanceHtml = appearanceHtml;
   protected appearanceTs = appearanceTs;
+  protected variantHtml = variantHtml;
+  protected variantTs = variantTs;
 
   protected readonly apiProps: DocApiProperty[] = [
+    {
+      name: 'sticky-header',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Keeps column headers visible while scrolling vertically',
+    },
+    {
+      name: 'sticky-first-column',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Keeps the first data column visible while scrolling horizontally',
+    },
+    {
+      name: 'max-height',
+      type: 'string | null',
+      defaultValue: 'null',
+      description: 'Limits the scroll area height, for example 320px',
+    },
+    {
+      name: 'seamless',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Removes row dividers and applies tabular numbers',
+    },
+    {
+      name: 'responsive',
+      type: '\'scroll\' | \'stack\' | \'cards\' | \'compact\'',
+      defaultValue: '\'scroll\'',
+      description: 'Uses scroll or stack below 768 px, with cards and compact when the table is narrower than 768 px (table width, not window width), compact requires expandable',
+    },
+    {
+      name: 'theme token: mobileCardBackground',
+      type: 'string',
+      defaultValue: 'var(--dasar-theme-bg-surface-color)',
+      description: 'Set through tokens.light.table or tokens.dark.table, writes --dasar-table-mobile-card-background',
+    },
+    {
+      name: 'theme token: mobileCardBorder',
+      type: 'string',
+      defaultValue: 'var(--dasar-theme-border-subtle-color)',
+      description: 'Set through tokens.light.table or tokens.dark.table, writes --dasar-table-mobile-card-border',
+    },
+    {
+      name: 'theme token: mobileCardRadius',
+      type: 'string',
+      defaultValue: 'var(--dasar-radius-md)',
+      description: 'Set through tokens.light.table or tokens.dark.table, writes --dasar-table-mobile-card-radius',
+    },
+    {
+      name: 'theme token: mobileCardGap',
+      type: 'string',
+      defaultValue: 'var(--dasar-space-3)',
+      description: 'Set through tokens.light.table or tokens.dark.table, writes --dasar-table-mobile-card-gap',
+    },
+    {
+      name: 'row-selected',
+      type: '((row: any, index: number) => boolean) | null',
+      defaultValue: 'null',
+      description: 'Marks rows when the supplied function returns true',
+    },
     {
       name: 'data',
       type: 'any[]',
@@ -133,13 +261,31 @@ export class TableDocPage {
       name: 'columns',
       type: 'DasarTableColumn[]',
       defaultValue: '[]',
-      description: 'Configuration array for table columns.',
+      description: 'Configuration array for table columns, with numeric: true for right alignment and tabular numbers and primary: true for the mobile row title',
+    },
+    {
+      name: 'columns[].primary',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Marks the column used as the row title in the mobile layouts. When no column sets it the first column is used',
     },
     {
       name: 'appearance',
       type: "'outline' | 'filled' | 'elevated' | 'borderless'",
       defaultValue: "'outline'",
       description: 'Visual style of the table container.',
+    },
+    {
+      name: 'variant',
+      type: "'primary' | 'subtle'",
+      defaultValue: "'primary'",
+      description: 'Header surface. primary uses the primary colour with inverse text, subtle is the neutral surface',
+    },
+    {
+      name: 'theme tokens: headerPrimaryBackground, headerPrimaryColor, headerPrimaryBorder',
+      type: 'string',
+      defaultValue: '-',
+      description: 'Set through tokens.light.table to restyle the primary header. Each key writes one CSS variable such as --dasar-table-header-primary-background',
     },
     {
       name: 'size',

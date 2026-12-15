@@ -1,0 +1,28 @@
+<div style="display: grid; gap: var(--dasar-space-3); min-width: 0; width: min(100%, 22.5rem); margin-inline: auto; box-sizing: border-box; border: 1px solid var(--dasar-theme-border-subtle-color); border-radius: var(--dasar-radius-md); padding: var(--dasar-space-3); background: var(--dasar-theme-bg-default-color)">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--dasar-space-3)">
+    <h3 style="margin: 0; font-size: var(--dasar-font-size-lg); color: var(--dasar-theme-text-primary-color)">Users list</h3>
+    <span style="color: var(--dasar-theme-text-secondary-color); font-size: var(--dasar-font-size-sm); white-space: nowrap">{{ users.length }} records</span>
+  </div>
+  <p style="margin: 0">Each table switches layout by its own width, so this frame shows the mobile layout on any screen</p>
+  <dasar-table [data]="users" [columns]="columns" [responsive]="'cards'" [expandable]="true">
+    <ng-template cell-slot="status" let-val>
+      <dasar-chip appearance="subtle" [variant]="val === 'Active' ? 'success' : val === 'Pending' ? 'warning' : 'danger'">
+        {{ val }}
+      </dasar-chip>
+    </ng-template>
+    <ng-template expanded-slot let-row>
+      <div style="padding: var(--dasar-space-4); display: grid; gap: var(--dasar-space-3)">
+        <h4 style="margin: 0; text-transform: uppercase; font-size: var(--dasar-font-size-sm); font-weight: var(--dasar-font-weight-semibold); color: var(--dasar-theme-primary-color)">Permissions &#38; activity</h4>
+        <p style="margin: 0; color: var(--dasar-theme-text-secondary-color)">{{ row.detail }}</p>
+        <div style="display: flex; justify-content: space-between; gap: var(--dasar-space-3)">
+          <span style="color: var(--dasar-theme-text-secondary-color)">Permissions</span>
+          <span style="min-width: 0; text-align: end; overflow-wrap: anywhere; color: var(--dasar-theme-text-primary-color)">{{ row.permissions }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: var(--dasar-space-3)">
+          <span style="color: var(--dasar-theme-text-secondary-color)">Last active</span>
+          <span style="min-width: 0; text-align: end; overflow-wrap: anywhere; color: var(--dasar-theme-text-primary-color)">{{ row.lastActive }}</span>
+        </div>
+      </div>
+    </ng-template>
+  </dasar-table>
+</div>

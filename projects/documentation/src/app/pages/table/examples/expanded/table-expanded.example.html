@@ -1,35 +1,30 @@
-<div style="width: 100%; max-width: 800px">
+<div style="display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box">
   <dasar-table [data]="orders" [columns]="columns" [expandable]="true">
     <ng-template expanded-slot let-row>
-      <div
-        style="
-          padding: 24px;
-          background: var(--dasar-theme-bg-hover-color);
-          border-radius: 8px;
-          margin: 8px;
-        "
-      >
-        <div style="font-weight: 600; margin-bottom: 12px; font-size: 16px">
-          Order Details: {{ row.id }}
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; font-size: 14px">
-          <div>
-            <div style="color: var(--dasar-theme-text-secondary-color); margin-bottom: 4px">
-              Shipping Address
-            </div>
-            <div>{{ row.address }}</div>
+      <div>
+        <div style="padding: var(--dasar-space-4) var(--dasar-space-5)">
+          <div style="font-weight: 600; margin-bottom: 12px; font-size: 16px">
+            Order Details: {{ row.id }}
           </div>
-          <div>
-            <div style="color: var(--dasar-theme-text-secondary-color); margin-bottom: 4px">
-              Tracking Number
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; font-size: 14px">
+            <div>
+              <div style="color: var(--dasar-theme-text-secondary-color); margin-bottom: 4px">
+                Shipping Address
+              </div>
+              <div>{{ row.address }}</div>
             </div>
-            <div style="font-family: monospace">{{ row.tracking }}</div>
-          </div>
-          <div>
-            <div style="color: var(--dasar-theme-text-secondary-color); margin-bottom: 4px">
-              Carrier
+            <div>
+              <div style="color: var(--dasar-theme-text-secondary-color); margin-bottom: 4px">
+                Tracking Number
+              </div>
+              <div style="font-family: monospace">{{ row.tracking }}</div>
             </div>
-            <div>{{ row.carrier }}</div>
+            <div>
+              <div style="color: var(--dasar-theme-text-secondary-color); margin-bottom: 4px">
+                Carrier
+              </div>
+              <div>{{ row.carrier }}</div>
+            </div>
           </div>
         </div>
       </div>

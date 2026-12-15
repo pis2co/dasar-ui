@@ -13,25 +13,37 @@ import {
   booleanAttribute,
   HostBinding,
   inject,
+  ElementRef,
+  ViewChild,
+  OnDestroy,
+  signal,
 } from '@angular/core';
 import { DASAR_THEME_PROVIDER } from '../dasar-theme-provider/dasar-theme-provider';
 import { DasarChipComponent, DasarChipVariantType } from '../dasar-chip/dasar-chip';
 import { ClassType, StyleType, ScaleAttributeType } from '../../models/type.model';
 import { DasarButtonComponent } from '../dasar-button/dasar-button';
+import { DasarSkeleton } from '../dasar-skeleton/dasar-skeleton';
+import { DasarAlert } from '../dasar-alert/dasar-alert';
 import { DasarThemeService } from '../../services/theme.service';
 import { DasarIconComponent } from '../dasar-icon/dasar-icon';
 import { resolveThemeDefault } from '../../utils/common';
 import { CommonModule } from '@angular/common';
 
 export type DasarTableAppearance = 'outline' | 'filled' | 'elevated' | 'borderless';
+export type DasarTableVariant = 'primary' | 'subtle';
 export type DasarTableRadiusType = ScaleAttributeType;
 export type DasarTableSize = Extract<ScaleAttributeType, 'sm' | 'md' | 'lg'>;
 export type DasarTableSpacing = 'compact' | 'normal' | 'relaxed';
 export type DasarTableSortDirection = 'asc' | 'desc' | null;
+export type DasarTableResponsive = 'scroll' | 'stack' | 'cards' | 'compact';
+export type DasarTableMobileLayout = 'stacked' | 'accordion' | 'scroll' | null;
 export interface DasarTableColumn {
+  children?: DasarTableColumn[];
   cellClass?: ClassType | ((row: any, index: number) => ClassType);
   cellStyle?: StyleType | ((row: any, index: number) => StyleType);
   align?: 'left' | 'center' | 'right';
+  numeric?: boolean;
+  primary?: boolean;
   headerClass?: ClassType;
   headerStyle?: StyleType;
   sortable?: boolean;
@@ -50,8 +62,19 @@ export interface DasarTableConfig {
   striped?: boolean;
   hoverable?: boolean;
   loading?: boolean;
+  error?: string | null;
+  retryText?: string;
+  emptyActionText?: string | null;
   expandable?: boolean;
+  stickyHeader?: boolean;
+  stickyFirstColumn?: boolean;
+  maxHeight?: string | null;
+  seamless?: boolean;
+  responsive?: DasarTableResponsive;
+  mobileLayout?: DasarTableMobileLayout;
+  rowSelected?: ((row: any, index: number) => boolean) | null;
   appearance?: DasarTableAppearance;
+  variant?: DasarTableVariant;
   spacing?: DasarTableSpacing;
   size?: DasarTableSize;
   sortKey?: string | null;
@@ -93,14 +116,14 @@ export class DasarTableCellDirective {
 }
 
 @Component({
-  imports: [CommonModule, DasarButtonComponent, DasarIconComponent],
+  imports: [CommonModule, DasarButtonComponent, DasarIconComponent, DasarSkeleton, DasarAlert],
   encapsulation: ViewEncapsulation.None,
   templateUrl: './dasar-table.html',
   styleUrls: ['./dasar-table.scss'],
   selector: 'dasar-table',
   standalone: true,
 })
-export class DasarTable {
+export class DasarTable implements OnDestroy {
   @ContentChildren(DasarTableCellDirective) cellTemplates!: QueryList<DasarTableCellDirective>;
   @ContentChild(DasarTablePaginationSlot) providedPagination?: DasarTablePaginationSlot;
   @ContentChild(DasarTableExpandedSlot) providedExpanded?: DasarTableExpandedSlot;
@@ -154,6 +177,65 @@ export class DasarTable {
     this.themeProvider,
     this.themeService,
   );
+  @Input({ alias: 'sticky-header', transform: booleanAttribute }) stickyHeader: boolean = resolveThemeDefault(
+    'table',
+    'stickyHeader',
+    false,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'sticky-first-column', transform: booleanAttribute }) stickyFirstColumn: boolean = resolveThemeDefault(
+    'table',
+    'stickyFirstColumn',
+    false,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'max-height' }) maxHeight: string | null = resolveThemeDefault(
+    'table',
+    'maxHeight',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ transform: booleanAttribute }) seamless: boolean = resolveThemeDefault(
+    'table',
+    'seamless',
+    false,
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input() responsive: DasarTableResponsive = resolveThemeDefault(
+    'table',
+    'responsive',
+    'scroll',
+    this.themeProvider,
+    this.themeService,
+  );
+  @Input({ alias: 'mobile-layout' }) mobileLayout: DasarTableMobileLayout = resolveThemeDefault(
+    'table',
+    'mobileLayout',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
+
+  get effectiveResponsive(): DasarTableResponsive {
+    switch (this.mobileLayout) {
+      case 'stacked': return 'cards';
+      case 'accordion': return 'compact';
+      case 'scroll': return 'scroll';
+      default: return this.responsive;
+    }
+  }
+
+  @Input({ alias: 'row-selected' }) rowSelected: ((row: any, index: number) => boolean) | null = resolveThemeDefault(
+    'table',
+    'rowSelected',
+    null,
+    this.themeProvider,
+    this.themeService,
+  );
   @Input() appearance = resolveThemeDefault(
     'table',
     'appearance',
@@ -161,6 +243,7 @@ export class DasarTable {
     this.themeProvider,
     this.themeService,
   );
+  @Input() variant: DasarTableVariant = resolveThemeDefault('table', 'variant', 'primary', this.themeProvider, this.themeService);
   @Input() spacing = resolveThemeDefault(
     'table',
     'spacing',
@@ -190,6 +273,10 @@ export class DasarTable {
     this.themeProvider,
     this.themeService,
   );
+
+  @Input() error: string | null = resolveThemeDefault('table', 'error', null, this.themeProvider, this.themeService);
+  @Input({ alias: 'retry-text' }) retryText = resolveThemeDefault('table', 'retryText', 'Try again', this.themeProvider, this.themeService);
+  @Input({ alias: 'empty-action-text' }) emptyActionText: string | null = resolveThemeDefault('table', 'emptyActionText', null, this.themeProvider, this.themeService);
 
   @Input() emptyTitle = resolveThemeDefault(
     'table',
@@ -301,10 +388,46 @@ export class DasarTable {
   @Output() onRowDblClick = new EventEmitter<{ row: any; index: number; event: MouseEvent }>();
   @Output() onRowContextMenu = new EventEmitter<{ row: any; index: number; event: MouseEvent }>();
   @Output() onSortChange = new EventEmitter<DasarTableSortEvent>();
+  @Output() retry = new EventEmitter<void>();
+  @Output() emptyAction = new EventEmitter<void>();
   @Output() onRowExpandChange = new EventEmitter<{ row: any; index: number; expanded: boolean }>();
 
   @HostBinding('class.dasar-table') readonly baseClass = true;
   expandedRows = new Set<number>();
+  readonly groupHeaderHeight = signal<string | null>(null);
+  private groupHeaderObserver?: ResizeObserver;
+
+  @ViewChild('groupHeaderRow') set groupHeaderRow(row: ElementRef<HTMLTableRowElement> | undefined) {
+    this.groupHeaderObserver?.disconnect();
+    if (!row || typeof ResizeObserver === 'undefined') return;
+    this.groupHeaderObserver = new ResizeObserver(() => {
+      this.groupHeaderHeight.set(`${row.nativeElement.getBoundingClientRect().height}px`);
+    });
+    this.groupHeaderObserver.observe(row.nativeElement);
+  }
+
+  ngOnDestroy(): void {
+    this.groupHeaderObserver?.disconnect();
+  }
+
+  get leafColumns(): DasarTableColumn[] {
+    // Only one group level is supported, so children of children are ignored
+    return this.columns.flatMap((col) => col.children?.length ? col.children : [col]);
+  }
+
+  get hasGroups(): boolean {
+    return this.columns.some((col) => !!col.children?.length);
+  }
+
+  isGroupStart(col: DasarTableColumn): boolean {
+    return this.columns.some((group) => !!group.children?.length && group.children[0] === col);
+  }
+
+  onHeaderKeydown(event: Event, col: DasarTableColumn): void {
+    if (!col.sortable) return;
+    event.preventDefault();
+    this.onSort(col.key);
+  }
 
   get hasHeader(): boolean {
     return !!this.providedHeader;
@@ -324,6 +447,22 @@ export class DasarTable {
 
   getColHeaderClass(col: DasarTableColumn): ClassType {
     return col.headerClass || '';
+  }
+  isRowSelected(row: any, index: number): boolean {
+    return this.rowSelected === null ? false : Boolean(this.rowSelected(row, index));
+  }
+  isNumericColumn(col: DasarTableColumn): boolean {
+    return col.numeric === true;
+  }
+  isPrimaryColumn(col: DasarTableColumn): boolean {
+    const columns = this.leafColumns;
+    return col === (columns.find((column) => column.primary === true) ?? columns[0]);
+  }
+  columnAlign(col: DasarTableColumn): 'left' | 'center' | 'right' {
+    return col.align ?? (col.numeric === true ? 'right' : 'left');
+  }
+  getColCellLabel(col: DasarTableColumn): string {
+    return col.label ?? col.key;
   }
   getColHeaderStyle(col: DasarTableColumn): StyleType {
     return { ...(col.headerStyle as object) };
