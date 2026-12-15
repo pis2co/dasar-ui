@@ -164,11 +164,11 @@
     &:hover:not(:disabled) {
       background-color: var(
         --dasar-toggle-success-hover-bg,
-        var(--dasar-theme-success-hover-color)
+        color-mix(in srgb, var(--dasar-theme-success-color) 85%, #000)
       );
       border-color: var(
         --dasar-toggle-success-hover-border,
-        var(--dasar-theme-success-hover-color)
+        color-mix(in srgb, var(--dasar-theme-success-color) 85%, #000)
       );
       transition: all 0.2s ease-in-out;
     }
@@ -222,11 +222,11 @@
     &:hover:not(:disabled) {
       background-color: var(
         --dasar-toggle-warning-hover-bg,
-        var(--dasar-theme-warning-hover-color)
+        color-mix(in srgb, var(--dasar-theme-warning-color) 85%, #000)
       );
       border-color: var(
         --dasar-toggle-warning-hover-border,
-        var(--dasar-theme-warning-hover-color)
+        color-mix(in srgb, var(--dasar-theme-warning-color) 85%, #000)
       );
       transition: all 0.2s ease-in-out;
     }
@@ -278,8 +278,14 @@
     color: var(--dasar-toggle-danger-color, var(--dasar-theme-text-inverse-color));
 
     &:hover:not(:disabled) {
-      background-color: var(--dasar-toggle-danger-hover-bg, var(--dasar-theme-danger-hover-color));
-      border-color: var(--dasar-toggle-danger-hover-border, var(--dasar-theme-danger-hover-color));
+      background-color: var(
+        --dasar-toggle-danger-hover-bg,
+        color-mix(in srgb, var(--dasar-theme-danger-color) 85%, #000)
+      );
+      border-color: var(
+        --dasar-toggle-danger-hover-border,
+        color-mix(in srgb, var(--dasar-theme-danger-color) 85%, #000)
+      );
       transition: all 0.2s ease-in-out;
     }
 

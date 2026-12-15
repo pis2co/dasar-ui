@@ -1,18 +1,42 @@
 @if (loading) {
   <dasar-skeleton type="box" fullWidth animated [height]="minHeight" />
 } @else {
-  <dasar-card full-width [appearance]="appearance" [radius]="radius">
+  <dasar-card full-width [appearance]="appearance ?? 'outline'" [fluid]="fluid" [radius]="radius">
     <div class="dasar-summary-card" [ngClass]="containerClass" [ngStyle]="containerStyle"
          role="group" [attr.aria-label]="ariaLabel">
-      <span class="dasar-summary-card-accent" [style.--dasar-summary-card-accent-color]="accent"></span>
+      @if (hasAccentSlot) {
+        <div class="dasar-summary-card-accent-slot">
+          <ng-content select="[accent-slot]"></ng-content>
+        </div>
+      } @else {
+        <span class="dasar-summary-card-accent" [style.--dasar-summary-card-accent-color]="accent"></span>
+      }
       <div class="dasar-summary-card-label">
-        <strong class="dasar-summary-card-title">{{ title }}</strong>
-        <span class="dasar-summary-card-subtitle">{{ subtitle }}</span>
+        @if (hasTitleSlot) {
+          <ng-content select="[title-slot]"></ng-content>
+        } @else {
+          <strong class="dasar-summary-card-title">{{ title }}</strong>
+        }
+        @if (hasSubtitleSlot) {
+          <ng-content select="[subtitle-slot]"></ng-content>
+        } @else {
+          <span class="dasar-summary-card-subtitle">{{ subtitle }}</span>
+        }
       </div>
-      @if (iconName) {
+      @if (hasIconSlot) {
+        <div class="dasar-summary-card-icon">
+          <ng-content select="[icon-slot]"></ng-content>
+        </div>
+      } @else if (iconName) {
         <dasar-icon class="dasar-summary-card-icon" [name]="iconName" size="xl" aria-hidden="true" />
       }
-      <strong class="dasar-summary-card-value">{{ displayValue }}</strong>
+      @if (hasValueSlot) {
+        <div class="dasar-summary-card-value">
+          <ng-content select="[value-slot]"></ng-content>
+        </div>
+      } @else {
+        <strong class="dasar-summary-card-value">{{ displayValue }}</strong>
+      }
     </div>
   </dasar-card>
 }
