@@ -528,14 +528,14 @@ describe('DasarToggle styles with the design off', () => {
     expectWinner(
       button,
       'background-color',
-      'var(--dasar-toggle-danger-hover-bg, var(--dasar-theme-danger-hover-color))',
+      'var(--dasar-toggle-danger-hover-bg, color-mix(in srgb, var(--dasar-theme-danger-color) 85%, #000))',
       'the danger hover background',
       { states: ['hover'] },
     );
     expectWinner(
       button,
       'border-color',
-      'var(--dasar-toggle-danger-hover-border, var(--dasar-theme-danger-hover-color))',
+      'var(--dasar-toggle-danger-hover-border, color-mix(in srgb, var(--dasar-theme-danger-color) 85%, #000))',
       'the danger hover border',
       { states: ['hover'] },
     );
@@ -554,39 +554,39 @@ describe('DasarToggle styles with the design off', () => {
     });
   }
 
-  it('keeps reading the hover theme keys the styles already read', async () => {
+  it('keeps the current hover fallback chains', async () => {
     const fixture = await createToggle();
     const button = nativeButton(fixture);
     const reads: { variant: string; property: string; chain: string }[] = [
       {
         variant: 'success',
         property: 'background-color',
-        chain: 'var(--dasar-toggle-success-hover-bg, var(--dasar-theme-success-hover-color))',
+        chain: 'var(--dasar-toggle-success-hover-bg, color-mix(in srgb, var(--dasar-theme-success-color) 85%, #000))',
       },
       {
         variant: 'success',
         property: 'border-color',
-        chain: 'var(--dasar-toggle-success-hover-border, var(--dasar-theme-success-hover-color))',
+        chain: 'var(--dasar-toggle-success-hover-border, color-mix(in srgb, var(--dasar-theme-success-color) 85%, #000))',
       },
       {
         variant: 'warning',
         property: 'background-color',
-        chain: 'var(--dasar-toggle-warning-hover-bg, var(--dasar-theme-warning-hover-color))',
+        chain: 'var(--dasar-toggle-warning-hover-bg, color-mix(in srgb, var(--dasar-theme-warning-color) 85%, #000))',
       },
       {
         variant: 'warning',
         property: 'border-color',
-        chain: 'var(--dasar-toggle-warning-hover-border, var(--dasar-theme-warning-hover-color))',
+        chain: 'var(--dasar-toggle-warning-hover-border, color-mix(in srgb, var(--dasar-theme-warning-color) 85%, #000))',
       },
       {
         variant: 'danger',
         property: 'background-color',
-        chain: 'var(--dasar-toggle-danger-hover-bg, var(--dasar-theme-danger-hover-color))',
+        chain: 'var(--dasar-toggle-danger-hover-bg, color-mix(in srgb, var(--dasar-theme-danger-color) 85%, #000))',
       },
       {
         variant: 'danger',
         property: 'border-color',
-        chain: 'var(--dasar-toggle-danger-hover-border, var(--dasar-theme-danger-hover-color))',
+        chain: 'var(--dasar-toggle-danger-hover-border, color-mix(in srgb, var(--dasar-theme-danger-color) 85%, #000))',
       },
       {
         variant: 'secondary',
