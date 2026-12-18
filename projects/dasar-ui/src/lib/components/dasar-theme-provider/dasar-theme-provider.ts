@@ -117,7 +117,7 @@ export const defaultDarkCommonTokens: DasarThemeCommon = {
         margin: 0;
       }
       .dasar-theme-wrapper {
-        background-color: var(--dasar-theme-bg-window-color);
+        background-color: transparent;
         font-weight: var(--dasar-font-weight-regular);
         line-height: var(--dasar-line-height-normal);
         font-size: var(--dasar-font-size-base);
