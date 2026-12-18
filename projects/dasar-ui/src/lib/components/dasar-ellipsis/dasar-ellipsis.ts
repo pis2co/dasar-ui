@@ -57,9 +57,8 @@ export class DasarEllipsis implements AfterViewInit, OnChanges, OnDestroy {
   }
 
   focusContent(): void {
-    if (this.truncated && !this.tooltipDisabled) {
-      this.content?.nativeElement.focus();
-    }
+    if (!this.underline || !this.truncated || this.tooltipDisabled) return;
+    this.content?.nativeElement.focus();
   }
 
   private scheduleMeasurement(): void {

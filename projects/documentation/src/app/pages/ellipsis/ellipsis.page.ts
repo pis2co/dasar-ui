@@ -89,7 +89,7 @@ export class EllipsisDocPage {
       name: 'underline',
       type: 'boolean',
       defaultValue: 'false',
-      description: 'Draws a dotted underline in the secondary text color when cut',
+      description: 'Draws a dotted underline when cut and turns on tap and keyboard focus for the tooltip',
     },
     {
       name: 'tooltip-placement',

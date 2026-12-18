@@ -1,6 +1,6 @@
 <docs-layout
   title="Ellipsis"
-  description="Text that is cut with an ellipsis when it does not fit, with the full text in a tooltip on hover, focus or tap"
+  description="Text that is cut with an ellipsis when it does not fit, with the full text in a tooltip on hover, and on focus or tap when underline is on"
   [apiData]="apiProps"
 >
   <section class="doc-overview" data-doc-section="How it works" aria-labelledby="ellipsis-how">
@@ -14,7 +14,7 @@
         <dt>Import</dt>
         <dd><code>DasarEllipsisComponent</code> from <code>dasar-ui</code></dd>
       </dl>
-      <p>The tooltip only opens when the text is really cut, the cut text is focusable for keyboard and touch users, and the full text stays in the page for screen readers</p>
+      <p>The tooltip opens on hover when the text is really cut. With underline on, the cut text is also focusable so keyboard and touch users can open it, and the full text stays in the page for screen readers</p>
     </doc-note>
     <doc-note title="How to use it" icon="list-numbers">
       <p lead>Set the text and let the container width or optional inputs control the cut</p>

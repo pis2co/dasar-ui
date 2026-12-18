@@ -7,7 +7,8 @@
   [dasarTooltip]="text"
   [dasarTooltipPlacement]="placement"
   [dasarTooltipDisabled]="!truncated || tooltipDisabled"
-  [attr.tabindex]="truncated && !tooltipDisabled ? 0 : null"
+  [attr.data-dasar-tooltip-tap-off]="underline ? null : ''"
+  [attr.tabindex]="underline && truncated && !tooltipDisabled ? 0 : null"
   [attr.aria-label]="characterTruncated ? text : null"
   (click)="focusContent()"
 >{{ displayText }}</span>
