@@ -13,6 +13,7 @@ import { ButtonStateExample } from './examples/state/button-state.example';
 import { ButtonIconExample } from './examples/icon/button-icon.example';
 import { ButtonPressedExample } from './examples/pressed/button-pressed.example';
 import { ButtonAriaExample } from './examples/aria/button-aria.example';
+import { ButtonTooltipExample } from './examples/tooltip/button-tooltip.example';
 
 const fluidBorderlessHtml = getDocsContent('projects/documentation/src/app/pages/button/examples/fluid-borderless/button-fluid-borderless.example.html');
 const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/button/examples/fluid-borderless/button-fluid-borderless.example.ts');
@@ -65,6 +66,8 @@ const pressedHtml = getDocsContent('projects/documentation/src/app/pages/button/
 // prettier-ignore
 // @ts-ignore - raw example
 const pressedTs = getDocsContent('projects/documentation/src/app/pages/button/examples/pressed/button-pressed.example.ts');
+const tooltipHtml = getDocsContent('projects/documentation/src/app/pages/button/examples/tooltip/button-tooltip.example.html');
+const tooltipTs = getDocsContent('projects/documentation/src/app/pages/button/examples/tooltip/button-tooltip.example.ts');
 
 import { DocNoteComponent } from '../../components/doc-note.component';
 import { DasarAlertComponent } from 'dasar-ui';
@@ -85,6 +88,7 @@ import { DasarAlertComponent } from 'dasar-ui';
     ButtonStateExample,
     ButtonPressedExample,
     ButtonAriaExample,
+    ButtonTooltipExample,
   ],
   templateUrl: './button.page.html',
   selector: 'app-button-page',
@@ -110,6 +114,8 @@ export class ButtonDocPage {
   protected pressedTs = pressedTs;
   protected ariaHtml = ariaHtml;
   protected ariaTs = ariaTs;
+  protected tooltipHtml = tooltipHtml;
+  protected tooltipTs = tooltipTs;
   protected readonly apiProps: DocApiProperty[] = [
     {
       name: 'aria-pressed',
@@ -232,6 +238,18 @@ export class ButtonDocPage {
       type: 'boolean | string | undefined',
       defaultValue: 'undefined',
       description: 'Current item marker. Unset renders no attribute',
+    },
+    {
+      name: 'tooltip',
+      type: 'string | TemplateRef<any>',
+      defaultValue: '\'\'',
+      description: 'Shorthand for the tooltip directive, also used as aria-label on icon-only buttons when aria-label is unset',
+    },
+    {
+      name: 'tooltip-placement',
+      type: 'DasarTooltipPlacementType',
+      defaultValue: '\'top\'',
+      description: 'Placement of the tooltip relative to the button',
     },
     {
       name: 'theme tokens',

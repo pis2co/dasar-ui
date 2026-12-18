@@ -115,6 +115,12 @@ export const routes: Routes = [
     title: 'Placeholder Docs | Dasar UI',
   },
   {
+    path: 'components/ellipsis',
+    loadComponent: () =>
+      import('../pages/ellipsis/ellipsis.page').then((m) => m.EllipsisDocPage),
+    title: 'Ellipsis Docs | Dasar UI',
+  },
+  {
     path: 'components/summary-card',
     loadComponent: () =>
       import('../pages/summary-card/summary-card.page').then((m) => m.SummaryCardDocPage),

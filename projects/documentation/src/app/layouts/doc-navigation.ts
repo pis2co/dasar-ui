@@ -57,6 +57,7 @@ export const DOC_NAVIGATION: DocNavGroup[] = [
       { label: 'Card', route: '/components/card' },
       { label: 'Summary Card', route: '/components/summary-card' },
       { label: 'Placeholder', route: '/components/placeholder' },
+      { label: 'Ellipsis', route: '/components/ellipsis' },
       { label: 'Modal', route: '/components/modal' },
       { label: 'Drawer', route: '/components/drawer' },
       { label: 'Overlay', route: '/components/overlay' },

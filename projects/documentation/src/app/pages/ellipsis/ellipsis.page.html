@@ -1,0 +1,88 @@
+<docs-layout
+  title="Ellipsis"
+  description="Text that is cut with an ellipsis when it does not fit, with the full text in a tooltip on hover, focus or tap"
+  [apiData]="apiProps"
+>
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="ellipsis-how">
+    <h2 id="ellipsis-how">How it works</h2>
+    <p>Use ellipsis for ids, emails or long names in table cells and narrow containers</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>Ellipsis cuts overflowing text with an ellipsis and shows the full text in a tooltip</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-ellipsis</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarEllipsisComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>The tooltip only opens when the text is really cut, the cut text is focusable for keyboard and touch users, and the full text stays in the page for screen readers</p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Set the text and let the container width or optional inputs control the cut</p>
+      <ol>
+        <li>Import <code>DasarEllipsisComponent</code> and add it to the imports of your standalone component</li>
+        <li>Set <code>text</code> to the full string</li>
+        <li>Optionally set <code>lines</code>, <code>max-chars</code>, <code>underline</code> or <code>tooltip-placement</code></li>
+      </ol>
+    </doc-note>
+  </section>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: defaultHtml },
+      { label: 'TypeScript', lang: 'typescript', value: defaultTs },
+    ]"
+    title="Default"
+  >
+    <app-ellipsis-default-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: linesHtml },
+      { label: 'TypeScript', lang: 'typescript', value: linesTs },
+    ]"
+    title="Multiple lines"
+  >
+    <app-ellipsis-lines-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: maxCharsHtml },
+      { label: 'TypeScript', lang: 'typescript', value: maxCharsTs },
+    ]"
+    title="Character limit"
+  >
+    <app-ellipsis-max-chars-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: underlineHtml },
+      { label: 'TypeScript', lang: 'typescript', value: underlineTs },
+    ]"
+    title="Underline"
+  >
+    <app-ellipsis-underline-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: placementHtml },
+      { label: 'TypeScript', lang: 'typescript', value: placementTs },
+    ]"
+    title="Placement"
+  >
+    <app-ellipsis-placement-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: shortHtml },
+      { label: 'TypeScript', lang: 'typescript', value: shortTs },
+    ]"
+    title="Short text"
+  >
+    <app-ellipsis-short-example />
+  </doc-example-component>
+</docs-layout>

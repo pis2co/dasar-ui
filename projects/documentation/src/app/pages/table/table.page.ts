@@ -13,6 +13,7 @@ import { TableCustomBodyExample } from './examples/custom-body/table-custom-body
 import { TableInlineEditExample } from './examples/inline-edit/table-inline-edit.example';
 import { TablePaginationExample } from './examples/pagination/table-pagination.example';
 import { TableSortingExample } from './examples/sorting/table-sorting.example';
+import { TableEllipsisExample } from './examples/ellipsis/table-ellipsis.example';
 import { TableGroupedColumnsExample } from './examples/grouped-columns/table-grouped-columns.example';
 import { TableMobileStatesExample } from './examples/mobile-states/table-mobile-states.example';
 import { TableCellBadgeExample } from './examples/cell-badge/table-cell-badge.example';
@@ -41,6 +42,8 @@ const paginationHtml = getDocsContent('projects/documentation/src/app/pages/tabl
 const paginationTs = getDocsContent('projects/documentation/src/app/pages/table/examples/pagination/table-pagination.example.ts');
 const sortingHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/sorting/table-sorting.example.html');
 const sortingTs = getDocsContent('projects/documentation/src/app/pages/table/examples/sorting/table-sorting.example.ts');
+const ellipsisHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/ellipsis/table-ellipsis.example.html');
+const ellipsisTs = getDocsContent('projects/documentation/src/app/pages/table/examples/ellipsis/table-ellipsis.example.ts');
 const groupedColumnsHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/grouped-columns/table-grouped-columns.example.html');
 const groupedColumnsTs = getDocsContent('projects/documentation/src/app/pages/table/examples/grouped-columns/table-grouped-columns.example.ts');
 const mobileStatesHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-states/table-mobile-states.example.html');
@@ -119,6 +122,7 @@ const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/t
     TableEmptyExample,
     TablePaginationExample,
     TableSortingExample,
+    TableEllipsisExample,
     TableGroupedColumnsExample,
     TableMobileStatesExample,
     TableCustomSizesExample,
@@ -151,6 +155,8 @@ export class TableDocPage {
   protected paginationTs = paginationTs;
   protected sortingHtml = sortingHtml;
   protected sortingTs = sortingTs;
+  protected ellipsisHtml = ellipsisHtml;
+  protected ellipsisTs = ellipsisTs;
   protected groupedColumnsHtml = groupedColumnsHtml;
   protected groupedColumnsTs = groupedColumnsTs;
   protected mobileStatesHtml = mobileStatesHtml;
