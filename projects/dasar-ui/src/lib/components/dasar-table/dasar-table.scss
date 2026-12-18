@@ -70,6 +70,7 @@
     border: 1px solid var(--dasar-table-filled-border, transparent);
 
     .dasar-table-native tbody tr.dasar-table-row {
+      --_sticky-row-bg: var(--dasar-table-filled-row-background, var(--dasar-theme-bg-surface-color));
       border-bottom: 1px solid
         var(--dasar-table-filled-row-border, var(--dasar-theme-bg-default-color));
       background-color: var(
@@ -227,6 +228,7 @@
 
   tbody {
     tr.dasar-table-row {
+      --_sticky-row-bg: transparent;
       border-bottom: 1px solid var(--dasar-table-row-border, var(--dasar-theme-border-subtle-color));
       transition:
         background-color 0.2s ease,
@@ -249,6 +251,7 @@
   }
 
   &.hoverable tbody tr.dasar-table-row:not(.state-row):hover {
+    --_sticky-row-bg: var(--dasar-table-row-hover-background, var(--dasar-theme-primary-surface-color));
     background-color: var(
       --dasar-table-row-hover-background,
       var(--dasar-theme-primary-surface-color)
@@ -262,14 +265,17 @@
   }
 
   &.striped tbody tr.dasar-table-row:nth-child(odd) {
+    --_sticky-row-bg: transparent;
     background-color: transparent;
   }
 
   &.striped tbody tr.dasar-table-row:nth-child(even) {
+    --_sticky-row-bg: var(--dasar-table-stripe-background, var(--dasar-theme-bg-hover-color));
     background-color: var(--dasar-table-stripe-background, var(--dasar-theme-bg-hover-color));
   }
 
   &.striped.hoverable tbody tr.dasar-table-row:not(.state-row):hover {
+    --_sticky-row-bg: var(--dasar-table-row-hover-background, var(--dasar-theme-primary-surface-color));
     background-color: var(
       --dasar-table-row-hover-background,
       var(--dasar-theme-primary-surface-color)
@@ -279,6 +285,7 @@
   &.hoverable tbody tr.dasar-table-row.selected:not(.state-row):hover,
   &.striped tbody tr.dasar-table-row.selected:nth-child(n),
   tbody tr.dasar-table-row.selected {
+    --_sticky-row-bg: var(--dasar-table-row-selected-background, var(--dasar-theme-primary-surface-color));
     background-color: var(--dasar-table-row-selected-background, var(--dasar-theme-primary-surface-color));
 
     td:first-child {
@@ -329,7 +336,9 @@
       position: sticky;
       left: 0;
       z-index: 2;
-      background-color: var(--dasar-table-sticky-background, var(--dasar-theme-bg-surface-color));
+      background: linear-gradient(var(--_sticky-row-bg), var(--_sticky-row-bg)),
+        linear-gradient(var(--dasar-table-sticky-background, transparent), var(--dasar-table-sticky-background, transparent))
+        var(--dasar-theme-bg-surface-color);
       box-shadow: var(--dasar-table-sticky-column-shadow, 2px 0 4px -2px rgba(0, 0, 0, 0.18));
     }
 
@@ -347,17 +356,17 @@
     }
 
     .striped tbody tr.dasar-table-row:nth-child(even) > td:first-child {
-      background-color: var(--dasar-table-stripe-background, var(--dasar-theme-bg-hover-color));
+      --_sticky-row-bg: var(--dasar-table-stripe-background, var(--dasar-theme-bg-hover-color));
     }
 
     .hoverable tbody tr.dasar-table-row:not(.state-row):hover > td:first-child {
-      background-color: var(--dasar-table-row-hover-background, var(--dasar-theme-primary-surface-color));
+      --_sticky-row-bg: var(--dasar-table-row-hover-background, var(--dasar-theme-primary-surface-color));
     }
 
     .dasar-table-native tbody tr.dasar-table-row.selected > td:first-child,
     .hoverable tbody tr.dasar-table-row.selected:not(.state-row):hover > td:first-child,
     .striped tbody tr.dasar-table-row.selected:nth-child(n) > td:first-child {
-      background-color: var(--dasar-table-row-selected-background, var(--dasar-theme-primary-surface-color));
+      --_sticky-row-bg: var(--dasar-table-row-selected-background, var(--dasar-theme-primary-surface-color));
       box-shadow: inset var(--dasar-table-row-selected-indicator-width, 3px) 0 0 0
         var(--dasar-table-row-selected-indicator-color, var(--dasar-theme-primary-color)),
         var(--dasar-table-sticky-column-shadow, 2px 0 4px -2px rgba(0, 0, 0, 0.18));
@@ -383,6 +392,15 @@
       border: 0;
       font-variant-numeric: tabular-nums;
     }
+  }
+}
+
+.dasar-table-container.sticky-first-column .dasar-table-native {
+  // Separate borders keep sticky cell painting attached to the pinned cell
+  border-collapse: separate;
+
+  tbody tr.dasar-table-row > td {
+    border-bottom: inherit;
   }
 }
 
@@ -721,7 +739,7 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
       display: block;
       min-width: 0;
       width: 100%;
-      background-color: var(--dasar-table-mobile-surface, var(--dasar-theme-bg-default-color));
+      background-color: var(--dasar-table-expanded-row-background, transparent);
     }
 
     .dasar-table-native tr.dasar-table-expanded-row td.expanded-cell {
@@ -752,11 +770,17 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
 
 @media (max-width: 767.98px) {
   .dasar-table-container.responsive-scroll .dasar-table-native {
+    border-collapse: separate;
+
+    tbody tr.dasar-table-row > td {
+      border-bottom: inherit;
+    }
+
     thead tr:not(.child-header-row) th:first-child:not(.group-header):not(.expand-col-header),
     thead tr:not(.child-header-row) th.expand-col-header:first-child + th:not(.group-header),
     thead .child-header-row th.first-leaf-header {
       position: sticky;
-      left: var(--dasar-space-0);
+      left: var(--dasar-space-0, 0);
       z-index: 4;
       background-color: var(--_head-bg);
       color: var(--_head-color);
@@ -773,10 +797,12 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
     &:not(:has(> td.mobile-title)) > td:first-child:not(.expand-col-cell),
     &:not(:has(> td.mobile-title)) > td.expand-col-cell:first-child + td {
       position: sticky;
-      left: var(--dasar-space-0);
+      left: var(--dasar-space-0, 0);
       z-index: 1;
       border-right: 1px solid var(--dasar-theme-border-strong-color);
-      background-color: var(--dasar-table-sticky-background, var(--dasar-theme-bg-surface-color));
+      background: linear-gradient(var(--_sticky-row-bg), var(--_sticky-row-bg)),
+        linear-gradient(var(--dasar-table-sticky-background, transparent), var(--dasar-table-sticky-background, transparent))
+        var(--dasar-theme-bg-surface-color);
     }
   }
 
