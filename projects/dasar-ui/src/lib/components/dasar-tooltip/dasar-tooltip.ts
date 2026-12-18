@@ -22,7 +22,7 @@ import { parseClassesToArray, resolveThemeDefault } from '../../utils/common';
 import { DasarThemeService } from '../../services/theme.service';
 
 export type DasarTooltipPlacementType = 'top' | 'bottom' | 'left' | 'right';
-export type DasarTooltipAppearanceType = 'solid' | 'elevated';
+export type DasarTooltipAppearanceType = 'elevated' | 'borderless';
 
 export interface DasarTooltipConfig {
   placement?: DasarTooltipPlacementType;
@@ -50,7 +50,7 @@ export interface DasarTooltipContextPayload {
   styleUrls: ['./dasar-tooltip.scss'],
   template: `
     <div
-      class="dasar-tooltip-content appearance-{{ payload()?.appearance || 'solid' }}"
+      class="dasar-tooltip-content appearance-{{ payload()?.appearance || 'elevated' }}"
       [ngClass]="classes"
       [ngStyle]="payload()?.contentStyle || null"
     >
@@ -85,6 +85,9 @@ export class DasarTooltipContent {
 @Directive({
   selector: '[dasarTooltip]',
   standalone: true,
+  host: {
+    '(pointerdown)': 'onPointerDown($event)',
+  },
   hostDirectives: [
     {
       directive: NgpTooltipTrigger,
@@ -106,7 +109,7 @@ export class DasarTooltip {
   private _appearance: DasarTooltipAppearanceType = resolveThemeDefault(
     'tooltip',
     'appearance',
-    'solid',
+    'elevated',
     this.themeProvider,
     this.themeService,
   );
@@ -199,7 +202,29 @@ export class DasarTooltip {
 
   constructor() {
     this.triggerState().setTooltip(DasarTooltipContent);
+    // Host padding keeps the token gap in the overlay's measured bounds
+    this.triggerState().setOffset(0);
     this.updatePayload();
+  }
+
+  protected onPointerDown(event: PointerEvent): void {
+    // A trigger can opt out of the touch toggle
+    if ((event.currentTarget as Element).hasAttribute('data-dasar-tooltip-tap-off')) {
+      return;
+    }
+
+    const state = this.triggerState();
+    if (event.pointerType !== 'touch' || state.disabled()) {
+      return;
+    }
+
+    // Suppress compatibility mouse events and focus so a tap toggles only once
+    event.preventDefault();
+    if (state.open()) {
+      state.hide();
+    } else {
+      state.show();
+    }
   }
 
   private updatePayload(): void {

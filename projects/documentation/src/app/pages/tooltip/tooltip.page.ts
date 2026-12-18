@@ -84,9 +84,9 @@ export class TooltipDocPage {
     },
     {
       name: 'dasarTooltipAppearance',
-      type: "'solid' | 'elevated'",
-      defaultValue: "'solid'",
-      description: 'Visual appearance style of the tooltip bubble.',
+      type: "'elevated' | 'borderless'",
+      defaultValue: "'elevated'",
+      description: 'Elevated has a hairline border and shadow. Borderless has no border or shadow',
     },
     {
       name: 'dasarTooltipClass',

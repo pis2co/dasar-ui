@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.appearance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--dasar-space-64)), 1fr));
+  gap: var(--dasar-ds-space-24);
+}
+
+dasar-theme-provider {
+  min-width: 0;
+}
+
+.appearance-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: var(--dasar-ds-space-16);
+  padding: var(--dasar-ds-space-24);
+  border-radius: var(--dasar-ds-radius-16);
+  background: var(--dasar-theme-bg-default-color);
+  color: var(--dasar-theme-text-primary-color);
+}
+
+h3 {
+  margin: 0;
+  font-size: var(--dasar-font-size-base);
+  font-weight: var(--dasar-font-weight-semibold);
+  line-height: var(--dasar-line-height-normal);
+}
+
+.appearance-triggers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dasar-ds-space-8);
+}

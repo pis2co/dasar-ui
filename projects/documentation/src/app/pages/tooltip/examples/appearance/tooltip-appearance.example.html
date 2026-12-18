@@ -1,12 +1,41 @@
-<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
-  <dasar-button [dasarTooltip]="'Solid tooltip (default)'" [dasarTooltipAppearance]="'solid'">
-    Solid Appearance
-  </dasar-button>
+<div class="appearance-grid">
+  <dasar-theme-provider mode="light">
+    <section class="appearance-card" aria-label="Light theme tooltips">
+      <h3>Light theme</h3>
+      <div class="appearance-triggers">
+        <dasar-button
+          dasarTooltip="Elevated tooltip with a hairline border and shadow"
+          dasarTooltipAppearance="elevated"
+        >
+          Elevated
+        </dasar-button>
+        <dasar-button
+          dasarTooltip="Borderless tooltip without a border or shadow"
+          dasarTooltipAppearance="borderless"
+        >
+          Borderless
+        </dasar-button>
+      </div>
+    </section>
+  </dasar-theme-provider>
 
-  <dasar-button
-    [dasarTooltip]="'Elevated tooltip with shadow'"
-    [dasarTooltipAppearance]="'elevated'"
-  >
-    Elevated Appearance
-  </dasar-button>
+  <dasar-theme-provider mode="dark">
+    <section class="appearance-card" aria-label="Dark theme tooltips">
+      <h3>Dark theme</h3>
+      <div class="appearance-triggers">
+        <dasar-button
+          dasarTooltip="Elevated tooltip with a hairline border and shadow"
+          dasarTooltipAppearance="elevated"
+        >
+          Elevated
+        </dasar-button>
+        <dasar-button
+          dasarTooltip="Borderless tooltip without a border or shadow"
+          dasarTooltipAppearance="borderless"
+        >
+          Borderless
+        </dasar-button>
+      </div>
+    </section>
+  </dasar-theme-provider>
 </div>

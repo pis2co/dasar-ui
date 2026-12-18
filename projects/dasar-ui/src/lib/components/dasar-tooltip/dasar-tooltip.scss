@@ -1,37 +1,124 @@
 @use '../../styles/theme.scss' as *;
 
-.dasar-tooltip-content {
-  position: absolute;
+dasar-tooltip-content {
+  display: block;
+  width: max-content;
+  max-width: calc(100vw - var(--dasar-space-6));
   box-sizing: border-box;
   font-family: inherit;
-  font-size: var(--dasar-tooltip-font-size, var(--dasar-font-size-xs));
+  font-size: var(--dasar-tooltip-font-size, var(--dasar-font-size-sm));
+  z-index: var(--dasar-tooltip-z-index, 1070);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dasar-tooltip-exit-duration, var(--dasar-ds-duration-150)) ease;
+
+  &[data-enter] {
+    opacity: 1;
+    transition-duration: var(--dasar-tooltip-enter-duration, var(--dasar-ds-duration-250));
+  }
+
+  &[data-exit] {
+    opacity: 0;
+  }
+
+  &[data-placement^='top'] {
+    padding-bottom: var(--dasar-tooltip-gap, var(--dasar-space-base));
+  }
+
+  &[data-placement^='bottom'] {
+    padding-top: var(--dasar-tooltip-gap, var(--dasar-space-base));
+  }
+
+  &[data-placement^='left'] {
+    padding-right: var(--dasar-tooltip-gap, var(--dasar-space-base));
+  }
+
+  &[data-placement^='right'] {
+    padding-left: var(--dasar-tooltip-gap, var(--dasar-space-base));
+  }
+}
+
+.dasar-tooltip-content {
+  position: relative;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--dasar-tooltip-font-weight, var(--dasar-font-weight-medium));
   line-height: var(--dasar-tooltip-line-height, var(--dasar-line-height-tight));
-  padding: var(--dasar-tooltip-padding, var(--dasar-space-1) var(--dasar-space-base));
-  border-radius: var(--dasar-tooltip-radius, var(--dasar-radius-sm));
-  max-width: var(--dasar-tooltip-max-width, 240px);
+  padding: var(--dasar-tooltip-padding, var(--dasar-space-base) var(--dasar-space-3));
+  border-radius: var(--dasar-tooltip-radius, var(--dasar-radius-md));
+  max-width: min(var(--dasar-tooltip-max-width, 240px), calc(100vw - var(--dasar-space-6)));
   z-index: var(--dasar-tooltip-z-index, 1070);
   pointer-events: none;
   white-space: normal;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 
-  &.appearance-solid {
-    background-color: var(--dasar-tooltip-bg, var(--dasar-theme-text-primary-color));
-    color: var(--dasar-tooltip-color, var(--dasar-theme-text-inverse-color));
-    box-shadow: var(
-      --dasar-tooltip-shadow,
-      0 4px 6px -1px rgba(0, 0, 0, 0.1),
-      0 2px 4px -2px rgba(0, 0, 0, 0.1)
-    );
+  &::after {
+    content: '';
+    position: absolute;
+    box-sizing: border-box;
+    width: var(--dasar-tooltip-arrow-size, var(--dasar-space-base));
+    height: var(--dasar-tooltip-arrow-size, var(--dasar-space-base));
+    background-color: inherit;
+    transform: translate(-50%, -50%) rotate(45deg);
+    border: 0;
+  }
+
+  &.appearance-borderless {
+    background-color: var(--dasar-tooltip-borderless-bg, var(--dasar-theme-text-primary-color));
+    color: var(--dasar-tooltip-borderless-fg, var(--dasar-theme-text-inverse-color));
+    border: 0;
+    box-shadow: none;
   }
 
   &.appearance-elevated {
     background-color: var(--dasar-tooltip-elevated-bg, var(--dasar-theme-bg-surface-color));
-    color: var(--dasar-tooltip-elevated-color, var(--dasar-theme-text-primary-color));
+    color: var(--dasar-tooltip-elevated-fg, var(--dasar-tooltip-elevated-color, var(--dasar-theme-text-primary-color)));
     border: 1px solid var(--dasar-tooltip-elevated-border, var(--dasar-theme-border-strong-color));
     box-shadow: var(
       --dasar-tooltip-elevated-shadow,
       0 10px 15px -3px rgba(0, 0, 0, 0.1),
       0 4px 6px -4px rgba(0, 0, 0, 0.05)
     );
+
+    &::after {
+      border-color: var(--dasar-tooltip-elevated-border, var(--dasar-theme-border-strong-color));
+      border-style: solid;
+    }
+  }
+}
+
+dasar-tooltip-content[data-placement^='top'] .dasar-tooltip-content::after {
+  top: 100%;
+  left: 50%;
+  border-width: 0 1px 1px 0;
+}
+
+dasar-tooltip-content[data-placement^='bottom'] .dasar-tooltip-content::after {
+  top: 0;
+  left: 50%;
+  border-width: 1px 0 0 1px;
+}
+
+dasar-tooltip-content[data-placement^='left'] .dasar-tooltip-content::after {
+  top: 50%;
+  left: 100%;
+  border-width: 1px 1px 0 0;
+}
+
+dasar-tooltip-content[data-placement^='right'] .dasar-tooltip-content::after {
+  top: 50%;
+  left: 0;
+  border-width: 0 0 1px 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dasar-tooltip-content {
+    opacity: 1;
+    transition: none;
+
+    &[data-enter] {
+      transition: none;
+    }
   }
 }

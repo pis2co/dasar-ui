@@ -44,7 +44,7 @@ class TestHostComponent {
   disabled = signal<boolean>(false);
   showDelay = signal<number>(0);
   hideDelay = signal<number>(0);
-  appearance = signal<DasarTooltipAppearanceType>('solid');
+  appearance = signal<DasarTooltipAppearanceType>('elevated');
   customClass = signal<any>(null);
   customStyle = signal<any>(null);
 }
@@ -95,7 +95,7 @@ describe('DasarTooltip Directive', () => {
     const tooltipEl = document.querySelector('.dasar-tooltip-content');
     expect(tooltipEl).toBeTruthy();
     expect(tooltipEl?.textContent?.trim()).toContain('Help text');
-    expect(tooltipEl?.classList.contains('appearance-solid')).toBe(true);
+    expect(tooltipEl?.classList.contains('appearance-elevated')).toBe(true);
 
     triggerEl.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
     fixture.detectChanges();
