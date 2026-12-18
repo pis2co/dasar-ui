@@ -22,7 +22,7 @@
         @if ((itemTabs()[model.name] ?? 0) === 0) {
         @if (model.kind === 'interface') {
           <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="model.name + ' fields'">
-            <dasar-table [columns]="columns" [data]="model.fields" [containerStyle]="{ 'box-sizing': 'border-box', 'min-width': '0', 'max-width': '100%' }" responsive="scroll" appearance="outline" fluid>
+            <dasar-table [columns]="columns" [data]="model.fields" [container-style]="{ 'box-sizing': 'border-box', 'min-width': '0', 'max-width': '100%' }" responsive="scroll" appearance="outline" fluid>
               <ng-template cell-slot="name" let-value><code>{{ value }}</code></ng-template>
               <ng-template cell-slot="type" let-value><code>{{ value }}</code></ng-template>
               <ng-template cell-slot="optional" let-value>{{ value ? 'No' : 'Yes' }}</ng-template>

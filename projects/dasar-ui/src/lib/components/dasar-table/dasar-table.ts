@@ -299,7 +299,7 @@ export class DasarTable implements OnDestroy {
     this.themeProvider,
     this.themeService,
   );
-  @Input() containerClass = resolveThemeDefault(
+  @Input({ alias: 'container-class' }) containerClass = resolveThemeDefault(
     'table',
     'containerClass',
     '',
@@ -341,7 +341,7 @@ export class DasarTable implements OnDestroy {
     this.themeProvider,
     this.themeService,
   );
-  @Input() containerStyle = resolveThemeDefault(
+  @Input({ alias: 'container-style' }) containerStyle = resolveThemeDefault(
     'table',
     'containerStyle',
     null,
