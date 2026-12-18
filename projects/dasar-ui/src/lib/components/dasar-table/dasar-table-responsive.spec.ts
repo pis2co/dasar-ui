@@ -104,7 +104,7 @@ describe('DasarTable responsive and touch targets', () => {
 
   it('defines stacked label grids and token touch heights in mobile styles', () => {
     const styles = mobileStyles();
-    for (const rule of ['.responsive-stack', 'attr(data-label)', 'display: grid', 'minmax(0, 40%)',
+    for (const rule of ['.responsive-stack', 'attr(data-label)', 'display: grid', 'grid-template-columns: minmax(0, 1fr) auto',
       'min-height: var(--dasar-table-touch-target, 40px)']) {
       expect(styles).toContain(rule);
     }
