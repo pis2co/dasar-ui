@@ -19,7 +19,6 @@
     [type]="type"
     [attr.aria-label]="resolvedAriaLabel"
     [attr.aria-labelledby]="ariaLabelledBy ?? null"
-    [attr.aria-describedby]="ariaDescribedBy ?? null"
     [attr.aria-expanded]="ariaExpanded ?? null"
     [attr.aria-controls]="ariaControls ?? null"
     [attr.aria-haspopup]="ariaHasPopup ?? null"
@@ -28,6 +27,7 @@
     [dasarTooltip]="tooltip"
     [dasarTooltipPlacement]="tooltipPlacement"
     [dasarTooltipDisabled]="!tooltip"
+    [dasarButtonDescription]="ariaDescribedBy"
   >
     <ng-container *ngTemplateOutlet="content"></ng-container>
   </button>

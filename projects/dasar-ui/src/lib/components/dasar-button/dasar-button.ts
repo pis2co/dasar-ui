@@ -5,7 +5,10 @@ import {
   HostBinding,
   TemplateRef,
   Component,
+  Directive,
+  ElementRef,
   inject,
+  input,
   signal,
   Input,
 } from '@angular/core';
@@ -15,7 +18,28 @@ import { parseClassesToArray, resolveThemeDefault } from '../../utils/common';
 import { DasarThemeService } from '../../services/theme.service';
 import { CommonModule } from '@angular/common';
 import { NgpButton } from 'ng-primitives/button';
+import { attrBinding } from 'ng-primitives/state';
+import { injectTooltipTriggerState } from 'ng-primitives/tooltip';
 import { DasarTooltip, DasarTooltipPlacementType } from '../dasar-tooltip/dasar-tooltip';
+
+// Exported only because the library build requires it, not part of the public API
+@Directive({ selector: '[dasarButtonDescription]' })
+export class DasarButtonDescription {
+  readonly description = input<string | undefined>(undefined, { alias: 'dasarButtonDescription' });
+  private readonly trigger = injectTooltipTriggerState();
+
+  constructor() {
+    // Register after the tooltip binding so it cannot erase the supplied description
+    attrBinding(inject(ElementRef), 'aria-describedby', () => {
+      const state = this.trigger();
+      const overlayDescription = state.overlay()?.ariaDescribedBy();
+      const tooltipId = !state.disabled() && state.open()
+        ? overlayDescription
+        : undefined;
+      return [this.description(), tooltipId].filter(Boolean).join(' ') || null;
+    });
+  }
+}
 
 export type DasarButtonSizeType = Extract<ScaleAttributeType, 'xs' | 'sm' | 'md' | 'lg' | 'xl'>;
 export type DasarButtonVariantType =
@@ -43,7 +67,7 @@ export interface DasarButtonConfig {
   styleUrls: ['./dasar-button.scss'],
   templateUrl: './dasar-button.html',
   selector: 'dasar-button',
-  imports: [CommonModule, NgpButton, DasarTooltip],
+  imports: [CommonModule, NgpButton, DasarTooltip, DasarButtonDescription],
 })
 export class DasarButton {
   private themeProvider = inject(DASAR_THEME_PROVIDER, { optional: true });
