@@ -3,6 +3,7 @@ import {
   ViewEncapsulation,
   booleanAttribute,
   HostBinding,
+  TemplateRef,
   Component,
   inject,
   signal,
@@ -14,6 +15,7 @@ import { parseClassesToArray, resolveThemeDefault } from '../../utils/common';
 import { DasarThemeService } from '../../services/theme.service';
 import { CommonModule } from '@angular/common';
 import { NgpButton } from 'ng-primitives/button';
+import { DasarTooltip, DasarTooltipPlacementType } from '../dasar-tooltip/dasar-tooltip';
 
 export type DasarButtonSizeType = Extract<ScaleAttributeType, 'xs' | 'sm' | 'md' | 'lg' | 'xl'>;
 export type DasarButtonVariantType =
@@ -41,7 +43,7 @@ export interface DasarButtonConfig {
   styleUrls: ['./dasar-button.scss'],
   templateUrl: './dasar-button.html',
   selector: 'dasar-button',
-  imports: [CommonModule, NgpButton],
+  imports: [CommonModule, NgpButton, DasarTooltip],
 })
 export class DasarButton {
   private themeProvider = inject(DASAR_THEME_PROVIDER, { optional: true });
@@ -135,6 +137,16 @@ export class DasarButton {
     this.themeProvider,
     this.themeService,
   );
+  @Input() tooltip: string | TemplateRef<any> = '';
+  @Input({ alias: 'tooltip-placement' }) tooltipPlacement: DasarTooltipPlacementType = 'top';
+
+  get resolvedAriaLabel(): string | null {
+    if (this.ariaLabel) return this.ariaLabel;
+    if (this.iconOnly && typeof this.tooltip === 'string' && this.tooltip.length > 0) {
+      return this.tooltip;
+    }
+    return null;
+  }
 
   @HostBinding('class')
   get hostClasses(): string {

@@ -1,5 +1,12 @@
 @if (isStatic) {
-  <span class="dasar-button-native" [ngClass]="buttonClasses" [ngStyle]="buttonStyle">
+  <span
+    class="dasar-button-native"
+    [ngClass]="buttonClasses"
+    [ngStyle]="buttonStyle"
+    [dasarTooltip]="tooltip"
+    [dasarTooltipPlacement]="tooltipPlacement"
+    [dasarTooltipDisabled]="!tooltip"
+  >
     <ng-container *ngTemplateOutlet="content"></ng-container>
   </span>
 } @else {
@@ -10,7 +17,7 @@
     [ngStyle]="buttonStyle"
     [disabled]="disabled"
     [type]="type"
-    [attr.aria-label]="ariaLabel || null"
+    [attr.aria-label]="resolvedAriaLabel"
     [attr.aria-labelledby]="ariaLabelledBy ?? null"
     [attr.aria-describedby]="ariaDescribedBy ?? null"
     [attr.aria-expanded]="ariaExpanded ?? null"
@@ -18,6 +25,9 @@
     [attr.aria-haspopup]="ariaHasPopup ?? null"
     [attr.aria-current]="ariaCurrent ?? null"
     [attr.aria-pressed]="ariaPressed ?? null"
+    [dasarTooltip]="tooltip"
+    [dasarTooltipPlacement]="tooltipPlacement"
+    [dasarTooltipDisabled]="!tooltip"
   >
     <ng-container *ngTemplateOutlet="content"></ng-container>
   </button>

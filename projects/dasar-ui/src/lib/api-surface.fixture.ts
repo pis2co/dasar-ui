@@ -2,6 +2,8 @@
 // Additions pass without changing this record
 export const apiSurface: Record<string, string[]> = {
   exports: [
+    'DasarEllipsis',
+    'DasarEllipsisComponent',
     'DasarPlaceholder',
     'DasarPlaceholderActionsSlot',
     'DasarPlaceholderComponent',
@@ -534,6 +536,10 @@ export const apiSurface: Record<string, string[]> = {
     'projects/dasar-ui/src/lib/components/dasar-tree :: [search-slot]',
   ],
   classes: [
+    'projects/dasar-ui/src/lib/components/dasar-ellipsis :: dasar-ellipsis',
+    'projects/dasar-ui/src/lib/components/dasar-ellipsis :: dasar-ellipsis-host',
+    'projects/dasar-ui/src/lib/components/dasar-ellipsis :: dasar-ellipsis-multiline',
+    'projects/dasar-ui/src/lib/components/dasar-ellipsis :: dasar-ellipsis-underline',
     'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder',
     'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder-host',
     'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder-badge',
@@ -1644,6 +1650,7 @@ export const apiSurface: Record<string, string[]> = {
     'DasarTreeConfig :: type',
   ],
   selectors: [
+    'DasarEllipsis :: Component :: dasar-ellipsis',
     'DasarPlaceholder :: Component :: dasar-placeholder',
     'DasarPlaceholderActionsSlot :: Directive :: [placeholder-actions]',
     'DasarAlert :: Component :: dasar-alert',
@@ -1779,6 +1786,12 @@ export const apiSurface: Record<string, string[]> = {
     'DasarTreeSuffixSlot :: Directive :: [tree-suffix-slot]',
   ],
   inputs: [
+    'DasarEllipsis :: text',
+    'DasarEllipsis :: lines',
+    'DasarEllipsis :: max-chars',
+    'DasarEllipsis :: underline',
+    'DasarEllipsis :: tooltip-placement',
+    'DasarEllipsis :: tooltip-disabled',
     'DasarPlaceholder :: variant',
     'DasarPlaceholder :: icon',
     'DasarPlaceholder :: title',
@@ -1816,6 +1829,8 @@ export const apiSurface: Record<string, string[]> = {
     'DasarButton :: icon-only',
     'DasarButton :: radius',
     'DasarButton :: size',
+    'DasarButton :: tooltip',
+    'DasarButton :: tooltip-placement',
     'DasarButton :: type',
     'DasarButton :: variant',
     'DasarButtonGroup :: appearance',

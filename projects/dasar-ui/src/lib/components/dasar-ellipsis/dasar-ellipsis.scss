@@ -1,0 +1,35 @@
+.dasar-ellipsis-host {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dasar-ellipsis {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  &.dasar-ellipsis-multiline {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  &.dasar-ellipsis-underline {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: var(--dasar-theme-text-secondary-color);
+    text-underline-offset: 0.2em;
+  }
+
+  &:focus-visible {
+    outline: var(--dasar-ds-focus-ring-width) solid var(--dasar-ds-focus-ring-color);
+    outline-offset: var(--dasar-ds-focus-ring-offset);
+  }
+}
