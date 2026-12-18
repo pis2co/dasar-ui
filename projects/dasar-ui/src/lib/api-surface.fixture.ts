@@ -2,6 +2,10 @@
 // Additions pass without changing this record
 export const apiSurface: Record<string, string[]> = {
   exports: [
+    'DasarPlaceholder',
+    'DasarPlaceholderActionsSlot',
+    'DasarPlaceholderComponent',
+    'DasarPlaceholderVariant',
     'DASAR_DEFAULT_BREAKPOINTS',
     'DASAR_LIST',
     'DASAR_THEME_PROVIDER',
@@ -443,6 +447,7 @@ export const apiSurface: Record<string, string[]> = {
     'watchPanel',
   ],
   slots: [
+    'projects/dasar-ui/src/lib/components/dasar-placeholder :: [placeholder-actions]',
     'projects/dasar-ui/src/lib/components/dasar-summary-card :: [accent-slot]',
     'projects/dasar-ui/src/lib/components/dasar-summary-card :: [icon-slot]',
     'projects/dasar-ui/src/lib/components/dasar-summary-card :: [subtitle-slot]',
@@ -529,6 +534,16 @@ export const apiSurface: Record<string, string[]> = {
     'projects/dasar-ui/src/lib/components/dasar-tree :: [search-slot]',
   ],
   classes: [
+    'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder',
+    'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder-host',
+    'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder-badge',
+    'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder-title',
+    'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder-description',
+    'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder-code',
+    'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder-empty',
+    'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder-error',
+    'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder-warning',
+    'projects/dasar-ui/src/lib/components/dasar-placeholder :: dasar-placeholder-info',
     'projects/dasar-ui/src/lib/components/dasar-alert :: dasar-alert',
     'projects/dasar-ui/src/lib/components/dasar-alert :: dasar-alert-close',
     'projects/dasar-ui/src/lib/components/dasar-alert :: dasar-alert-close-section',
@@ -1629,6 +1644,8 @@ export const apiSurface: Record<string, string[]> = {
     'DasarTreeConfig :: type',
   ],
   selectors: [
+    'DasarPlaceholder :: Component :: dasar-placeholder',
+    'DasarPlaceholderActionsSlot :: Directive :: [placeholder-actions]',
     'DasarAlert :: Component :: dasar-alert',
     'DasarAlertCloseableSlot :: Directive :: [closeable-slot]',
     'DasarAlertHeaderSlot :: Directive :: [header-slot]',
@@ -1762,6 +1779,16 @@ export const apiSurface: Record<string, string[]> = {
     'DasarTreeSuffixSlot :: Directive :: [tree-suffix-slot]',
   ],
   inputs: [
+    'DasarPlaceholder :: variant',
+    'DasarPlaceholder :: icon',
+    'DasarPlaceholder :: title',
+    'DasarPlaceholder :: heading-level',
+    'DasarPlaceholder :: description',
+    'DasarPlaceholder :: code',
+    'DasarPlaceholder :: action-label',
+    'DasarPlaceholder :: action-icon',
+    'DasarPlaceholder :: action-variant',
+    'DasarPlaceholder :: min-height',
     'DasarAlert :: appearance',
     'DasarAlert :: bordered',
     'DasarAlert :: close-icon-name',
@@ -2384,6 +2411,7 @@ export const apiSurface: Record<string, string[]> = {
     'DasarTreeChildrenSlot :: tree-children-slot',
   ],
   outputs: [
+    'DasarPlaceholder :: action',
     'DasarAlert :: onAfterLeave',
     'DasarAlert :: onClose',
     'DasarAlert :: visibleChange',

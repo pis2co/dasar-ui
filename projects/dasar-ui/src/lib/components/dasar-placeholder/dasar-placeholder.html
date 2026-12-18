@@ -1,0 +1,30 @@
+<div class="dasar-placeholder" [ngClass]="'dasar-placeholder-' + variant">
+  <div class="dasar-placeholder-badge" aria-hidden="true">
+    <dasar-icon [name]="displayIcon" size="xl" aria-hidden="true" />
+  </div>
+  <ng-container [ngSwitch]="headingLevel">
+    <h1 *ngSwitchCase="1" class="dasar-placeholder-title">{{ title }}</h1>
+    <h2 *ngSwitchCase="2" class="dasar-placeholder-title">{{ title }}</h2>
+    <h3 *ngSwitchDefault class="dasar-placeholder-title">{{ title }}</h3>
+    <h4 *ngSwitchCase="4" class="dasar-placeholder-title">{{ title }}</h4>
+    <h5 *ngSwitchCase="5" class="dasar-placeholder-title">{{ title }}</h5>
+    <h6 *ngSwitchCase="6" class="dasar-placeholder-title">{{ title }}</h6>
+  </ng-container>
+  @if (description.trim()) {
+    <p class="dasar-placeholder-description">{{ description }}</p>
+  }
+  <ng-content></ng-content>
+  @if (providedActions) {
+    <ng-content select="[placeholder-actions]"></ng-content>
+  } @else if (actionLabel) {
+    <dasar-button type="button" [static]="false" appearance="outline" [variant]="actionVariant" (click)="action.emit()">
+      @if (actionIcon) {
+        <dasar-icon [name]="actionIcon" aria-hidden="true" />
+      }
+      {{ actionLabel }}
+    </dasar-button>
+  }
+  @if (code.trim()) {
+    <p class="dasar-placeholder-code">{{ code }}</p>
+  }
+</div>
