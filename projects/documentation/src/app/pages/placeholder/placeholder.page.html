@@ -1,0 +1,99 @@
+<docs-layout
+  title="Placeholder"
+  description="A centered empty or error state with a round icon badge, a title, a description and an optional action"
+  [apiData]="apiProps"
+>
+  <section class="doc-overview" data-doc-section="How it works" aria-labelledby="placeholder-how">
+    <h2 id="placeholder-how">How it works</h2>
+    <p>Use a placeholder for an empty list, a failed load or a state where the user has no permission</p>
+    <doc-note title="What it is" icon="info-circle">
+      <p lead>A placeholder centers a state icon, a heading, supporting text and an optional action</p>
+      <dl facts>
+        <dt>Selector</dt>
+        <dd><code>dasar-placeholder</code></dd>
+        <dt>Import</dt>
+        <dd><code>DasarPlaceholderComponent</code> from <code>dasar-ui</code></dd>
+      </dl>
+      <p>For accessibility, error and warning use <code>role="alert"</code>, while empty and info use <code>role="status"</code>. The title is a real heading chosen with <code>heading-level</code></p>
+    </doc-note>
+    <doc-note title="How to use it" icon="list-numbers">
+      <p lead>Set the state and text, then connect an action when the user can recover</p>
+      <ol>
+        <li>Import <code>DasarPlaceholderComponent</code> and add it to the imports of your standalone component</li>
+        <li>Set <code>variant</code>, <code>title</code> and <code>description</code></li>
+        <li>Set <code>action-label</code> and listen to the <code>action</code> output to retry or navigate</li>
+        <li>Project extra content into the default slot or replace the action with a direct child marked <code>placeholder-actions</code></li>
+      </ol>
+    </doc-note>
+  </section>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: emptyHtml },
+      { label: 'TypeScript', lang: 'typescript', value: emptyTs },
+    ]"
+    title="Empty"
+  >
+    <app-placeholder-empty-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: errorHtml },
+      { label: 'TypeScript', lang: 'typescript', value: errorTs },
+    ]"
+    title="Error with retry"
+  >
+    <app-placeholder-error-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: warningHtml },
+      { label: 'TypeScript', lang: 'typescript', value: warningTs },
+    ]"
+    title="Warning"
+  >
+    <app-placeholder-warning-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: infoHtml },
+      { label: 'TypeScript', lang: 'typescript', value: infoTs },
+    ]"
+    title="Info"
+  >
+    <app-placeholder-info-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: customIconHtml },
+      { label: 'TypeScript', lang: 'typescript', value: customIconTs },
+    ]"
+    title="Custom icon"
+  >
+    <app-placeholder-custom-icon-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: contentHtml },
+      { label: 'TypeScript', lang: 'typescript', value: contentTs },
+    ]"
+    title="Projected content and actions"
+  >
+    <app-placeholder-content-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: minHeightHtml },
+      { label: 'TypeScript', lang: 'typescript', value: minHeightTs },
+    ]"
+    title="Centered in a fixed area"
+  >
+    <app-placeholder-min-height-example />
+  </doc-example-component>
+</docs-layout>

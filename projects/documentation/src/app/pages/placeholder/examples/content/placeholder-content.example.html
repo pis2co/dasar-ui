@@ -1,0 +1,8 @@
+<dasar-placeholder variant="empty" title="No projects yet">
+  <p>Create a project or browse a sample to get started</p>
+  <div placeholder-actions style="display: flex; flex-wrap: wrap; gap: var(--dasar-space-4);">
+    <dasar-button type="button" [static]="false" (click)="status = 'New project selected'">Create project</dasar-button>
+    <dasar-button type="button" [static]="false" variant="secondary" appearance="outline" (click)="status = 'Sample project selected'">Browse sample</dasar-button>
+  </div>
+</dasar-placeholder>
+<p role="status">{{ status }}</p>

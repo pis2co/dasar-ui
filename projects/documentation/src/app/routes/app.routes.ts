@@ -109,6 +109,12 @@ export const routes: Routes = [
     title: 'Divider Docs | Dasar UI',
   },
   {
+    path: 'components/placeholder',
+    loadComponent: () =>
+      import('../pages/placeholder/placeholder.page').then((m) => m.PlaceholderDocPage),
+    title: 'Placeholder Docs | Dasar UI',
+  },
+  {
     path: 'components/summary-card',
     loadComponent: () =>
       import('../pages/summary-card/summary-card.page').then((m) => m.SummaryCardDocPage),

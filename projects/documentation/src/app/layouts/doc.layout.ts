@@ -507,6 +507,13 @@ export class DocsLayoutComponent implements OnDestroy {
         found.push({ label: card.dataset['docTitle'] ?? '', element: card });
       }
     }
+    found.sort((a, b) => {
+      if (a.element === b.element) return 0;
+      const position = a.element.compareDocumentPosition(b.element);
+      if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+      if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+      return 0;
+    });
     const reference = root.querySelector<HTMLElement>('.component-reference-section');
     if (reference?.querySelector('[reference-slot]')) {
       found.push({ label: 'Component Reference', element: reference });
