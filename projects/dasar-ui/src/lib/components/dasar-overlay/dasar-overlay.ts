@@ -79,6 +79,7 @@ export class DasarOverlay {
 
   handleClick(event: MouseEvent): void {
     if (event.target !== event.currentTarget) return;
+    if (!this.closeOnClick) return;
     this.onClick.emit(event);
   }
 }

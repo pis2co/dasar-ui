@@ -51,7 +51,7 @@ export class OverlayDocPage {
       name: 'close-on-click',
       type: 'boolean',
       defaultValue: 'true',
-      description: 'Accepted, but the overlay does not read it yet: onClick fires on every backdrop click. dasar-modal and dasar-drawer decide closing with their own close-on-overlay input.',
+      description: 'When false, clicking the backdrop does not emit onClick. Default true',
     },
     {
       name: 'overlay-class',
