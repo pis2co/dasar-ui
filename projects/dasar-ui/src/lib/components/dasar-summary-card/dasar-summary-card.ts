@@ -93,13 +93,16 @@ export class DasarSummaryCard {
     this.themeProvider,
     this.themeService,
   );
-  @Input() appearance: DasarCardAppearance | null = resolveThemeDefault(
-    'summaryCard',
-    'appearance',
-    'outline',
-    this.themeProvider,
-    this.themeService,
-  );
+  private appearanceValue: DasarCardAppearance | null | undefined;
+  @Input()
+  set appearance(value: DasarCardAppearance | null) {
+    this.appearanceValue = value;
+  }
+  get appearance(): DasarCardAppearance | null {
+    return this.appearanceValue === undefined
+      ? resolveThemeDefault('summaryCard', 'appearance', 'outline', this.themeProvider, this.themeService)
+      : this.appearanceValue;
+  }
   @Input({ transform: booleanAttribute }) fluid: boolean = resolveThemeDefault(
     'summaryCard',
     'fluid',
@@ -107,13 +110,16 @@ export class DasarSummaryCard {
     this.themeProvider,
     this.themeService,
   );
-  @Input() radius: DasarCardRadius = resolveThemeDefault(
-    'summaryCard',
-    'radius',
-    'md',
-    this.themeProvider,
-    this.themeService,
-  );
+  private radiusValue: DasarCardRadius | undefined;
+  @Input()
+  set radius(value: DasarCardRadius) {
+    this.radiusValue = value;
+  }
+  get radius(): DasarCardRadius {
+    return this.radiusValue === undefined
+      ? resolveThemeDefault('summaryCard', 'radius', 'md', this.themeProvider, this.themeService)
+      : this.radiusValue;
+  }
   @Input({ alias: 'container-class' }) containerClass: ClassType = resolveThemeDefault(
     'summaryCard',
     'containerClass',
