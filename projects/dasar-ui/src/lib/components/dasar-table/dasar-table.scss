@@ -14,6 +14,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  box-sizing: border-box;
   border-radius: var(--dasar-table-radius, var(--dasar-radius-md));
   overflow: hidden;
   background-color: var(--dasar-table-background, var(--dasar-theme-bg-surface-color));
@@ -293,9 +294,9 @@
 
   tbody tr.dasar-table-expanded-row td.expanded-cell {
     padding: 0;
-    background-color: var(--dasar-table-expanded-background, var(--dasar-theme-bg-hover-color));
-    box-shadow: inset var(--dasar-table-expanded-connector-width, 3px) 0 0 0
-      var(--dasar-table-expanded-connector-color, var(--dasar-theme-border-strong-color));
+    background-color: var(--dasar-table-expanded-background, transparent);
+    box-shadow: inset var(--dasar-table-expanded-connector-width, 0) 0 0 0
+      var(--dasar-table-expanded-connector-color, transparent);
   }
 
   td.expand-col-cell,
@@ -503,6 +504,7 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
       height: 100%;
       width: 100%;
       min-width: 0;
+      margin-block: calc((var(--dasar-space-8) - var(--dasar-table-touch-target, 40px)) / 2);
       border-radius: var(--dasar-radius-sm);
 
       dasar-icon {
@@ -544,9 +546,9 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
       margin-inline: 0;
       width: 100%;
       box-sizing: border-box;
-      background: var(--dasar-table-expanded-background, var(--dasar-theme-bg-surface-color));
+      background: var(--dasar-table-expanded-background, transparent);
       border-top: 1px solid var(--dasar-theme-border-subtle-color);
-      border-inline-start: var(--dasar-table-expanded-connector-width, 3px) solid var(--dasar-theme-primary-color);
+      border-inline-start: var(--dasar-table-expanded-connector-width, 0) solid var(--dasar-table-expanded-connector-color, var(--dasar-theme-primary-color));
       padding: var(--dasar-space-3);
       overflow-wrap: anywhere;
       box-shadow: none;
@@ -725,10 +727,10 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
     .dasar-table-native tr.dasar-table-expanded-row td.expanded-cell {
       display: block;
       width: 100%;
-      background-color: var(--dasar-table-expanded-background, var(--dasar-table-mobile-details-background, var(--dasar-theme-bg-default-color)));
+      background-color: var(--dasar-table-expanded-background, var(--dasar-table-mobile-details-background, transparent));
       border: 0;
       border-top: 1px solid var(--dasar-theme-border-subtle-color);
-      border-inline-start: var(--dasar-table-expanded-connector-width, 3px) solid var(--dasar-theme-primary-color);
+      border-inline-start: var(--dasar-table-expanded-connector-width, 0) solid var(--dasar-table-expanded-connector-color, var(--dasar-theme-primary-color));
       border-radius: 0;
       padding: var(--dasar-space-3) var(--dasar-space-4);
       box-shadow: none;
@@ -749,6 +751,23 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
 }
 
 @media (max-width: 767.98px) {
+  .dasar-table-container.responsive-scroll .dasar-table-native {
+    thead tr:not(.child-header-row) th:first-child:not(.group-header):not(.expand-col-header),
+    thead tr:not(.child-header-row) th.expand-col-header:first-child + th:not(.group-header),
+    thead .child-header-row th.first-leaf-header {
+      position: sticky;
+      left: var(--dasar-space-0);
+      z-index: 4;
+      background-color: var(--_head-bg);
+      color: var(--_head-color);
+      border-right: 1px solid var(--dasar-theme-border-strong-color);
+
+      &.sortable:hover {
+        background-color: var(--_head-bg-hover);
+      }
+    }
+  }
+
   .dasar-table-container.responsive-scroll .dasar-table-native tbody tr.dasar-table-row {
     > td.mobile-title,
     &:not(:has(> td.mobile-title)) > td:first-child:not(.expand-col-cell),
@@ -853,6 +872,10 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
           width: auto;
           margin-inline-start: calc(-1 * var(--dasar-space-base));
 
+          .expand-trigger {
+            margin-block: calc((var(--dasar-space-8) - var(--dasar-table-touch-target, 40px)) / 2);
+          }
+
           &::before {
             content: none;
           }
@@ -938,10 +961,10 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
       margin-inline: 0;
       width: 100%;
       box-sizing: border-box;
-      background: var(--dasar-table-expanded-background, var(--dasar-theme-bg-surface-color));
+      background: var(--dasar-table-expanded-background, transparent);
       border: 0;
       border-top: 1px solid var(--dasar-theme-border-subtle-color);
-      border-inline-start: var(--dasar-table-expanded-connector-width, 3px) solid var(--dasar-theme-primary-color);
+      border-inline-start: var(--dasar-table-expanded-connector-width, 0) solid var(--dasar-table-expanded-connector-color, var(--dasar-theme-primary-color));
       border-radius: 0;
       padding: var(--dasar-space-3) var(--dasar-space-4);
       overflow-wrap: anywhere;
