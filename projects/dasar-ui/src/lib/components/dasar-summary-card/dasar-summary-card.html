@@ -1,9 +1,10 @@
 @if (loading) {
   <dasar-skeleton type="box" fullWidth animated [height]="minHeight" />
 } @else {
-  <dasar-card full-width [appearance]="appearance ?? 'outline'" [fluid]="fluid" [radius]="radius">
+  <dasar-card full-width [appearance]="appearance ?? 'outline'" [fluid]="fluid" [radius]="radius" body-fluid>
     <div class="dasar-summary-card" [ngClass]="containerClass" [ngStyle]="containerStyle"
          role="group" [attr.aria-label]="ariaLabel">
+      <div class="dasar-summary-card-layout">
       @if (hasAccentSlot) {
         <div class="dasar-summary-card-accent-slot">
           <ng-content select="[accent-slot]"></ng-content>
@@ -19,24 +20,69 @@
         }
         @if (hasSubtitleSlot) {
           <ng-content select="[subtitle-slot]"></ng-content>
+        } @else if (compact && (subtitle || context)) {
+          <span class="dasar-summary-card-subtitle">
+            @if (subtitle) {
+              <span>{{ subtitle }}</span>
+            }
+            @if (context) {
+              <span class="dasar-summary-card-context" [ngClass]="'tone-' + contextTone">{{ context }}</span>
+            }
+          </span>
         } @else {
           <span class="dasar-summary-card-subtitle">{{ subtitle }}</span>
         }
       </div>
+      <div class="dasar-summary-card-header-right">
+      @if (hasHeaderRightSlot) {
+        <ng-content select="[header-right-slot]"></ng-content>
+      } @else if (descriptive && source) {
+        <span class="dasar-summary-card-source">{{ source }}</span>
+      }
       @if (hasIconSlot) {
         <div class="dasar-summary-card-icon">
           <ng-content select="[icon-slot]"></ng-content>
         </div>
       } @else if (iconName) {
-        <dasar-icon class="dasar-summary-card-icon" [name]="iconName" size="xl" aria-hidden="true" />
+        <dasar-icon class="dasar-summary-card-icon" [name]="iconName" size="md" aria-hidden="true" />
       }
+      </div>
+      @if (hasBodySlot) {
+        <div class="dasar-summary-card-body">
+          <ng-content select="[body-slot]"></ng-content>
+        </div>
+      }
+      @if (descriptive && rows.length) {
+        <div class="dasar-summary-card-rows">
+          @for (row of rows; track $index) {
+            <div class="dasar-summary-card-row">
+              <div class="dasar-summary-card-row-label">
+                @if (row.kicker) {
+                  <span class="dasar-summary-card-kicker">{{ row.kicker }}</span>
+                }
+                <span>{{ row.label }}</span>
+              </div>
+              <strong class="dasar-summary-card-row-value" [ngClass]="[scaleValue(row.value), row.tone ? 'tone-' + row.tone : '']">{{ row.value === null || row.value === '' ? '-' : row.value }}</strong>
+            </div>
+          }
+        </div>
+      }
+      @if (!descriptive || !rows.length) {
       @if (hasValueSlot) {
-        <div class="dasar-summary-card-value">
+        <div class="dasar-summary-card-value" [ngClass]="valueScale">
           <ng-content select="[value-slot]"></ng-content>
         </div>
       } @else {
-        <strong class="dasar-summary-card-value">{{ displayValue }}</strong>
+        <strong class="dasar-summary-card-value" [ngClass]="valueScale">{{ displayValue }}</strong>
       }
+      }
+      @if (hasFooterLeftSlot || hasFooterRightSlot) {
+        <div class="dasar-summary-card-footer">
+          <div class="dasar-summary-card-footer-left"><ng-content select="[footer-left-slot]"></ng-content></div>
+          <div class="dasar-summary-card-footer-right"><ng-content select="[footer-right-slot]"></ng-content></div>
+        </div>
+      }
+      </div>
     </div>
   </dasar-card>
 }
