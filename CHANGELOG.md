@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.62.0](https://github.com/pis2co/dasar-ui/compare/v3.61.0...v3.62.0) (2026-12-21)
+
+#### Added
+
+* **ellipsis:** add `dasar-ellipsis` component with modes, expand, copy, underline, and tooltip options, plus documentation page and examples
+* **placeholder:** add `dasar-placeholder` component, documentation page, and examples
+* **summary-card:** add `dasar-summary-group`, spacing modes, custom slots, and documentation examples
+* **tooltip:** add elevated and borderless appearances, arrow switch, auto-placement, and aligned placements
+* **table:** add `container-class` and `container-style` aliases
+* **button:** add tooltip input
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* **table:** pin header cell, center chevron, keep pinned column opaque and expanded row transparent
+* **summary-card:** apply provider appearance and radius defaults
+* **chip:** restore `sm` radius fallback
+* **button:** keep supplied `aria-describedby` next to tooltip
+* **overlay:** make `close-on-click` control backdrop clicks
+* **theme-provider:** use transparent wrapper background
+
+#### Removed
+
+* none
+
 ### [3.61.0](https://github.com/pis2co/dasar-ui/compare/v3.60.0...v3.61.0) (2026-12-15)
 
 #### Added
