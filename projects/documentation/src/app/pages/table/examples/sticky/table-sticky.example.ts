@@ -13,7 +13,7 @@ import { DasarTableComponent, DasarTableColumn } from 'dasar-ui';
 })
 export class TableStickyExample {
   protected columns: DasarTableColumn[] = [
-    { key: 'region', label: 'Region' },
+    { key: 'region', label: 'Region', sticky: true, width: '200px' },
     ...Array.from({ length: 8 }, (_, index) => ({
       key: 'quarter' + index,
       label: 'Q' + (index % 4 + 1) + ' ' + (2025 + Math.floor(index / 4)),

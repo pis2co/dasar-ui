@@ -21,6 +21,8 @@ import { TableExpandedExample } from './examples/expanded/table-expanded.example
 import { TableHeatmapExample } from './examples/heatmap/table-heatmap.example';
 import { TableStatusExample } from './examples/status/table-status.example';
 import { TableStickyExample } from './examples/sticky/table-sticky.example';
+import { TableStickyColumnsExample } from './examples/sticky-columns/table-sticky-columns.example';
+import { TableStickyLastExample } from './examples/sticky-last/table-sticky-last.example';
 import { TableStackExample } from './examples/stack/table-stack.example';
 import { TableMobileCardsExample } from './examples/mobile-cards/table-mobile-cards.example';
 import { TableMobileCardsStaticExample } from './examples/mobile-cards-static/table-mobile-cards-static.example';
@@ -65,6 +67,94 @@ const statusHtml = getDocsContent('projects/documentation/src/app/pages/table/ex
 const statusTs = getDocsContent('projects/documentation/src/app/pages/table/examples/status/table-status.example.ts');
 const stickyHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/sticky/table-sticky.example.html');
 const stickyTs = getDocsContent('projects/documentation/src/app/pages/table/examples/sticky/table-sticky.example.ts');
+const stickyColumnsHtml = `<dasar-table
+  [data]="rows"
+  [columns]="columns"
+  [sticky-header]="true"
+  max-height="320px"
+  [tableStyle]="{ minWidth: '1100px' }"
+></dasar-table>`;
+const stickyColumnsTs = `import { Component } from '@angular/core';
+import { DasarTableComponent, DasarTableColumn } from 'dasar-ui';
+
+@Component({
+  styles: [
+    ':host { display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; }',
+    'dasar-table { min-width: 0; max-width: 100%; box-sizing: border-box; }',
+  ],
+  imports: [DasarTableComponent],
+  templateUrl: './table-sticky-columns.example.html',
+  selector: 'app-table-sticky-columns',
+  standalone: true,
+})
+export class TableStickyColumnsExample {
+  protected columns: DasarTableColumn[] = [
+    { key: 'id', label: 'Id', sticky: true },
+    { key: 'name', label: 'Name', sticky: true },
+    { key: 'region', label: 'Region' },
+    { key: 'owner', label: 'Owner' },
+    { key: 'status', label: 'Status' },
+    { key: 'budget', label: 'Budget', numeric: true },
+    { key: 'updated', label: 'Updated' },
+    { key: 'notes', label: 'Notes' },
+  ];
+  protected rows = Array.from({ length: 14 }, (_, index) => ({
+    id: index + 1,
+    name: 'Project ' + (index + 1),
+    region: ['North', 'South', 'East', 'West'][index % 4],
+    owner: ['Avery', 'Morgan', 'Sam'][index % 3],
+    status: index % 2 ? 'In review' : 'Active',
+    budget: 12000 + index * 1500,
+    updated: '2026-12-21',
+    notes: 'Quarterly planning and delivery',
+  }));
+}`;
+
+const stickyLastHtml = `<dasar-table
+  [data]="rows"
+  [columns]="columns"
+  [sticky-header]="true"
+  max-height="320px"
+  [tableStyle]="{ minWidth: '1000px' }"
+></dasar-table>`;
+const stickyLastTs = `import { Component } from '@angular/core';
+import { DasarTableComponent, DasarTableColumn } from 'dasar-ui';
+
+@Component({
+  styles: [
+    ':host { display: block; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; }',
+    'dasar-table { min-width: 0; max-width: 100%; box-sizing: border-box; }',
+  ],
+  imports: [DasarTableComponent],
+  templateUrl: './table-sticky-last.example.html',
+  selector: 'app-table-sticky-last',
+  standalone: true,
+})
+export class TableStickyLastExample {
+  protected columns: DasarTableColumn[] = [
+    { key: 'id', label: 'Id', sticky: true },
+    { key: 'name', label: 'Name' },
+    { key: 'region', label: 'Region' },
+    { key: 'owner', label: 'Owner' },
+    { key: 'status', label: 'Status' },
+    { key: 'budget', label: 'Budget', numeric: true },
+    { key: 'updated', label: 'Updated' },
+    { key: 'notes', label: 'Notes' },
+    { key: 'actions', label: 'Actions', sticky: 'right' },
+  ];
+  protected rows = Array.from({ length: 14 }, (_, index) => ({
+    id: index + 1,
+    name: 'Project ' + (index + 1),
+    region: ['North', 'South', 'East', 'West'][index % 4],
+    owner: ['Avery', 'Morgan', 'Sam'][index % 3],
+    status: index % 2 ? 'In review' : 'Active',
+    budget: 12000 + index * 1500,
+    updated: '2026-12-21',
+    notes: 'Quarterly planning and delivery',
+    actions: 'Open',
+  }));
+}`;
+
 const stackHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/stack/table-stack.example.html');
 const stackTs = getDocsContent('projects/documentation/src/app/pages/table/examples/stack/table-stack.example.ts');
 const mobileCardsHtml = getDocsContent('projects/documentation/src/app/pages/table/examples/mobile-cards/table-mobile-cards.example.html');
@@ -107,6 +197,8 @@ const fluidBorderlessTs = getDocsContent('projects/documentation/src/app/pages/t
     TableHeatmapExample,
     TableStatusExample,
     TableStickyExample,
+    TableStickyColumnsExample,
+    TableStickyLastExample,
     TableStackExample,
     TableMobileCardsExample,
     TableMobileCardsStaticExample,
@@ -171,6 +263,10 @@ export class TableDocPage {
   protected statusTs = statusTs;
   protected stickyHtml = stickyHtml;
   protected stickyTs = stickyTs;
+  protected stickyColumnsHtml = stickyColumnsHtml;
+  protected stickyColumnsTs = stickyColumnsTs;
+  protected stickyLastHtml = stickyLastHtml;
+  protected stickyLastTs = stickyLastTs;
   protected stackHtml = stackHtml;
   protected stackTs = stackTs;
   protected mobileCardsHtml = mobileCardsHtml;
@@ -202,12 +298,6 @@ export class TableDocPage {
       type: 'boolean',
       defaultValue: 'false',
       description: 'Keeps column headers visible while scrolling vertically',
-    },
-    {
-      name: 'sticky-first-column',
-      type: 'boolean',
-      defaultValue: 'false',
-      description: 'Keeps the first data column visible while scrolling horizontally',
     },
     {
       name: 'max-height',
@@ -268,6 +358,12 @@ export class TableDocPage {
       type: 'DasarTableColumn[]',
       defaultValue: '[]',
       description: 'Configuration array for table columns, with numeric: true for right alignment and tabular numbers and primary: true for the mobile row title',
+    },
+    {
+      name: 'columns[].sticky',
+      type: 'boolean | \'left\' | \'right\'',
+      defaultValue: 'false',
+      description: 'Pins a column on the left with true or left, or on the right with right. Multiple pinned columns stack in column order on each side. No column is pinned by default',
     },
     {
       name: 'columns[].primary',

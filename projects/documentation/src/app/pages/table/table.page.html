@@ -15,7 +15,7 @@
         <dt>Import</dt>
         <dd><code>DasarTableComponent</code> from <code>dasar-ui</code></dd>
       </dl>
-      <p>Use it for sortable columns, expandable rows, loading and empty states, a sticky header and first column, or a stacked mobile layout with <code>responsive="stack"</code>. Slots customise cells, the header, body, empty state, expanded rows and pagination</p>
+      <p>Use it for sortable columns, expandable rows, loading and empty states, a sticky header and pinned columns, or a stacked mobile layout with <code>responsive="stack"</code>. Slots customise cells, the header, body, empty state, expanded rows and pagination</p>
     </doc-note>
     <doc-note title="How to use it" icon="list-numbers">
       <p lead>Define the rows and columns, then add the slots and event handlers you need</p>
@@ -26,6 +26,7 @@
         <li>Customise a cell with an <code>ng-template</code> carrying <code>cell-slot="columnKey"</code></li>
         <li>Add <code>expandable</code> and an <code>ng-template expanded-slot</code> for detail rows</li>
         <li>Bind <code>sortKey</code> and <code>sortDirection</code> and listen to <code>(onSortChange)</code>, which emits <code>&#123; column: columnKey, direction: this.sortDirection &#125;</code>. Clicking a new column starts at <code>asc</code>; repeated clicks cycle through <code>desc</code> and <code>null</code>, clearing <code>sortKey</code> at <code>null</code> while the event still names the clicked column. Sort the data in your handler; the table does not reorder rows</li>
+        <li>Set <code>sticky: true</code> or <code>sticky: 'left'</code> on a column to pin it on the left, or <code>sticky: 'right'</code> to pin it on the right. No column is pinned by default, including in the phone scroll layout</li>
         <li>For a bounded height, combine <code>max-height</code> with <code>sticky-header</code></li>
       </ol>
     </doc-note>
@@ -291,6 +292,28 @@
     title="Sticky header and first column"
   >
     <app-table-sticky></app-table-sticky>
+  </doc-example-component>
+
+  <p>Pin the Id and Name columns to keep each record identifiable while scrolling horizontally</p>
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: stickyColumnsHtml },
+      { label: 'TypeScript', lang: 'typescript', value: stickyColumnsTs },
+    ]"
+    title="Sticky left columns"
+  >
+    <app-table-sticky-columns></app-table-sticky-columns>
+  </doc-example-component>
+
+  <p>Pin Actions on the right and Id on the left to keep both visible while scrolling horizontally</p>
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: stickyLastHtml },
+      { label: 'TypeScript', lang: 'typescript', value: stickyLastTs },
+    ]"
+    title="Sticky last column"
+  >
+    <app-table-sticky-last></app-table-sticky-last>
   </doc-example-component>
 
   <doc-example-component

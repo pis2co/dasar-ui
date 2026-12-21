@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.62.1](https://github.com/pis2co/dasar-ui/compare/v3.62.0...v3.62.1) (2026-12-21)
+
+#### Added
+
+* none
+
+#### Changed
+
+* none
+
+#### Fixed
+
+* none
+
+#### Removed
+
+* none
+
 ### [3.62.0](https://github.com/pis2co/dasar-ui/compare/v3.61.0...v3.62.0) (2026-12-21)
 
 #### Added

@@ -273,8 +273,8 @@ export class DasarTooltip {
     // Host padding keeps the token gap in the overlay's measured bounds
     this.triggerState().setOffset(0);
     // Keep tooltip inside viewport with 8px margin matching computeSmartPlacement
-    this.triggerState().flip.set({ padding: 8 });
-    this.triggerState().shift.set({ padding: 8 });
+    this.triggerState().setFlip({ padding: 8 });
+    this.triggerState().setShift({ padding: 8 });
     this.updatePayload();
   }
 

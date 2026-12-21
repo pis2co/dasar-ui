@@ -51,7 +51,6 @@ describe('dasar-table theme wiring', () => {
             componentConfig: {
               table: {
                 stickyHeader: true,
-                stickyFirstColumn: true,
                 seamless: true,
                 responsive: 'stack',
                 maxHeight: '200px',
@@ -67,7 +66,6 @@ describe('dasar-table theme wiring', () => {
 
     for (const className of [
       'sticky-header',
-      'sticky-first-column',
       'seamless',
       'responsive-stack',
       'has-max-height',

@@ -13,6 +13,7 @@
   --dasar-alert-color-local: var(--dasar-alert-primary-color, var(--dasar-primary-800));
   --dasar-alert-border-local: var(--dasar-alert-primary-border, var(--dasar-primary-200));
   --dasar-alert-icon-local: var(--dasar-alert-primary-icon-color, var(--dasar-primary-base));
+  --dasar-alert-line-height-local: var(--dasar-ds-line-height-16, 1.5rem);
 
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -27,6 +28,27 @@
   background: var(--dasar-alert-bg-local);
   color: var(--dasar-alert-color-local);
   font-size: var(--dasar-alert-font-size, var(--dasar-font-size-sm));
+
+  &.no-title {
+    align-items: center;
+
+    .dasar-alert-icon,
+    .dasar-alert-close-section {
+      min-height: var(--dasar-alert-line-height-local);
+    }
+
+    .dasar-alert-content {
+      min-height: var(--dasar-alert-line-height-local);
+      display: flex;
+      align-items: center;
+      line-height: var(--dasar-alert-line-height-local);
+    }
+
+    .dasar-alert-close .dasar-button-native {
+      width: var(--dasar-alert-line-height-local);
+      height: var(--dasar-alert-line-height-local);
+    }
+  }
 
   &.bordered {
     border-color: var(--dasar-alert-border-local);
@@ -182,16 +204,30 @@
   font-size: var(--dasar-alert-title-font-size, var(--dasar-font-size-base));
 }
 
-.dasar-alert-close {
+.dasar-alert-container .dasar-alert-close {
   flex: none;
   color: inherit;
 
   .dasar-button-native {
     padding: var(--dasar-alert-close-padding, 2px);
+    color: var(--dasar-alert-color-local);
   }
 
-  .dasar-button-native:hover:not(:disabled) {
-    background: var(--dasar-alert-close-hover-bg, var(--dasar-theme-bg-hover-color));
+  .dasar-button-native:hover:not(:disabled),
+  .dasar-button-native:focus-visible {
+    color: var(--dasar-alert-color-local);
+    background: var(
+      --dasar-alert-close-hover-bg,
+      color-mix(in srgb, var(--dasar-alert-color-local) 12%, transparent)
+    );
+  }
+
+  .dasar-button-native:active:not(:disabled) {
+    color: var(--dasar-alert-color-local);
+    background: var(
+      --dasar-alert-close-hover-bg,
+      color-mix(in srgb, var(--dasar-alert-color-local) 16%, transparent)
+    );
   }
 }
 

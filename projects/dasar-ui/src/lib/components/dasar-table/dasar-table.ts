@@ -11,6 +11,7 @@ import {
   TemplateRef,
   ViewEncapsulation,
   booleanAttribute,
+  afterEveryRender,
   HostBinding,
   inject,
   ElementRef,
@@ -38,6 +39,7 @@ export type DasarTableSortDirection = 'asc' | 'desc' | null;
 export type DasarTableResponsive = 'scroll' | 'stack' | 'cards' | 'compact';
 export type DasarTableMobileLayout = 'stacked' | 'accordion' | 'scroll' | null;
 export interface DasarTableColumn {
+  sticky?: boolean | 'left' | 'right';
   children?: DasarTableColumn[];
   cellClass?: ClassType | ((row: any, index: number) => ClassType);
   cellStyle?: StyleType | ((row: any, index: number) => StyleType);
@@ -67,7 +69,6 @@ export interface DasarTableConfig {
   emptyActionText?: string | null;
   expandable?: boolean;
   stickyHeader?: boolean;
-  stickyFirstColumn?: boolean;
   maxHeight?: string | null;
   seamless?: boolean;
   responsive?: DasarTableResponsive;
@@ -180,13 +181,6 @@ export class DasarTable implements OnDestroy {
   @Input({ alias: 'sticky-header', transform: booleanAttribute }) stickyHeader: boolean = resolveThemeDefault(
     'table',
     'stickyHeader',
-    false,
-    this.themeProvider,
-    this.themeService,
-  );
-  @Input({ alias: 'sticky-first-column', transform: booleanAttribute }) stickyFirstColumn: boolean = resolveThemeDefault(
-    'table',
-    'stickyFirstColumn',
     false,
     this.themeProvider,
     this.themeService,
@@ -396,6 +390,77 @@ export class DasarTable implements OnDestroy {
   expandedRows = new Set<number>();
   readonly groupHeaderHeight = signal<string | null>(null);
   private groupHeaderObserver?: ResizeObserver;
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
+  private stickyColumnObserver?: ResizeObserver;
+  private observedStickyHeaders: HTMLTableCellElement[] = [];
+
+  private readonly stickyColumnRender = afterEveryRender(() => {
+    if (!this.hasStickyColumns) {
+      this.stickyColumnObserver?.disconnect();
+      this.observedStickyHeaders = [];
+      return;
+    }
+    const headers = Array.from(this.element.nativeElement.querySelectorAll<HTMLTableCellElement>(
+      'thead th.sticky-left-cell, thead th.sticky-right-cell',
+    ));
+    if (typeof ResizeObserver !== 'undefined' &&
+      (headers.length !== this.observedStickyHeaders.length ||
+        headers.some((header, index) => header !== this.observedStickyHeaders[index]))) {
+      this.stickyColumnObserver?.disconnect();
+      this.stickyColumnObserver ??= new ResizeObserver(() => this.measureStickyColumns());
+      const table = this.element.nativeElement.querySelector('table');
+      if (table) this.stickyColumnObserver.observe(table);
+      headers.forEach((header) => this.stickyColumnObserver!.observe(header));
+    }
+    this.observedStickyHeaders = headers;
+    this.measureStickyColumns();
+  });
+
+  get hasStickyColumns(): boolean {
+    return this.leafColumns.some((col) => col.sticky === true || col.sticky === 'left' || col.sticky === 'right');
+  }
+
+  isStickyLeft(col: DasarTableColumn): boolean {
+    return col.sticky === true || col.sticky === 'left';
+  }
+
+  isStickyLeftEdge(col: DasarTableColumn): boolean {
+    return col === this.leafColumns.filter((column) => this.isStickyLeft(column)).at(-1);
+  }
+
+  isStickyRightEdge(col: DasarTableColumn): boolean {
+    return col === this.leafColumns.find((column) => column.sticky === 'right');
+  }
+
+  stickyLeft(col: DasarTableColumn): string | null {
+    return this.isStickyLeft(col) ? `var(--dasar-table-sticky-left-${this.leafColumns.indexOf(col)}, 0px)` : null;
+  }
+
+  stickyRight(col: DasarTableColumn): string | null {
+    return col.sticky === 'right' ? `var(--dasar-table-sticky-right-${this.leafColumns.indexOf(col)}, 0px)` : null;
+  }
+
+  private measureStickyColumns(): void {
+    const container = this.element.nativeElement.querySelector<HTMLElement>('.dasar-table-container');
+    if (!container) return;
+    const columns = this.leafColumns;
+    let left = 0;
+    let right = 0;
+    for (let index = 0; index < columns.length; index++) {
+      if (!this.isStickyLeft(columns[index])) continue;
+      const header = container.querySelector<HTMLElement>(`thead th[data-sticky-index="${index}"]`);
+      if (!header) continue;
+      container.style.setProperty(`--dasar-table-sticky-left-${index}`, `${left}px`);
+      left += header.getBoundingClientRect().width;
+    }
+    for (let index = columns.length - 1; index >= 0; index--) {
+      if (columns[index].sticky !== 'right') continue;
+      const header = container.querySelector<HTMLElement>(`thead th[data-sticky-index="${index}"]`);
+      if (!header) continue;
+      container.style.setProperty(`--dasar-table-sticky-right-${index}`, `${right}px`);
+      right += header.getBoundingClientRect().width;
+    }
+  }
 
   @ViewChild('groupHeaderRow') set groupHeaderRow(row: ElementRef<HTMLTableRowElement> | undefined) {
     this.groupHeaderObserver?.disconnect();
@@ -408,6 +473,8 @@ export class DasarTable implements OnDestroy {
 
   ngOnDestroy(): void {
     this.groupHeaderObserver?.disconnect();
+    this.stickyColumnObserver?.disconnect();
+    this.stickyColumnRender.destroy();
   }
 
   get leafColumns(): DasarTableColumn[] {
