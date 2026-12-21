@@ -60,7 +60,7 @@ export class TooltipDocPage {
     },
     {
       name: 'dasarTooltipPlacement',
-      type: "'top' | 'bottom' | 'left' | 'right'",
+      type: "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'",
       defaultValue: "'top'",
       description: 'Position of the tooltip relative to the target trigger element.',
     },

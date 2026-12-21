@@ -8,10 +8,13 @@ import {
   numberAttribute,
   ViewEncapsulation,
   ChangeDetectorRef,
+  ElementRef,
+  effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   NgpTooltip,
+  NgpTooltipArrow,
   NgpTooltipTrigger,
   injectTooltipTriggerState,
   injectTooltipContext,
@@ -21,7 +24,11 @@ import { ClassType, StyleType } from '../../models/type.model';
 import { parseClassesToArray, resolveThemeDefault } from '../../utils/common';
 import { DasarThemeService } from '../../services/theme.service';
 
-export type DasarTooltipPlacementType = 'top' | 'bottom' | 'left' | 'right';
+export type DasarTooltipPlacementType =
+  | 'top' | 'top-start' | 'top-end'
+  | 'bottom' | 'bottom-start' | 'bottom-end'
+  | 'left' | 'left-start' | 'left-end'
+  | 'right' | 'right-start' | 'right-end';
 export type DasarTooltipAppearanceType = 'elevated' | 'borderless';
 
 export interface DasarTooltipConfig {
@@ -30,13 +37,16 @@ export interface DasarTooltipConfig {
   showDelay?: number;
   hideDelay?: number;
   appearance?: DasarTooltipAppearanceType;
+  arrow?: boolean;
   contentClass?: ClassType;
   contentStyle?: StyleType;
 }
 
 export interface DasarTooltipContextPayload {
+  source?: HTMLElement;
   content: string | TemplateRef<any>;
   appearance: DasarTooltipAppearanceType;
+  arrow: boolean;
   contentClass?: ClassType;
   contentStyle?: StyleType;
 }
@@ -45,12 +55,13 @@ export interface DasarTooltipContextPayload {
   selector: 'dasar-tooltip-content',
   standalone: true,
   encapsulation: ViewEncapsulation.None,
-  imports: [CommonModule],
+  imports: [CommonModule, NgpTooltipArrow],
   hostDirectives: [NgpTooltip],
   styleUrls: ['./dasar-tooltip.scss'],
   template: `
     <div
       class="dasar-tooltip-content appearance-{{ payload()?.appearance || 'elevated' }}"
+      [class.no-arrow]="payload()?.arrow === false"
       [ngClass]="classes"
       [ngStyle]="payload()?.contentStyle || null"
     >
@@ -59,11 +70,49 @@ export interface DasarTooltipContextPayload {
       } @else {
         {{ payload()?.content }}
       }
+      @if (payload()?.arrow !== false) {
+        <span ngpTooltipArrow [ngpTooltipArrowPadding]="8" class="dasar-tooltip-arrow" aria-hidden="true"></span>
+      }
     </div>
   `,
 })
 export class DasarTooltipContent {
   protected readonly payload = injectTooltipContext<DasarTooltipContextPayload>();
+  private readonly element = inject(ElementRef<HTMLElement>);
+  private readonly themeProvider = inject(DASAR_THEME_PROVIDER, { optional: true });
+  private readonly portalTokenProperties = new Set<string>();
+
+  constructor() {
+    effect(() => {
+      this.themeProvider?.activeMode?.();
+      const source = this.payload()?.source;
+      if (!source || typeof getComputedStyle === 'undefined') return;
+      const panel = this.element.nativeElement;
+      for (const property of this.portalTokenProperties) panel.style.removeProperty(property);
+      this.portalTokenProperties.clear();
+      const originalProperties = new Set<string>();
+      for (let index = 0; index < panel.style.length; index++) {
+        originalProperties.add(panel.style.item(index));
+      }
+      const ancestors: HTMLElement[] = [];
+      for (let element: HTMLElement | null = source; element; element = element.parentElement) {
+        ancestors.push(element);
+      }
+      // Body portals need the same nested tokens as the trigger
+      for (const element of ancestors.reverse()) {
+        const computed = getComputedStyle(element);
+        for (let index = 0; index < computed.length; index++) {
+          const property = computed.item(index);
+          if (!property.startsWith('--') || originalProperties.has(property)) continue;
+          const value = computed.getPropertyValue(property);
+          if (value) {
+            panel.style.setProperty(property, value);
+            this.portalTokenProperties.add(property);
+          }
+        }
+      }
+    });
+  }
 
   get isTemplateRef(): boolean {
     return this.payload()?.content instanceof TemplateRef;
@@ -101,6 +150,7 @@ export class DasarTooltipContent {
   ],
 })
 export class DasarTooltip {
+  private readonly element = inject(ElementRef<HTMLElement>);
   private themeProvider = inject(DASAR_THEME_PROVIDER, { optional: true });
   private themeService = inject(DasarThemeService, { optional: true });
   private triggerState = injectTooltipTriggerState<DasarTooltipContextPayload>();
@@ -110,6 +160,13 @@ export class DasarTooltip {
     'tooltip',
     'appearance',
     'elevated',
+    this.themeProvider,
+    this.themeService,
+  );
+  private _arrow: boolean = resolveThemeDefault(
+    'tooltip',
+    'arrow',
+    true,
     this.themeProvider,
     this.themeService,
   );
@@ -177,8 +234,19 @@ export class DasarTooltip {
   get appearance(): DasarTooltipAppearanceType {
     return this._appearance;
   }
-  set appearance(val: DasarTooltipAppearanceType) {
-    this._appearance = val;
+  set appearance(val: DasarTooltipAppearanceType | undefined) {
+    this._appearance = val ?? resolveThemeDefault(
+      'tooltip', 'appearance', 'elevated', this.themeProvider, this.themeService,
+    );
+    this.updatePayload();
+  }
+
+  @Input({ alias: 'dasarTooltipArrow', transform: booleanAttribute })
+  get arrow(): boolean {
+    return this._arrow;
+  }
+  set arrow(val: boolean) {
+    this._arrow = val;
     this.updatePayload();
   }
 
@@ -204,6 +272,9 @@ export class DasarTooltip {
     this.triggerState().setTooltip(DasarTooltipContent);
     // Host padding keeps the token gap in the overlay's measured bounds
     this.triggerState().setOffset(0);
+    // Keep tooltip inside viewport with 8px margin matching computeSmartPlacement
+    this.triggerState().flip.set({ padding: 8 });
+    this.triggerState().shift.set({ padding: 8 });
     this.updatePayload();
   }
 
@@ -229,8 +300,10 @@ export class DasarTooltip {
 
   private updatePayload(): void {
     const payload: DasarTooltipContextPayload = {
+      source: this.element.nativeElement,
       content: this._content,
       appearance: this._appearance,
+      arrow: this._arrow,
       contentClass: this._contentClass,
       contentStyle: this._contentStyle,
     };

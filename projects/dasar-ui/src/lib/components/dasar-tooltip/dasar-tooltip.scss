@@ -1,11 +1,12 @@
 @use '../../styles/theme.scss' as *;
 
 dasar-tooltip-content {
+  position: absolute;
   display: block;
   width: max-content;
-  max-width: calc(100vw - var(--dasar-space-6));
+  max-width: var(--dasar-tooltip-max-width, min(360px, 80vw));
   box-sizing: border-box;
-  font-family: inherit;
+  font-family: var(--dasar-font-sans);
   font-size: var(--dasar-tooltip-font-size, var(--dasar-font-size-sm));
   z-index: var(--dasar-tooltip-z-index, 1070);
   pointer-events: none;
@@ -36,6 +37,10 @@ dasar-tooltip-content {
   &[data-placement^='right'] {
     padding-left: var(--dasar-tooltip-gap, var(--dasar-space-base));
   }
+
+  &:has(.no-arrow) {
+    --dasar-tooltip-gap: var(--dasar-tooltip-no-arrow-gap, var(--dasar-space-1, 4px));
+  }
 }
 
 .dasar-tooltip-content {
@@ -47,26 +52,25 @@ dasar-tooltip-content {
   line-height: var(--dasar-tooltip-line-height, var(--dasar-line-height-tight));
   padding: var(--dasar-tooltip-padding, var(--dasar-space-base) var(--dasar-space-3));
   border-radius: var(--dasar-tooltip-radius, var(--dasar-radius-md));
-  max-width: min(var(--dasar-tooltip-max-width, 240px), calc(100vw - var(--dasar-space-6)));
+  width: max-content;
+  max-width: 100%;
   z-index: var(--dasar-tooltip-z-index, 1070);
   pointer-events: none;
   white-space: normal;
   overflow-wrap: anywhere;
 
-  &::after {
-    content: '';
+  .dasar-tooltip-arrow {
     position: absolute;
     box-sizing: border-box;
     width: var(--dasar-tooltip-arrow-size, var(--dasar-space-base));
     height: var(--dasar-tooltip-arrow-size, var(--dasar-space-base));
     background-color: inherit;
-    transform: translate(-50%, -50%) rotate(45deg);
     border: 0;
   }
 
   &.appearance-borderless {
-    background-color: var(--dasar-tooltip-borderless-bg, var(--dasar-theme-text-primary-color));
-    color: var(--dasar-tooltip-borderless-fg, var(--dasar-theme-text-inverse-color));
+    background-color: var(--dasar-tooltip-borderless-bg, var(--dasar-text-black-color));
+    color: var(--dasar-tooltip-borderless-fg, var(--dasar-text-white-color));
     border: 0;
     box-shadow: none;
   }
@@ -81,34 +85,34 @@ dasar-tooltip-content {
       0 4px 6px -4px rgba(0, 0, 0, 0.05)
     );
 
-    &::after {
+    .dasar-tooltip-arrow {
       border-color: var(--dasar-tooltip-elevated-border, var(--dasar-theme-border-strong-color));
       border-style: solid;
     }
   }
 }
 
-dasar-tooltip-content[data-placement^='top'] .dasar-tooltip-content::after {
+dasar-tooltip-content[data-placement^='top'] .dasar-tooltip-arrow {
   top: 100%;
-  left: 50%;
+  transform: translateY(-50%) rotate(45deg);
   border-width: 0 1px 1px 0;
 }
 
-dasar-tooltip-content[data-placement^='bottom'] .dasar-tooltip-content::after {
+dasar-tooltip-content[data-placement^='bottom'] .dasar-tooltip-arrow {
   top: 0;
-  left: 50%;
+  transform: translateY(-50%) rotate(45deg);
   border-width: 1px 0 0 1px;
 }
 
-dasar-tooltip-content[data-placement^='left'] .dasar-tooltip-content::after {
-  top: 50%;
+dasar-tooltip-content[data-placement^='left'] .dasar-tooltip-arrow {
   left: 100%;
+  transform: translateX(-50%) rotate(45deg);
   border-width: 1px 1px 0 0;
 }
 
-dasar-tooltip-content[data-placement^='right'] .dasar-tooltip-content::after {
-  top: 50%;
+dasar-tooltip-content[data-placement^='right'] .dasar-tooltip-arrow {
   left: 0;
+  transform: translateX(-50%) rotate(45deg);
   border-width: 0 0 1px 1px;
 }
 
