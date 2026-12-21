@@ -1,0 +1,44 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-4);">
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base);">
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color);">Expandable: activate Show more to expand the text inline</p>
+    <div style="width: 100%; box-sizing: border-box; padding: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md);">
+      <dasar-ellipsis
+        [lines]="2"
+        expandable
+        text="Review the regional warehouse transfer before confirming delivery to the customer, including the requested delivery window, receiving contact, loading instructions, packaging requirements and any changes recorded by the support team during the latest order review"
+      />
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base);">
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color);">Copyable: copy the text and paste it in the field below</p>
+    <div style="width: 100%; box-sizing: border-box; padding: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md);">
+      <dasar-ellipsis
+        [lines]="2"
+        copyable
+        text="Copy this regional warehouse transfer reference into the receiving notes so the support team can match the delivery confirmation with the customer order, review the requested delivery window and locate any loading instructions recorded during the latest order review"
+      />
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base);">
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color);">Expandable and copyable: activate Show more or copy the full path and paste it in the field below</p>
+    <div style="width: 100%; box-sizing: border-box; padding: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md);">
+      <dasar-ellipsis
+        [lines]="2"
+        expandable
+        copyable
+        text="projects/documentation/src/app/pages/ellipsis/examples/expand-copy/receiving-notes/regional-warehouse-transfer/customer-delivery-confirmation/requested-delivery-window/loading-instructions/support-team-review/archived-order-references/ellipsis-expand-copy.example.html"
+      />
+    </div>
+  </div>
+
+  <div>
+    <input
+      type="text"
+      aria-label="Paste copied text"
+      placeholder="Paste copied text here"
+      style="width: 100%; box-sizing: border-box; padding: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md); background: var(--dasar-theme-bg-surface-color); color: var(--dasar-theme-text-primary-color);"
+    />
+  </div>
+</div>

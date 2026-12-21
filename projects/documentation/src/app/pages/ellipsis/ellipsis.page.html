@@ -28,61 +28,114 @@
 
   <doc-example-component
     [codes]="[
-      { label: 'HTML', lang: 'html', value: defaultHtml },
-      { label: 'TypeScript', lang: 'typescript', value: defaultTs },
+      { label: 'HTML', lang: 'html', value: detailsListHtml },
+      { label: 'TypeScript', lang: 'typescript', value: detailsListTs },
     ]"
-    title="Default"
+    title="Details list"
   >
-    <app-ellipsis-default-example />
+    <app-ellipsis-details-list-example />
   </doc-example-component>
+
+  <div class="ellipsis-examples">
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: defaultHtml },
+        { label: 'TypeScript', lang: 'typescript', value: defaultTs },
+      ]"
+      title="Default"
+    >
+      <app-ellipsis-default-example />
+    </doc-example-component>
+
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: linesHtml },
+        { label: 'TypeScript', lang: 'typescript', value: linesTs },
+      ]"
+      title="Multiple lines"
+    >
+      <app-ellipsis-lines-example />
+    </doc-example-component>
+
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: maxCharsHtml },
+        { label: 'TypeScript', lang: 'typescript', value: maxCharsTs },
+      ]"
+      title="Character limit"
+    >
+      <app-ellipsis-max-chars-example />
+    </doc-example-component>
+
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: underlineHtml },
+        { label: 'TypeScript', lang: 'typescript', value: underlineTs },
+      ]"
+      title="Underline"
+    >
+      <app-ellipsis-underline-example />
+    </doc-example-component>
+
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: placementHtml },
+        { label: 'TypeScript', lang: 'typescript', value: placementTs },
+      ]"
+      title="Placement"
+    >
+      <app-ellipsis-placement-example />
+    </doc-example-component>
+
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: shortHtml },
+        { label: 'TypeScript', lang: 'typescript', value: shortTs },
+      ]"
+      title="Short text"
+    >
+      <app-ellipsis-short-example />
+    </doc-example-component>
+
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: modesHtml },
+        { label: 'TypeScript', lang: 'typescript', value: modesTs },
+      ]"
+      title="Modes"
+    >
+      <app-ellipsis-modes-example />
+    </doc-example-component>
+
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: expandCopyHtml },
+        { label: 'TypeScript', lang: 'typescript', value: expandCopyTs },
+      ]"
+      title="Expandable and copyable"
+    >
+      <app-ellipsis-expand-copy-example />
+    </doc-example-component>
+
+    <doc-example-component
+      [codes]="[
+        { label: 'HTML', lang: 'html', value: arrowHtml },
+        { label: 'TypeScript', lang: 'typescript', value: arrowTs },
+      ]"
+      title="Tooltip arrow"
+    >
+      <app-ellipsis-arrow-example />
+    </doc-example-component>
+
+  </div>
 
   <doc-example-component
     [codes]="[
-      { label: 'HTML', lang: 'html', value: linesHtml },
-      { label: 'TypeScript', lang: 'typescript', value: linesTs },
+      { label: 'HTML', lang: 'html', value: autoPlacementHtml },
+      { label: 'TypeScript', lang: 'typescript', value: autoPlacementTs },
     ]"
-    title="Multiple lines"
+    title="Auto placement"
   >
-    <app-ellipsis-lines-example />
-  </doc-example-component>
-
-  <doc-example-component
-    [codes]="[
-      { label: 'HTML', lang: 'html', value: maxCharsHtml },
-      { label: 'TypeScript', lang: 'typescript', value: maxCharsTs },
-    ]"
-    title="Character limit"
-  >
-    <app-ellipsis-max-chars-example />
-  </doc-example-component>
-
-  <doc-example-component
-    [codes]="[
-      { label: 'HTML', lang: 'html', value: underlineHtml },
-      { label: 'TypeScript', lang: 'typescript', value: underlineTs },
-    ]"
-    title="Underline"
-  >
-    <app-ellipsis-underline-example />
-  </doc-example-component>
-
-  <doc-example-component
-    [codes]="[
-      { label: 'HTML', lang: 'html', value: placementHtml },
-      { label: 'TypeScript', lang: 'typescript', value: placementTs },
-    ]"
-    title="Placement"
-  >
-    <app-ellipsis-placement-example />
-  </doc-example-component>
-
-  <doc-example-component
-    [codes]="[
-      { label: 'HTML', lang: 'html', value: shortHtml },
-      { label: 'TypeScript', lang: 'typescript', value: shortTs },
-    ]"
-    title="Short text"
-  >
-    <app-ellipsis-short-example />
+    <app-ellipsis-auto-placement-example />
   </doc-example-component>
 </docs-layout>

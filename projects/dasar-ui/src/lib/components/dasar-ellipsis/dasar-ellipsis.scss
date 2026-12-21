@@ -1,11 +1,27 @@
+.dasar-tooltip-content.dasar-ellipsis-tooltip {
+  max-width: min(100%, var(--dasar-ellipsis-tooltip-max-width, 20rem));
+  font-size: var(--dasar-font-size-base);
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
 .dasar-ellipsis-host {
   display: block;
   min-width: 0;
   max-width: 100%;
 }
 
+.dasar-ellipsis-row {
+  display: flex;
+  align-items: center;
+  gap: var(--dasar-space-1, 4px);
+  min-width: 0;
+  max-width: 100%;
+}
+
 .dasar-ellipsis {
   display: block;
+  flex: 1;
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
@@ -21,11 +37,50 @@
     overflow-wrap: anywhere;
   }
 
+  &.dasar-ellipsis-expanded {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow: visible;
+  }
+
   &.dasar-ellipsis-underline {
     text-decoration-line: underline;
     text-decoration-style: dotted;
     text-decoration-color: var(--dasar-theme-text-secondary-color);
     text-underline-offset: 0.2em;
+  }
+
+  &:focus-visible {
+    outline: var(--dasar-ds-focus-ring-width) solid var(--dasar-ds-focus-ring-color);
+    outline-offset: var(--dasar-ds-focus-ring-offset);
+  }
+}
+
+.dasar-ellipsis-action {
+  flex: none;
+}
+
+.dasar-ellipsis-end .dasar-ellipsis-row {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.dasar-ellipsis-end .dasar-ellipsis {
+  flex: 0 1 auto;
+}
+
+.dasar-ellipsis-expand {
+  border: 0;
+  padding: 0 var(--dasar-space-1);
+  min-height: var(--dasar-ds-space-32);
+  background: transparent;
+  color: var(--dasar-theme-primary-color);
+  font-family: inherit;
+  font-size: var(--dasar-font-size-xs);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
   }
 
   &:focus-visible {

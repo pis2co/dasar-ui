@@ -1,0 +1,20 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-4);">
+  <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color);">The tooltip is attached outside the container so it flips and shifts instead of being clipped</p>
+
+  <div style="height: 160px; overflow: auto; border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md);">
+    <div style="min-width: 520px; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--dasar-space-4); padding: var(--dasar-space-base);">
+      <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base);">
+        <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color);">Top edge, preferred top</p>
+        <div style="width: 160px; padding: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md);">
+          <dasar-ellipsis tooltip-placement="top" text="Top edge ellipsis: inv_2026_00004819_regional_warehouse_transfer" />
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base);">
+        <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color);">Right edge, preferred left</p>
+        <div style="width: 160px; padding: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md);">
+          <dasar-ellipsis tooltip-placement="left" text="Right edge ellipsis: inv_2026_00004819_regional_warehouse_transfer" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

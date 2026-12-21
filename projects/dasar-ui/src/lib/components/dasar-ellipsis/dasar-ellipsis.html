@@ -1,14 +1,45 @@
-<span
-  #content
-  class="dasar-ellipsis"
-  [class.dasar-ellipsis-multiline]="lines > 1"
-  [class.dasar-ellipsis-underline]="underline"
-  [style.-webkit-line-clamp]="lines > 1 ? lines : null"
-  [dasarTooltip]="text"
-  [dasarTooltipPlacement]="placement"
-  [dasarTooltipDisabled]="!truncated || tooltipDisabled"
-  [attr.data-dasar-tooltip-tap-off]="underline ? null : ''"
-  [attr.tabindex]="underline && truncated && !tooltipDisabled ? 0 : null"
-  [attr.aria-label]="characterTruncated ? text : null"
-  (click)="focusContent()"
->{{ displayText }}</span>
+<div class="dasar-ellipsis-row">
+  <span
+    #content
+    class="dasar-ellipsis"
+    [class.dasar-ellipsis-multiline]="!expanded && mode === 'end' && lines > 1"
+    [class.dasar-ellipsis-expanded]="expanded"
+    [class.dasar-ellipsis-underline]="underline"
+    [style.-webkit-line-clamp]="!expanded && mode === 'end' && lines > 1 ? lines : null"
+    [dasarTooltip]="text"
+    [dasarTooltipPlacement]="placement"
+    [dasarTooltipAppearance]="tooltipAppearance"
+    dasarTooltipClass="dasar-ellipsis-tooltip"
+    [dasarTooltipStyle]="tooltipStyle"
+    [dasarTooltipArrow]="tooltipArrow"
+    [dasarTooltipDisabled]="!truncated || !isTooltipEnabled"
+    [attr.data-dasar-tooltip-tap-off]="underline ? null : ''"
+    [attr.tabindex]="underline && truncated && isTooltipEnabled ? 0 : null"
+    [attr.aria-label]="isSliced ? text : null"
+    (click)="focusContent()"
+  >{{ displayText }}</span>
+
+  @if (expandable && (truncated || expanded)) {
+    <button
+      type="button"
+      class="dasar-ellipsis-action dasar-ellipsis-expand"
+      [attr.aria-expanded]="expanded"
+      (click)="toggleExpand($event)"
+    >{{ expanded ? 'Show less' : 'Show more' }}</button>
+  }
+
+  @if (copyable) {
+    <dasar-button
+      class="dasar-ellipsis-action dasar-ellipsis-copy"
+      appearance="borderless"
+      variant="ghost"
+      size="xs"
+      icon-only
+      [button-style]="{ 'min-width': 'var(--dasar-ds-space-32)', 'min-height': 'var(--dasar-ds-space-32)' }"
+      [aria-label]="copied ? 'Copied' : 'Copy text'"
+      (click)="copyText($event)"
+    >
+      <dasar-icon [name]="copied ? 'check' : 'copy'" size="xs" />
+    </dasar-button>
+  }
+</div>

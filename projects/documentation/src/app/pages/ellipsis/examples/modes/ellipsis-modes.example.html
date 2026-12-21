@@ -1,0 +1,40 @@
+<div style="display: flex; flex-direction: column; gap: var(--dasar-space-4);">
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base);">
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color);">Mode end (single line)</p>
+    <div style="width: 220px; max-width: 100%; box-sizing: border-box; padding: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md);">
+      <dasar-ellipsis mode="end" text="projects/documentation/src/app/pages/ellipsis/examples/modes/ellipsis-modes.example.ts" />
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base);">
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color);">Mode end (3 lines)</p>
+    <div style="width: 220px; max-width: 100%; box-sizing: border-box; padding: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md);">
+      <dasar-ellipsis
+        mode="end"
+        [lines]="3"
+        text="Long descriptions in narrow cards or table cells can wrap across three lines before cutting with an ellipsis and showing the full text in a tooltip"
+      />
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base);">
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color);">Mode middle</p>
+    <div style="width: 220px; max-width: 100%; box-sizing: border-box; padding: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md);">
+      <dasar-ellipsis mode="middle" text="projects/documentation/src/app/pages/ellipsis/examples/modes/ellipsis-modes.example.ts" />
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base);">
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color);">Mode start</p>
+    <div style="width: 220px; max-width: 100%; box-sizing: border-box; padding: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md);">
+      <dasar-ellipsis mode="start" text="REF-2026-00004819-REGIONAL-WAREHOUSE-TRANSFER" />
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--dasar-space-base);">
+    <p style="margin: 0; font-size: var(--dasar-font-size-sm); color: var(--dasar-theme-text-secondary-color);">Short string (fits, no tooltip)</p>
+    <div style="width: 220px; max-width: 100%; box-sizing: border-box; padding: var(--dasar-space-base); border: 1px solid var(--dasar-theme-border-strong-color); border-radius: var(--dasar-radius-md);">
+      <dasar-ellipsis mode="middle" text="Short label" />
+    </div>
+  </div>
+</div>
