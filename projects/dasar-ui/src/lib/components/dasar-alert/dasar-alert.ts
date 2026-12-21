@@ -208,6 +208,7 @@ export class DasarAlert implements OnDestroy {
       closeable: this.closeable,
       'with-icon': this.hasIcon,
       'with-header': this.hasHeader,
+      'no-title': !this.hasHeader,
       leaving: this.leaving(),
     };
     if (overrideClass && overrideClass?.length > 0) {
