@@ -1,0 +1,24 @@
+<div style="display: grid; gap: var(--dasar-space-4);">
+  <h3 style="margin: 0; font-size: var(--dasar-font-size-sm);">Relaxed</h3>
+  <dasar-summary-group spacing="relaxed" aria-label="Relaxed rating metrics">
+    <dasar-summary-card title="Rating Aktual" subtitle="Aktual" icon-name="star" value="AA" />
+    <dasar-summary-card title="SRM Prediksi" subtitle="Prediksi" icon-name="star" value="BBB" />
+    <dasar-summary-card title="SRM Skor" subtitle="Skor saat ini" icon-name="star" value="71" />
+    <dasar-summary-card title="Intercept" subtitle="Nilai saat ini" icon-name="star" value="0.42" />
+  </dasar-summary-group>
+  <h3 style="margin: 0; font-size: var(--dasar-font-size-sm);">Compact</h3>
+  <dasar-summary-group spacing="compact" aria-label="Compact rating metrics">
+    <dasar-summary-card title="Rating" subtitle="Aktual" context="Investment Grade" value="BBB" />
+    <dasar-summary-card title="SRM" subtitle="Prediksi" context="Sesuai Aktual" context-tone="success" value="BBB" />
+    <dasar-summary-card title="SRM Skor" subtitle="Prediksi" context="Skala 0-20" value="8.043" />
+    <dasar-summary-card title="Intercept" subtitle="Aktual" context="Konstanta model" value="4.874" />
+  </dasar-summary-group>
+  <h3 style="margin: 0; font-size: var(--dasar-font-size-sm);">Descriptive</h3>
+  <dasar-summary-group spacing="descriptive" aria-label="Descriptive rating metrics">
+    <dasar-summary-card title="Perubahan Rating" source="SRM" [rows]="ratingRows" />
+    <dasar-summary-card title="Rating Aktual" source="Aktual" [rows]="ratingRows" />
+    <dasar-summary-card title="SRM Prediksi" source="Prediksi" [rows]="ratingRows" />
+    <dasar-summary-card title="Perubahan Skor" source="SRM" [rows]="scoreRows" />
+  </dasar-summary-group>
+</div>
+

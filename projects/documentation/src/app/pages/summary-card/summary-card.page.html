@@ -6,6 +6,7 @@
   <section class="doc-overview" data-doc-section="How it works" aria-labelledby="summary-card-how">
     <h2 id="summary-card-how">How it works</h2>
     <p>Show a key figure with its title, context and loading state</p>
+    <p>Import <code>DasarSummaryGroupComponent</code> and wrap cards in <code>dasar-summary-group</code> to share spacing and equal heights, with a horizontal snap rail below 768px and a grid on wider screens</p>
     <doc-note title="What it is" icon="info-circle">
       <p lead>A summary card combines a value with optional text, an icon and an accent</p>
       <dl facts>
@@ -94,6 +95,45 @@
     title="Custom Slots"
   >
     <app-summary-card-slots-example />
+  </doc-example-component>
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: spacingHtml },
+      { label: 'TypeScript', lang: 'typescript', value: spacingTs },
+    ]"
+    title="Spacing options"
+  >
+    <app-summary-card-spacing-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: mobileScrollHtml },
+      { label: 'TypeScript', lang: 'typescript', value: mobileScrollTs },
+    ]"
+    title="Mobile horizontal scroll"
+  >
+    <app-summary-card-mobile-scroll-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: longValuesHtml },
+      { label: 'TypeScript', lang: 'typescript', value: longValuesTs },
+    ]"
+    title="Long and million values"
+  >
+    <app-summary-card-long-values-example />
+  </doc-example-component>
+
+  <doc-example-component
+    [codes]="[
+      { label: 'HTML', lang: 'html', value: customSlotsHtml },
+      { label: 'TypeScript', lang: 'typescript', value: customSlotsTs },
+    ]"
+    title="Custom slots"
+  >
+    <app-summary-card-custom-slots-example />
   </doc-example-component>
 </docs-layout>
 

@@ -1,0 +1,27 @@
+<dasar-summary-group spacing="relaxed" min-card-width="22rem" aria-label="Budget and realisation">
+  @for (card of cards; track card.label) {
+    <dasar-summary-card [title]="card.label" [value]="card.value">
+      @if (card.tone) {
+        <span
+          header-right-slot
+          [style.background]="'color-mix(in srgb, var(--dasar-theme-' + card.tone + '-color) 14%, transparent)'"
+          [style.color]="'var(--dasar-theme-' + card.tone + '-color)'"
+          style="border-radius: var(--dasar-radius-sm, 4px); padding: var(--dasar-space-0-5, 2px) var(--dasar-space-2, 8px); font-size: var(--dasar-font-size-xs, 12px); font-weight: var(--dasar-font-weight-semibold, 600);"
+        >{{ card.status }}</span>
+      } @else {
+        <span header-right-slot style="font-size: var(--dasar-font-size-xs, 12px); font-weight: var(--dasar-font-weight-semibold, 600); color: var(--dasar-theme-text-primary-color);">{{ card.status }}</span>
+      }
+      @if (card.percent !== null) {
+        <div body-slot style="display: grid; gap: var(--dasar-space-1, 4px); width: 100%;">
+          <span style="text-align: right; font-size: var(--dasar-font-size-xs, 12px); color: var(--dasar-theme-text-secondary-color);">{{ card.percent }}%</span>
+          <div role="progressbar" [attr.aria-label]="card.label" [attr.aria-valuenow]="card.percent" aria-valuemin="0" aria-valuemax="100" style="background: var(--dasar-theme-bg-hover-color); border-radius: var(--dasar-radius-full, 9999px); height: var(--dasar-space-2, 8px); overflow: hidden;">
+            <div [style.width.%]="card.percent" style="height: 100%; background: var(--dasar-theme-warning-color); border-radius: var(--dasar-radius-full, 9999px);"></div>
+          </div>
+        </div>
+      }
+      <span footer-left-slot>{{ card.footerLeft }}</span>
+      <span footer-right-slot>{{ card.footerRight }}</span>
+    </dasar-summary-card>
+  }
+</dasar-summary-group>
+
