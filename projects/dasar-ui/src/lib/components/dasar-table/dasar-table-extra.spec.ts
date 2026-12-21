@@ -18,7 +18,6 @@ type Row = { id: number; name: string; price: number };
     [expandable]="expandable()"
     [row-selected]="rowSelected()"
     [striped]="striped()"
-    [sticky-first-column]="stickyFirstColumn()"
     [sticky-header]="stickyHeader()"
     [responsive]="responsive()"
     [max-height]="maxHeight()"
@@ -38,7 +37,6 @@ class TableHost {
   expandable = signal(false);
   rowSelected = signal<((row: Row, index: number) => boolean) | null>(null);
   striped = signal(false);
-  stickyFirstColumn = signal(false);
   stickyHeader = signal(false);
   responsive = signal<DasarTableResponsive>('scroll');
   maxHeight = signal<string | null>(null);
@@ -94,9 +92,10 @@ describe('DasarTable extra coverage', () => {
 
   it('renders only a state row while loading with a sticky first column', async () => {
     fixture.componentInstance.loading.set(true);
-    fixture.componentInstance.stickyFirstColumn.set(true);
+    fixture.componentInstance.columns.update((columns) => columns.map((col, index) =>
+      index === 0 ? { ...col, sticky: true } : col));
     await fixture.whenStable();
-    expect(container().classList).toContain('sticky-first-column');
+    expect(container().classList).toContain('sticky-columns');
     expect(bodyRows()).toHaveLength(0);
     expect(fixture.nativeElement.querySelector('tr.state-row')).not.toBeNull();
   });
@@ -114,9 +113,10 @@ describe('DasarTable extra coverage', () => {
 
   it('keeps the expansion cell first without a label when sticky (unverified inference)', async () => {
     fixture.componentInstance.expandable.set(true);
-    fixture.componentInstance.stickyFirstColumn.set(true);
+    fixture.componentInstance.columns.update((columns) => columns.map((col, index) =>
+      index === 0 ? { ...col, sticky: true } : col));
     await fixture.whenStable();
-    expect(container().classList).toContain('sticky-first-column');
+    expect(container().classList).toContain('sticky-columns');
     const cell = bodyRows()[0].cells[0];
     expect(cell.classList).toContain('expand-col-cell');
     expect(cell.hasAttribute('data-label')).toBe(false);

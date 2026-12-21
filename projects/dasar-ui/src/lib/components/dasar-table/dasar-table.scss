@@ -158,8 +158,7 @@
     border-bottom: 1px solid var(--dasar-table-header-border, var(--dasar-theme-border-strong-color));
 
     .dasar-table-container.variant-primary &,
-    .dasar-table-container.variant-primary.sticky-header &,
-    .dasar-table-container.variant-primary.sticky-first-column & {
+    .dasar-table-container.variant-primary.sticky-header & {
       background-color: var(--dasar-table-header-primary-background, var(--dasar-theme-primary-color));
       border-bottom-color: var(--dasar-table-header-primary-border, var(--dasar-theme-primary-color));
 
@@ -331,46 +330,42 @@
     }
   }
 
-  &.sticky-first-column {
-    tr.dasar-table-row > td:first-child {
-      position: sticky;
-      left: 0;
-      z-index: 2;
-      background: linear-gradient(var(--_sticky-row-bg), var(--_sticky-row-bg)),
-        linear-gradient(var(--dasar-table-sticky-background, transparent), var(--dasar-table-sticky-background, transparent))
-        var(--dasar-theme-bg-surface-color);
-      box-shadow: var(--dasar-table-sticky-column-shadow, 2px 0 4px -2px rgba(0, 0, 0, 0.18));
-    }
+  &.sticky-columns .sticky-left-cell,
+  &.sticky-columns .sticky-right-cell {
+    position: sticky;
+    box-sizing: border-box;
+    z-index: 2;
+    white-space: nowrap;
+    background: linear-gradient(var(--_sticky-row-bg), var(--_sticky-row-bg)),
+      linear-gradient(var(--dasar-table-sticky-background, transparent), var(--dasar-table-sticky-background, transparent))
+      var(--dasar-theme-bg-surface-color);
+  }
 
-    thead tr:not(.child-header-row) th:first-child:not(.group-header),
-    thead .child-header-row th.first-leaf-header {
-      position: sticky;
-      left: 0;
-      z-index: 4;
-      background-color: var(--_head-bg);
-      color: var(--_head-color);
+  &.sticky-columns thead th.sticky-left-cell,
+  &.sticky-columns thead th.sticky-right-cell {
+    z-index: 4;
+    background: var(--_head-bg);
+    color: var(--_head-color);
 
-      &.sortable:hover {
-        background-color: var(--_head-bg-hover);
-      }
+    &.sortable:hover {
+      background: var(--_head-bg-hover);
     }
+  }
 
-    .striped tbody tr.dasar-table-row:nth-child(even) > td:first-child {
-      --_sticky-row-bg: var(--dasar-table-stripe-background, var(--dasar-theme-bg-hover-color));
-    }
+  &.sticky-columns .sticky-left-edge::after,
+  &.sticky-columns .sticky-right-edge::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    box-shadow: var(--dasar-table-sticky-column-shadow, 2px 0 4px -2px rgba(0, 0, 0, 0.18));
+  }
 
-    .hoverable tbody tr.dasar-table-row:not(.state-row):hover > td:first-child {
-      --_sticky-row-bg: var(--dasar-table-row-hover-background, var(--dasar-theme-primary-surface-color));
-    }
-
-    .dasar-table-native tbody tr.dasar-table-row.selected > td:first-child,
-    .hoverable tbody tr.dasar-table-row.selected:not(.state-row):hover > td:first-child,
-    .striped tbody tr.dasar-table-row.selected:nth-child(n) > td:first-child {
-      --_sticky-row-bg: var(--dasar-table-row-selected-background, var(--dasar-theme-primary-surface-color));
-      box-shadow: inset var(--dasar-table-row-selected-indicator-width, 3px) 0 0 0
-        var(--dasar-table-row-selected-indicator-color, var(--dasar-theme-primary-color)),
-        var(--dasar-table-sticky-column-shadow, 2px 0 4px -2px rgba(0, 0, 0, 0.18));
-    }
+  &.sticky-columns .sticky-right-edge::after {
+    transform: scaleX(-1);
   }
 
   &.seamless {
@@ -395,7 +390,7 @@
   }
 }
 
-.dasar-table-container.sticky-first-column .dasar-table-native {
+.dasar-table-container.sticky-columns .dasar-table-native {
   // Separate borders keep sticky cell painting attached to the pinned cell
   border-collapse: separate;
 
@@ -486,6 +481,11 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
 
       &.group-start {
         border-inline-start: 0;
+      }
+
+      &.sticky-left-edge::after,
+      &.sticky-right-edge::after {
+        content: none;
       }
     }
 
@@ -775,35 +775,6 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
     tbody tr.dasar-table-row > td {
       border-bottom: inherit;
     }
-
-    thead tr:not(.child-header-row) th:first-child:not(.group-header):not(.expand-col-header),
-    thead tr:not(.child-header-row) th.expand-col-header:first-child + th:not(.group-header),
-    thead .child-header-row th.first-leaf-header {
-      position: sticky;
-      left: var(--dasar-space-0, 0);
-      z-index: 4;
-      background-color: var(--_head-bg);
-      color: var(--_head-color);
-      border-right: 1px solid var(--dasar-theme-border-strong-color);
-
-      &.sortable:hover {
-        background-color: var(--_head-bg-hover);
-      }
-    }
-  }
-
-  .dasar-table-container.responsive-scroll .dasar-table-native tbody tr.dasar-table-row {
-    > td.mobile-title,
-    &:not(:has(> td.mobile-title)) > td:first-child:not(.expand-col-cell),
-    &:not(:has(> td.mobile-title)) > td.expand-col-cell:first-child + td {
-      position: sticky;
-      left: var(--dasar-space-0, 0);
-      z-index: 1;
-      border-right: 1px solid var(--dasar-theme-border-strong-color);
-      background: linear-gradient(var(--_sticky-row-bg), var(--_sticky-row-bg)),
-        linear-gradient(var(--dasar-table-sticky-background, transparent), var(--dasar-table-sticky-background, transparent))
-        var(--dasar-theme-bg-surface-color);
-    }
   }
 
   .dasar-table-container.responsive-stack {
@@ -873,6 +844,17 @@ dasar-table:has(> .dasar-table-container.responsive-compact) {
         overflow-wrap: anywhere;
         white-space: normal;
         text-align: right !important;
+
+        &.sticky-left-cell,
+        &.sticky-right-cell {
+          position: static;
+          background: transparent;
+          box-shadow: none;
+
+          &::after {
+            content: none;
+          }
+        }
 
         > * {
           min-width: 0;

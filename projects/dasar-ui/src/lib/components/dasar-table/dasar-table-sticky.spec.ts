@@ -8,10 +8,9 @@ import { DasarTable, DasarTableColumn, DasarTableExpandedSlot } from './dasar-ta
   imports: [DasarTable, DasarTableExpandedSlot],
   template: `<dasar-table
     [data]="rows"
-    [columns]="columns"
+    [columns]="columns()"
     [expandable]="expandable()"
     [sticky-header]="stickyHeader()"
-    [sticky-first-column]="stickyFirstColumn()"
     [max-height]="maxHeight()"
   >
     <ng-template expanded-slot let-row><div class="detail">{{ row.name }}</div></ng-template>
@@ -19,10 +18,9 @@ import { DasarTable, DasarTableColumn, DasarTableExpandedSlot } from './dasar-ta
 })
 class TableHost {
   rows = [{ id: 1, name: 'Alpha', price: 10 }, { id: 2, name: 'Beta', price: 20 }];
-  columns: DasarTableColumn[] = [{ key: 'name', label: 'Name' }, { key: 'price', label: 'Price' }];
+  columns = signal<DasarTableColumn[]>([{ key: 'name', label: 'Name' }, { key: 'price', label: 'Price' }]);
   expandable = signal(false);
   stickyHeader = signal(false);
-  stickyFirstColumn = signal(false);
   maxHeight = signal<string | null>(null);
 }
 
@@ -45,7 +43,7 @@ describe('DasarTable sticky and scroll', () => {
   });
 
   it('defaults to no sticky or max height classes', () => {
-    for (const name of ['sticky-header', 'sticky-first-column', 'has-max-height']) {
+    for (const name of ['sticky-header', 'sticky-columns', 'has-max-height']) {
       expect(containerOf(fixture).classList).not.toContain(name);
     }
   });
@@ -56,10 +54,49 @@ describe('DasarTable sticky and scroll', () => {
     expect(containerOf(fixture).classList).toContain('sticky-header');
   });
 
-  it('adds the sticky-first-column class when enabled', async () => {
-    fixture.componentInstance.stickyFirstColumn.set(true);
+  it('pins several left columns using true and left', async () => {
+    fixture.componentInstance.columns.set([
+      { key: 'id', sticky: true },
+      { key: 'name', sticky: 'left' },
+      { key: 'price' },
+    ]);
     await fixture.whenStable();
-    expect(containerOf(fixture).classList).toContain('sticky-first-column');
+    expect(containerOf(fixture).classList).toContain('sticky-columns');
+    expect(fixture.nativeElement.querySelectorAll('thead .sticky-left-cell').length).toBe(2);
+    expect(cell('thead th:nth-child(2)').classList).toContain('sticky-left-edge');
+    expect(cell('thead th:first-child').classList).not.toContain('sticky-left-edge');
+    const width = cell('thead th:first-child').getBoundingClientRect().width;
+    expect(containerOf(fixture).style.getPropertyValue('--dasar-table-sticky-left-1')).toBe(`${width}px`);
+  });
+
+  it('stacks several right columns and shadows only the inner edge', async () => {
+    fixture.componentInstance.columns.set([
+      { key: 'id' },
+      { key: 'name', sticky: 'right' },
+      { key: 'price', sticky: 'right' },
+    ]);
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelectorAll('thead .sticky-right-cell').length).toBe(2);
+    expect(cell('thead th:nth-child(2)').classList).toContain('sticky-right-edge');
+    expect(cell('thead th:last-child').classList).not.toContain('sticky-right-edge');
+    const width = cell('thead th:last-child').getBoundingClientRect().width;
+    expect(containerOf(fixture).style.getPropertyValue('--dasar-table-sticky-right-1')).toBe(`${width}px`);
+    expect(getComputedStyle(cell('thead th:last-child')).right)
+      .toMatch(/^(0(px)?|var\(--dasar-table-sticky-right-2, 0px\))$/);
+  });
+
+  it('combines a left pinned column with a right pinned column', async () => {
+    fixture.componentInstance.columns.set([{ key: 'name', sticky: true }, { key: 'price', sticky: 'right' }]);
+    await fixture.whenStable();
+    expect(firstBodyCell().classList).toContain('sticky-left-cell');
+    expect(cell('tr.dasar-table-row > td:last-child').classList).toContain('sticky-right-cell');
+  });
+
+  it('does not pin columns with sticky false', async () => {
+    fixture.componentInstance.columns.set([{ key: 'name', sticky: false }, { key: 'price' }]);
+    await fixture.whenStable();
+    expect(containerOf(fixture).classList).not.toContain('sticky-columns');
+    expect(firstBodyCell().classList).not.toContain('sticky-left-cell');
   });
 
   it('applies max height to the wrapper and container class', async () => {
@@ -88,16 +125,18 @@ describe('DasarTable sticky and scroll', () => {
   });
 
   it('sticks the first body cell to the left at layer 2', async () => {
-    fixture.componentInstance.stickyFirstColumn.set(true);
+    fixture.componentInstance.columns.update((columns) => columns.map((col, index) =>
+      index === 0 ? { ...col, sticky: true } : col));
     await fixture.whenStable();
     const style = getComputedStyle(firstBodyCell());
     expect(style.position).toBe('sticky');
     expect(style.zIndex).toBe('2');
-    expect(style.left).toMatch(/^0(px)?$/);
+    expect(style.left).toMatch(/^(0(px)?|var\(--dasar-table-sticky-left-0, 0px\))$/);
   });
 
   it('sticks the first header cell at layer 4 for a sticky column', async () => {
-    fixture.componentInstance.stickyFirstColumn.set(true);
+    fixture.componentInstance.columns.update((columns) => columns.map((col, index) =>
+      index === 0 ? { ...col, sticky: true } : col));
     await fixture.whenStable();
     const style = getComputedStyle(firstHeader());
     expect(style.position).toBe('sticky');
@@ -106,7 +145,8 @@ describe('DasarTable sticky and scroll', () => {
 
   it('keeps the corner above other sticky headers', async () => {
     fixture.componentInstance.stickyHeader.set(true);
-    fixture.componentInstance.stickyFirstColumn.set(true);
+    fixture.componentInstance.columns.update((columns) => columns.map((col, index) =>
+      index === 0 ? { ...col, sticky: true } : col));
     await fixture.whenStable();
     expect(getComputedStyle(cell('thead th:nth-child(2)')).zIndex).toBe('3');
     expect(getComputedStyle(firstHeader()).zIndex).toBe('4');
@@ -117,7 +157,8 @@ describe('DasarTable sticky and scroll', () => {
   });
 
   it('does not stick the expanded detail cell', async () => {
-    fixture.componentInstance.stickyFirstColumn.set(true);
+    fixture.componentInstance.columns.update((columns) => columns.map((col, index) =>
+      index === 0 ? { ...col, sticky: true } : col));
     fixture.componentInstance.expandable.set(true);
     await fixture.whenStable();
     (fixture.nativeElement.querySelector('.expand-col-cell dasar-button button') as HTMLButtonElement).click();
@@ -128,7 +169,8 @@ describe('DasarTable sticky and scroll', () => {
   });
 
   it('uses the sticky background token for the first body cell', async () => {
-    fixture.componentInstance.stickyFirstColumn.set(true);
+    fixture.componentInstance.columns.update((columns) => columns.map((col, index) =>
+      index === 0 ? { ...col, sticky: true } : col));
     await fixture.whenStable();
     const style = getComputedStyle(firstBodyCell());
     expect(style.backgroundColor + ' ' + style.background).toContain('var(--dasar-table-sticky-background');

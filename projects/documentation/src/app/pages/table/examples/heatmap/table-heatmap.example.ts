@@ -21,6 +21,7 @@ export class TableHeatmapExample implements OnInit {
     this.columns = [
       {
         key: 'day',
+        sticky: true,
         label: 'Day',
         width: '100px',
         cellStyle: { fontWeight: '600' },

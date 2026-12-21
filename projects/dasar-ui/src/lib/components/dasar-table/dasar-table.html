@@ -6,7 +6,7 @@
   [ngStyle]="containerStyle"
   [class.fluid]="fluid"
   [class.sticky-header]="stickyHeader"
-  [class.sticky-first-column]="stickyFirstColumn"
+  [class.sticky-columns]="hasStickyColumns"
   [class.seamless]="seamless"
   [class.responsive-scroll]="effectiveResponsive === 'scroll'"
   [class.responsive-stack]="effectiveResponsive === 'stack'"
@@ -32,6 +32,13 @@
           } @else {
             <ng-template #columnHeader let-col let-rowspan="rowspan">
                 <th
+                  [attr.data-sticky-index]="leafColumns.indexOf(col)"
+                  [class.sticky-left-cell]="hasStickyColumns && isStickyLeft(col)"
+                  [class.sticky-left-edge]="hasStickyColumns && isStickyLeftEdge(col)"
+                  [class.sticky-right-cell]="col.sticky === 'right'"
+                  [style.left]="hasStickyColumns ? stickyLeft(col) : null"
+                  [style.right]="stickyRight(col)"
+                  [class.sticky-right-edge]="isStickyRightEdge(col)"
                   [attr.rowspan]="rowspan"
                   [class.group-start]="isGroupStart(col)"
                   [class.first-leaf-header]="hasGroups && !expandable && col === leafColumns[0]"
@@ -186,6 +193,12 @@
                   }
                   @for (col of leafColumns; track col.key) {
                     <td
+                      [class.sticky-left-cell]="hasStickyColumns && isStickyLeft(col)"
+                      [class.sticky-left-edge]="hasStickyColumns && isStickyLeftEdge(col)"
+                      [class.sticky-right-cell]="col.sticky === 'right'"
+                      [style.left]="hasStickyColumns ? stickyLeft(col) : null"
+                      [style.right]="stickyRight(col)"
+                      [class.sticky-right-edge]="isStickyRightEdge(col)"
                       [style.text-align]="columnAlign(col)"
                       [class.numeric]="isNumericColumn(col)"
                       [class.group-start]="isGroupStart(col)"
