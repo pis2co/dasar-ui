@@ -314,6 +314,8 @@
 }
 
 .dasar-table-container {
+  isolation: isolate;
+
   &.has-max-height .dasar-table-wrapper {
     overflow-y: auto;
   }

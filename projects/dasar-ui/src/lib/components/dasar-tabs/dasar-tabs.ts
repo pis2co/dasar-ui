@@ -300,7 +300,14 @@ export class DasarTabs implements OnChanges, AfterViewInit {
 
     if (typeof ResizeObserver !== 'undefined') {
       this.outside(() => {
-        this.sizeObserver = new ResizeObserver(() => this.scheduleMeasure());
+        let lastWidth = this.tabsList?.nativeElement.clientWidth ?? 0;
+        this.sizeObserver = new ResizeObserver(() => {
+          this.scheduleMeasure();
+          const width = this.tabsList?.nativeElement.clientWidth ?? 0;
+          if (width === lastWidth) return;
+          lastWidth = width;
+          this.scrollActiveIntoView();
+        });
         this.mutationObserver =
           typeof MutationObserver !== 'undefined'
             ? new MutationObserver(() => this.scheduleMeasure())

@@ -17,7 +17,7 @@ import {
   OnDestroy,
   signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
@@ -345,6 +345,10 @@ export class DocsLayoutComponent implements OnDestroy {
   protected readonly activeIndex = signal(0);
 
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
+  private resizeObserver?: ResizeObserver;
+  private resizeTimer = 0;
+  private lastHeight = 0;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly media = typeof matchMedia === 'undefined' ? null : matchMedia(SIDEBAR_QUERY);
   private readonly onMedia = (event: MediaQueryListEvent) => {
@@ -386,6 +390,8 @@ export class DocsLayoutComponent implements OnDestroy {
     this.media?.removeEventListener('change', this.onMedia);
     this.scroller?.removeEventListener('scroll', this.onScroll);
     this.mutations?.disconnect();
+    this.resizeObserver?.disconnect();
+    clearTimeout(this.resizeTimer);
     // The server also destroys the layout, and it has no animation frames
     if (this.frame) cancelAnimationFrame(this.frame);
   }
@@ -399,6 +405,7 @@ export class DocsLayoutComponent implements OnDestroy {
     const section = this.sections()[index];
     if (!section || !this.scroller) return;
     this.activeIndex.set(index);
+    this.writeFragment(section.element);
     // The scroll events of the jump must not pick another tab on the way
     this.lockUntil = Date.now() + 900;
     section.element.setAttribute('tabindex', '-1');
@@ -414,10 +421,48 @@ export class DocsLayoutComponent implements OnDestroy {
         scroller.scrollTop -
         (bar?.offsetHeight ?? 0);
       // A person who asks for less motion gets an instant jump
-      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      scroller.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+      scroller.scrollTo({ top: Math.max(0, top), behavior: this.behavior() });
       section.element.focus({ preventScroll: true });
     });
+  }
+
+  private behavior(): ScrollBehavior {
+    return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  }
+
+  /** The address follows the tab, without a navigation, so the page does not jump to the top */
+  private writeFragment(element: HTMLElement): void {
+    if (!element.id) return;
+    const path = this.router.url.split('#')[0];
+    this.location.replaceState(path + '#' + element.id);
+  }
+
+  /** A resize moves the sections, so the active one is brought back to the top of the page */
+  private watchResize(): void {
+    const scroller = this.scroller;
+    if (!scroller || typeof ResizeObserver === 'undefined') return;
+    this.resizeObserver?.disconnect();
+    this.lastHeight = scroller.clientHeight;
+    let lastWidth = scroller.clientWidth;
+    this.resizeObserver = new ResizeObserver(() => {
+      if (scroller.clientWidth === lastWidth && scroller.clientHeight === this.lastHeight) return;
+      lastWidth = scroller.clientWidth;
+      this.lastHeight = scroller.clientHeight;
+      clearTimeout(this.resizeTimer);
+      this.resizeTimer = window.setTimeout(() => {
+        const section = this.sections()[this.activeIndex()];
+        if (!section || this.activeIndex() === 0) return;
+        const bar = this.host.nativeElement.querySelector<HTMLElement>('.docs-tabs-bar');
+        const top =
+          section.element.getBoundingClientRect().top -
+          scroller.getBoundingClientRect().top +
+          scroller.scrollTop -
+          (bar?.offsetHeight ?? 0);
+        this.lockUntil = Date.now() + 900;
+        scroller.scrollTo({ top: Math.max(0, top), behavior: this.behavior() });
+      }, 150);
+    });
+    this.resizeObserver.observe(scroller);
   }
 
   /**
@@ -464,7 +509,7 @@ export class DocsLayoutComponent implements OnDestroy {
       (bar?.offsetHeight ?? 0) -
       8;
     this.lockUntil = Date.now() + 900;
-    scroller.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    scroller.scrollTo({ top: Math.max(0, top), behavior: this.behavior() });
     target.classList.add('doc-highlight');
     setTimeout(() => target?.classList.remove('doc-highlight'), 2600);
   }
@@ -487,6 +532,7 @@ export class DocsLayoutComponent implements OnDestroy {
     this.scroller?.removeEventListener('scroll', this.onScroll);
     this.scroller = scroller;
     this.scroller?.addEventListener('scroll', this.onScroll, { passive: true });
+    this.watchResize();
   }
 
   /** Examples, each example card title, then the API table. The cards are read from the page */
@@ -548,7 +594,11 @@ export class DocsLayoutComponent implements OnDestroy {
       });
       const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
       if (atEnd && sections.length > 1) index = sections.length - 1;
-      this.activeIndex.set(index);
+      if (index !== this.activeIndex()) {
+        this.activeIndex.set(index);
+        const element = sections[index]?.element;
+        if (element && index > 0) this.writeFragment(element);
+      }
     });
   }
 }
